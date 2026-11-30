@@ -63,7 +63,7 @@ final class Stage {
     func load(assets override: String?) async {
         defer { loaded = true }
         guard let folder = BoardScene.assetFolder(override: override) else {
-            hostLog("FEHLER Brett-Assets fehlen (payload/szene) – Grundkörper statt echter Grafik")
+            hostLog("FEHLER Brett-Assets fehlen (web-assets/szene) – Grundkörper statt echter Grafik")
             loadMinigame(models: [:], props: PropLibrary())
             return
         }

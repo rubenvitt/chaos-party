@@ -389,7 +389,7 @@ struct PlayerCard: View {
     }
 }
 
-/// Porträt aus `payload/portraits` (CHAOS-36): weißer Akzent, eingefärbt über die Maske `<id>-akzent`.
+/// Porträt aus `web-assets/portraits` (CHAOS-36): weißer Akzent, eingefärbt über die Maske `<id>-akzent`.
 struct Portrait: View {
     let character: String?
     let color: Color
@@ -411,7 +411,7 @@ struct Portrait: View {
 
     @MainActor static func image(_ name: String) -> CGImage? {
         if let cached = cache[name] { return cached }
-        guard let url = Bundle.main.url(forResource: "payload", withExtension: nil)?.appending(path: "portraits/\(name).webp"),
+        guard let url = Bundle.main.url(forResource: "web-assets", withExtension: nil)?.appending(path: "portraits/\(name).webp"),
               let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { return nil }
         cache[name] = image

@@ -23,5 +23,5 @@ apps/controller-ios/build/
 # Nativer Apple-Host (CHAOS-139): Xcode-Build, kopierte Bündel und generierte Beispielnachrichten
 # (scripts/export-apple-host-fixtures.mjs).
 apps/apple-host/build/
-apps/apple-host/payload/
+apps/apple-host/web-assets/
 apps/apple-host/harness/Fixtures/

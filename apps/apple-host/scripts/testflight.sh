@@ -16,7 +16,7 @@
 #   ASC_KEY_PATH                Standard ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
 #   BUILD_NUMBER                Standard UTC-Zeitstempel JJJJMMTT.HHMM (steigt mit jedem Lauf)
 #   UPLOAD=0                    nur archivieren und exportieren (.ipa), nicht hochladen
-#   SKIP_PREPARE=1              vorhandenes payload/ nehmen, prepare.sh nicht aufrufen
+#   SKIP_PREPARE=1              vorhandenes web-assets/ nehmen, prepare.sh nicht aufrufen
 #   SKIP_BUILD=1                an prepare.sh durchgereicht: vorhandene Builds statt neu bauen
 set -euo pipefail
 
@@ -43,7 +43,7 @@ fi
 # Ohne diese Dateien startet die App, hostet aber kein Spiel (HostRuntime lädt sie aus dem Bundle).
 missing=0
 for f in chaos-host.js HavokPhysics.wasm LICENSE.txt THIRD-PARTY-NOTICES.txt controller/index.html sounds/tick-1.mp3; do
-  [[ -s "payload/$f" ]] || { echo "Nutzlast unvollständig: payload/$f fehlt" >&2; missing=1; }
+  [[ -s "web-assets/$f" ]] || { echo "Nutzlast unvollständig: web-assets/$f fehlt" >&2; missing=1; }
 done
 if [[ "$missing" == 1 ]]; then
   echo "Erzeugen: apps/apple-host/prepare.sh" >&2
@@ -78,7 +78,7 @@ cat > "$OUT/ExportOptions.plist" <<PLIST
 </plist>
 PLIST
 
-echo "Build $BUILD_NUMBER ($BUNDLE_ID), Nutzlast $(du -sh payload | cut -f1)"
+echo "Build $BUILD_NUMBER ($BUNDLE_ID), Nutzlast $(du -sh web-assets | cut -f1)"
 
 xcodegen generate
 
@@ -92,9 +92,13 @@ xcodebuild -project ChaosHost.xcodeproj -scheme ChaosHost -configuration Release
 
 # Die Nutzlast muss im Archiv stecken; ein leerer Ordner fiele sonst erst auf der Apple TV auf.
 APP="$ARCHIVE/Products/Applications/ChaosHost.app"
-for f in payload/chaos-host.js payload/HavokPhysics.wasm payload/controller/index.html payload/sounds/tick-1.mp3; do
+for f in web-assets/chaos-host.js web-assets/HavokPhysics.wasm web-assets/controller/index.html web-assets/sounds/tick-1.mp3; do
   [[ -s "$APP/$f" ]] || { echo "Archiv ohne $f: $APP" >&2; exit 1; }
 done
+# App Store Connect verarbeitet keine tvOS-App mit einem Ordner payload oder Resources (jede Schreibweise)
+# neben dem Programm (Apple Developer Support, Fall 103025300073). Vor dem Upload abbrechen statt still nicht ausgeliefert.
+bad=$(find "$APP" -mindepth 1 -maxdepth 1 -type d \( -iname payload -o -iname resources \))
+[[ -z "$bad" ]] || { echo "Ordner im Bündel, an dem App Store Connect scheitert: $bad" >&2; exit 1; }
 
 # Der Export lädt bei destination=upload direkt zu App Store Connect hoch; die Plattform
 # (appletvos) kommt aus dem Archiv, ein eigenes `altool --type appletvos` ist nicht nötig.

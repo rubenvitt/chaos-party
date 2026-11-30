@@ -14,7 +14,7 @@
 #   ASC_KEY_PATH                Standard ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
 #   BUILD_NUMBER                Standard UTC-Zeitstempel JJJJMMTT.HHMM (steigt mit jedem Lauf)
 #   UPLOAD=0                    nur archivieren und exportieren (.pkg), nicht hochladen
-#   SKIP_PREPARE=1              vorhandenes payload/ nehmen, prepare.sh nicht aufrufen
+#   SKIP_PREPARE=1              vorhandenes web-assets/ nehmen, prepare.sh nicht aufrufen
 #   SKIP_SELFTEST=1             Selbsttest des Archivs auslassen
 #   SKIP_BUILD=1                an prepare.sh durchgereicht: vorhandene Builds statt neu bauen
 set -euo pipefail
@@ -41,7 +41,7 @@ fi
 
 missing=0
 for f in chaos-host.js HavokPhysics.wasm LICENSE.txt THIRD-PARTY-NOTICES.txt controller/index.html sounds/tick-1.mp3; do
-  [[ -s "payload/$f" ]] || { echo "Nutzlast unvollständig: payload/$f fehlt" >&2; missing=1; }
+  [[ -s "web-assets/$f" ]] || { echo "Nutzlast unvollständig: web-assets/$f fehlt" >&2; missing=1; }
 done
 if [[ "$missing" == 1 ]]; then
   echo "Erzeugen: apps/apple-host/prepare.sh" >&2
@@ -76,7 +76,7 @@ cat > "$OUT/ExportOptions.plist" <<PLIST
 </plist>
 PLIST
 
-echo "Build $BUILD_NUMBER (macOS, App Store), Nutzlast $(du -sh payload | cut -f1)"
+echo "Build $BUILD_NUMBER (macOS, App Store), Nutzlast $(du -sh web-assets | cut -f1)"
 
 xcodegen generate
 
@@ -86,7 +86,7 @@ xcodebuild -project ChaosHost.xcodeproj -scheme "$SCHEME" -configuration Release
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive
 
 APP="$ARCHIVE/Products/Applications/$APP_NAME.app"
-for f in payload/chaos-host.js payload/HavokPhysics.wasm payload/controller/index.html payload/sounds/tick-1.mp3; do
+for f in web-assets/chaos-host.js web-assets/HavokPhysics.wasm web-assets/controller/index.html web-assets/sounds/tick-1.mp3; do
   [[ -s "$APP/Contents/Resources/$f" ]] || { echo "Archiv ohne $f: $APP" >&2; exit 1; }
 done
 [[ ! -e "$APP/Contents/Frameworks/Sparkle.framework" ]] || { echo "Sparkle im App-Store-Build: $APP" >&2; exit 1; }

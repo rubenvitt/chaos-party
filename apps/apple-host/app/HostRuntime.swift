@@ -107,15 +107,15 @@ final class HostRuntime: ObservableObject {
         context.exceptionHandler = { _, error in
             hostLog("JS-FEHLER \(error?.toString() ?? "?") \(error?.objectForKeyedSubscript("stack")?.toString() ?? "")")
         }
-        guard let payload = Bundle.main.url(forResource: "payload", withExtension: nil),
-              let source = try? String(contentsOf: payload.appending(path: "chaos-host.js"), encoding: .utf8),
-              let wasm = try? Data(contentsOf: payload.appending(path: "HavokPhysics.wasm"))
-        else { return fail("payload fehlt – erst apps/apple-host/prepare.sh ausführen") }
+        guard let webAssets = Bundle.main.url(forResource: "web-assets", withExtension: nil),
+              let source = try? String(contentsOf: webAssets.appending(path: "chaos-host.js"), encoding: .utf8),
+              let wasm = try? Data(contentsOf: webAssets.appending(path: "HavokPhysics.wasm"))
+        else { return fail("web-assets fehlt – erst apps/apple-host/prepare.sh ausführen") }
         let t0 = CACurrentMediaTime()
         context.evaluateScript(source, withSourceURL: URL(string: "chaos-host.js"))
         hostLog(String(format: "Bündel geladen: %d KB in %.0f ms", source.utf8.count / 1024, (CACurrentMediaTime() - t0) * 1000))
 
-        let server = HttpWsServer(queue: queue, webRoot: payload.appending(path: "controller"))
+        let server = HttpWsServer(queue: queue, webRoot: webAssets.appending(path: "controller"))
         server.onOpen = { [weak self] id in _ = self?.instance?.invokeMethod("open", withArguments: [id]) }
         server.onMessage = { [weak self] id, text in _ = self?.instance?.invokeMethod("message", withArguments: [id, text]) }
         server.onClosed = { [weak self] id in _ = self?.instance?.invokeMethod("closed", withArguments: [id]) }

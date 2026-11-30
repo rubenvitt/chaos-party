@@ -21,7 +21,7 @@ export default defineConfig(
       'spikes/apple-host-probe/**',
       // Nativer Apple-Host (CHAOS-139): Xcode-Build und kopierte Bündel.
       'apps/apple-host/build/**',
-      'apps/apple-host/payload/**',
+      'apps/apple-host/web-assets/**',
       // Renderer-Spike (CHAOS-75): Rust-Build, wasm-bindgen-Ausgabe und exportierte Szene.
       'spikes/renderer-bevy/target/**',
       'spikes/renderer-bevy/web/pkg-*/**',

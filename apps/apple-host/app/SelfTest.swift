@@ -36,7 +36,7 @@ enum SelfTest {
         // CHAOS-223: Klang-Dateien liegen im Bündel und lassen sich dekodieren (sonst nur Rezepte, unbemerkt).
         let (sounds, unreadable) = SoundBank.decodeAll()
         hostLog("SELBSTTEST Klang-Dateien \(sounds.count)\(unreadable.isEmpty ? "" : ", nicht lesbar: \(unreadable.joined(separator: ", "))")")
-        if sounds.isEmpty { finish(false, "keine Klang-Dateien in payload/sounds") }
+        if sounds.isEmpty { finish(false, "keine Klang-Dateien in web-assets/sounds") }
         if !unreadable.isEmpty { finish(false, "Klang-Dateien nicht lesbar") }
         started = Date()
         runtime.start()
