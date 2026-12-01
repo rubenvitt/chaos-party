@@ -28,7 +28,7 @@ targets:
     sources:
       - path: app
       # Von prepare.sh erzeugt (nicht eingecheckt); als Ordner ins Bundle, damit controller/assets/… erhalten bleibt.
-      - path: payload
+      - path: web-assets
         type: folder
         buildPhase: resources
         optional: true
@@ -83,7 +83,7 @@ targets:
     platform: macOS
     sources:
       - path: app
-      - path: payload
+      - path: web-assets
         type: folder
         buildPhase: resources
         optional: true

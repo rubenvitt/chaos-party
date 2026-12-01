@@ -238,7 +238,7 @@ struct RenderState: Decodable, Equatable {
     }
 
     /// Sound cue: procedural recipe (`apps/host/src/fx/sounds.ts`, volume and pitch already applied) as fallback, and since
-    /// CHAOS-223 the recorded file to play (`payload/sounds/<file>`), chosen by the JS core like the browser host does.
+    /// CHAOS-223 the recorded file to play (`web-assets/sounds/<file>`), chosen by the JS core like the browser host does.
     struct SoundCue: Decodable, Equatable {
         var id: Int
         var name: String
@@ -247,7 +247,7 @@ struct RenderState: Decodable, Equatable {
     }
 
     struct Sample: Decodable, Equatable {
-        /// File name under `payload/sounds/`, e.g. `coin-2.mp3`.
+        /// File name under `web-assets/sounds/`, e.g. `coin-2.mp3`.
         var file: String
         /// Playback rate (pitch incl. variation), like WebAudio `playbackRate`.
         var rate: Double

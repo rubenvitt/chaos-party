@@ -7,7 +7,7 @@ import RealityKit
 /// Figuren als USDZ auf Sockeln, Sonne und Himmelslicht wie im Babylon-Host. Was sich bewegt, liefert die Regie des
 /// Browser-Hosts im JS-Kern (`renderState().board`): Hüpfen und Fliegen der Figuren, Popups, Kameraziel, Trophäen,
 /// Fallen und Klänge. Hier wird nur gezeichnet, nachgebaut aus `apps/host/src/board/createBoardScene.ts`.
-/// Assets aus `pnpm build:apple-assets` (CHAOS-140, `docs/apple-assets.md`), von `prepare.sh` nach `payload/szene/`; je Brett
+/// Assets aus `pnpm build:apple-assets` (CHAOS-140, `docs/apple-assets.md`), von `prepare.sh` nach `web-assets/szene/`; je Brett
 /// eine Kulisse unter `bretter/<brett-id>/` (CHAOS-212), welche gerade gilt, entscheidet `Stage`.
 ///
 /// Koordinaten: `brett.usdz` ist rechtshändig wie RealityKit und entsteht aus Babylon mit `(x, y, z) → (-x, y, z)`
@@ -197,7 +197,7 @@ final class BoardScene {
     /// Asset-Ordner mit `figuren/` und `bretter/<brett-id>/` (CHAOS-212); gilt, wenn das Standardbrett darin liegt.
     static func assetFolder(override: String?) -> URL? {
         let candidates = [override.map { URL(fileURLWithPath: $0) },
-                          Bundle.main.url(forResource: "payload", withExtension: nil)?.appending(path: "szene")].compactMap { $0 }
+                          Bundle.main.url(forResource: "web-assets", withExtension: nil)?.appending(path: "szene")].compactMap { $0 }
         return candidates.first { boardFolder(in: $0, id: Stage.defaultBoardId) != nil }
     }
 

@@ -78,7 +78,7 @@ jobs:
           pnpm exec playwright install chromium
           BLENDER_PYTHON="$PWD/.venv-blender/bin/python" pnpm build:apple-assets
 
-      # JS-Kern, Havok, Lizenztexte, Browser-Controller, Porträts und USDZ nach apps/apple-host/payload/.
+      # JS-Kern, Havok, Lizenztexte, Browser-Controller, Porträts und USDZ nach apps/apple-host/web-assets/.
       - name: Nutzlast bauen
         run: apps/apple-host/prepare.sh
 

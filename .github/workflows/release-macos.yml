@@ -216,7 +216,7 @@ jobs:
           # Notizen von semantic-release (Commits seit dem letzten Release); erste Zeile ist die Versionsüberschrift.
           printf '%s\n\n' "$(printf '%s\n' "$CHANGES" | sed '1{/^#/d;}')" >> "$RUNNER_TEMP/notes.md"
           cat >> "$RUNNER_TEMP/notes.md" <<NOTES
-          Quelltext dieses Builds: ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }} (GPL-3.0). Lizenzhinweise liegen in der App unter \`Contents/Resources/payload/\`, die von Sparkle unter \`Contents/Resources/Sparkle-LICENSE.txt\`.
+          Quelltext dieses Builds: ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }} (GPL-3.0). Lizenzhinweise liegen in der App unter \`Contents/Resources/web-assets/\`, die von Sparkle unter \`Contents/Resources/Sparkle-LICENSE.txt\`.
           NOTES
           gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" \
             --title "Chaos Party für macOS $VERSION" --notes-file "$RUNNER_TEMP/notes.md" ${flags[@]+"${flags[@]}"}

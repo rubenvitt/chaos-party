@@ -1,5 +1,5 @@
 #!/bin/sh
-# Legt payload/ für die App an (nicht eingecheckt): JS-Kern (dist/chaos-host.js), Havok-Wasm und den
+# Legt web-assets/ für die App an (nicht eingecheckt): JS-Kern (dist/chaos-host.js), Havok-Wasm und den
 # Controller-Build, den die App per HTTP ausliefert. Danach `xcodegen generate` und bauen (README).
 #   SKIP_BUILD=1  nimmt vorhandene Builds (apps/apple-host/dist, apps/controller/dist), z. B. nach `pnpm build`.
 #   APPLE_ASSETS=<ordner>  USDZ-Assets (CHAOS-140/142), Standard build/apple-assets aus `pnpm build:apple-assets`.
@@ -7,7 +7,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
-out="$here/payload"
+out="$here/web-assets"
 if [ "${SKIP_BUILD:-0}" != 1 ]; then
   pnpm --dir "$root" --filter @chaos-party/apple-host --filter @chaos-party/controller build
   pnpm --dir "$root" notices
@@ -54,4 +54,4 @@ else
   echo "prepare.sh: USDZ-Assets fehlen in $assets (erst \`pnpm build:apple-assets\`, oder OHNE_ASSETS=1)" >&2
   exit 1
 fi
-echo "payload: $(du -sh "$out" | cut -f1) (JS-Kern, Havok, Controller, Porträts, $(find "$out/sounds" -name '*.mp3' | wc -l | tr -d ' ') Klänge$([ -d "$out/szene" ] && echo ", Brett, Figuren und Requisiten"))"
+echo "web-assets: $(du -sh "$out" | cut -f1) (JS-Kern, Havok, Controller, Porträts, $(find "$out/sounds" -name '*.mp3' | wc -l | tr -d ' ') Klänge$([ -d "$out/szene" ] && echo ", Brett, Figuren und Requisiten"))"

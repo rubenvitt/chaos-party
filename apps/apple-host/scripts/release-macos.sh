@@ -13,7 +13,7 @@
 #   SIGN_KEYCHAIN       Schlüsselbund mit der Identität (CI: temporär), sonst die Suchliste
 #   ASC_KEY_ID, ASC_ISSUER_ID   API-Key für notarytool (Pflicht ohne RELEASE_DRY_RUN)
 #   ASC_KEY_PATH        Standard ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
-#   SKIP_PREPARE=1      payload/ nicht neu anlegen (CI: nach ./prepare.sh); SKIP_BUILD=1 gilt für prepare.sh
+#   SKIP_PREPARE=1      web-assets/ nicht neu anlegen (CI: nach ./prepare.sh); SKIP_BUILD=1 gilt für prepare.sh
 #   SPARKLE_PUBLIC_ED_KEY  öffentlicher EdDSA-Schlüssel für Sparkle (CHAOS-156; CI: Repository-Variable). Ohne ihn
 #                       baut die App ohne Updater; ein echtes Release warnt dann, weil es sich nie selbst aktualisiert.
 #   SPARKLE_FEED_URL    Adresse der appcast.xml, Standard aus project.yml
@@ -62,7 +62,7 @@ fi
 
 # --- Bauen ----------------------------------------------------------------------------------
 [[ "${SKIP_PREPARE:-0}" == 1 ]] || ./prepare.sh
-[[ -f payload/chaos-host.js ]] || { echo "payload/ fehlt: erst ./prepare.sh" >&2; exit 1; }
+[[ -f web-assets/chaos-host.js ]] || { echo "web-assets/ fehlt: erst ./prepare.sh" >&2; exit 1; }
 rm -rf "$OUT"
 mkdir -p "$OUT"
 xcodegen generate

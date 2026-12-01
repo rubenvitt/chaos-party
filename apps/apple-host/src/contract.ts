@@ -431,7 +431,7 @@ export const SoundCueSchema = z.strictObject({
   /** Rezept mit Lautstärke und Tonhöhe schon angewandt (`shapeRecipe`); Rückfall ohne Datei. */
   voices: z.array(SoundVoiceSchema),
   /**
-   * Klang-Datei (CHAOS-223, `apps/host/src/fx/samples.ts`): Name unter `payload/sounds/`,
+   * Klang-Datei (CHAOS-223, `apps/host/src/fx/samples.ts`): Name unter `web-assets/sounds/`,
    * Abspiel-Rate (Tonhöhe samt Streuung) und Lautstärke 0…2. Fehlt sie oder liegt die Datei
    * nicht im Bündel, spielt Swift das Rezept.
    */

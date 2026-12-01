@@ -1,7 +1,7 @@
 import AVFoundation
 import Foundation
 
-/// Klang-Dateien (CHAOS-223): die CC0-Aufnahmen aus `packages/assets/sounds/`, von `prepare.sh` nach `payload/sounds/`.
+/// Klang-Dateien (CHAOS-223): die CC0-Aufnahmen aus `packages/assets/sounds/`, von `prepare.sh` nach `web-assets/sounds/`.
 /// Welche Datei ein Klang spielt, entscheidet der JS-Kern (`SoundCue.sample`, wie im Browser-Host); hier liegen sie nur
 /// dekodiert bereit: mono, 44,1 kHz, Float wie die synthetisierten Rezepte, damit beide über dieselben Stimmen laufen.
 ///
@@ -21,7 +21,7 @@ final class SoundBank {
 
     /// Ordner mit den Klang-Dateien im Bündel.
     nonisolated static var directory: URL? {
-        Bundle.main.url(forResource: "payload", withExtension: nil)?.appending(path: "sounds")
+        Bundle.main.url(forResource: "web-assets", withExtension: nil)?.appending(path: "sounds")
     }
 
     /// Im Hintergrund laden; mehrfacher Aufruf schadet nicht.
@@ -36,7 +36,7 @@ final class SoundBank {
                 MainActor.assumeIsolated {
                     SoundBank.shared.buffers = loaded
                     if loaded.isEmpty {
-                        hostLog("Klang-Dateien: keine in payload/sounds – Rezepte als Ersatz")
+                        hostLog("Klang-Dateien: keine in web-assets/sounds – Rezepte als Ersatz")
                     } else {
                         hostLog("Klang-Dateien: \(loaded.count) geladen in \(ms) ms\(failed.isEmpty ? "" : ", nicht lesbar: \(failed.joined(separator: ", "))")")
                     }
