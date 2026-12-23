@@ -421,38 +421,61 @@ export function MinigameHeader({
 
 /**
  * Private Rückmeldung bei geheimer Wahl (CHAOS-242): Optionen mit Ziel (Stick) und Wahl. Kommt
- * nur im Kontext des eigenen Slots an; der Host-Bildschirm zeigt sie nie. Nicht antippbar –
- * gewählt wird mit Stick und Knopf, darum ohne Zeiger-Ereignisse.
+ * nur im Kontext des eigenen Slots an; der Host-Bildschirm zeigt sie nie.
+ *
+ * Antippen legt eine Option fest (CHAOS-244), wie der Spielknopf schon beim Aufsetzen und auch,
+ * während ein anderer Finger den Stick hält. iPhone: `onPick`. iPad-Zone: `rects` (Rechtecke der
+ * Zonen-Geometrie); dort ordnet der Zonen-Tracker die Berührung zu, nicht dieses Element.
  */
 export function MinigameSecretStrip({
   secret,
   className,
+  onPick,
+  rects,
 }: {
   secret: SecretView;
   className?: string;
+  onPick?: (option: string) => void;
+  rects?: ReadonlyMap<string, CSSProperties>;
 }) {
   return (
     <div
       className={`minigame-secret ${className ?? ''}`}
       data-testid="minigame-secret"
       data-locked={secret.locked ? 'true' : 'false'}
-      role="status"
+      data-tappable={secret.tappable ? 'true' : 'false'}
+      role="group"
       aria-label={`${secret.prompt}. ${secret.spoken}`}
     >
       <span className="minigame-secret-prompt ui-text" aria-hidden="true">
         {`🔒 ${secret.prompt}`}
       </span>
-      <span className="minigame-secret-options" aria-hidden="true">
+      <span className="minigame-secret-options">
         {secret.options.map((option) => (
-          <span
+          <button
             key={option.id}
+            type="button"
             className="minigame-secret-option"
             data-testid={`minigame-secret-${option.id}`}
             data-state={option.state}
+            aria-label={`${option.icon} ${option.label}`}
+            aria-pressed={option.state === 'picked'}
+            // Kein `disabled`: Der Finger soll nicht ins Leere darunter durchfallen.
+            aria-disabled={!secret.tappable}
+            style={rects?.get(option.id)}
+            onPointerDown={(event) => {
+              if (!onPick || !secret.tappable) return;
+              event.preventDefault();
+              onPick(option.id);
+            }}
+            onClick={(event) => {
+              // Nur Tastatur und Vorlesehilfe (`detail` 0); Finger wählen beim Aufsetzen.
+              if (event.detail === 0 && secret.tappable) onPick?.(option.id);
+            }}
           >
             <span className="minigame-secret-icon">{option.icon}</span>
             <span className="minigame-secret-label ui-text">{option.label}</span>
-          </span>
+          </button>
         ))}
       </span>
     </div>

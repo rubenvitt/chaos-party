@@ -376,6 +376,10 @@ describe('Bausteine aus der Pilotwelle (CHAOS-245)', () => {
     expect(picks.has(1)).toBe(false);
     // Der Stick steht noch: Nächste Runde genügt ein Druck.
     expect(picks.pick(1)).toBe(true);
+    // Antippen (CHAOS-244) braucht keinen Stick und gilt auch nur einmal.
+    expect(picks.pick(2, 1)).toBe(true);
+    expect(picks.pick(2, 0)).toBe(false);
+    expect(picks.ofSlot(2)).toEqual({ aim: null, pick: 1 });
   });
 
   it('MatchRules: Uhr, Punkte, Ende und Höhepunkte samt eigener Merkmale', () => {

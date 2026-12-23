@@ -59,7 +59,7 @@ const relativePath = z
   .string()
   .min(1)
   .refine((p) => !p.startsWith('/') && !p.includes('\\') && !p.split('/').includes('..'), {
-    message: 'Pfad muss relativ zum Repository sein (ohne „..“, mit „/“)',
+    error: 'Pfad muss relativ zum Repository sein (ohne „..“, mit „/“)',
   });
 
 export const AssetEntrySchema = z

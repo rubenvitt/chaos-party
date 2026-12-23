@@ -16,7 +16,7 @@
  */
 import { DEFAULT_BOARD, getBoard, type BoardDefinition } from '@chaos-party/game-core';
 import { aiTagline, PLAYER_SLOTS, type BoardMessage, type BoardView } from '@chaos-party/protocol';
-import { cameraShot, createCameraRig } from '../../host/src/board/camera.ts';
+import { CAMERA_ASPECT, cameraShot, createCameraRig } from '../../host/src/board/camera.ts';
 import {
   createBoardDirector,
   type BoardFrame,
@@ -24,6 +24,7 @@ import {
   type FramePopup,
   type HudSnapshot,
 } from '../../host/src/board/director.ts';
+import { createEdgeMarkers, markersWanted } from '../../host/src/board/edgeMarkers.ts';
 import {
   boardBounds,
   easeFlight,
@@ -54,7 +55,16 @@ import {
   type RideMotion,
   type RideState,
 } from '../../host/src/board/rides.ts';
-import type { BoardState, Hud, Light, Pawn, Popup, SoundCue, TickerEntry } from './contract.ts';
+import type {
+  BoardState,
+  EdgeMarker,
+  Hud,
+  Light,
+  Pawn,
+  Popup,
+  SoundCue,
+  TickerEntry,
+} from './contract.ts';
 import { soundCue, toCue } from './soundCue.ts';
 import { createBoardLight } from './lightMood.ts';
 
@@ -72,6 +82,8 @@ export interface BoardDirectionFields {
   readonly hud: Hud | null;
   /** Kamera-Pose aus der gemeinsamen Regie (Babylon-Koordinaten). */
   readonly camera: BoardCamera;
+  /** Randmarker für Figuren außerhalb des Bilds (CHAOS-210), für 16:9 gerechnet. */
+  readonly markers: EdgeMarker[];
   readonly trophySpaces: string[];
   readonly traps: { spaceId: string; owner: 1 | 2 | 3 | 4 }[];
   readonly sounds: SoundCue[];
@@ -90,9 +102,10 @@ export interface BoardDirection {
   receive(message: BoardMessage): void;
   /**
    * Lässt `ms` vergehen (je `tick`, auf `MAX_STEP_MS` begrenzt). `visible: false` (Minispiel) hält
-   * die Regie an; beim nächsten sichtbaren Aufruf holt sie ohne Animation auf.
+   * die Regie an; beim nächsten sichtbaren Aufruf holt sie ohne Animation auf. `aspect`: Breite /
+   * Höhe der 3D-Fläche für die Randmarker (CHAOS-213); fehlt es oder ist es unbrauchbar, 16:9.
    */
-  advance(ms: number, visible: boolean): void;
+  advance(ms: number, visible: boolean, aspect?: number): void;
   fields(): BoardDirectionFields;
 }
 
@@ -222,6 +235,10 @@ export function rideList(state: RideState): BoardState['rides'] {
   ];
 }
 
+/** Seitenverhältnis von Swift; vor dem ersten Layout (0 × 0) oder ohne Angabe 16:9. */
+const usableAspect = (aspect: number | undefined): number =>
+  aspect !== undefined && Number.isFinite(aspect) && aspect > 0 ? aspect : CAMERA_ASPECT;
+
 export function createBoardDirection(): BoardDirection {
   const director = createBoardDirector();
   let now = 0;
@@ -240,6 +257,7 @@ export function createBoardDirection(): BoardDirection {
     return rides.motion;
   };
   const cameraRig = createCameraRig();
+  const edgeMarkers = createEdgeMarkers();
 
   const boardAndBounds = (view: BoardView | null) => {
     const board = boardOf(view);
@@ -248,11 +266,27 @@ export function createBoardDirection(): BoardDirection {
   };
 
   /** Kamera einen Schritt nach der gemeinsamen Regie weiterführen. */
-  const advanceCamera = (dtMs: number) => {
+  const advanceCamera = (dtMs: number, aspect: number) => {
     const frame = director.getFrame();
     const { board, bounds } = boardAndBounds(frame.view);
     const pawns = framePawns(frame, board, bounds);
-    cameraRig.advance(dtMs, cameraShot({ board, view: frame.view, cues: frame.cues, pawns }));
+    const { pose, shot } = cameraRig.advance(
+      dtMs,
+      cameraShot({ board, view: frame.view, cues: frame.cues, pawns }),
+    );
+    // Die Einstellung bleibt für 16:9 gerechnet (wie am PC), die Marker folgen der echten Fläche.
+    edgeMarkers.advance(dtMs, {
+      pose,
+      aspect,
+      pawns: frame.pawns.map((fp, i) => ({
+        slot: fp.slot,
+        x: pawns[i]?.x ?? 0,
+        z: pawns[i]?.z ?? 0,
+        flying: fp.hop !== null && fp.hop.style !== 'walk',
+      })),
+      show: markersWanted(frame.view, shot.kind),
+      activeSlot: frame.view?.activeSlot ?? null,
+    });
   };
 
   director.onEvent((event) => {
@@ -282,7 +316,7 @@ export function createBoardDirection(): BoardDirection {
     receive(message) {
       director.receive(message);
     },
-    advance(ms, visible) {
+    advance(ms, visible, aspect) {
       const step = Math.min(MAX_STEP_MS, Math.max(0, ms));
       now += Math.max(0, ms);
       if (!visible) {
@@ -295,7 +329,7 @@ export function createBoardDirection(): BoardDirection {
           // das Karussell danach weiterfahren sehen (wie im PC-Host).
         }
         director.advance(step);
-        advanceCamera(step);
+        advanceCamera(step, usableAspect(aspect));
         const view = director.getFrame().view;
         ridesOf(view).advance(step, view ? view.round : null);
       }
@@ -314,7 +348,7 @@ export function createBoardDirection(): BoardDirection {
       const view = frame.view;
       const { board, bounds } = boardAndBounds(view);
       const pawns = framePawns(frame, board, bounds);
-      if (!cameraRig.current()) advanceCamera(0);
+      if (!cameraRig.current()) advanceCamera(0, CAMERA_ASPECT);
       const pose = cameraRig.current()?.pose;
       const { hud, ticker } = hudParts();
       return {
@@ -338,6 +372,7 @@ export function createBoardDirection(): BoardDirection {
               target: [round3(pose.target.x), round3(pose.target.y), round3(pose.target.z)],
             }
           : { pos: [0, 28, -17.5], target: [0, 0, 0] },
+        markers: edgeMarkers.current().map((m) => ({ ...m })),
         trophySpaces: [...(view?.trophySpaces ?? [])],
         traps: (view?.traps ?? []).map((t) => ({ spaceId: t.spaceId, owner: t.owner })),
         sounds: sounds.map(toCue),

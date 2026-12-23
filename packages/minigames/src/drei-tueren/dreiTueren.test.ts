@@ -68,6 +68,24 @@ describe('Drei Türen – Wahl und Auszahlung', () => {
     expect(logic.choose(1)).toBeNull();
   });
 
+  it('Antippen legt die Tür ohne Stick fest, einmal je Runde und nur bei offener Wahl', () => {
+    const logic = new DoorLogic([1, 2], createMinigameRng(2), DURATION);
+    expect(logic.choose(1, 'mitte')).toBeNull();
+    untilOpen(logic, 0);
+    expect(logic.choose(1, 'oben')).toBeNull();
+    expect(logic.choose(1, 'mitte')).toEqual({ type: 'chosen', slot: 1 });
+    expect(logic.choose(1, 'links')).toBeNull();
+    // Der Stick zeigt woandershin: Es zählt die angetippte Tür.
+    logic.aim(2, -1, 0);
+    logic.choose(2, 'rechts');
+    const record = untilReveal(logic);
+    expect([...record.choices]).toEqual([
+      [1, 1],
+      [2, 2],
+    ]);
+    expect(logic.choose(1, 'links')).toBeNull();
+  });
+
   it('alle Runden enden vor dem Zeitlimit, die letzte zählt doppelt', () => {
     const logic = new DoorLogic([1], createMinigameRng(3), DURATION);
     let reveals = 0;

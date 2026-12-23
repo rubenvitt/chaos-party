@@ -190,7 +190,13 @@ export type MinigameFamily = (typeof MINIGAME_FAMILIES)[number];
 export type MinigameInput =
   | { readonly type: 'move'; readonly x: number; readonly y: number }
   | { readonly type: 'press'; readonly button: 'a' | 'b' }
-  | { readonly type: 'release'; readonly button: 'a' | 'b' };
+  | { readonly type: 'release'; readonly button: 'a' | 'b' }
+  /**
+   * Option der geheimen Wahl angetippt (CHAOS-244), Kennung aus `getSecret(slot).options`. Die
+   * Laufzeit reicht sie nur durch, solange die Wahl dieses Slots offen ist. Ein Spiel mit
+   * `getSecret` muss sie annehmen und wie Stick und Knopf festlegen.
+   */
+  | { readonly type: 'pick'; readonly option: string };
 
 /** Platz eines Spielers im Minispiel. Gleichstand = gleicher Platz (1, 1, 3, 4). */
 export interface MinigamePlacement {

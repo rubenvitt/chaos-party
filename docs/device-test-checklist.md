@@ -713,6 +713,21 @@ Automatisch geprüft: Einstellungen je Phase und Feder (Unit-Tests `apps/host/sr
 | KA7 | Mac-App: KA1–KA3 | Wie auf der Apple TV | | |
 | KA8 | Ruben: Urteil | Nähe richtig? Tempo ruhig genug? Überblick oft genug? Fehlt ein Hinweis, wo die anderen stehen (→ CHAOS-210)? | | Kommentar an CHAOS-194 |
 
+## 36a. Randmarker für Figuren außerhalb des Bilds (für CHAOS-210)
+
+**Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-050](experiments.md)
+
+Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören. Seit CHAOS-213 folgen die Marker am Mac dem Seitenverhältnis des Fensters (Unit-Test für 4:3, 16:9 und 21:9).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RM1 | PC am Fernseher: Partie mit 3–4 Spielern, zwei Runden | Steht eine andere Figur außerhalb des Bilds, zeigt ein Tropfen in ihrer Farbe mit Symbol am Bildrand zu ihr; nicht für die Figur am Zug | | Foto |
+| RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
+| RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
+| RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
+| RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
+| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
+
 ## 37. Brett-Auswahl in der Lobby (für CHAOS-197)
 
 **Stand:** 2026-11-20 · **Aufgabe:** CHAOS-197 · **Entscheidung:** ADR-015 Nachtrag 6
@@ -991,13 +1006,16 @@ Automatisch geprüft (Mac/Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), 
 
 **Stand:** 2026-11-22 · **Aufgabe:** CHAOS-242 · **Entscheidung:** ADR-012 Nachtrag 10
 
-Automatisch geprüft (Linux): SDK-Prüfung `checkSecret` und Laufzeit (Wechsel je Slot), Protokoll (Validierung, falscher Slot), Server-Integration (nur der eigene Kontext, nie Host und andere Controller, fremder Lauf/Slot still verworfen), Host-Verbindung (je Slot, nach Neuverbinden erneut), E2E mit zwei iPhones (Chromium-Emulation) gegen den echten Server: Stick zielt, A legt fest, nur das wählende iPhone zeigt es, der Host-Bildschirm nicht; iPad-Zonen mit nachgebautem Server (jede Zone nur ihre Wahl, Leiste überdeckt weder Stick noch A und lässt Berührungen durch). Native App nur Logik- und Fixture-Tests in der macOS-CI. **Nicht** geprüft: echte iPhones/iPads, Lesbarkeit im Spieltempo, ob Mitspielende am Tisch mitlesen.
+Automatisch geprüft (Linux): SDK-Prüfung `checkSecret` und Laufzeit (Wechsel je Slot), Protokoll (Validierung, falscher Slot), Server-Integration (nur der eigene Kontext, nie Host und andere Controller, fremder Lauf/Slot still verworfen), Host-Verbindung (je Slot, nach Neuverbinden erneut), E2E mit zwei iPhones (Chromium-Emulation) gegen den echten Server: Stick zielt, A legt fest, nur das wählende iPhone zeigt es, der Host-Bildschirm nicht; iPad-Zonen mit nachgebautem Server (jede Zone nur ihre Wahl, Leiste überdeckt weder Stick noch A). Native App nur Logik- und Fixture-Tests in der macOS-CI. **Nicht** geprüft: echte iPhones/iPads, Lesbarkeit im Spieltempo, ob Mitspielende am Tisch mitlesen.
 
 | ID  | Schritt | Erwartung | Ergebnis | Nachweis |
 | --- | ------- | --------- | -------- | -------- |
 | GW1 | Drei Türen, zwei iPhones (Browser) und die native App: Stick nach links/oben/rechts, dann A | Die Tür unter dem Daumen ist gestrichelt markiert, nach A farbig gefüllt („gewählt“); nach dem Aufdecken bleibt sie stehen, die anderen sind blass | | Video |
 | GW2 | Gleichzeitig Fernseher und das Handy der anderen Person ansehen | Fernseher zeigt nur den Haken über der Figur, das andere Handy nur die eigene (leere) Wahl | | Foto |
-| GW3 | Geteiltes iPad, zwei Zonen | Jede Zone zeigt ihre Wahl unter dem Kopfstreifen; Stick und A gehen auch unter der Leiste; die Nachbarin kann mitlesen (bewusst, README §7 Nr. 4) | | Video |
+| GW3 | Geteiltes iPad, zwei Zonen | Jede Zone zeigt ihre Wahl unter dem Kopfstreifen, Stick und A liegen frei darunter; die Nachbarin kann mitlesen (bewusst, README §7 Nr. 4) | | Video |
+| GW4 | CHAOS-244: Tür antippen statt Stick und A – iPhone im Browser, iPad-Zone (auch gedreht) und native App | Die Tür ist sofort beim Aufsetzen gewählt, ein zweiter Tipp ändert nichts; der Fernseher zeigt nur den Haken | | Video |
+| GW5 | Stick mit einem Finger halten und mit einem zweiten eine **andere** Tür antippen | Es zählt die angetippte Tür | | Video |
+| GW6 | Drei Türen einmal komplett spielen, ohne die Bedienung vorher zu erklären | Notieren: Welchen Weg nehmen die Leute von selbst, gibt es Fehltipps, stört das Mitlesen am iPad (EXP-048)? | | Notiz |
 
 ## 52. Requisiten im Minispiel: PC und Apple-Host (für CHAOS-237)
 

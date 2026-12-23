@@ -170,11 +170,16 @@ export interface SecretView {
   readonly prompt: string;
   readonly options: readonly SecretOptionView[];
   readonly locked: boolean;
+  /** Optionen antippbar (CHAOS-244): Der Server bietet `pick` an, die Wahl ist offen. */
+  readonly tappable: boolean;
   /** Kurzfassung für Vorlesen („Deine Wahl: → 2 Münzen“). */
   readonly spoken: string;
 }
 
-export function describeSecret(secret: MinigameSecretInfo): SecretView {
+export function describeSecret(
+  secret: MinigameSecretInfo,
+  actions: readonly Action[] = [],
+): SecretView {
   const options = secret.options.map((option): SecretOptionView => ({
     id: option.id,
     icon: option.icon,
@@ -190,7 +195,13 @@ export function describeSecret(secret: MinigameSecretInfo): SecretView {
       : secret.locked
         ? 'Keine Wahl'
         : 'Noch keine Wahl';
-  return { prompt: secret.prompt, options, locked: secret.locked, spoken };
+  return {
+    prompt: secret.prompt,
+    options,
+    locked: secret.locked,
+    tappable: actions.includes('pick') && !secret.locked && picked === undefined,
+    spoken,
+  };
 }
 
 /** Was das Spiel-Layout (`joystick-buttons`) anzeigt. */
@@ -242,7 +253,7 @@ export function describePlay(context: Pick<SlotContext, 'actions' | 'minigame'>)
     buttons,
     title: minigame?.title ?? null,
     cue: minigame?.cue ? describeCue(minigame.cue) : null,
-    secret: minigame?.secret ? describeSecret(minigame.secret) : null,
+    secret: minigame?.secret ? describeSecret(minigame.secret, context.actions) : null,
   };
 }
 

@@ -117,6 +117,8 @@ export const ACTIONS = [
   'pick-character',
   /** v4-Nachtrag (CHAOS-87): Daumen hoch/runter nach dem Minispiel (`rate`). */
   'rate',
+  /** v4-Nachtrag (CHAOS-244): Option der geheimen Wahl antippen (`pick`). */
+  'pick',
 ] as const;
 /** Bildschirmaufbau eines Controller-Slots. `board` = Brettphase (Status + ggf. Prompt). */
 export const LAYOUTS = ['wait', 'lobby', 'joystick-buttons', 'board'] as const;
@@ -235,7 +237,7 @@ export const MAX_ROTATION_MINIGAMES = 256;
 const MinigameIdListSchema = z
   .array(MinigameIdSchema)
   .max(MAX_ROTATION_MINIGAMES)
-  .refine((ids) => new Set(ids).size === ids.length, { message: 'Minispiele doppelt' });
+  .refine((ids) => new Set(ids).size === ids.length, { error: 'Minispiele doppelt' });
 /** Seed eines Minispiels (uint32). */
 export const MinigameSeedSchema = z.int().min(0).max(0xffff_ffff);
 /** Punktzahl im Minispiel (ganzzahlig, wie `MAX_SCORE` im minigame-sdk). */
@@ -526,6 +528,13 @@ export const ReactionIntentSchema = z.strictObject({
   windowId: SeqSchema,
 });
 
+/** v4-Nachtrag (CHAOS-244): Option der eigenen geheimen Wahl antippen (`secret.options[].id`). */
+export const PickIntentSchema = z.strictObject({
+  type: z.literal('pick'),
+  ...slotSeq,
+  option: MinigameSecretOptionIdSchema,
+});
+
 /** Spieleingaben, die der Server nach Prüfung an den Host weiterreicht. */
 export const InputIntentSchema = z.discriminatedUnion('type', [
   MoveIntentSchema,
@@ -533,6 +542,7 @@ export const InputIntentSchema = z.discriminatedUnion('type', [
   ReleaseIntentSchema,
   GestureIntentSchema,
   ReactionIntentSchema,
+  PickIntentSchema,
 ]);
 
 // ---------------------------------------------------------------------------
@@ -549,7 +559,7 @@ export const JoinMessageSchema = z
     names: z.array(PlayerNameSchema).min(1).max(MAX_PLAYERS).optional(),
   })
   .refine((join) => join.names === undefined || join.names.length <= join.seats, {
-    message: 'Mehr Namen als Plätze',
+    error: 'Mehr Namen als Plätze',
     path: ['names'],
   });
 
@@ -624,6 +634,18 @@ export const PickCharacterMessageSchema = z.strictObject({
 });
 
 /**
+ * Option der geheimen Wahl antippen (v4-Nachtrag CHAOS-244): legt sie fest wie Stick und Knopf.
+ * Nur, solange der Kontext `pick` anbietet; eine Kennung, die nicht in den eigenen
+ * `minigame.secret.options` steht, lehnt der Server mit `invalid-choice` ab.
+ */
+export const PickMessageSchema = z.strictObject({
+  v: VersionSchema,
+  type: z.literal('pick'),
+  ...slotSeq,
+  option: MinigameSecretOptionIdSchema,
+});
+
+/**
  * Daumen hoch/runter zum gerade beendeten Minispiel (v4-Nachtrag CHAOS-87). Freiwillig und nur,
  * solange der Kontext `rate` anbietet (Ergebnisanzeige). Erneut senden ändert die Stimme.
  * `minigameId` und `round` benennen den Lauf; passen sie nicht, antwortet der Server mit
@@ -668,6 +690,7 @@ const controllerMessageOptions = [
   ReleaseMessageSchema,
   GestureMessageSchema,
   ReactionMessageSchema,
+  PickMessageSchema,
   ChooseMessageSchema,
   PickCharacterMessageSchema,
   RateMessageSchema,
@@ -751,7 +774,7 @@ export const ConfigureMessageSchema = z
       message.minigameFavorites !== undefined ||
       message.aiSeat !== undefined,
     {
-      message:
+      error:
         'configure braucht rounds, moreReactionTime, board, minigameBlocklist, minigameFavorites oder aiSeat',
     },
   );
@@ -1064,7 +1087,7 @@ function hasUniqueCharacters(players: readonly { character: string | null }[]): 
 /** Ein wählbares Brett in `lobby.settings.boards` (v4-Nachtrag CHAOS-197). */
 export const LobbyBoardSchema = z.strictObject({
   id: SpaceIdSchema.refine((id) => id !== RANDOM_BOARD, {
-    message: `${RANDOM_BOARD} ist keine Brett-ID`,
+    error: `${RANDOM_BOARD} ist keine Brett-ID`,
   }),
   name: z.string().min(1).max(MAX_BOARD_NAME_LENGTH),
   /** Ein Satz für die Auswahl. */
@@ -1104,7 +1127,7 @@ export const LobbySettingsSchema = z
       .min(1)
       .max(MAX_ROUND_PRESETS)
       .refine((presets) => presets.every((value, i) => i === 0 || value > (presets[i - 1] ?? 0)), {
-        message: 'Vorschläge aufsteigend ohne Doppelte',
+        error: 'Vorschläge aufsteigend ohne Doppelte',
       }),
     /**
      * v4-Nachtrag (CHAOS-197, optional): Brett der nächsten Partie, eine ID aus `boards` oder
@@ -1117,7 +1140,7 @@ export const LobbySettingsSchema = z
       .min(1)
       .max(MAX_BOARDS)
       .refine((boards) => new Set(boards.map((b) => b.id)).size === boards.length, {
-        message: 'Brett-IDs doppelt',
+        error: 'Brett-IDs doppelt',
       })
       .optional(),
     /**
@@ -1128,7 +1151,7 @@ export const LobbySettingsSchema = z
       .array(LobbyMinigameSchema)
       .max(MAX_ROTATION_MINIGAMES)
       .refine((games) => new Set(games.map((g) => g.id)).size === games.length, {
-        message: 'Minispiele doppelt',
+        error: 'Minispiele doppelt',
       })
       .optional(),
   })
@@ -1138,7 +1161,7 @@ export const LobbySettingsSchema = z
       settings.boards === undefined ||
       settings.board === RANDOM_BOARD ||
       settings.boards.some((b) => b.id === settings.board),
-    { message: 'board ist keins der boards' },
+    { error: 'board ist keins der boards' },
   );
 
 /** Join-Link für den QR-Code: nur `http(s)`, begrenzte Länge. */
@@ -1214,7 +1237,7 @@ export const BoardPlayerSchema = z
   })
   .refine(hasConsistentSeatKind, SEAT_KIND_ISSUE)
   .refine((player) => (player.strength === 'dynamisch') === (player.strengthLevel !== undefined), {
-    message: 'strengthLevel nur und immer bei strength "dynamisch"',
+    error: 'strengthLevel nur und immer bei strength "dynamisch"',
     path: ['strengthLevel'],
   });
 

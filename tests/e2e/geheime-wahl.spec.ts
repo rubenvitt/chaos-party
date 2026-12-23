@@ -3,7 +3,8 @@
  * (MG-111). Host im Testmodus (`?test=1`): Die Bühne rechnet nur auf `__chaosMinigame.step(n)`.
  *
  * Abgedeckt: Stick von iPhone 1 zeigt links → nur iPhone 1 sieht das Ziel; A legt die Wahl fest →
- * nur iPhone 1 sieht „links“ als gewählt, iPhone 2 sieht seine eigene, leere Wahl; der
+ * nur iPhone 1 sieht „links“ als gewählt, iPhone 2 sieht seine eigene, leere Wahl und tippt
+ * dann selbst eine Tür an (CHAOS-244); der
  * Host-Bildschirm zeigt nur den Haken, nie die Rückmeldung. Nach dem Aufdecken bleibt die Wahl am
  * iPhone 1 stehen (gesperrt), das Ergebnis kommt beim Server an.
  *
@@ -175,11 +176,24 @@ test.describe('Geheime Wahl: private Rückmeldung am eigenen Controller', () => 
       'Runde 1/8: wählt!',
     );
 
+    // iPhone 2 tippt seine Tür an (CHAOS-244), ohne Stick und A: festgelegt, iPhone 1 unberührt.
+    await expect(phone2.getByTestId('minigame-secret')).toHaveAttribute('data-tappable', 'true');
+    await expect(phone1.getByTestId('minigame-secret')).toHaveAttribute('data-tappable', 'false');
+    await phone2.getByTestId('minigame-secret-rechts').tap();
+    await untilDoors(host, phone2, ['idle', 'idle', 'picked']);
+    await phone2.screenshot({ path: test.info().outputPath('iphone-angetippt.png') });
+    // Ein zweiter Tipp ändert nichts mehr.
+    await phone2.getByTestId('minigame-secret-links').tap({ force: true });
+    await step(host, 2);
+    expect(await doorStates(phone2)).toEqual(['idle', 'idle', 'picked']);
+    expect(await doorStates(phone1)).toEqual(['picked', 'idle', 'idle']);
+    await expect(host.getByTestId('minigame-secret')).toHaveCount(0);
+
     // Aufdecken: Die Wahl bleibt am iPhone 1 stehen, gesperrt.
     await step(host, 150);
     await expect(phone1.getByTestId('minigame-secret')).toHaveAttribute('data-locked', 'true');
     expect(await doorStates(phone1)).toEqual(['picked', 'idle', 'idle']);
-    expect(await doorStates(phone2)).toEqual(['idle', 'idle', 'idle']);
+    expect(await doorStates(phone2)).toEqual(['idle', 'idle', 'picked']);
 
     // Zu Ende rechnen: Ergebnis angenommen, danach keine Rückmeldung mehr.
     await step(host, STEPS_TO_FINISH);

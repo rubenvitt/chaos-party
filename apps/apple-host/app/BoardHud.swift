@@ -42,8 +42,37 @@ private struct Outlined: View {
     }
 }
 
+/// Entwurfsfläche des HUDs (CHAOS-213): mindestens 1920×1080, am Mac so weit verlängert, dass sie nach dem Skalieren das
+/// ganze Fenster füllt. So liegen Titel, Ticker und Spielerleiste am Fensterrand, wie es der sichere Bildbereich der
+/// Randmarker (`SAFE` in `camera.ts`) annimmt. Apple TV: immer 1920×1080.
+struct HudCanvas: Equatable {
+    var size = CGSize(width: 1920, height: 1080)
+    var scale: CGFloat = 1
+
+    init() {}
+
+    init(_ area: CGSize) {
+        scale = min(area.width / 1920, area.height / 1080)
+        #if os(macOS)
+        if scale > 0 { size = CGSize(width: area.width / scale, height: area.height / scale) }
+        #endif
+    }
+}
+
+private struct HudCanvasKey: EnvironmentKey {
+    static let defaultValue = HudCanvas()
+}
+
+extension EnvironmentValues {
+    var hudCanvas: HudCanvas {
+        get { self[HudCanvasKey.self] }
+        set { self[HudCanvasKey.self] = newValue }
+    }
+}
+
 struct BoardHudView: View {
     let board: BoardOverlay
+    @Environment(\.hudCanvas) private var canvas
 
     private var hud: RenderState.Hud { board.hud }
 
@@ -76,7 +105,7 @@ struct BoardHudView: View {
             .padding(.bottom, 26)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         }
-        .frame(width: 1920, height: 1080, alignment: .topLeading)
+        .frame(width: canvas.size.width, height: canvas.size.height, alignment: .topLeading)
         .animation(.easeOut(duration: 0.25), value: board)
     }
 
@@ -87,6 +116,79 @@ struct BoardHudView: View {
                 .rotationEffect(.degrees(-2), anchor: .leading)
             Text([hud.boardName, hud.roundText].compactMap { $0 }.joined(separator: " · "))
                 .font(rounded(27, .heavy)).foregroundStyle(ink.opacity(0.75)).padding(.leading, 6)
+        }
+    }
+}
+
+/// Randmarker (CHAOS-210) wie `apps/host/src/board/EdgeMarkers.tsx`: Tropfen in Slot-Farbe mit Symbol, die Spitze zeigt
+/// zur Figur außerhalb des Bilds. Lage, Richtung und Deckkraft kommen fertig aus dem JS-Kern (`board.markers`).
+/// Eigene Ebene über dem HUD (sonst verdeckt der Ticker Marker am oberen Rand), auf der 3D-Fläche statt auf der Entwurfsfläche des HUDs (CHAOS-213).
+final class EdgeMarkerModel: ObservableObject {
+    @Published var markers: [RenderState.EdgeMarker] = []
+}
+
+/// Beobachtet nur die Marker: Sie ändern sich bei jeder Kamerafahrt, das übrige HUD nicht.
+struct EdgeMarkersLayer: View {
+    @ObservedObject var model: EdgeMarkerModel
+    let hud: RenderState.Hud
+    let size: CGSize
+
+    var body: some View { EdgeMarkersView(markers: model.markers, hud: hud, size: size) }
+}
+
+struct EdgeMarkersView: View {
+    let markers: [RenderState.EdgeMarker]
+    let hud: RenderState.Hud
+    /// Fläche des 3D-Bilds; `x`/`y` der Marker sind Anteile davon.
+    let size: CGSize
+    /// Durchmesser bei 1080 Bildhöhe, wie `--marker-size` im PC-HUD (6,4 %).
+    static let diameter: CGFloat = 69
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(markers, id: \.slot) { marker in
+                EdgeMarkerShape(color: slotColor(hud, marker.slot), slot: marker.slot, angle: marker.angle)
+                    .frame(width: Self.diameter, height: Self.diameter)
+                    .scaleEffect(size.height / 1080)
+                    .position(x: marker.x * size.width, y: marker.y * size.height)
+                    .opacity(marker.opacity)
+            }
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
+        .allowsHitTesting(false)
+    }
+}
+
+/// Tropfen mit Spitze nach rechts, gedreht um `angle` (Bild-Koordinaten, im Uhrzeigersinn), wie `MARKER_PATH`.
+private struct EdgeMarkerShape: View {
+    let color: Color
+    let slot: Int
+    let angle: Double
+
+    private struct Drop: Shape {
+        func path(in rect: CGRect) -> Path {
+            let k = rect.width / 100
+            var p = Path()
+            p.move(to: CGPoint(x: 96 * k, y: 50 * k))
+            p.addLine(to: CGPoint(x: 75.2 * k, y: 27.1 * k))
+            p.addArc(center: CGPoint(x: 50 * k, y: 50 * k), radius: 34 * k, startAngle: .radians(atan2(-22.9, 25.2)),
+                     endAngle: .radians(atan2(22.9, 25.2)), clockwise: true)
+            p.closeSubpath()
+            return p
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            // Schatten nach unten (nicht mitgedreht) wie `drop-shadow` im PC-HUD.
+            Drop().fill(ink.opacity(0.55)).rotationEffect(.radians(angle)).offset(y: 4)
+            ZStack {
+                Drop().fill(color)
+                Drop().stroke(ink, style: StrokeStyle(lineWidth: 4, lineJoin: .round))
+            }
+            .rotationEffect(.radians(angle))
+            Text(["●", "▲", "■", "★"][(slot - 1) & 3]).font(.system(size: EdgeMarkersView.diameter * 0.3, weight: .black))
+                .foregroundStyle(.white)
         }
     }
 }

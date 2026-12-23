@@ -193,7 +193,7 @@ export const DEFAULT_GAME_SETTINGS: BoardGameSettings = {
 };
 
 /** Welche Eingaben ein Minispiel am Controller anbietet. */
-export type MinigameAction = 'move' | 'button-a' | 'button-b';
+export type MinigameAction = 'move' | 'button-a' | 'button-b' | 'pick';
 
 export interface BoardGamePlayer {
   readonly slot: Slot;
@@ -562,8 +562,8 @@ export class BoardGame {
     );
   }
 
-  /** Eingaben, die gerade (Minispiel läuft) angeboten werden; sonst leer. */
-  minigameActions(): MinigameAction[] {
+  /** Eingaben, die `slot` gerade (Minispiel läuft) angeboten werden; sonst leer. */
+  minigameActions(slot: Slot): MinigameAction[] {
     const state = this.stateValue;
     // Pause (ADR-015): keine Eingaben, der Server leitet nichts an den Host weiter.
     if (state.phase !== 'minigame-play' || !state.minigame || state.paused) return [];
@@ -573,6 +573,9 @@ export class BoardGame {
     if (info.controls.joystick !== null) actions.push('move');
     if (info.controls.a !== null) actions.push('button-a');
     if (info.controls.b !== null) actions.push('button-b');
+    // CHAOS-244: Option antippen, solange die eigene geheime Wahl offen ist.
+    const secret = this.currentSecret(slot);
+    if (secret && !secret.locked && secret.pick === null) actions.push('pick');
     return actions;
   }
 
@@ -631,6 +634,17 @@ export class BoardGame {
     if (secret === null) this.secretValues.delete(slot);
     else this.secretValues.set(slot, secret);
     return true;
+  }
+
+  /**
+   * Prüft eine angetippte Option der geheimen Wahl (CHAOS-244): `none` = keine Wahl im Gang,
+   * `done` = schon festgelegt (Doppeltipp), `invalid` = geschlossen oder unbekannte Kennung.
+   */
+  checkPick(slot: Slot, option: string): 'ok' | 'none' | 'done' | 'invalid' {
+    const secret = this.currentSecret(slot);
+    if (!secret) return 'none';
+    if (secret.locked || !secret.options.some((entry) => entry.id === option)) return 'invalid';
+    return secret.pick === null ? 'ok' : 'done';
   }
 
   /** Private Rückmeldung dieses Slots, solange ihr Lauf spielt (CHAOS-242), sonst `undefined`. */
