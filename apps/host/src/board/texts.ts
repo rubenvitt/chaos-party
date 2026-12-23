@@ -3,7 +3,7 @@
  * Banner, Countdown, Item-Namen. Rein, ohne React/Babylon – unit-getestet.
  * Der Host rechnet keine Regeln: Alle Zahlen kommen aus `BoardView`/`BoardEvent`.
  */
-import { avalancheAt, avalancheWarning, getBoard } from '@chaos-party/game-core';
+import { avalancheAt, avalancheWarning, getBoard, isIce } from '@chaos-party/game-core';
 import {
   PLAYER_SLOTS,
   type BoardEvent,
@@ -48,13 +48,48 @@ function coins(amount: number): string {
 }
 
 /**
+ * Rutschpartie auf Eis (CHAOS-198): ein `moved` derselben Figur direkt nach ihrem Lauf
+ * (`previous`), das auf einem Eisfeld beginnt. Der Regelkern schickt es ohne eigenes Ereignis.
+ */
+export function isIceSlide(
+  event: BoardEvent,
+  previous: BoardEvent | null,
+  boardId: string | undefined,
+): boolean {
+  if (event.type !== 'moved' || previous?.type !== 'moved' || previous.slot !== event.slot) {
+    return false;
+  }
+  const board = boardId === undefined ? undefined : getBoard(boardId);
+  const from = previous.path[previous.path.length - 1];
+  return board?.ice !== undefined && from !== undefined && isIce(board, from);
+}
+
+/**
+ * Fahrpreis der Seilbahn (CHAOS-226): Münzverlust mit Grund `event` direkt nach der Wahl des
+ * Wegs zur Bergstation (`previous`). Der Regelkern schickt dafür keinen eigenen Grund (ADR-023).
+ */
+function isCableFare(
+  event: BoardEvent,
+  previous: BoardEvent | null,
+  boardId: string | undefined,
+): boolean {
+  if (event.type !== 'coins-changed' || event.reason !== 'event') return false;
+  if (previous?.type !== 'path-chosen' || previous.slot !== event.slot) return false;
+  const cars = boardId === undefined ? undefined : getBoard(boardId)?.cableCars;
+  return cars?.some((c) => c.to === previous.spaceId && c.price === -event.delta) ?? false;
+}
+
+/**
  * Meldung zu einem Ereignis oder `null`, wenn es keine eigene Meldung braucht (z. B. `moved`,
- * oder weil Banner/Status es schon zeigen). `labelOf` liefert den Wegweiser eines Felds.
+ * oder weil Banner/Status es schon zeigen). `labelOf` liefert den Wegweiser eines Felds,
+ * `previous` das Ereignis direkt davor: Rutschpartie und Seilbahn-Fahrpreis des Frostgipfels
+ * sind nur daran zu erkennen.
  */
 export function eventText(
   event: BoardEvent,
   view: BoardView | null,
   labelOf: (spaceId: string) => string | undefined = () => undefined,
+  previous: BoardEvent | null = null,
 ): EventText | null {
   const name = (slot: SlotNumber) => playerName(view, slot);
   switch (event.type) {
@@ -113,6 +148,13 @@ export function eventText(
     }
     case 'coins-changed':
       if (event.delta === 0) return null;
+      if (isCableFare(event, previous, view?.boardId)) {
+        return {
+          text: `${name(event.slot)} zahlt ${coins(-event.delta)} für die Seilbahn`,
+          slot: event.slot,
+          tone: 'neutral',
+        };
+      }
       switch (event.reason) {
         case 'space':
         case 'event':
@@ -237,9 +279,16 @@ export function eventText(
       return { text: `Runde ${event.round} geschafft!`, slot: null, tone: 'neutral' };
     case 'game-ended':
       return { text: 'Spielende!', slot: null, tone: 'gold' };
+    case 'moved':
+      return isIceSlide(event, previous, view?.boardId)
+        ? {
+            text: `${name(event.slot)} rutscht auf dem Eis weiter!`,
+            slot: event.slot,
+            tone: 'neutral',
+          }
+        : null;
     case 'turn-started':
     case 'turn-ended':
-    case 'moved':
     case 'reaction-opened':
       return null;
   }

@@ -1,5 +1,5 @@
 import { DEFAULT_BOARD } from '@chaos-party/game-core';
-import { createMessage, type BoardEvent } from '@chaos-party/protocol';
+import { createMessage, type BoardEvent, type BoardView } from '@chaos-party/protocol';
 import { describe, expect, it } from 'vitest';
 import { POPUP_MS } from '../../host/src/board/animation.ts';
 import { createDemoMessages, DEMO_VIEW } from '../../host/src/board/demo.ts';
@@ -42,6 +42,41 @@ function board(direction: BoardDirection) {
   expect(parsed.success, parsed.error?.message).toBe(true);
   return fields;
 }
+
+describe('Ticker am Frostgipfel (CHAOS-226)', () => {
+  const view = (spaceId: string): BoardView => ({
+    ...DEMO_VIEW,
+    boardId: 'frostgipfel',
+    players: DEMO_VIEW.players.map((p) => ({ ...p, spaceId })),
+  });
+
+  function tickerAfter(from: string, to: string, events: BoardEvent[]): string[] {
+    const direction = createBoardDirection();
+    direction.receive(createMessage('board', { view: view(from), events: [], eventSeq: 0 }));
+    direction.receive(createMessage('board', { view: view(to), events, eventSeq: 0 }));
+    run(direction, 2500);
+    return board(direction).ticker.map((entry) => entry.text);
+  }
+
+  it('meldet die Rutschpartie wie der Browser-Host', () => {
+    expect(
+      tickerAfter('g06', 'g09', [
+        { type: 'moved', slot: 1, path: ['g07', 'g08'] },
+        { type: 'moved', slot: 1, path: ['g09'] },
+      ]),
+    ).toEqual(['Blau rutscht auf dem Eis weiter!']);
+  });
+
+  it('nennt den Fahrpreis der Seilbahn', () => {
+    const texts = tickerAfter('f04', 'g06', [
+      { type: 'path-chosen', slot: 1, spaceId: 'g06' },
+      { type: 'coins-changed', slot: 1, delta: -8, balance: 4, reason: 'event' },
+      { type: 'moved', slot: 1, path: ['g06'] },
+    ]);
+    expect(texts[1]).toBe('Blau zahlt 8 Münzen für die Seilbahn');
+    expect(texts).toHaveLength(2);
+  });
+});
 
 describe('Brett-Regie im JS-Kern (CHAOS-143)', () => {
   it('springt bei der ersten Nachricht ohne Animation auf den Stand', () => {
