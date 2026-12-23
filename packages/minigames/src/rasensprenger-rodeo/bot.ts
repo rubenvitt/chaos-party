@@ -34,8 +34,10 @@ function timeToJet(sprinkler: Sprinkler, x: number, z: number, now: number): num
   const wait = Math.max(0, sprinkler.sprayAt - now);
   const width = Math.atan2(jetHalfWidth + bodyRadius + 0.2, d);
   const toward = Math.atan2(z - sprinkler.z, x - sprinkler.x) - sprinkler.angle;
-  const ahead = (toward * Math.sign(sprinkler.spin || 1) + Math.PI * 4) % (Math.PI * 2);
-  if (ahead < width || Math.PI * 2 - ahead < width) return wait;
+  const turn = Math.PI * 2;
+  // Der Winkel wächst über viele Umdrehungen: erst ins Intervall [0, 2π) holen.
+  const ahead = (((toward * Math.sign(sprinkler.spin || 1)) % turn) + turn) % turn;
+  if (ahead < width || turn - ahead < width) return wait;
   return wait + (ahead - width) / (Math.abs(sprinkler.spin) || 1);
 }
 
