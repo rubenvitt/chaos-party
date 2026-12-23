@@ -16,7 +16,7 @@
  */
 import { BOT_LEVEL_STRENGTH } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
-import { ROTATION } from '../catalog.ts';
+import { RAPID_FIRE_ID, ROTATION } from '../catalog.ts';
 import { getMinigameModule } from '../index.ts';
 import { botStrengthDuel, type BotStrengthLineup } from './botStrength.ts';
 
@@ -30,7 +30,8 @@ const LONE = { hard: 0.375, medium: 0.25, seeds: 64 } as const;
 
 const { leicht, mittel, schwer } = BOT_LEVEL_STRENGTH;
 
-describe.each(ROTATION)('KI-Stärke in %s (CHAOS-180)', (id) => {
+/** Schnellfeuer steht nicht in der Rotation, kommt aber über seinen Auslöser (CHAOS-184). */
+describe.each([...ROTATION, RAPID_FIRE_ID])('KI-Stärke in %s (CHAOS-180)', (id) => {
   const info = getMinigameModule(id)?.info;
   const lineup: BotStrengthLineup = info?.secretChoice ? 'allein' : 'duell';
   const seeds = lineup === 'allein' ? LONE.seeds : info?.physics ? 6 : 16;

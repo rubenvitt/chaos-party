@@ -5,7 +5,7 @@
  * liefert am Ende ein Gesamtergebnis. Alle Gegenstände entstehen in `prepare` (das Minispiel darf
  * später nichts mehr asynchron bauen) und sind nur zu sehen, solange ihr Mikro-Spiel dran ist.
  */
-import { arenaLayout } from '@chaos-party/minigame-kit';
+import { arenaLayout, kitRuntimeBot } from '@chaos-party/minigame-kit';
 import {
   MinigameStage,
   SlotFigure,
@@ -15,6 +15,7 @@ import {
 } from '@chaos-party/minigame-kit/babylon';
 import type { MinigameCue, MinigameInput, MinigameResult, Slot } from '@chaos-party/minigame-sdk';
 import type * as Sdk from '@chaos-party/minigame-sdk/babylon';
+import { SchnellfeuerBot } from './bot.ts';
 import { SchnellfeuerChain, type ChainEvent } from './chain.ts';
 import { SCHNELLFEUER_INFO as INFO } from './info.ts';
 import { MICRO_VIEWS, type LaneSpot, type MicroView } from './views.ts';
@@ -40,6 +41,10 @@ class Schnellfeuer implements Sdk.Minigame {
   private readonly figures = new Map<Slot, SlotFigure>();
   private readonly views = new Map<string, MicroView>();
   private shown: MicroView | null = null;
+
+  /** KI-Plätze spielen auch hier mit (CHAOS-184): Schnellfeuer kommt in fast jeder Partie. */
+  createBot: NonNullable<Sdk.Minigame['createBot']> = (options) =>
+    kitRuntimeBot(SchnellfeuerBot, options, () => this.chain);
 
   async prepare(ctx: Sdk.MinigameContext): Promise<void> {
     this.ctx = ctx;
