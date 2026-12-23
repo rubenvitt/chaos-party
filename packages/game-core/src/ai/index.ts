@@ -13,13 +13,10 @@ export {
   type RouteChoice,
 } from './board.ts';
 export {
-  DYNAMIC_COIN_DEAD_ZONE,
-  DYNAMIC_COIN_FULL_GAP,
+  DYNAMIC_COINS_PER_TROPHY,
   DYNAMIC_MAX_STEP,
-  DYNAMIC_PLACE_MAX_LEAD,
   DYNAMIC_PLACE_WEIGHT,
   DYNAMIC_STRENGTH_START,
-  DYNAMIC_TROPHY_MIN_GAP,
   dynamicLead,
   dynamicStanding,
   nextDynamicStrength,

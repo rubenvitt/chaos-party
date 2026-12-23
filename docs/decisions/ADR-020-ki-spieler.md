@@ -69,7 +69,7 @@ Zwei Eigenheiten der Architektur bestimmen, wo eine KI laufen kann:
 - **Dynamisch** (CHAOS-187):
   - Startet bei `s = 0,5`.
   - Passt sich **nur am Rundenende** an, um höchstens **0,25 je Runde** (eine halbe Stufe), immer zwischen 0 und 1.
-  - Maß ist der Abstand der KI zum **Median der Menschen**: zuerst Trophäen, dann Münzen, dann die letzten Minispiel-Plätze. Bei Solo zählt der eine Mensch.
+  - Maß ist der Abstand der KI zum **Median der Menschen**: Trophäen, Münzen und der Platz im letzten Minispiel zusammen (bis CHAOS-183 der Reihe nach, siehe Nachtrag 8). Bei Solo zählt der eine Mensch.
   - Liegt die KI vorn, sinkt `s`; liegt sie hinten, steigt `s`.
   - Die Regel hängt nur vom Spielstand ab und ist damit deterministisch.
   - Ob das mit Aufholhilfe (EXP-022) und Rückenwind (CHAOS-125) zu viel wird, prüft CHAOS-183.
@@ -233,3 +233,14 @@ Umsetzungsentscheidungen von Claude im Rahmen von §5, §7 und §8:
 - **Weg zum Bildschirm:** `BoardGamePlayer.ai.personality` → `BoardPlayer.personality` (v4-Feld aus CHAOS-179) → `aiTagline` „KI · Saboteur“ an allen Stellen aus Nachtrag 4, am PC- und Apple-Host. Der Controller zeigt den Stil nicht (Brett-Kontext ohne Platzart, CHAOS-239).
 - **Minispiel-Vertrag:** `MinigameBotOptions.style` (immer gesetzt, `clampBotStyle`, neutral ohne Stil) und `MinigameBotSeat.style` (optional). Die Hosts holen die Neigung mit `minigameBotStyleOf(personality)` in `botSeatsFromView`. `profileForStrength(s, style)`: Reaktionszeit × (1 − 0,12 · Risiko), Fehlstarts × (1 + 0,6 · Risiko), `mischief` aus dem Stil. `pawnSkillForStrength(s, style)`: Rempel-Neigung + 0,2 · Risiko + 0,2 · Unfug. Wackelturm hat ein eigenes Bot-Modell und bleibt ohne Stil. Nur Hallo-Baukasten wertet `mischief` heute aus.
 - **Simulation:** `simulateGame` hat zwei optionale Haken, `seatAnswer` (Live-KI-Antwort je Prompt, eigene Ströme) und `onEvent`. Ohne sie ist die Simulation unverändert (alle Balance-Tests gleich).
+
+## Nachtrag 8 (2026-12-23, CHAOS-183): Stärken eingestellt
+
+Messung und Zahlen: [EXP-045](../experiments.md). Umsetzungsentscheidungen von Claude im Rahmen von §4 und §5:
+
+- **Zielwerte:** Eine KI allein gegen drei typische Mensch-Näherungen gewinnt mit leicht 5–15 %, mittel 20–35 %, schwer 35–50 % der Partien (gemessen 6,9 / 23,9 / 44,3 %). `strengthExperiment.test.ts` prüft das in der CI.
+- **Eckwerte:** `BOARD_AI_LEICHT` spielt am Brett etwas zielstrebiger (Trophäen, Items, Reaktion). `BOARD_AI_MITTEL`, `BOARD_AI_SCHWER` und die Minispiel-Eckwerte `BOT_STRENGTH_CORNERS` bleiben.
+- **„Dynamisch“ (ersetzt die Reihenfolge aus Nachtrag 5):** Vorsprung = Trophäen-Abstand + Münz-Abstand / 15 + 0,25 je Platz im letzten Minispiel, begrenzt auf −1 bis 1. Schrittweite, Start und Zeitpunkt bleiben. Die Konstanten `DYNAMIC_TROPHY_MIN_GAP`, `DYNAMIC_COIN_DEAD_ZONE`, `DYNAMIC_COIN_FULL_GAP` und `DYNAMIC_PLACE_MAX_LEAD` entfallen, neu ist `DYNAMIC_COINS_PER_TROPHY`.
+- **Aufholhilfe und Rückenwind** bleiben unverändert: Sie bevorzugen weder KI noch Mensch und verstärken „dynamisch“ nicht.
+- **Spielstile:** Die Grenze ± 5 Prozentpunkte je Stil gilt endgültig, je Minispiel ist eine Siegquote von 0,35–0,65 im Stil-Duell akzeptiert.
+- **Schnellfeuer (CHAOS-184):** Auch dieses Minispiel braucht `createBot`, obwohl es nicht in der Rotation steht. Der Stärke-Test `botStrength.test.ts` prüft es seitdem mit.

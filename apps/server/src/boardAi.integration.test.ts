@@ -218,7 +218,9 @@ describe('Dynamische Stärke im Live-Spiel (CHAOS-187)', () => {
         if (!before || !after || before.level === after.level) continue;
         moved = true;
         expect(after.roundEnded).toBe(true);
-        expect(Math.abs(after.level - before.level)).toBeLessThanOrEqual(DYNAMIC_MAX_STEP);
+        // Auf Milliardstel gerundet: Die Differenz zweier Gleitkommazahlen trifft 0,25 nicht exakt.
+        const step = Math.round(Math.abs(after.level - before.level) * 1e9) / 1e9;
+        expect(step).toBeLessThanOrEqual(DYNAMIC_MAX_STEP);
       }
       // Feste Stufen tragen kein strengthLevel.
       const fixed = h.boards.at(-1)?.view.players.find((player) => player.slot === 3);

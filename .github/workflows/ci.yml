@@ -104,6 +104,11 @@ jobs:
       - name: Apple-Host – Bot-Partie mit Team-Spielen (Node)
         run: pnpm --filter @chaos-party/apple-host bots --full --teams --spieler 4 --ohne-extras
 
+      # KI-Spieler (CHAOS-184): ein Mensch und drei KI spielen eine ganze Partie; jede KI trägt ihr
+      # Abzeichen, und mindestens ein Minispiel gewinnt eine KI.
+      - name: Apple-Host – Bot-Partie mit drei KI-Spielern (Node)
+        run: pnpm --filter @chaos-party/apple-host bots --full --ki 3
+
       - name: Apple-Host – Beispielnachrichten aktuell
         run: node scripts/export-apple-host-fixtures.mjs --check
 

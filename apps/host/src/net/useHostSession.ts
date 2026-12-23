@@ -83,7 +83,14 @@ export function useHostSession(url: string | null): HostSession {
         if (next !== 'connected') results.onDisconnected();
         setStatus(next);
       },
-      onLobby: setLobby,
+      onLobby: (message) => {
+        // Jede Partie zählt ihre Ereignisse wieder ab 0 (wie `apple-host/src/main.ts`).
+        if (message.phase === 'lobby') {
+          director.restart();
+          feed.reset();
+        }
+        setLobby(message);
+      },
       onBoard: (board) => {
         director.receive(board);
         feed.receive(board);

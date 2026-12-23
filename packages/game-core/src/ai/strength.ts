@@ -4,9 +4,10 @@
  * dazwischen stückweise linear interpoliert. So braucht die dynamische Stärke (CHAOS-187) keine
  * eigene Logik: Sie setzt nur `s`.
  *
- * Die Eckwerte sind ein begründeter erster Stand (Reaktionszeiten aus EXP-004: schwer ≈
- * fokussiert, mittel ≈ typisch, leicht ≈ abgelenkt). Die endgültigen Werte stellt das
- * Stärke-Experiment CHAOS-183 ein.
+ * Reaktionszeiten aus EXP-004 (schwer ≈ fokussiert, mittel ≈ typisch, leicht ≈ abgelenkt). Die
+ * Eckwerte sind in EXP-045 (CHAOS-183) gegen eine Mensch-Näherung eingestellt: Allein gegen drei
+ * typische Menschen gewinnt leicht 5–15 %, mittel 20–35 %, schwer 35–50 % der Partien. Wer sie
+ * ändert, prüft `strengthExperiment.test.ts`.
  */
 import { BOT_LEVEL_STRENGTH, clampStrength } from '@chaos-party/minigame-sdk';
 import type { ItemKind } from '../types.ts';
@@ -56,15 +57,18 @@ export interface BoardAiParams extends BoardAiChances {
  */
 export type BoardAiWeights = Readonly<Partial<Record<BoardAiChance, number>>>;
 
-/** Eckwert „leicht“ (`s = 0`): zufälliger, verpasst Reaktionen öfter, langsamer. */
+/**
+ * Eckwert „leicht“ (`s = 0`): zufälliger, verpasst Reaktionen öfter, langsamer. Spielt am Brett
+ * etwa wie ein unerfahrener Mensch (EXP-045), nicht darunter.
+ */
 export const BOARD_AI_LEICHT: BoardAiParams = {
   itemUseChance: 0.4,
-  smartItemChance: 0,
-  richestTargetChance: 0.3,
-  trophyBuyChance: 0.85,
-  trophyPathChance: 0.3,
+  smartItemChance: 0.15,
+  richestTargetChance: 0.4,
+  trophyBuyChance: 0.95,
+  trophyPathChance: 0.45,
   avoidTrapChance: 0.1,
-  reactionChance: 0.6,
+  reactionChance: 0.65,
   // EXP-004 „abgelenkt“
   reactionDelayMs: { medianMs: 2300, sigma: 0.45, minMs: 800 },
   decisionMs: [1000, 2500],
@@ -118,7 +122,8 @@ export function boardAiStrengthValue(strength: BoardAiStrength): number {
 
 /** Stückweise linear: leicht → mittel für `s` ≤ 0,5, mittel → schwer darüber. */
 function lerp3(leicht: number, mittel: number, schwer: number, s: number): number {
-  return s <= 0.5 ? leicht + (mittel - leicht) * (s * 2) : mittel + (schwer - mittel) * (s * 2 - 1);
+  const mix = (a: number, b: number, t: number): number => a * (1 - t) + b * t; // Enden exakt
+  return s <= 0.5 ? mix(leicht, mittel, s * 2) : mix(mittel, schwer, s * 2 - 1);
 }
 
 function clamp01(value: number): number {

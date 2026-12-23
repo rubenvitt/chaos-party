@@ -86,16 +86,17 @@ describe('Dynamische KI-Stärke (CHAOS-187, ADR-020 §4)', () => {
     expect(path).toEqual([0.25, 0.5, 0.75, 1]);
   });
 
-  it('Reihenfolge: Trophäen vor Münzen vor letztem Minispiel', () => {
-    // Trophäe vorn schlägt Münzen und Platz hinten.
-    expect(dynamicLead({ trophyGap: 1, coinGap: -30, placeGap: -3 })).toBe(1);
-    // Gleiche Trophäen: Münzen entscheiden, Platz zählt nicht.
-    expect(dynamicLead({ trophyGap: 0, coinGap: -10, placeGap: 3 })).toBe(-1);
-    expect(dynamicLead({ trophyGap: 0, coinGap: 5, placeGap: -3 })).toBe(0.5);
-    // Münzen fast gleich: das letzte Minispiel, höchstens ein halber Schritt.
-    expect(dynamicLead({ trophyGap: 0, coinGap: 2, placeGap: 1 })).toBe(0.25);
-    expect(dynamicLead({ trophyGap: 0, coinGap: -2, placeGap: -3 })).toBe(-0.5);
-    expect(dynamicLead({ trophyGap: 0.25, coinGap: 0, placeGap: null })).toBe(0);
+  it('Trophäen, Münzen und letztes Minispiel zählen zusammen, höchstens ein voller Schritt (EXP-045)', () => {
+    // 15 Münzen sind eine Trophäe wert: Wer gerade gekauft hat, liegt nicht vorn.
+    expect(dynamicLead({ trophyGap: 1, coinGap: -15, placeGap: 0 })).toBe(0);
+    expect(dynamicLead({ trophyGap: 0, coinGap: 15, placeGap: null })).toBe(1);
+    expect(dynamicLead({ trophyGap: 0, coinGap: -3, placeGap: 0 })).toBeCloseTo(-0.2);
+    // Ein Platz im letzten Minispiel ist ein Viertel eines Schritts.
+    expect(dynamicLead({ trophyGap: 0, coinGap: 0, placeGap: 1 })).toBe(0.25);
+    expect(dynamicLead({ trophyGap: 0, coinGap: 3, placeGap: -2 })).toBeCloseTo(-0.3);
+    // Begrenzt auf einen vollen Schritt.
+    expect(dynamicLead({ trophyGap: 3, coinGap: 20, placeGap: 3 })).toBe(1);
+    expect(dynamicLead({ trophyGap: -2, coinGap: -20, placeGap: -3 })).toBe(-1);
   });
 
   it('Maß: Median der Menschen (bei gerader Zahl Mittel der beiden mittleren)', () => {
