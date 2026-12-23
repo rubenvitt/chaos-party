@@ -1012,6 +1012,23 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 | RL3 | Wie RL2: Farben | `akzent` in Slot-Farbe (Toaster-Streifen, Korb-Band, Honigtopf-Band, Matsch), `zustand` folgt dem Spiel (Toast bräunt, Türen in eigenen Farben in der Galerie „Drei Türen“) | | Bilder |
 | RL4 | Apple TV: dieselbe Partie | Wie RL2, kein Ruckeln beim Wechsel Brett → Minispiel | | Log, Video |
 
+## 53. Welle 1 „Fangen & Sammeln“: neun neue Minispiele (für CHAOS-94)
+
+**Stand:** 2026-12-23 · **Aufgabe:** CHAOS-94 · **Experiment:** EXP-046
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, Apple-Darstellungs-Vertrag je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: Spaß und Tempo mit Menschen, echte iPhones/iPads, Bildrate auf dem Ziel-PC, Bild in RealityKit (tvOS-Simulator, Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| FS1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Glühwürmchen-Glas, Pilzpflücker, Krümelkarussell, Magnet-Mäuse, Beeren-Rally, Seifenblasen-Platzer, Goldfisch-Teich, Sternschnuppen, Kirschbaum-Rütteln) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| FS2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Pilzpflücker, Krümelkarussell und Sternschnuppen | | Notiz |
+| FS3 | Goldfisch-Teich und Kirschbaum-Rütteln am iPhone | Halten und Loslassen kommt sofort an; langes Halten öffnet kein Kontextmenü und keine Lupe | | Video |
+| FS4 | Seifenblasen-Platzer | Fadenkreuz trifft auch kleine Blasen; eigene Blasen auch ohne Farbe am Symbol erkennbar | | Foto |
+| FS5 | iPad-Zone: Goldfisch-Teich, Kirschbaum-Rütteln, Beeren-Rally | Knöpfe in beiden Zonen gleichzeitig bedienbar | | Video |
+| FS6 | Mac-App mit `--autostart --minispiele=gluehwuermchen-glas,pilzpfluecker,kruemelkarussell,magnet-maeuse,beeren-rally,seifenblasen-platzer,goldfisch-teich,sternschnuppen,kirschbaum-ruetteln --bild=/tmp/fs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), durchsichtige Teile (Glas, Blasen, Leuchthof) sind sichtbar, kein Ruckeln | | `/tmp/fs-mg-*-play.png` |
+| FS7 | Glühwürmchen-Glas am Fernseher | Würmchen und Motten auf der dunklen Wiese aus 3 m gut zu sehen | | Foto |
+| FS8 | Kirschbaum-Rütteln und Magnet-Mäuse mit `?debug=1` am Ziel-PC, Grafikstufe `niedrig` | Bildrate wie in Sockenregen (die beiden haben die meisten Draw Calls der Welle) | | Foto der Messanzeige |
+
 ## 54. Grafik-Aufwertung: PC und Apple-Host (für CHAOS-253)
 
 Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Geräten:

@@ -50,6 +50,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'eiswuerfel-sumo', playMs: 30_000, scoring: 'higher' },
   { id: 'bienenstock-honig', playMs: 25_000, scoring: 'higher' },
   { id: 'drei-tueren', playMs: 27_000, scoring: 'higher' },
+  // Familien-Welle 1 (CHAOS-94)
+  { id: 'gluehwuermchen-glas', playMs: 35_000, scoring: 'higher' },
+  { id: 'pilzpfluecker', playMs: 35_000, scoring: 'higher' },
+  { id: 'kruemelkarussell', playMs: 30_000, scoring: 'higher' },
+  { id: 'magnet-maeuse', playMs: 35_000, scoring: 'higher' },
+  { id: 'beeren-rally', playMs: 45_000, scoring: 'higher' },
+  { id: 'seifenblasen-platzer', playMs: 30_000, scoring: 'higher' },
+  { id: 'goldfisch-teich', playMs: 35_000, scoring: 'higher' },
+  { id: 'sternschnuppen', playMs: 30_000, scoring: 'higher' },
+  { id: 'kirschbaum-ruetteln', playMs: 35_000, scoring: 'higher' },
 ];
 
 /**

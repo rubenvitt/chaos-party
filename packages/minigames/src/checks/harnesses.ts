@@ -35,6 +35,24 @@ import { KUCKUCKS_KLATSCHE_INFO } from '../kuckucks-klatsche/info.ts';
 import { PUDDING_GERANGEL_INFO } from '../pudding-gerangel/info.ts';
 import { SOCKENREGEN_INFO } from '../sockenregen/info.ts';
 import { SockenregenLogic } from '../sockenregen/logic.ts';
+import { GLAS_BOT_ADAPTER, GLAS_INTRUDERS } from '../gluehwuermchen-glas/bot.ts';
+import { GLUEHWUERMCHEN_GLAS_INFO } from '../gluehwuermchen-glas/info.ts';
+import { PILZ_BOT_ADAPTER, PILZ_INTRUDERS } from '../pilzpfluecker/bot.ts';
+import { PILZPFLUECKER_INFO } from '../pilzpfluecker/info.ts';
+import { KARUSSELL_BOT_ADAPTER, KARUSSELL_INTRUDERS } from '../kruemelkarussell/bot.ts';
+import { KRUEMELKARUSSELL_INFO } from '../kruemelkarussell/info.ts';
+import { MAGNET_BOT_ADAPTER, MAGNET_INTRUDERS } from '../magnet-maeuse/bot.ts';
+import { MAGNET_MAEUSE_INFO } from '../magnet-maeuse/info.ts';
+import { RALLY_BOT_ADAPTER, RALLY_INTRUDERS } from '../beeren-rally/bot.ts';
+import { BEEREN_RALLY_INFO } from '../beeren-rally/info.ts';
+import { BLASEN_BOT_ADAPTER, BLASEN_INTRUDERS } from '../seifenblasen-platzer/bot.ts';
+import { SEIFENBLASEN_PLATZER_INFO } from '../seifenblasen-platzer/info.ts';
+import { TEICH_BOT_ADAPTER, TEICH_INTRUDERS } from '../goldfisch-teich/bot.ts';
+import { GOLDFISCH_TEICH_INFO } from '../goldfisch-teich/info.ts';
+import { STERN_BOT_ADAPTER, STERN_INTRUDERS } from '../sternschnuppen/bot.ts';
+import { STERNSCHNUPPEN_INFO } from '../sternschnuppen/info.ts';
+import { KIRSCH_BOT_ADAPTER, KIRSCH_INTRUDERS } from '../kirschbaum-ruetteln/bot.ts';
+import { KIRSCHBAUM_RUETTELN_INFO } from '../kirschbaum-ruetteln/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -310,5 +328,55 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
         bot: (slot, rng, normal) => DoorBot.habitual(slot, normal.profile, rng, 'treu'),
       },
     ],
+  }),
+  // Familien-Welle 1 (CHAOS-94).
+  [GLUEHWUERMCHEN_GLAS_INFO.id]: kitHarness({
+    info: GLUEHWUERMCHEN_GLAS_INFO,
+    adapter: GLAS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Deckel)'), ...GLAS_INTRUDERS],
+  }),
+  [PILZPFLUECKER_INFO.id]: kitHarness({
+    info: PILZPFLUECKER_INFO,
+    adapter: PILZ_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Pflücken)'), ...PILZ_INTRUDERS],
+  }),
+  [KRUEMELKARUSSELL_INFO.id]: kitHarness({
+    info: KRUEMELKARUSSELL_INFO,
+    adapter: KARUSSELL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KARUSSELL_INTRUDERS],
+  }),
+  [MAGNET_MAEUSE_INFO.id]: kitHarness({
+    info: MAGNET_MAEUSE_INFO,
+    adapter: MAGNET_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Umpolen)'), ...MAGNET_INTRUDERS],
+  }),
+  [BEEREN_RALLY_INFO.id]: kitHarness({
+    info: BEEREN_RALLY_INFO,
+    adapter: RALLY_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (Werfen und Leeren)'), ...RALLY_INTRUDERS],
+  }),
+  [SEIFENBLASEN_PLATZER_INFO.id]: kitHarness({
+    info: SEIFENBLASEN_PLATZER_INFO,
+    adapter: BLASEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Pieksen)'), ...BLASEN_INTRUDERS],
+  }),
+  [GOLDFISCH_TEICH_INFO.id]: kitHarness({
+    info: GOLDFISCH_TEICH_INFO,
+    adapter: TEICH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Ducken und Schnappen)'), ...TEICH_INTRUDERS],
+  }),
+  [STERNSCHNUPPEN_INFO.id]: kitHarness({
+    info: STERNSCHNUPPEN_INFO,
+    adapter: STERN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...STERN_INTRUDERS],
+  }),
+  [KIRSCHBAUM_RUETTELN_INFO.id]: kitHarness({
+    info: KIRSCHBAUM_RUETTELN_INFO,
+    adapter: KIRSCH_BOT_ADAPTER,
+    intruders: [
+      dauerDruecker(['a', 'b'], 'Dauerdrücken (Rütteln und Strecken)'),
+      ...KIRSCH_INTRUDERS,
+    ],
+    ciSeeds: 30,
   }),
 };

@@ -5,13 +5,16 @@
 // Dekodiert außerdem die Beispielnachrichten (Fixtures/render-state) und jedes geprüfte
 // `renderState` mit `app/RenderState.swift`, also genau dem Typ der App.
 //
-//   apps/apple-host/harness/run.sh [full] [hz=10]  (baut mit swiftc und startet; vorher `pnpm build`)
+//   apps/apple-host/harness/run.sh [full] [teil=1/2] [hz=10]  (baut mit swiftc und startet; vorher `pnpm build`)
 //   apps/apple-host/harness/run.sh uebung stimmen=<datei> [vorher=N]
 //
 // `uebung` (CHAOS-220): statt einer Partie eine Übungsrunde aus der Minispiel-Galerie (`practice:<id>`).
 // Die Bots stimmen im Ergebnis ab, danach muss die Lobby wiederkommen. Die Stimmen gehen über
 // `RatingsStorage` (dieselbe Datei wie in der App) nach `stimmen=<datei>`; ein zweiter Lauf mit derselben
 // Datei lädt sie wieder (App-Neustart). `vorher=N`: so viele Stimmen müssen beim Start schon da sein.
+//
+// `teil=N/M` (CHAOS-94): nur jedes M-te Minispiel der Rotation, ab dem N-ten. Eine Partie hat weniger Runden als
+// die Rotation Spiele; alle Teile zusammen bauen jedes Spiel einmal auf.
 //
 // `hz=N` (CHAOS-205): nur N Ticks je Spielsekunde wie ein gedrosselter Takt; dann muss jede
 // Minispiel-Bühne vor dem Ende des Countdowns fertig sein, sonst Exit 1.
@@ -41,6 +44,11 @@ if practiceMode && !CommandLine.arguments.contains(where: { $0.hasPrefix("stimme
 let hzArg = CommandLine.arguments.first { $0.hasPrefix("hz=") }.flatMap { Double($0.dropFirst(3)) }
 let hz = hzArg ?? 60
 let joinCode = "AB12"
+/// Teil der Rotation (`teil=N/M`), ohne Angabe die ganze.
+let partArg = CommandLine.arguments.first { $0.hasPrefix("teil=") }.map { $0.dropFirst(5).split(separator: "/").compactMap { Int($0) } }
+if let part = partArg, part.count != 2 || part[0] < 1 || part[0] > part[1] {
+  print("FEHLER teil=N/M erwartet, z. B. teil=1/2"); exit(1)
+}
 
 /// CPU-Zeit dieses Threads in ms: robust, wenn andere Prozesse die Maschine auslasten.
 func cpuMs() -> Double {
@@ -194,16 +202,21 @@ for n in 0...sample.count {
   if js != swift { fail("base64url(\(bytes)) = \(js), erwartet \(swift)") }
 }
 out("base64url-Shim stimmt mit Foundation überein")
-let rotation = (ctx.objectForKeyedSubscript("ChaosHostInternals").objectForKeyedSubscript("rotation").toArray() ?? [])
+let wholeRotation = (ctx.objectForKeyedSubscript("ChaosHostInternals").objectForKeyedSubscript("rotation").toArray() ?? [])
   .compactMap { $0 as? String }
-if rotation.isEmpty { fail("ChaosHostInternals.rotation fehlt") }
+if wholeRotation.isEmpty { fail("ChaosHostInternals.rotation fehlt") }
+/// Minispiele dieser Partie: die ganze Rotation oder der Teil aus `teil=N/M`.
+let rotation = partArg.map { part in
+  wholeRotation.enumerated().filter { $0.offset % part[1] == part[0] - 1 }.map { $0.element }
+} ?? wholeRotation
+let debugMinigames = partArg == nil ? "" : "debugMinigames: [" + rotation.map { "'\($0)'" }.joined(separator: ", ") + "],"
 out("Rotation: \(rotation.joined(separator: ", "))")
 
 t0 = Date()
 let host = ctx.evaluateScript("""
   ChaosHost.create({ send: __send, close: __close, log: __log, randomBytes: __randomBytes,
     havokWasm: __havokWasm, joinUrl: 'http://192.168.0.2:8080/?code=\(joinCode)', joinCode: '\(joinCode)',
-    storage: __storage, ratings: __ratings, saveRatings: __saveRatings, ratingsUnreadable: __ratingsUnreadable })
+    \(debugMinigames) storage: __storage, ratings: __ratings, saveRatings: __saveRatings, ratingsUnreadable: __ratingsUnreadable })
   """)!
 out("create in \(Int(Date().timeIntervalSince(t0) * 1000)) ms")
 if host.isUndefined { fail("ChaosHost.create lieferte nichts") }
@@ -353,9 +366,12 @@ var resultsSeenAfterAccept = false
 var frame = 0
 var maxRound = 0
 var plannedRounds = 0
-/// Rundenzahl über `configure` (CHAOS-166); `full` spielt 16 Runden, damit alle zwölf Minispiele der
-/// Rotation (seit der Pilotwelle CHAOS-91) trotz Schnellfeuer-Runde drankommen.
+/// Rundenzahl über `configure` (CHAOS-166); `full` spielt 16 Runden, eine davon Schnellfeuer. Alle übrigen
+/// Minispiele müssen drankommen, darum darf der gespielte Teil der Rotation höchstens 15 Spiele haben.
 let configuredRounds = full ? 16 : 12
+if full && rotation.count > configuredRounds - 1 {
+  fail("\(rotation.count) Minispiele passen nicht in \(configuredRounds) Runden, aufteilen mit teil=1/2, teil=2/2 (oder mehr Teilen)")
+}
 var configured = false
 /// `renderState` mit dem Typ der App dekodieren und die Lobby-Einstellungen prüfen.
 func expectSettings(_ rounds: Int, _ more: Bool, _ label: String) {

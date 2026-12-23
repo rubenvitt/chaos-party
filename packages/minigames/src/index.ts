@@ -24,6 +24,15 @@ import { schnappDenKaese } from './schnapp-den-kaese/index.ts';
 import { eiswuerfelSumo } from './eiswuerfel-sumo/index.ts';
 import { bienenstockHonig } from './bienenstock-honig/index.ts';
 import { dreiTueren } from './drei-tueren/index.ts';
+import { gluehwuermchenGlas } from './gluehwuermchen-glas/index.ts';
+import { pilzpfluecker } from './pilzpfluecker/index.ts';
+import { kruemelkarussell } from './kruemelkarussell/index.ts';
+import { magnetMaeuse } from './magnet-maeuse/index.ts';
+import { beerenRally } from './beeren-rally/index.ts';
+import { seifenblasenPlatzer } from './seifenblasen-platzer/index.ts';
+import { goldfischTeich } from './goldfisch-teich/index.ts';
+import { sternschnuppen } from './sternschnuppen/index.ts';
+import { kirschbaumRuetteln } from './kirschbaum-ruetteln/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -44,6 +53,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   eiswuerfelSumo,
   bienenstockHonig,
   dreiTueren,
+  gluehwuermchenGlas,
+  pilzpfluecker,
+  kruemelkarussell,
+  magnetMaeuse,
+  beerenRally,
+  seifenblasenPlatzer,
+  goldfischTeich,
+  sternschnuppen,
+  kirschbaumRuetteln,
   pumpDuell,
   pumpSolo,
   pumpRiese,
