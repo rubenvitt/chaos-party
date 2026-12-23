@@ -42,8 +42,37 @@ private struct Outlined: View {
     }
 }
 
+/// Entwurfsfläche des HUDs (CHAOS-213): mindestens 1920×1080, am Mac so weit verlängert, dass sie nach dem Skalieren das
+/// ganze Fenster füllt. So liegen Titel, Ticker und Spielerleiste am Fensterrand, wie es der sichere Bildbereich der
+/// Randmarker (`SAFE` in `camera.ts`) annimmt. Apple TV: immer 1920×1080.
+struct HudCanvas: Equatable {
+    var size = CGSize(width: 1920, height: 1080)
+    var scale: CGFloat = 1
+
+    init() {}
+
+    init(_ area: CGSize) {
+        scale = min(area.width / 1920, area.height / 1080)
+        #if os(macOS)
+        if scale > 0 { size = CGSize(width: area.width / scale, height: area.height / scale) }
+        #endif
+    }
+}
+
+private struct HudCanvasKey: EnvironmentKey {
+    static let defaultValue = HudCanvas()
+}
+
+extension EnvironmentValues {
+    var hudCanvas: HudCanvas {
+        get { self[HudCanvasKey.self] }
+        set { self[HudCanvasKey.self] = newValue }
+    }
+}
+
 struct BoardHudView: View {
     let board: BoardOverlay
+    @Environment(\.hudCanvas) private var canvas
 
     private var hud: RenderState.Hud { board.hud }
 
@@ -76,7 +105,7 @@ struct BoardHudView: View {
             .padding(.bottom, 26)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         }
-        .frame(width: 1920, height: 1080, alignment: .topLeading)
+        .frame(width: canvas.size.width, height: canvas.size.height, alignment: .topLeading)
         .animation(.easeOut(duration: 0.25), value: board)
     }
 
@@ -93,7 +122,7 @@ struct BoardHudView: View {
 
 /// Randmarker (CHAOS-210) wie `apps/host/src/board/EdgeMarkers.tsx`: Tropfen in Slot-Farbe mit Symbol, die Spitze zeigt
 /// zur Figur außerhalb des Bilds. Lage, Richtung und Deckkraft kommen fertig aus dem JS-Kern (`board.markers`).
-/// Eigene Ebene über dem HUD (sonst verdeckt der Ticker Marker am oberen Rand), gestaltet für 1920×1080.
+/// Eigene Ebene über dem HUD (sonst verdeckt der Ticker Marker am oberen Rand), auf der 3D-Fläche statt auf der Entwurfsfläche des HUDs (CHAOS-213).
 final class EdgeMarkerModel: ObservableObject {
     @Published var markers: [RenderState.EdgeMarker] = []
 }
@@ -102,26 +131,30 @@ final class EdgeMarkerModel: ObservableObject {
 struct EdgeMarkersLayer: View {
     @ObservedObject var model: EdgeMarkerModel
     let hud: RenderState.Hud
+    let size: CGSize
 
-    var body: some View { EdgeMarkersView(markers: model.markers, hud: hud) }
+    var body: some View { EdgeMarkersView(markers: model.markers, hud: hud, size: size) }
 }
 
 struct EdgeMarkersView: View {
     let markers: [RenderState.EdgeMarker]
     let hud: RenderState.Hud
-    /// Wie `--marker-size` im PC-HUD bei 1080 Bildhöhe (6,4 %).
-    static let size: CGFloat = 69
+    /// Fläche des 3D-Bilds; `x`/`y` der Marker sind Anteile davon.
+    let size: CGSize
+    /// Durchmesser bei 1080 Bildhöhe, wie `--marker-size` im PC-HUD (6,4 %).
+    static let diameter: CGFloat = 69
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(markers, id: \.slot) { marker in
                 EdgeMarkerShape(color: slotColor(hud, marker.slot), slot: marker.slot, angle: marker.angle)
-                    .frame(width: Self.size, height: Self.size)
-                    .position(x: marker.x * 1920, y: marker.y * 1080)
+                    .frame(width: Self.diameter, height: Self.diameter)
+                    .scaleEffect(size.height / 1080)
+                    .position(x: marker.x * size.width, y: marker.y * size.height)
                     .opacity(marker.opacity)
             }
         }
-        .frame(width: 1920, height: 1080, alignment: .topLeading)
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
         .allowsHitTesting(false)
     }
 }
@@ -154,7 +187,7 @@ private struct EdgeMarkerShape: View {
                 Drop().stroke(ink, style: StrokeStyle(lineWidth: 4, lineJoin: .round))
             }
             .rotationEffect(.radians(angle))
-            Text(["●", "▲", "■", "★"][(slot - 1) & 3]).font(.system(size: EdgeMarkersView.size * 0.3, weight: .black))
+            Text(["●", "▲", "■", "★"][(slot - 1) & 3]).font(.system(size: EdgeMarkersView.diameter * 0.3, weight: .black))
                 .foregroundStyle(.white)
         }
     }

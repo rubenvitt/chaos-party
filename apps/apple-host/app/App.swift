@@ -52,6 +52,7 @@ struct ChaosHostApp: App {
                 #if os(macOS)
                 pause.installKeys()
                 LobbySnapshot.schedule(runtime: runtime)
+                LaunchWindow.resizeIfRequested()
                 SessionActivity.minimizeIfRequested()
                 #endif
             }
@@ -100,8 +101,9 @@ struct OverlayView: View {
                             PauseLayerView(pause: overlay.pause, confirming: false)
                         }
                     }
-                    .scaleEffect(min(geo.size.width / 1920, geo.size.height / 1080))
-                        .frame(width: geo.size.width, height: geo.size.height)
+                    .environment(\.hudCanvas, HudCanvas(geo.size))
+                    .scaleEffect(HudCanvas(geo.size).scale)
+                    .frame(width: geo.size.width, height: geo.size.height)
                 }
             }
         }
@@ -134,17 +136,22 @@ struct OverlayView: View {
                         .frame(width: geo.size.width, height: geo.size.height)
                 }
             } else if let board = overlay.board {
-                // HUD der Brettphase (CHAOS-143), gestaltet für 1920×1080 wie die Lobby.
-                // Randmarker (CHAOS-210) darüber, gleiche Einpassung: oben läge ein Marker sonst unter dem Ticker.
+                // HUD der Brettphase (CHAOS-143), gestaltet für 1920×1080, am Mac bis an die Fensterränder (CHAOS-213).
                 GeometryReader { geo in
-                    let scale = min(geo.size.width / 1920, geo.size.height / 1080)
-                    ZStack {
-                        BoardHudView(board: board)
-                        if let markers { EdgeMarkersLayer(model: markers, hud: board.hud) }
-                    }
-                    .frame(width: 1920, height: 1080)
-                    .scaleEffect(scale)
-                    .frame(width: geo.size.width, height: geo.size.height)
+                    let canvas = HudCanvas(geo.size)
+                    BoardHudView(board: board)
+                        .environment(\.hudCanvas, canvas)
+                        .scaleEffect(canvas.scale)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                }
+                // Randmarker (CHAOS-210) darüber: oben läge ein Marker sonst unter dem Ticker.
+                if let markers {
+                    GeometryReader { geo in EdgeMarkersLayer(model: markers, hud: board.hud, size: geo.size) }
+                        #if os(macOS)
+                        // Genau die Fläche der `StageView` (auch unter der Titelleiste, CHAOS-213). Auf der Apple TV
+                        // bleiben sie wie das HUD im sicheren Bereich des Fernsehers.
+                        .ignoresSafeArea()
+                        #endif
                 }
             } else {
                 VStack(alignment: .leading, spacing: 4) {
@@ -476,9 +483,11 @@ extension StageView {
         let view = MetalLayerView(frame: .zero)
         let settings = RenderSettings()
         do {
-            let loop = try RenderLoop(view: view, settings: settings) { [runtime, weak coordinator] dt in
+            let loop = try RenderLoop(view: view, settings: settings) { [runtime, weak coordinator, weak view] dt in
                 guard let stage = coordinator?.stage else { return }
-                runtime.frame(dtMs: dt * 1000) { stage.apply($0) }
+                let size = view?.pixelSize ?? .zero
+                let aspect = size.height > 0 ? Double(size.width / size.height) : 16.0 / 9
+                runtime.frame(dtMs: dt * 1000, aspect: aspect) { stage.apply($0) }
             }
             loop.onPresented = { [runtime] ms in runtime.presented(ms: ms) }
             let stage = Stage(renderer: loop.renderer)
@@ -519,6 +528,22 @@ extension StageView {
 }
 
 #if os(macOS)
+/// `--fenster=<breite>x<höhe>`: Innenmaß des Fensters in Punkten (Sichtprüfung schmaler Fenster, CHAOS-213).
+@MainActor
+enum LaunchWindow {
+    static func resizeIfRequested() {
+        guard let raw = CommandLine.arguments.last(where: { $0.hasPrefix("--fenster=") })?.dropFirst(10) else { return }
+        let parts = raw.split(separator: "x").compactMap { Double($0) }
+        guard parts.count == 2, parts[0] > 0, parts[1] > 0 else { return hostLog("FEHLER --fenster: \(raw)") }
+        // Nach dem ersten Layout, sonst setzt SwiftUI die gespeicherte Größe wieder ein.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            guard let window = NSApplication.shared.windows.first(where: { $0.canBecomeMain }) else { return }
+            window.setContentSize(CGSize(width: parts[0], height: parts[1]))
+            hostLog("Fenster: \(Int(window.frame.width))×\(Int(window.frame.height))")
+        }
+    }
+}
+
 /// `--lobbybild=<pfad>`: rendert die Lobby (SwiftUI) über dem Brettbild `--bild=<pfad>-lobby.png` als PNG,
 /// 20 s nach dem Start (Sichtprüfung ohne Bildschirmaufnahme-Recht, CHAOS-142).
 @MainActor

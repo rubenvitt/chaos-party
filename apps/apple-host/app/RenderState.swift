@@ -398,8 +398,7 @@ struct RenderState: Decodable, Equatable {
         var b: String?
     }
 
-    /// Babylon coordinates (flip z); `fov` in radians on `fovAxis` (vertical, horizontal).
-    /// Edge marker (CHAOS-210): centre as a fraction of the 16:9 picture from the top left, `angle` towards the pawn in
+    /// Edge marker (CHAOS-210): centre as a fraction of the 3D surface from the top left, `angle` towards the pawn in
     /// screen space (radians, 0 = right, clockwise), `opacity` already faded by the shared direction.
     struct EdgeMarker: Decodable, Equatable {
         var slot: Int
@@ -409,6 +408,7 @@ struct RenderState: Decodable, Equatable {
         var opacity: Double
     }
 
+    /// Babylon coordinates (flip z); `fov` in radians on `fovAxis` (vertical, horizontal).
     struct Camera: Decodable, Equatable {
         var pos: [Float]
         var target: [Float]

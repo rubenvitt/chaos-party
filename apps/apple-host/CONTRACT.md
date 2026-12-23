@@ -35,8 +35,9 @@ interface ChaosHostInstance {
   open(connId: number): void; // neue WebSocket-Verbindung an /ws (IDs > 0)
   message(connId: number, text: string): void; // eingehender Text-Frame
   closed(connId: number): void;
-  tick(nowMs: number): void; // ~60× pro s (Anzeige-Takt), monotone ms-Uhr; treibt
-  // Zeitgeber, Session-Fristen und 1/60-Schritte der Minispiele
+  tick(nowMs: number, aspect?: number): void; // ~60× pro s (Anzeige-Takt), monotone ms-Uhr; treibt
+  // Zeitgeber, Session-Fristen und 1/60-Schritte der Minispiele. aspect: Breite / Höhe der
+  // 3D-Fläche für die Randmarker (CHAOS-213), ohne Angabe 16:9
   renderState(): string; // JSON, siehe unten; je Bild nach tick
   hostCommand(cmd: string): void; // 'start' | 'pause' | 'resume' | 'end-game' | 'rematch' | 'configure:…' | 'practice:<id>' | 'skip-finale'
   //                                 | 'minigame:favorite=<id>' | 'minigame:blocked=<id>' (CHAOS-216)
@@ -101,7 +102,7 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
                                   "ai"?: "KI · Fuchs" }],  // CHAOS-182: KI-Abzeichen, fehlt bei Menschen
                     "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] } },
     "camera": { "pos": [3.9, 26.7, -14.3], "target": [3.9, 0, 2.4] },  // Pose der Kamera-Regie (camera.ts), Swift setzt sie
-    "markers": [{ "slot": 2, "x": 0.91, "y": 0.42, "angle": 0.21, "opacity": 1 }],  // Randmarker (edgeMarkers.ts, CHAOS-210): Anteile des 16:9-Bilds, Winkel im Uhrzeigersinn
+    "markers": [{ "slot": 2, "x": 0.91, "y": 0.42, "angle": 0.21, "opacity": 1 }],  // Randmarker (edgeMarkers.ts, CHAOS-210): Anteile der 3D-Fläche, Winkel im Uhrzeigersinn
     "trophySpaces": ["s12"], "traps": [{ "spaceId": "s15", "owner": 2 }],
     "sounds": [{ "id": 3, "name": "dice", "voices": [{ "wave": "noise", "freq": 0, "attack": 0.002, "duration": 0.04, "gain": 0.26,
                                                        "filter": { "type": "bandpass", "freq": 1900, "q": 2 } }] }],

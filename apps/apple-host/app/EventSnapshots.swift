@@ -37,21 +37,21 @@ enum EventSnapshots {
         }
     }
 
-    /// 3D-Bild mit dem HUD darüber: gerendert in 1920×1080 und wie in der App eingepasst (mittig, ohne Verzerren).
+    /// 3D-Bild mit dem HUD darüber: HUD und Randmarker wie in der App über die ganze Fläche (CHAOS-213), auf der Apple TV 16:9.
     static func compose(_ image: CGImage, hud: BoardOverlay?, markers: [RenderState.EdgeMarker] = []) -> CGImage? {
         guard let hud else { return image }
+        let canvas = HudCanvas(CGSize(width: image.width, height: image.height))
         let renderer = ImageRenderer(content: ZStack {
             BoardHudView(board: hud)
-            EdgeMarkersView(markers: markers, hud: hud.hud)
-        }.frame(width: 1920, height: 1080).foregroundStyle(.white))
-        let scale = min(CGFloat(image.width) / 1920, CGFloat(image.height) / 1080)
-        renderer.scale = scale
+            EdgeMarkersView(markers: markers, hud: hud.hud, size: canvas.size)
+        }.environment(\.hudCanvas, canvas).frame(width: canvas.size.width, height: canvas.size.height).foregroundStyle(.white))
+        renderer.scale = canvas.scale
         guard let overlay = renderer.cgImage,
               let ctx = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
                                   space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         else { return nil }
         ctx.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
-        let size = CGSize(width: 1920 * scale, height: 1080 * scale)
+        let size = CGSize(width: canvas.size.width * canvas.scale, height: canvas.size.height * canvas.scale)
         ctx.draw(overlay, in: CGRect(x: (CGFloat(image.width) - size.width) / 2, y: (CGFloat(image.height) - size.height) / 2,
                                      width: size.width, height: size.height))
         return ctx.makeImage()

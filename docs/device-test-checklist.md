@@ -1014,7 +1014,7 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 
 **Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-047](experiments.md)
 
-Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören, der Mac-Host in einem Fenster schmaler als 16:9.
+Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören. Seit CHAOS-213 folgen die Marker am Mac dem Seitenverhältnis des Fensters (Unit-Test für 4:3, 16:9 und 21:9).
 
 | ID  | Schritt | Erwartung | Ergebnis | Nachweis |
 | --- | ------- | --------- | -------- | -------- |
@@ -1022,5 +1022,5 @@ Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden 
 | RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
 | RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
 | RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
-| RM5 | Mac-App im Vollbild und in einem schmalen Fenster | Vollbild wie Apple TV; schmales Fenster: Marker stehen etwas zu weit innen (bekannte Grenze) | | |
+| RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
 | RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |

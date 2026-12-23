@@ -55,7 +55,16 @@ import {
   type RideMotion,
   type RideState,
 } from '../../host/src/board/rides.ts';
-import type { BoardState, Hud, Light, Pawn, Popup, SoundCue, TickerEntry } from './contract.ts';
+import type {
+  BoardState,
+  EdgeMarker,
+  Hud,
+  Light,
+  Pawn,
+  Popup,
+  SoundCue,
+  TickerEntry,
+} from './contract.ts';
 import { soundCue, toCue } from './soundCue.ts';
 import { createBoardLight } from './lightMood.ts';
 
@@ -93,9 +102,10 @@ export interface BoardDirection {
   receive(message: BoardMessage): void;
   /**
    * Lässt `ms` vergehen (je `tick`, auf `MAX_STEP_MS` begrenzt). `visible: false` (Minispiel) hält
-   * die Regie an; beim nächsten sichtbaren Aufruf holt sie ohne Animation auf.
+   * die Regie an; beim nächsten sichtbaren Aufruf holt sie ohne Animation auf. `aspect`: Breite /
+   * Höhe der 3D-Fläche für die Randmarker (CHAOS-213); fehlt es oder ist es unbrauchbar, 16:9.
    */
-  advance(ms: number, visible: boolean): void;
+  advance(ms: number, visible: boolean, aspect?: number): void;
   fields(): BoardDirectionFields;
 }
 
@@ -225,6 +235,10 @@ export function rideList(state: RideState): BoardState['rides'] {
   ];
 }
 
+/** Seitenverhältnis von Swift; vor dem ersten Layout (0 × 0) oder ohne Angabe 16:9. */
+const usableAspect = (aspect: number | undefined): number =>
+  aspect !== undefined && Number.isFinite(aspect) && aspect > 0 ? aspect : CAMERA_ASPECT;
+
 export function createBoardDirection(): BoardDirection {
   const director = createBoardDirector();
   let now = 0;
@@ -252,7 +266,7 @@ export function createBoardDirection(): BoardDirection {
   };
 
   /** Kamera einen Schritt nach der gemeinsamen Regie weiterführen. */
-  const advanceCamera = (dtMs: number) => {
+  const advanceCamera = (dtMs: number, aspect: number) => {
     const frame = director.getFrame();
     const { board, bounds } = boardAndBounds(frame.view);
     const pawns = framePawns(frame, board, bounds);
@@ -260,10 +274,10 @@ export function createBoardDirection(): BoardDirection {
       dtMs,
       cameraShot({ board, view: frame.view, cues: frame.cues, pawns }),
     );
-    // Fernseher: immer 16:9; das HUD (1920×1080) zeichnet die Marker an diese Stellen.
+    // Die Einstellung bleibt für 16:9 gerechnet (wie am PC), die Marker folgen der echten Fläche.
     edgeMarkers.advance(dtMs, {
       pose,
-      aspect: CAMERA_ASPECT,
+      aspect,
       pawns: frame.pawns.map((fp, i) => ({
         slot: fp.slot,
         x: pawns[i]?.x ?? 0,
@@ -302,7 +316,7 @@ export function createBoardDirection(): BoardDirection {
     receive(message) {
       director.receive(message);
     },
-    advance(ms, visible) {
+    advance(ms, visible, aspect) {
       const step = Math.min(MAX_STEP_MS, Math.max(0, ms));
       now += Math.max(0, ms);
       if (!visible) {
@@ -315,7 +329,7 @@ export function createBoardDirection(): BoardDirection {
           // das Karussell danach weiterfahren sehen (wie im PC-Host).
         }
         director.advance(step);
-        advanceCamera(step);
+        advanceCamera(step, usableAspect(aspect));
         const view = director.getFrame().view;
         ridesOf(view).advance(step, view ? view.round : null);
       }
@@ -334,7 +348,7 @@ export function createBoardDirection(): BoardDirection {
       const view = frame.view;
       const { board, bounds } = boardAndBounds(view);
       const pawns = framePawns(frame, board, bounds);
-      if (!cameraRig.current()) advanceCamera(0);
+      if (!cameraRig.current()) advanceCamera(0, CAMERA_ASPECT);
       const pose = cameraRig.current()?.pose;
       const { hud, ticker } = hudParts();
       return {

@@ -198,7 +198,8 @@ final class HostRuntime: ObservableObject {
     }
 
     /// Main thread, once per displayed frame. Skips the JS tick while the previous one still runs.
-    func frame(dtMs: Double, apply: @escaping (RenderState) -> Void) {
+    /// `aspect`: Breite / Höhe der 3D-Fläche für die Randmarker (CHAOS-213).
+    func frame(dtMs: Double, aspect: Double = 16.0 / 9, apply: @escaping (RenderState) -> Void) {
         if dtMs > 0 { frameMs.append(dtMs) }
         report()
         guard ready, backgroundSince == nil else { return }
@@ -207,7 +208,7 @@ final class HostRuntime: ObservableObject {
         let now = CACurrentMediaTime() * 1000 - suspendedMs // monotonic without background time, as jscore expects
         queue.async {
             let t0 = CACurrentMediaTime()
-            _ = self.instance?.invokeMethod("tick", withArguments: [now])
+            _ = self.instance?.invokeMethod("tick", withArguments: [now, aspect])
             let json = self.instance?.invokeMethod("renderState", withArguments: [])?.toString() ?? ""
             let ms = (CACurrentMediaTime() - t0) * 1000
             var state: RenderState?

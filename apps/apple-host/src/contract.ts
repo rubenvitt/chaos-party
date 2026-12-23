@@ -154,9 +154,10 @@ export interface ChaosHostInstance {
   /**
    * ~60× pro s (Anzeige-Takt). Beliebige monotone ms-Uhr (`CACurrentMediaTime() * 1000`); der
    * Kern zählt ab dem ersten Aufruf von 0. Treibt Zeitgeber, Session-Fristen und die festen
-   * 1/60-Schritte der Minispiele.
+   * 1/60-Schritte der Minispiele. `aspect` (CHAOS-213): Breite / Höhe der 3D-Fläche, damit die
+   * Randmarker auch in Mac-Fenstern abseits von 16:9 am Bildrand sitzen; ohne Angabe 16:9.
    */
-  tick(nowMs: number): void;
+  tick(nowMs: number, aspect?: number): void;
   /** JSON nach `RenderStateSchema`; Swift ruft es je Bild nach `tick` auf. */
   renderState(): string;
   /**
@@ -488,7 +489,7 @@ export const LightSchema = z.strictObject({
 });
 
 /**
- * Randmarker (CHAOS-210): Mitte als Anteil des 16:9-Bilds ab oben links, `angle` = Richtung zur
+ * Randmarker (CHAOS-210): Mitte als Anteil der 3D-Fläche ab oben links, `angle` = Richtung zur
  * Figur im Bild (Bogenmaß, 0 = rechts, positiv im Uhrzeigersinn), `opacity` beim Ein- und
  * Ausblenden (die Regie blendet selbst, Swift setzt nur).
  */
@@ -531,7 +532,7 @@ export const BoardStateSchema = z.strictObject({
   camera: z.strictObject({ pos: vec3, target: vec3 }),
   /**
    * Randmarker für Figuren außerhalb des Bilds (CHAOS-210, `apps/host/src/board/edgeMarkers.ts`):
-   * nur sichtbare, nach Slot sortiert. Swift zeichnet sie im 1920×1080-HUD.
+   * nur sichtbare, nach Slot sortiert. Swift zeichnet sie auf der 3D-Fläche (Seitenverhältnis aus `tick`).
    */
   markers: z.array(EdgeMarkerSchema),
   /** Felder mit Trophäe (Pokal sichtbar). */
