@@ -140,7 +140,7 @@ def set_opacity(alphas: dict[str, dict[str, float]]) -> None:
 # ---------------------------------------------------------------------------------------------
 
 ROWS = [
-    ["eichel", "eichel-faul", "kescher", "sammelkorb", "rasensprenger", "schlauchtrommel", "toaster", "toast", "mausefalle", "kaese"],
+    ["eichel", "eichel-faul", "kescher", "sammelkorb", "rasensprenger", "schlauchtrommel", "toaster", "toast", "mausefalle", "mausefalle-buegel", "kaese"],
     ["bienenstock", "honigtopf", "biene", "tuerschild", "matscheimer", "zitronenscheibe", "zaunfeld", "blumentopf", "giesskanne", "kochtopf", "milchkanne", "holzloeffel"],
     ["tuer", "regenwolke", "eiswuerfel", "strohhalm", "limoglas"],
 ]

@@ -5,7 +5,11 @@ import {
   BOT_PROFILES,
   BOT_STRENGTH_CORNERS,
   BotSenses,
+  dauerDruecker,
+  KitBot,
+  kitBotAdapter,
   kitBotDriver,
+  kitIntruder,
   PAWN_BOT_SKILLS,
   pawnBotDriver,
   pawnSkillForStrength,
@@ -16,6 +20,7 @@ import {
   noisyStick,
   reactionSample,
   runBotMatch,
+  type BotAction,
   type BotMatchAdapter,
   type MinigameBot,
 } from './bots.ts';
@@ -231,5 +236,78 @@ describe('KI-Stärke (CHAOS-180)', () => {
     expect(decisions).toBe(5);
     expect(ticks.flat().filter((input) => input.type === 'press')).toHaveLength(1);
     expect(ticks[0]).toEqual([{ type: 'move', x: 0, y: 1 }]);
+  });
+});
+
+describe('Halten, Eindringlinge und KitBot (CHAOS-245)', () => {
+  const PROFILE = profileForStrength(0.5);
+
+  class HoldBot extends KitBot<{ now: number }> {
+    act(game: { now: number }): BotAction | null {
+      this.decisions++;
+      if (game.now === 0) return { hold: ['a'] };
+      return game.now === 5 ? { release: ['a'] } : null;
+    }
+  }
+
+  it('hold drückt ohne loszulassen, press bleibt ein kurzer Tipp', () => {
+    expect(actionInputs({ hold: ['a'], press: ['b'] })).toEqual([
+      { type: 'press', button: 'b' },
+      { type: 'press', button: 'a' },
+      { type: 'release', button: 'b' },
+    ]);
+    expect(actionInputs({ release: ['a'] })).toEqual([{ type: 'release', button: 'a' }]);
+  });
+
+  it('KitBot bringt Platz, Profil, Zufall und Wahrnehmung mit', () => {
+    const bot = new HoldBot(2, PROFILE, createMinigameRng(1));
+    expect(bot.slot).toBe(2);
+    expect(bot.profile).toBe(PROFILE);
+    const inputs = [0, 1, 5].flatMap((now) => actionInputs(bot.act({ now }) ?? {}));
+    expect(inputs.map((input) => input.type)).toEqual(['press', 'release']);
+    expect(bot.decisions).toBe(3);
+  });
+
+  it('kitIntruder ersetzt den Zug, dauerDruecker ergänzt ihn', () => {
+    const rng = createMinigameRng(1);
+    const normal: MinigameBot<null> = {
+      slot: 3,
+      profile: PROFILE,
+      act: () => ({ stick: { x: 1, y: 0 }, press: ['a'] }),
+    };
+    const still = kitIntruder<null>('still', 'Stillsteher', (_game, slot) => ({
+      stick: { x: slot, y: 0 },
+    }));
+    expect(still).toMatchObject({ id: 'still', label: 'Stillsteher' });
+    const bot = still.bot(3, rng, normal);
+    expect(bot).toMatchObject({ slot: 3, profile: PROFILE });
+    expect(bot.act(null)).toEqual({ stick: { x: 3, y: 0 } });
+    const both = dauerDruecker<null>(['a', 'b']).bot(3, rng, normal);
+    expect(both.act(null)).toEqual({ stick: { x: 1, y: 0 }, press: ['a', 'b'] });
+    const idle: MinigameBot<null> = { ...normal, act: () => null };
+    expect(dauerDruecker<null>().bot(3, rng, idle).act(null)).toEqual({ press: ['a'] });
+  });
+
+  it('kitBotAdapter zählt aus `board`, ohne board verlangt er scores', () => {
+    class Bare {
+      readonly clock = { time: 0 };
+      readonly finished = true;
+      step(): void {
+        this.clock.time++;
+      }
+    }
+    class WithBoard extends Bare {
+      readonly board = { entries: () => [{ score: 4 }, { score: 7 }] };
+    }
+    class Idle<G> extends KitBot<G> {
+      act(): null {
+        return null;
+      }
+    }
+    const apply = () => undefined;
+    const adapter = kitBotAdapter(WithBoard, Idle<WithBoard>, { apply });
+    expect(adapter.scores(new WithBoard())).toEqual([4, 7]);
+    const bare = kitBotAdapter(Bare, Idle<Bare>, { apply });
+    expect(() => bare.scores(new Bare())).toThrow('scores');
   });
 });

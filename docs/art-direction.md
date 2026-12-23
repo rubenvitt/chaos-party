@@ -210,7 +210,7 @@ Erzeugen: `pnpm generate:props` (`blender/props-all.sh`, mit `--vorschau` auch d
 | `ausweichen` | 2 Ausweichen & Überleben | Rasensprenger, Schlauchtrommel | MG-011 Rasensprenger-Rodeo |
 | `rempeln` | 3 Rempeln & Runterschubsen | Eiswürfel, Limoglas, Zitronenscheibe, Strohhalm | MG-023 Eiswürfel-Sumo |
 | `timing` | 4 Timing & Rhythmus | Toaster, Toast | MG-033 Toaster-Timing |
-| `reflex` | 5 Reflex & Reaktion | Mausefalle, Käse | MG-045 Schnapp den Käse |
+| `reflex` | 5 Reflex & Reaktion | Mausefalle, Bügel der Mausefalle (eigenes Requisit, klappt im Spiel), Käse | MG-045 Schnapp den Käse |
 | `zocken` | 11 Zocken & Push-your-luck | Bienenstock, Honigtopf, Biene | MG-101 Bienenstock-Honig |
 | `bluff` | 12 Bluff & geheime Wahl | Tür, Türschild | MG-111 Drei Türen |
 | `revier` | 13 Revier & Malen | Matscheimer, Regenwolke | MG-121 Matschmaler |

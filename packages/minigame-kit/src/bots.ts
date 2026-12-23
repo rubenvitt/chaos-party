@@ -189,7 +189,10 @@ export class BotSenses<K extends string | number = number> {
 /** Was ein Bot in einem Schritt tut: Stick setzen, Knöpfe drücken/loslassen. */
 export interface BotAction {
   readonly stick?: { readonly x: number; readonly y: number };
+  /** Kurzer Tipp (die Laufzeit lässt sofort wieder los). */
   readonly press?: readonly ('a' | 'b')[];
+  /** Drücken und halten, bis der Knopf in `release` steht. */
+  readonly hold?: readonly ('a' | 'b')[];
   readonly release?: readonly ('a' | 'b')[];
 }
 
@@ -200,6 +203,25 @@ export interface MinigameBot<G> {
   act(game: G): BotAction | null;
   /** Bedeutsame Entscheidungen (Zielwechsel, Knöpfe), für „wie viel zu tun“. */
   readonly decisions?: number;
+}
+
+/**
+ * Grundausstattung eines Bots (CHAOS-245): Platz, Profil, eigener Zufall und Wahrnehmung. Was ein
+ * guter Zug ist, schreibt jedes Spiel in `act`.
+ */
+export abstract class KitBot<G> implements MinigameBot<G> {
+  protected readonly senses: BotSenses;
+  decisions = 0;
+
+  constructor(
+    readonly slot: Slot,
+    readonly profile: BotProfile,
+    protected readonly rng: MinigameRng,
+  ) {
+    this.senses = new BotSenses(profile, rng);
+  }
+
+  abstract act(game: G): BotAction | null;
 }
 
 /** Protokoll einer simulierten Runde. `scores[i]` gehört zu Bot `i` der Besetzung. */
@@ -411,18 +433,20 @@ export type KitBotClass<G> = new (
 export interface SteppedLogic {
   readonly clock: { readonly time: number };
   readonly finished: boolean;
+  /** Punktestand; ohne ihn braucht `kitBotAdapter` ein eigenes `scores`. */
+  readonly board?: { entries(): readonly { readonly score: number }[] };
   step(dt: number): unknown;
 }
 
 /**
  * `BotMatchAdapter` für eine Logik mit Uhr, `finished` und `step` (CHAOS-240): `create`, `bot`,
  * `step`, `finished` und `elapsedMs` kommen aus Klasse und Logik. Das Spiel gibt nur an, wie
- * eine Aktion wirkt (`apply`) und wie gezählt wird (`scores`); alles andere darf es ersetzen.
+ * eine Aktion wirkt (`apply`); die Punkte kommen aus `board`. Alles darf es ersetzen.
  */
 export function kitBotAdapter<G extends SteppedLogic>(
   Logic: KitLogicClass<G>,
   Bot: KitBotClass<G>,
-  game: Pick<BotMatchAdapter<G>, 'apply' | 'scores'> & Partial<BotMatchAdapter<G>>,
+  game: Pick<BotMatchAdapter<G>, 'apply'> & Partial<BotMatchAdapter<G>>,
 ): BotMatchAdapter<G> {
   return {
     create: (slots, rng, durationMs) => new Logic(slots, rng, durationMs),
@@ -430,6 +454,10 @@ export function kitBotAdapter<G extends SteppedLogic>(
     step: (logic, dt) => void logic.step(dt),
     finished: (logic) => logic.finished,
     elapsedMs: (logic) => logic.clock.time * 1000,
+    scores: (logic) => {
+      if (!logic.board) throw new Error('kitBotAdapter: Logik ohne `board` braucht `scores`');
+      return logic.board.entries().map((entry) => entry.score);
+    },
     ...game,
   };
 }
@@ -451,17 +479,56 @@ export function kitRuntimeBot<G>(
   return kitBotDriver(bot, observe);
 }
 
-/** `BotAction` → Eingaben (Stick zuerst, dann drücken, dann loslassen). */
+/** `BotAction` → Eingaben (Stick zuerst, dann drücken und halten, dann loslassen). */
 export function actionInputs(action: BotAction): MinigameInput[] {
   const inputs: MinigameInput[] = [];
   if (action.stick) inputs.push({ type: 'move', x: action.stick.x, y: action.stick.y });
   for (const button of action.press ?? []) inputs.push({ type: 'press', button });
+  for (const button of action.hold ?? []) inputs.push({ type: 'press', button });
   // Ein Druck ohne eigenes Loslassen ist ein kurzer Tipp (wie die Bots der Bot-Partien).
   for (const button of action.press ?? []) {
     if (!action.release?.includes(button)) inputs.push({ type: 'release', button });
   }
   for (const button of action.release ?? []) inputs.push({ type: 'release', button });
   return inputs;
+}
+
+/** Abweichende Strategie für den Eindringling-Test: baut aus dem normalen Bot einen Störer. */
+export interface KitIntruder<G> {
+  readonly id: string;
+  readonly label: string;
+  bot(slot: Slot, rng: MinigameRng, normal: MinigameBot<G>): MinigameBot<G>;
+}
+
+/** Eindringling, der statt des normalen Bots `act` spielt (oder dessen Zug abwandelt). */
+export function kitIntruder<G>(
+  id: string,
+  label: string,
+  act: (game: G, slot: Slot, normal: MinigameBot<G>) => BotAction | null,
+): KitIntruder<G> {
+  return {
+    id,
+    label,
+    bot: (slot, _rng, normal) => ({
+      slot,
+      profile: normal.profile,
+      act: (game) => act(game, slot, normal),
+    }),
+  };
+}
+
+/**
+ * Dauerdrücken (Pflicht-Eindringling, `FairnessHarness.intruders[0]`): spielt wie der normale
+ * Bot und drückt zusätzlich in jedem Schritt die genannten Knöpfe.
+ */
+export function dauerDruecker<G>(
+  buttons: readonly ('a' | 'b')[] = ['a'],
+  label = 'Dauerdrücken',
+): KitIntruder<G> {
+  return kitIntruder('dauer', label, (game, _slot, normal) => {
+    const action = normal.act(game);
+    return { ...action, press: [...new Set([...(action?.press ?? []), ...buttons])] };
+  });
 }
 
 // --- Figuren-Bots für Physik-Spiele (EXP-006, Pudding-Gerangel, Krümel-Kehraus) -------------

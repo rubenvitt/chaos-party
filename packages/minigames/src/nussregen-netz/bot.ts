@@ -5,39 +5,14 @@
  * Urteil nimmt die späteste statt der nächsten Nuss. Weit schwingt er, wenn eine gute Nuss tief
  * im Schwungbereich hängt, die der Kescher sonst verpasst.
  */
-import {
-  BotSenses,
-  gaussian,
-  kitBotDriver,
-  profileForStrength,
-  type BotAction,
-  type BotMatchAdapter,
-  type BotProfile,
-  type MinigameBot,
-} from '@chaos-party/minigame-kit';
-import type {
-  MinigameBotDriver,
-  MinigameBotOptions,
-  MinigameRng,
-  Slot,
-} from '@chaos-party/minigame-sdk';
+import { gaussian, KitBot, kitBotAdapter, type BotAction } from '@chaos-party/minigame-kit';
 import { NUSS_RULES, NussLogic, inSwingZone, netX, type Catcher, type Nut } from './logic.ts';
 
 const THINK_STEPS = 5;
 
-export class NussBot implements MinigameBot<NussLogic> {
-  private readonly senses: BotSenses;
+export class NussBot extends KitBot<NussLogic> {
   /** Gewählte Nuss, Standort (mit Zielfehler) und Blickrichtung dort. */
   private plan: { id: number; stand: number; facing: 1 | -1 } | null = null;
-  decisions = 0;
-
-  constructor(
-    readonly slot: Slot,
-    readonly profile: BotProfile,
-    private readonly rng: MinigameRng,
-  ) {
-    this.senses = new BotSenses(profile, rng);
-  }
 
   act(game: NussLogic): BotAction | null {
     const me = game.catcher(this.slot);
@@ -101,28 +76,9 @@ function standFor(me: Catcher, nut: Nut): { stand: number; facing: 1 | -1 } {
 }
 
 /** Nussregen-Netz für `runBotMatch` und die Fairness-Prüfung (`kitHarness`). */
-export const NUSS_BOT_ADAPTER: BotMatchAdapter<NussLogic> = {
-  create: (slots, rng, durationMs) => new NussLogic(slots, rng, durationMs),
-  bot: (slot, profile, rng) => new NussBot(slot, profile, rng),
+export const NUSS_BOT_ADAPTER = kitBotAdapter(NussLogic, NussBot, {
   apply: (game, slot, action) => {
     if (action.stick) game.setStick(slot, action.stick.x);
     if (action.press?.includes('a')) game.swing(slot);
   },
-  step: (game, dt) => void game.step(dt),
-  finished: (game) => game.finished,
-  scores: (game) => game.board.entries().map((entry) => entry.score),
-  elapsedMs: (game) => game.clock.time * 1000,
-};
-
-/** Laufzeit-Bot für einen KI-Platz (`Minigame.createBot`). */
-export function createNussBot(
-  options: MinigameBotOptions,
-  observe: () => NussLogic | null,
-): MinigameBotDriver {
-  const bot = new NussBot(
-    options.slot,
-    profileForStrength(options.strength, options.style),
-    options.rng,
-  );
-  return kitBotDriver(bot, observe);
-}
+});

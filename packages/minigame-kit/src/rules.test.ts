@@ -1,3 +1,4 @@
+import { createMinigameRng, type Slot } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
 import { arenaLayout, clampToZone, laneAt, offEdge, startPoints, zoneAt } from './arena.ts';
 import { RiskBank } from './bank.ts';
@@ -8,12 +9,18 @@ import {
   headingOf,
   insideBounds,
   nearestWithin,
+  polar,
+  pushOutOf,
   randomInBounds,
   randomInCircle,
 } from './geometry.ts';
-import { HazardField, shapeContains } from './hazards.ts';
+import { HazardField, beamContains, shapeContains, timeToSweep } from './hazards.ts';
+import { EventTally, type HighlightRule } from './highlights.ts';
+import { Raster, countOwned } from './raster.ts';
+import { MatchRules } from './rules.ts';
 import { LeadTracker, Scoreboard, uniqueLeaderIndex, uniqueMax } from './scoreboard.ts';
-import { StatusTimers, StunTracker } from './status.ts';
+import { SecretPicks } from './secret.ts';
+import { StatusTimers, StunTracker, heartsText, loseHeart } from './status.ts';
 
 describe('Geometrie', () => {
   it('hält Punkte im Kreis und im Rechteck', () => {
@@ -253,5 +260,148 @@ describe('Arena-Grundrisse', () => {
     // Rund wäre (2.9, 1.9) bei Radius 3 schon draußen; eckig zählt die Ecke mit.
     expect(offEdge(arenaLayout({ form: 'insel', radius: 3 }), 2.9, 1.9)).toBe(true);
     expect(arenaLayout({ form: 'insel', halfX: 1, halfZ: 1 }).surfaceY).toBe(0.6);
+  });
+});
+
+describe('Bausteine aus der Pilotwelle (CHAOS-245)', () => {
+  it('polar und pushOutOf: Punkt auf dem Kreis, raus aus runden Hindernissen', () => {
+    expect(polar(0, 3)).toEqual({ x: 3, z: 0 });
+    expect(polar(Math.PI / 2, 2).z).toBeCloseTo(2);
+    const point = { x: 1.3, z: 0.4 };
+    pushOutOf(point, [{ x: 1, z: 0 }], 1);
+    expect(Math.hypot(point.x - 1, point.z)).toBeCloseTo(1);
+    // Richtung bleibt, fremde Hindernisse und die exakte Mitte ändern nichts.
+    expect(point.z / (point.x - 1)).toBeCloseTo(0.4 / 0.3);
+    const free = { x: 5, z: 5 };
+    pushOutOf(free, [{ x: 1, z: 0 }], 1);
+    expect(free).toEqual({ x: 5, z: 5 });
+    const center = { x: 1, z: 0 };
+    pushOutOf(center, [{ x: 1, z: 0 }], 1);
+    expect(center).toEqual({ x: 1, z: 0 });
+  });
+
+  it('Raster: Mitte und Feld passen zusammen, außerhalb gilt das Randfeld', () => {
+    const raster = new Raster(6, 4);
+    expect(raster.size).toBe(24);
+    for (let index = 0; index < raster.size; index++) {
+      const { x, z } = raster.center(index);
+      expect(raster.at(x, z)).toBe(index);
+    }
+    expect(raster.center(0)).toEqual({ x: -2.5, z: -1.5 });
+    expect(raster.at(-99, -99)).toBe(0);
+    expect(raster.at(99, 99)).toBe(23);
+  });
+
+  it('Raster: Felder im Umkreis, nach Bedingung und je Besitzer', () => {
+    const raster = new Raster(3, 3);
+    expect(raster.within(0, 0, 1)).toEqual([1, 3, 4, 5, 7]);
+    expect(raster.within(0, 0, 0.1)).toEqual([4]);
+    expect(raster.where((center) => center.x < -0.5)).toEqual([0, 3, 6]);
+    expect(countOwned([1, 2, 1, null], 1)).toBe(2);
+    expect(countOwned([1, 2, 1, null], null)).toBe(1);
+  });
+
+  it('Strahl: trifft nach vorn in Länge und Breite, nicht nach hinten', () => {
+    const beam = { x: 1, z: 1, angle: Math.PI / 2, reach: 4, halfWidth: 0.3 };
+    expect(beamContains(beam, { x: 1.2, z: 3 })).toBe(true);
+    expect(beamContains(beam, { x: 1.5, z: 3 })).toBe(false);
+    expect(beamContains(beam, { x: 1.5, z: 3 }, 0.4)).toBe(true);
+    expect(beamContains(beam, { x: 1, z: 5.2 })).toBe(false);
+    expect(beamContains(beam, { x: 1, z: -1 })).toBe(false);
+  });
+
+  it('timeToSweep: Drehsinn, Reichweite, stehender Strahl, trifft schon', () => {
+    const beam = { x: 0, z: 0, angle: 0, reach: 4, halfWidth: 0, spin: 1 };
+    const side = { x: 0, z: 2 };
+    expect(timeToSweep(beam, side)).toBeCloseTo(Math.PI / 2);
+    expect(timeToSweep({ ...beam, spin: -2 }, side)).toBeCloseTo((Math.PI * 1.5) / 2);
+    expect(timeToSweep(beam, { x: 0, z: 5 })).toBe(Infinity);
+    expect(timeToSweep(beam, { x: 0, z: 5 }, 0, 1.5)).toBeCloseTo(Math.PI / 2);
+    expect(timeToSweep({ ...beam, spin: 0 }, side)).toBe(Infinity);
+    expect(timeToSweep({ ...beam, halfWidth: 0.3 }, { x: 2, z: 0.1 })).toBe(0);
+  });
+
+  it('timeToSweep: stimmt auch nach vielen Umdrehungen in beide Richtungen', () => {
+    const at = { x: 0, z: 0, reach: 4, halfWidth: 0.2 };
+    const point = { x: 0, z: 2 };
+    for (const spin of [1.4, -1.4]) {
+      const fresh = timeToSweep({ ...at, angle: 0.3, spin }, point, 0.4);
+      expect(fresh).toBeGreaterThan(0.5);
+      for (const turns of [-9, -3, 2, 3, 9]) {
+        const turned = { ...at, angle: 0.3 + turns * Math.PI * 2, spin };
+        expect(timeToSweep(turned, point, 0.4)).toBeCloseTo(fresh);
+      }
+    }
+  });
+
+  it('Herzen: ein Treffer je Schonzeit, bei 0 ist Schluss', () => {
+    const state = { hearts: 2, safeUntil: 0 };
+    expect(loseHeart(state, 1, 1.5)).toBe(true);
+    expect(state).toEqual({ hearts: 1, safeUntil: 2.5 });
+    expect(loseHeart(state, 2.4, 1.5)).toBe(false);
+    expect(heartsText(state)).toBe('♥');
+    expect(loseHeart(state, 2.5, 1.5)).toBe(true);
+    expect(loseHeart(state, 9, 1.5)).toBe(false);
+    expect(state.hearts).toBe(0);
+    expect(heartsText(state)).toBe('');
+  });
+
+  it('Höchstwert: behält den größten Wert und wer ihn zuletzt gehoben hat', () => {
+    const tally = new EventTally<'turm'>();
+    tally.peak(1, 'turm', 4);
+    tally.peak(1, 'turm', 2);
+    expect(tally.get(1, 'turm')).toBe(4);
+    tally.peak(2, 'turm', 5);
+    tally.peak(1, 'turm', 4);
+    expect(tally.last('turm')).toBe(2);
+  });
+
+  it('Geheime Wahl: einmal festlegen, erst beim Aufdecken sichtbar', () => {
+    const picks = new SecretPicks<0 | 1>([1, 2]);
+    expect(picks.pick(1)).toBe(false);
+    picks.aim(1, 0);
+    expect(picks.has(1)).toBe(false);
+    expect(picks.pick(1)).toBe(true);
+    picks.aim(1, 1);
+    expect(picks.pick(1)).toBe(false);
+    expect(picks.ofSlot(1)).toEqual({ aim: 1, pick: 0 });
+    picks.aim(3, 1);
+    expect(picks.pick(3)).toBe(false);
+    // Kein Weg an der Wahl vorbei: weder als Eigenschaft noch beim Ausgeben.
+    expect(JSON.stringify(picks)).toBe('{"slots":[1,2]}');
+    expect([...picks.reveal()]).toEqual([
+      [1, 0],
+      [2, null],
+    ]);
+    expect(picks.has(1)).toBe(false);
+    // Der Stick steht noch: Nächste Runde genügt ein Druck.
+    expect(picks.pick(1)).toBe(true);
+  });
+
+  it('MatchRules: Uhr, Punkte, Ende und Höhepunkte samt eigener Merkmale', () => {
+    class Demo extends MatchRules<'treffer'> {
+      protected readonly highlightRules: readonly HighlightRule[] = [
+        { kind: 'top', stat: 'treffer', min: 2, text: (name, n) => `${name} trifft ${n}×.` },
+        { kind: 'top', stat: 'ruhe', text: (name) => `${name} bleibt ruhig.` },
+      ];
+      protected override facts() {
+        return { ruhe: (slot: Slot) => (this.tally.get(slot, 'treffer') === 0 ? 1 : 0) };
+      }
+    }
+    const names = new Map<Slot, string>([
+      [1, 'Ada'],
+      [2, 'Bo'],
+    ]);
+    const demo = new Demo([1, 2], createMinigameRng(1), 2_000, 0.5);
+    demo.board.add(1, 3);
+    demo.tally.count(1, 'treffer');
+    demo.tally.count(1, 'treffer');
+    demo.clock.tick(1.6);
+    expect(demo.clock.finale).toBe(true);
+    expect(demo.finished).toBe(false);
+    demo.clock.tick(0.5);
+    expect(demo.finished).toBe(true);
+    expect(demo.board.get(1)).toBe(3);
+    expect(demo.highlights(names).sort()).toEqual(['Ada trifft 2×.', 'Bo bleibt ruhig.']);
   });
 });

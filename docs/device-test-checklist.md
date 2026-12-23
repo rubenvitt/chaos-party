@@ -912,7 +912,7 @@ Automatisch geprüft (Linux): Zuteilung, Ersatz zu zweit und zu dritt, Prüfung 
 
 **Stand:** 2026-11-21 · **Aufgabe:** CHAOS-221 · **Anleitung:** [`apple-assets.md`](apple-assets.md)
 
-Automatisch geprüft (Linux, ohne Mac): 42 Requisiten entstehen mit `pnpm build:apple-assets --nur=requisiten`; usd-core findet keine Fehler; Boden, Mitte, Höhe, Materialnamen, Deckkraft und Laufzeit-Materialien wie im GLB (`check_usdz.py`); Herkunft in `herkunft.json`, Budget in `pnpm check:assets`; USDZ in Blender importiert sehen aus wie die GLBs (`docs/screenshots/chaos221-requisiten-usdz.jpg`). **Nicht** automatisch prüfbar: ob RealityKit alles lädt (`check_realitykit.swift` läuft nur am Mac und ist für die Requisiten noch nie gelaufen), wie Metall und Glas in RealityKit wirken. Eingebunden in die App seit CHAOS-237 (§52).
+Automatisch geprüft (Linux, ohne Mac): 43 Requisiten entstehen mit `pnpm build:apple-assets --nur=requisiten`; usd-core findet keine Fehler; Boden, Mitte, Höhe, Materialnamen, Deckkraft und Laufzeit-Materialien wie im GLB (`check_usdz.py`); Herkunft in `herkunft.json`, Budget in `pnpm check:assets`; USDZ in Blender importiert sehen aus wie die GLBs (`docs/screenshots/chaos221-requisiten-usdz.jpg`). **Nicht** automatisch prüfbar: ob RealityKit alles lädt (`check_realitykit.swift` läuft nur am Mac und ist für die Requisiten noch nie gelaufen), wie Metall und Glas in RealityKit wirken. Eingebunden in die App seit CHAOS-237 (§52).
 
 | ID  | Schritt | Erwartung | Ergebnis | Nachweis |
 | --- | ------- | --------- | -------- | -------- |
@@ -1005,7 +1005,7 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 
 | ID  | Schritt | Erwartung | Ergebnis | Nachweis |
 | --- | ------- | --------- | -------- | -------- |
-| RL1 | Mac: `pnpm build:apple-assets`, App bauen, Log beim Start | Zeile „Requisiten geladen: 42 in … ms“, kein „FEHLER requisiten/…“ | | Log |
+| RL1 | Mac: `pnpm build:apple-assets`, App bauen, Log beim Start | Zeile „Requisiten geladen: 43 in … ms“, kein „FEHLER requisiten/…“ | | Log |
 | RL2 | Mac-App mit `--autostart --minispiele=toaster-timing,schnapp-den-kaese,nussregen-netz,rasensprenger-rodeo,eiswuerfel-sumo,bienenstock-honig,matschmaler --bild=/tmp/rq`, vier Bots | Jedes Spiel zeigt dieselben Requisiten wie der PC (Bilder `docs/screenshots/chaos237-requisiten-pc.jpg`): Toaster mit Slot-Streifen vorn, Mausefalle und Käse, Eicheln/Kescher/Korb, Rasensprenger, Eiswürfel im Limoglas, Bienenstock/Honigtopf/Bienen, Matscheimer und Regenwolke; nichts steht verkehrt herum, gespiegelt oder doppelt (Grundkörper unter dem Modell) | | `/tmp/rq-mg-*-play.png` neben den PC-Bildern |
 | RL3 | Wie RL2: Farben | `akzent` in Slot-Farbe (Toaster-Streifen, Korb-Band, Honigtopf-Band, Matsch), `zustand` folgt dem Spiel (Toast bräunt, Türen in eigenen Farben in der Galerie „Drei Türen“) | | Bilder |
 | RL4 | Apple TV: dieselbe Partie | Wie RL2, kein Ruckeln beim Wechsel Brett → Minispiel | | Log, Video |

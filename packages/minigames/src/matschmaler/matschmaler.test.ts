@@ -2,7 +2,7 @@ import { lineup, matchMetrics, runBotMatch } from '@chaos-party/minigame-kit';
 import { createMinigameRng } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
 import { MATSCH_BOT_ADAPTER } from './bot.ts';
-import { MATSCH_RULES, MatschLogic, cellAt, cellCenter, cellsWithin } from './logic.ts';
+import { FIELDS, MATSCH_RULES, MatschLogic } from './logic.ts';
 
 const STEP = 1 / 60;
 
@@ -20,11 +20,11 @@ describe('Matschmaler – Malen', () => {
   it('Raster: Feldmitte und Feld unter einem Punkt passen zusammen', () => {
     const total = MATSCH_RULES.cols * MATSCH_RULES.rows;
     for (const index of [0, 17, total - 1]) {
-      const { x, z } = cellCenter(index);
-      expect(cellAt(x, z)).toBe(index);
+      const { x, z } = FIELDS.center(index);
+      expect(FIELDS.at(x, z)).toBe(index);
     }
-    expect(cellAt(-99, -99)).toBe(0);
-    expect(cellsWithin(0, 0, MATSCH_RULES.splatRadius).length).toBeGreaterThanOrEqual(8);
+    expect(FIELDS.at(-99, -99)).toBe(0);
+    expect(FIELDS.within(0, 0, MATSCH_RULES.splatRadius).length).toBeGreaterThanOrEqual(8);
   });
 
   it('Laufen färbt das Feld unter der Figur und übermalt fremde Felder', () => {
@@ -33,7 +33,7 @@ describe('Matschmaler – Malen', () => {
     expect(owned(logic, 1)).toBe(1);
     const other = logic.mudder(2);
     if (!other) throw new Error('Figur fehlt');
-    const start = cellAt(other.x, other.z);
+    const start = FIELDS.at(other.x, other.z);
     logic.setStick(1, 0, 0);
     const me = logic.mudder(1);
     if (!me) throw new Error('Figur fehlt');

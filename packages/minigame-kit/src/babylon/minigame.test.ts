@@ -42,7 +42,9 @@ import { MatchClock } from '../clock.ts';
 import { Scoreboard } from '../scoreboard.ts';
 import { SlotFigure } from './figures.ts';
 import { KitMinigame } from './minigame.ts';
-import { SLOT_COLOR, buildProp, fallbackParts, type PropPart } from './props.ts';
+import { SLOT_COLOR, STATE_COLOR, type PropPart } from './parts.ts';
+import { PROP_PARTS, type PropPartsId } from './propParts.ts';
+import { buildProp, fallbackParts, placeProp } from './props.ts';
 import { MinigameStage } from './stage.ts';
 
 const cleanups: (() => void)[] = [];
@@ -154,10 +156,6 @@ class Knopf extends KitMinigame<KnopfLogic, KnopfEvent> {
 
   protected sync(dt: number): void {
     this.syncs.push(dt);
-  }
-
-  protected scores(logic: KnopfLogic) {
-    return logic.board.entries();
   }
 
   protected override status(slot: Slot, logic: KnopfLogic) {
@@ -366,6 +364,74 @@ describe('buildProp', () => {
     prop.tint('akzent', '#00ffff');
     expect([hex(body), hex(knob)]).toEqual(['#00FFFF', '#000000']);
     expect(visualOf(prop.root)).toMatchObject({ role: 'toaster', key: '2' });
+    stage.dispose();
+    expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+});
+
+describe('Requisiten-Bausteine aus der Pilotwelle (CHAOS-245)', () => {
+  const hex = (mesh: Mesh | undefined) =>
+    (mesh?.material as StandardMaterial | undefined)?.diffuseColor.toHexString();
+
+  it('Ring und Scheibe liegen flach, `rot` dreht, `detail` vergröbert, `turn` dreht das Ganze', () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const parts: readonly PropPart[] = [
+      ['ring', [2, 0.1], '#ffffff', [], { detail: 8 }],
+      ['ring', [2, 0.1], '#ffffff'],
+      ['disc', [0.8], '#ffffff'],
+      ['cyl', [0.2, 0.2, 2], STATE_COLOR, [], { rot: [0, 0, Math.PI / 2] }],
+    ];
+    const node = buildProp(stage, 'teile', parts, 0, { turn: Math.PI, stateColor: '#0000ff' });
+    const [coarse, fine, disc, cyl] = node.getChildMeshes<Mesh>();
+    expect(coarse?.getTotalVertices()).toBeLessThan(fine?.getTotalVertices() ?? 0);
+    for (const flat of [fine, disc]) {
+      const { x, y, z } = flat?.getBoundingInfo().boundingBox.extendSize ?? { x: 0, y: 9, z: 0 };
+      expect(y).toBeLessThanOrEqual(0.05 + 1e-6);
+      expect(x).toBeGreaterThan(0.35);
+      expect(z).toBeGreaterThan(0.35);
+    }
+    // Von oben sichtbar: Die Normale der Scheibe zeigt nach oben.
+    expect(disc?.getVerticesData('normal')?.[1]).toBeCloseTo(1);
+    expect(cyl?.rotation.z).toBeCloseTo(Math.PI / 2);
+    expect(hex(cyl)).toBe('#0000FF');
+    expect(node.rotation.y).toBe(Math.PI);
+    stage.dispose();
+    expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+
+  it('placeProp stellt Lage, Drehung, Größe, Eltern und Farben ein', () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const parent = stage.node('halter');
+    const toaster = placeProp(stage, 'toaster', {
+      ...{ role: 'toaster', key: 2, x: 1, y: 2, z: 3, turn: 0.5, scale: 2 },
+      ...{ slotColor: '#ff0000', parent },
+    });
+    const { root } = toaster;
+    expect(visualOf(root)).toMatchObject({ role: 'toaster', key: '2' });
+    expect(root.parent).toBe(parent);
+    expect(root.position.asArray()).toEqual([1, 2, 3]);
+    expect(root.rotation.y).toBe(0.5);
+    expect(root.scaling.asArray()).toEqual([2, 2, 2]);
+    expect(hex(root.getChildMeshes<Mesh>()[0])).toBe('#FF0000');
+    const toast = placeProp(stage, 'toast', { stateColor: '#00ff00', hidden: true });
+    expect(toast.root.isEnabled()).toBe(false);
+    expect(hex(toast.root.getChildMeshes<Mesh>()[0])).toBe('#00FF00');
+    toast.tint('zustand', '#0000ff');
+    expect(hex(toast.root.getChildMeshes<Mesh>()[0])).toBe('#0000FF');
+    stage.dispose();
+    expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+
+  it.each(Object.keys(PROP_PARTS) as PropPartsId[])('Rückfall %s steht auf dem Boden', (id) => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const { root } = placeProp(stage, id, { slotColor: '#ff0000', stateColor: '#00ff00' });
+    const { min, max } = root.getHierarchyBoundingVectors();
+    expect(min.y).toBeGreaterThanOrEqual(-0.02);
+    expect(min.y).toBeLessThan(0.2);
+    expect(max.y - min.y).toBeGreaterThan(0.02);
     stage.dispose();
     expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
   });

@@ -7,20 +7,13 @@
  * vergisst zu wählen. Nach dem Drücken lässt er den Stick los wie ein Mensch.
  */
 import {
-  kitBotDriver,
-  profileForStrength,
+  KitBot,
+  kitBotAdapter,
   reactionSample,
   type BotAction,
-  type BotMatchAdapter,
   type BotProfile,
-  type MinigameBot,
 } from '@chaos-party/minigame-kit';
-import type {
-  MinigameBotDriver,
-  MinigameBotOptions,
-  MinigameRng,
-  Slot,
-} from '@chaos-party/minigame-sdk';
+import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 import { DOOR_RULES, DoorLogic, type Door, type RoundRecord } from './logic.ts';
 
 export type DoorHabit = 'gierig' | 'treu' | 'bunt';
@@ -98,18 +91,13 @@ function spread(values: readonly number[], others: readonly (readonly number[])[
   return weights.map((w) => w / total);
 }
 
-export class DoorBot implements MinigameBot<DoorLogic> {
+export class DoorBot extends KitBot<DoorLogic> {
   private plan: { round: number; door: Door | null; at: number } | null = null;
   private release = false;
   readonly habit: DoorHabit;
-  decisions = 0;
 
-  constructor(
-    readonly slot: Slot,
-    readonly profile: BotProfile,
-    private readonly rng: MinigameRng,
-    habit?: DoorHabit,
-  ) {
+  constructor(slot: Slot, profile: BotProfile, rng: MinigameRng, habit?: DoorHabit) {
+    super(slot, profile, rng);
     this.habit = habit ?? HABITS[Math.floor(rng.next() * HABITS.length)] ?? 'gierig';
   }
 
@@ -171,28 +159,9 @@ export class DoorBot implements MinigameBot<DoorLogic> {
 }
 
 /** Drei Türen für `runBotMatch` und die Fairness-Prüfung (`kitHarness`). */
-export const DOOR_BOT_ADAPTER: BotMatchAdapter<DoorLogic> = {
-  create: (slots, rng, durationMs) => new DoorLogic(slots, rng, durationMs),
-  bot: (slot, profile, rng) => new DoorBot(slot, profile, rng),
+export const DOOR_BOT_ADAPTER = kitBotAdapter(DoorLogic, DoorBot, {
   apply: (game, slot, action) => {
     if (action.stick) game.aim(slot, action.stick.x, action.stick.y);
     if (action.press?.includes('a')) game.choose(slot);
   },
-  step: (game, dt) => void game.step(dt),
-  finished: (game) => game.finished,
-  scores: (game) => game.board.entries().map((entry) => entry.score),
-  elapsedMs: (game) => game.clock.time * 1000,
-};
-
-/** Laufzeit-Bot für einen KI-Platz (`Minigame.createBot`). */
-export function createDoorBot(
-  options: MinigameBotOptions,
-  observe: () => DoorLogic | null,
-): MinigameBotDriver {
-  const bot = new DoorBot(
-    options.slot,
-    profileForStrength(options.strength, options.style),
-    options.rng,
-  );
-  return kitBotDriver(bot, observe);
-}
+});

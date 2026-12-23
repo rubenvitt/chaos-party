@@ -35,6 +35,10 @@ export interface CameraOptions {
   readonly target?: { readonly x: number; readonly y: number; readonly z: number };
   /** Seitenansicht von links statt von vorn (Blick entlang +x). */
   readonly fromSide?: boolean;
+  /** Abstand der Vorlage mal diesem Wert (< 1 = näher dran). */
+  readonly zoom?: number;
+  /** Blickpunkt-Höhe (Welt) statt der Vorlage. */
+  readonly targetY?: number;
 }
 
 export interface KitCamera {
@@ -73,8 +77,12 @@ export function createCamera(
       stage.name('kamera'),
       alpha,
       preset.beta,
-      size * preset.distance,
-      new Vector3(0, surface + preset.targetY, layout.area.halfZ * preset.targetZ),
+      size * preset.distance * (options.zoom ?? 1),
+      new Vector3(
+        0,
+        options.targetY ?? surface + preset.targetY,
+        layout.area.halfZ * preset.targetZ,
+      ),
       stage.scene,
     );
   }

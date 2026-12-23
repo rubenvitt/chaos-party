@@ -8,14 +8,12 @@ import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { arenaLayout, type Zone } from '@chaos-party/minigame-kit';
 import {
   KitMinigame,
-  SLOT_COLOR,
   SlotFigure,
   buildArena,
   createCamera,
-  fallbackParts,
   mix,
+  placeProp,
   type MinigameStage,
-  type PropPart,
   type StageProp,
 } from '@chaos-party/minigame-kit/babylon';
 import type { MinigameInput, Slot } from '@chaos-party/minigame-sdk';
@@ -39,15 +37,6 @@ const POP_S = 0.55;
 const SCALE = 1.75;
 /** Unterkante des Toasts im Schlitz (Welt); der Toaster ist ≈ 1,1 m hoch. */
 const TOAST_Y = 0.5;
-/** Grundkörper in Modell-Maßen (Rückfall ohne Requisiten-Modell). */
-const TOASTER: readonly PropPart[] = [
-  ['box', [0.86, 0.57, 0.46], SLOT_COLOR, [0, 0.285, 0]],
-  ['box', [0.8, 0.05, 0.4], '#c9ced6', [0, 0.6, 0], { finish: 'metall' }],
-  ['box', [0.07, 0.17, 0.11], '#3b3b44', [0.47, 0.34, 0]],
-];
-const TOAST: readonly PropPart[] = [
-  ['box', [0.38, 0.44, 0.1], BREAD.raw, [0, 0.22, 0], { finish: 'matt', tint: 'zustand' }],
-];
 
 interface Station {
   readonly zone: Zone;
@@ -88,10 +77,6 @@ class ToasterTiming extends KitMinigame<ToasterLogic, ToasterEvent> {
 
   protected input(slot: Slot, input: MinigameInput, logic: ToasterLogic) {
     return input.type === 'press' && input.button === 'a' ? logic.pop(slot) : null;
-  }
-
-  protected scores(logic: ToasterLogic) {
-    return logic.board.entries();
   }
 
   protected override status(slot: Slot, logic: ToasterLogic) {
@@ -152,27 +137,14 @@ class ToasterTiming extends KitMinigame<ToasterLogic, ToasterEvent> {
     zone: Zone,
   ): Promise<Station> {
     const key = player.slot;
-    const toaster = stage.prop('toaster', {
-      role: 'toaster',
-      key,
-      akzent: player.color,
-      fallback: fallbackParts(stage, 'toaster', TOASTER, key, player.color),
-    });
-    toaster.root.position.set(zone.x, 0, zone.z - 0.3);
     // Vorderseite (+Z im Modell) zur Kamera.
-    toaster.root.rotation.y = Math.PI;
-    toaster.root.scaling.setAll(SCALE);
+    const at = { key, x: zone.x, z: zone.z - 0.3, turn: Math.PI, scale: SCALE };
+    const slotColor = player.color;
+    const toaster = placeProp(stage, 'toaster', { ...at, role: 'toaster', slotColor });
     await stage.pace();
-    const toast = stage.prop('toast', {
-      role: 'toast',
-      key,
-      fallback: fallbackParts(stage, 'toast', TOAST, key),
-    });
+    const bread = { role: 'toast', y: TOAST_Y, stateColor: BREAD.raw, hidden: true };
+    const toast = placeProp(stage, 'toast', { ...at, ...bread });
     toast.tint('zustand', BREAD.raw, { finish: 'matt' });
-    toast.root.position.set(zone.x, TOAST_Y, zone.z - 0.3);
-    toast.root.rotation.y = Math.PI;
-    toast.root.scaling.setAll(SCALE);
-    toast.root.setEnabled(false);
     const figure = await SlotFigure.create(stage, player, { badgeHeight: 2.2 });
     figure.place(zone.x, zone.z + 0.8, Math.PI);
     this.figures.set(key, figure);
