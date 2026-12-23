@@ -53,6 +53,55 @@ describe('eventNotice (CHAOS-120)', () => {
   });
 });
 
+describe('Rutschpartie und Seilbahn am Frostgipfel (CHAOS-226)', () => {
+  const frost: BoardView = { ...DEMO_VIEW, boardId: 'frostgipfel' };
+  const after = (previous: BoardEvent | null, event: BoardEvent, view: BoardView = frost) =>
+    eventText(event, view, undefined, previous);
+  const onIce: BoardEvent = { type: 'moved', slot: 1, path: ['g07', 'g08'] };
+  const slide: BoardEvent = { type: 'moved', slot: 1, path: ['g09'] };
+  const ride: BoardEvent = { type: 'path-chosen', slot: 1, spaceId: 'g06' };
+  const fare: BoardEvent = {
+    type: 'coins-changed',
+    slot: 1,
+    delta: -8,
+    balance: 4,
+    reason: 'event',
+  };
+
+  it('meldet das Weiterrutschen nach einem Lauf, der auf Eis endet', () => {
+    expect(after(onIce, slide)).toEqual({
+      text: 'Blau rutscht auf dem Eis weiter!',
+      slot: 1,
+      tone: 'neutral',
+    });
+  });
+
+  it('kein Rutschen ohne Lauf davor, von festem Feld, für andere Figuren oder ohne Eis', () => {
+    expect(after(null, slide)).toBeNull();
+    expect(after({ type: 'moved', slot: 1, path: ['g07'] }, slide)).toBeNull();
+    expect(after({ ...onIce, slot: 2 }, slide)).toBeNull();
+    expect(after({ type: 'board-event', slot: 1, event: 'gust' }, slide)).toBeNull();
+    expect(after(onIce, slide, DEMO_VIEW)).toBeNull();
+  });
+
+  it('nennt den Fahrpreis der Seilbahn statt eines Verlusts', () => {
+    expect(after(ride, fare)).toEqual({
+      text: 'Blau zahlt 8 Münzen für die Seilbahn',
+      slot: 1,
+      tone: 'neutral',
+    });
+  });
+
+  it('andere Münzverluste bleiben Verluste', () => {
+    const loss = 'Blau verliert 8 Münzen';
+    expect(after(null, fare)?.text).toBe(loss);
+    expect(after({ ...ride, spaceId: 'f05' }, fare)?.text).toBe(loss);
+    expect(after({ ...ride, slot: 2 }, fare)?.text).toBe(loss);
+    expect(after(ride, fare, DEMO_VIEW)?.text).toBe(loss);
+    expect(after(ride, { ...fare, delta: -3 })?.text).toBe('Blau verliert 3 Münzen');
+  });
+});
+
 describe('Lawinen-Ansage am Frostgipfel (CHAOS-198)', () => {
   const frost = { boardId: 'frostgipfel', rounds: 12 };
 

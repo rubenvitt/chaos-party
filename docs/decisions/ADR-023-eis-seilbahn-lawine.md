@@ -48,3 +48,7 @@ Randbedingungen wie in ADR-022: Regelkern deterministisch und seed-basiert, kein
 ## Überprüfung
 
 Nach dem Spieltest am Fernseher (Gerätecheckliste §43): Ist die Lawinen-Warnung eine Runde vorher klar? Wird die Seilbahn gezielt genutzt, und ist die Rutschpartie nachvollziehbar?
+
+## Nachtrag 1 (2026-12-23, CHAOS-226): Texte für Rutschpartie und Fahrpreis
+
+Beide Hosts leiten die Tickerzeilen aus dem Ereignis und seinem Vorgänger ab, an einer Stelle (`eventText(…, previous)` in `apps/host/src/board/texts.ts`): „… rutscht auf dem Eis weiter!“ (zweites `moved` ab einem Eisfeld) und „… zahlt 8 Münzen für die Seilbahn“ (`coins-changed` mit Grund `event` direkt nach `path-chosen` zur Bergstation, Betrag gleich Preis). Ein eigener `CoinReason` wurde erneut verworfen: Er bräuchte Protokoll, Regelkern und Fixtures für dieselbe Zeile, und die Reihenfolge der Ereignisse ist im Regelkern fest. Die beiden Text-Punkte unter „Negativ / Risiken“ sind damit erledigt; die Erkennung bleibt eine Ableitung aus der Ereignisfolge.
