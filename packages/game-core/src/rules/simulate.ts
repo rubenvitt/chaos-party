@@ -17,6 +17,7 @@ import type {
   GameEvent,
   GameState,
   ItemKind,
+  LotPrize,
   MinigameOutcome,
   MinigameSpec,
   PlayerState,
@@ -199,6 +200,8 @@ export interface SimulationResult {
   /** Abgegangene Lawinen und getroffene Figuren (CHAOS-198). */
   readonly avalanches: number;
   readonly avalancheHits: number;
+  /** Gezogene Lose je Ausgang (Losbude, CHAOS-217). */
+  readonly lotsDrawn: Readonly<Record<LotPrize, number>>;
   readonly coinSteals: number;
   readonly coinsStolen: number;
   readonly trapsPlaced: number;
@@ -276,6 +279,7 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
   const bump = (record: Record<string, number>, key: string): void => {
     record[key] = (record[key] ?? 0) + 1;
   };
+  const lotsDrawn: Record<LotPrize, number> = { coins: 0, jackpot: 0, item: 0, blank: 0 };
   let coinSteals = 0;
   let coinsStolen = 0;
   let minigameCoins = 0;
@@ -357,6 +361,9 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
       case 'trophy-bought':
         trophiesBought += 1;
         bump(trophySpacesBought, event.spaceId);
+        break;
+      case 'lot-drawn':
+        lotsDrawn[event.prize] += 1;
         break;
       case 'item-gained':
         itemsGained[event.item] += 1;
@@ -632,6 +639,7 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
     cableRides,
     avalanches,
     avalancheHits,
+    lotsDrawn,
     coinSteals,
     coinsStolen,
     trapsPlaced,

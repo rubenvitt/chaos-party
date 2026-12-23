@@ -285,7 +285,7 @@ struct RenderState: Decodable, Equatable {
         var id: String
         var x: Float
         var z: Float
-        /// `SpaceKind` from game-core: start, coins-plus, coins-minus, event, item, trophy.
+        /// `SpaceKind` from game-core: start, coins-plus, coins-minus, event, item, trophy, lot.
         var kind: String?
     }
 

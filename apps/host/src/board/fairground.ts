@@ -745,20 +745,19 @@ export function buildFairground(
     });
   }
 
-  // Losbuden innen an der Losbudengasse, Theke zum Weg, Rücken zur Brettmitte.
-  const lotRoute = routeFrom(board, 'Losbudengasse');
+  // Eine Losbude an jedem Losfeld (CHAOS-217), Theke zum Weg, Rücken zur Brettmitte.
   const boothColors: readonly (readonly [string, string])[] = [
     [FAIR_COLORS.red, FAIR_COLORS.yellow],
     [FAIR_COLORS.teal, FAIR_COLORS.cream],
     [FAIR_COLORS.purple, FAIR_COLORS.pink],
     [FAIR_COLORS.red, FAIR_COLORS.teal],
   ];
-  lotRoute.forEach((s, i) => {
-    if (i % 3 !== 1) return;
+  const lots = board.spaces.filter((s) => s.kind === 'lot');
+  lots.forEach((s, i) => {
     const p = outward(s.position, center, -2.5);
     if (!terrain.inside(p.x, p.z, 0.4)) return;
     const yaw = Math.atan2(center.x - p.x, center.z - p.z);
-    const colors = boothColors[(i / 3) | 0] ?? [FAIR_COLORS.red, FAIR_COLORS.yellow];
+    const colors = boothColors[i % boothColors.length] ?? [FAIR_COLORS.red, FAIR_COLORS.yellow];
     booth(scene, mats, statics, terrain, p, yaw, colors);
   });
 
@@ -791,7 +790,7 @@ export function buildFairground(
     !board.spaces.some((s) => Math.hypot(s.position.x - p.x, s.position.z - p.z) < radius + 0.9);
   const spots: [Point2, (p: Point2) => void, number][] = [
     [
-      { x: center.x - 7.4, z: center.z - 6.2 },
+      { x: center.x - 7.4, z: center.z - 5.4 },
       (p) => {
         bumperCars(scene, mats, statics, terrain, p, rnd);
       },

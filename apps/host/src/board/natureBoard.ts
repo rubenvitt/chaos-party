@@ -82,6 +82,8 @@ export const KIND_STYLES: Readonly<Record<SpaceKind, KindStyle>> = {
   item: { paint: '#3f9e5a', tessellation: 4, rotation: Math.PI / 4 },
   event: { paint: '#e3ae38', tessellation: 6, rotation: 0 },
   trophy: { paint: '#8a68cc', tessellation: 8, rotation: Math.PI / 8 },
+  // Losbude (CHAOS-217): Rosa wie die Jahrmarkt-Preise, Fünfeck mit Los.
+  lot: { paint: '#e0609f', tessellation: 5, rotation: -Math.PI / 2 },
 };
 
 /** Eisfeld (CHAOS-198): hellblaue Einlage mit Schneeflocke statt des Feldtyps (man bleibt nie). */
@@ -612,6 +614,33 @@ function buildTiles(
           scene,
         );
         at(base, x, y + 0.04, z, ink);
+        break;
+      }
+      case 'lot': {
+        // Großes Los, zur Kamera gekippt: Abriss-Linie links, roter Glückspunkt rechts.
+        const tilt = -0.5;
+        const part = (mesh: Mesh, ox: number, lift: number, material: typeof ink): void => {
+          mesh.rotation.x = tilt;
+          at(mesh, x + ox, y + 0.2 + lift * Math.cos(tilt), z + lift * Math.sin(tilt), material);
+        };
+        part(CreateBox('los', { width: 0.78, height: 0.05, depth: 0.46 }, scene), 0, 0, ink);
+        for (const oz of [-0.15, 0, 0.15]) {
+          const dash = CreateBox('los-abriss', { width: 0.04, height: 0.02, depth: 0.08 }, scene);
+          dash.rotation.x = tilt;
+          at(
+            dash,
+            x - 0.2,
+            y + 0.2 + 0.03 * Math.cos(tilt) - oz * Math.sin(tilt),
+            z + 0.03 * Math.sin(tilt) + oz * Math.cos(tilt),
+            dark,
+          );
+        }
+        part(
+          CreateCylinder('los-punkt', { diameter: 0.3, height: 0.02, tessellation: 20 }, scene),
+          0.1,
+          0.03,
+          red,
+        );
         break;
       }
       case 'start': {
