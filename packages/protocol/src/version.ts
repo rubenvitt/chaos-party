@@ -72,6 +72,11 @@
  * (optional, nur bei gesetztem `activeSlot`): Name und Platzart des Platzes am Zug, damit
  * Controller „<Name> (KI) ist dran“ zeigen (ADR-020 §7). Controller ohne den Nachtrag zeigen
  * weiter den Farbnamen.
+ * v4-Nachtrag (CHAOS-244, additiv, ohne Versionssprung): geheime Wahl per Tippen – Aktion und
+ * Controller-Nachricht `pick` (`option` aus `minigame.secret.options`), weitergereicht als
+ * Eingabe-Intent `pick`. Der Server bietet `pick` nur an, solange die Wahl offen ist. Controller
+ * ohne den Nachtrag wählen weiter mit Stick und A; Controller mit ihm senden `pick` nur, wenn
+ * der Server es anbietet.
  */
 export const PROTOCOL_VERSION = 4;
 

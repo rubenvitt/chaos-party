@@ -115,6 +115,8 @@ export const ACTIONS = [
   'pick-character',
   /** v4-Nachtrag (CHAOS-87): Daumen hoch/runter nach dem Minispiel (`rate`). */
   'rate',
+  /** v4-Nachtrag (CHAOS-244): Option der geheimen Wahl antippen (`pick`). */
+  'pick',
 ] as const;
 /** Bildschirmaufbau eines Controller-Slots. `board` = Brettphase (Status + ggf. Prompt). */
 export const LAYOUTS = ['wait', 'lobby', 'joystick-buttons', 'board'] as const;
@@ -524,6 +526,13 @@ export const ReactionIntentSchema = z.strictObject({
   windowId: SeqSchema,
 });
 
+/** v4-Nachtrag (CHAOS-244): Option der eigenen geheimen Wahl antippen (`secret.options[].id`). */
+export const PickIntentSchema = z.strictObject({
+  type: z.literal('pick'),
+  ...slotSeq,
+  option: MinigameSecretOptionIdSchema,
+});
+
 /** Spieleingaben, die der Server nach Prüfung an den Host weiterreicht. */
 export const InputIntentSchema = z.discriminatedUnion('type', [
   MoveIntentSchema,
@@ -531,6 +540,7 @@ export const InputIntentSchema = z.discriminatedUnion('type', [
   ReleaseIntentSchema,
   GestureIntentSchema,
   ReactionIntentSchema,
+  PickIntentSchema,
 ]);
 
 // ---------------------------------------------------------------------------
@@ -622,6 +632,18 @@ export const PickCharacterMessageSchema = z.strictObject({
 });
 
 /**
+ * Option der geheimen Wahl antippen (v4-Nachtrag CHAOS-244): legt sie fest wie Stick und Knopf.
+ * Nur, solange der Kontext `pick` anbietet; eine Kennung, die nicht in den eigenen
+ * `minigame.secret.options` steht, lehnt der Server mit `invalid-choice` ab.
+ */
+export const PickMessageSchema = z.strictObject({
+  v: VersionSchema,
+  type: z.literal('pick'),
+  ...slotSeq,
+  option: MinigameSecretOptionIdSchema,
+});
+
+/**
  * Daumen hoch/runter zum gerade beendeten Minispiel (v4-Nachtrag CHAOS-87). Freiwillig und nur,
  * solange der Kontext `rate` anbietet (Ergebnisanzeige). Erneut senden ändert die Stimme.
  * `minigameId` und `round` benennen den Lauf; passen sie nicht, antwortet der Server mit
@@ -666,6 +688,7 @@ const controllerMessageOptions = [
   ReleaseMessageSchema,
   GestureMessageSchema,
   ReactionMessageSchema,
+  PickMessageSchema,
   ChooseMessageSchema,
   PickCharacterMessageSchema,
   RateMessageSchema,

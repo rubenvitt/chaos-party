@@ -99,6 +99,7 @@ class DreiTueren extends KitMinigame<DoorLogic, DoorEvent> {
 
   protected input(slot: Slot, input: MinigameInput, logic: DoorLogic): DoorEvent | null {
     if (input.type === 'move') logic.aim(slot, input.x, input.y);
+    if (input.type === 'pick') return logic.choose(slot, input.option);
     return input.type === 'press' && input.button === 'a' ? logic.choose(slot) : null;
   }
 

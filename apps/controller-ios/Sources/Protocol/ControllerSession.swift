@@ -301,6 +301,8 @@ protocol ControllerSessionProtocol: AnyObject, Observable {
     func moveStick(slot: Int, x: Double, y: Double)
     func press(slot: Int, _ button: Button)
     func release(slot: Int, _ button: Button)
+    /// Lock in an option of the own secret choice by tapping it (CHAOS-244).
+    func pick(slot: Int, option: String)
     func dismissNotice(id: Int)
 }
 
@@ -371,6 +373,7 @@ final class FakeControllerSession: ControllerSessionProtocol {
     func moveStick(slot: Int, x: Double, y: Double) { sent.append("move \(slot) \(x) \(y)") }
     func press(slot: Int, _ button: Button) { sent.append("press \(slot) \(button.rawValue)") }
     func release(slot: Int, _ button: Button) { sent.append("release \(slot) \(button.rawValue)") }
+    func pick(slot: Int, option: String) { sent.append("pick \(slot) \(option)") }
 
     func dismissNotice(id: Int) {
         if state.notice?.id == id { state.notice = nil }

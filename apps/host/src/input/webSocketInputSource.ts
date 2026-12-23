@@ -14,7 +14,7 @@ export interface MappedInput {
  *   der Controller schickt `y = +1`, wenn der Stick nach oben gedrückt wird).
  * - `press`/`release` von **A und B** → Schubser (`dash`) gedrückt/losgelassen. In M1 gibt es
  *   nur eine Aktion; B macht dasselbe, damit kein Knopf auf dem Handy „tot“ wirkt.
- * - `gesture`, `reaction` → keine Wirkung in der Schubs-Arena (`null`).
+ * - `gesture`, `reaction`, `pick` → keine Wirkung in der Schubs-Arena (`null`).
  */
 export function intentToPlayerInput(intent: InputIntent): MappedInput | null {
   switch (intent.type) {
@@ -28,6 +28,7 @@ export function intentToPlayerInput(intent: InputIntent): MappedInput | null {
       };
     case 'gesture':
     case 'reaction':
+    case 'pick':
       return null;
   }
 }

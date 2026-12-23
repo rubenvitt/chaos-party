@@ -2057,27 +2057,35 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  pointer-events: none;
 }
 
 .minigame-secret-prompt {
+  pointer-events: none;
   font-size: 12px;
   font-weight: 700;
   opacity: 0.8;
   white-space: nowrap;
 }
 
+/* Nur die Optionen nehmen Berührung (CHAOS-244), nicht die Lücken dazwischen. */
 .minigame-secret-options {
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .minigame-secret-option {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 64px;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 56px;
   padding: 4px 8px;
+  color: inherit;
+  font: inherit;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   border: 2px solid var(--glass-line);
   border-radius: 12px;
   background: var(--glass);
@@ -2096,7 +2104,7 @@ button {
 }
 
 .minigame-secret-label {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -2376,12 +2384,32 @@ button {
   font-size: 16px;
 }
 
-/* Geheime Wahl in der Zone (CHAOS-242): mittig unter dem Kopfstreifen, nimmt keine Berührung. */
+/* Geheime Wahl in der Zone (CHAOS-242): Frage im Kopfstreifen, Optionen an den
+   Rechtecken der Zonen-Geometrie (CHAOS-244). Berührungen ordnet der Zonen-Tracker zu. */
 .zone .zone-minigame-secret {
   position: absolute;
-  top: 56px;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.zone .zone-minigame-secret .minigame-secret-prompt {
+  position: absolute;
+  top: 58px;
   left: 20px;
   right: 20px;
+  text-align: center;
+}
+
+.zone .zone-minigame-secret .minigame-secret-options {
+  display: contents;
+}
+
+.zone .zone-minigame-secret .minigame-secret-option {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
 }
 
 .zone-minigame {

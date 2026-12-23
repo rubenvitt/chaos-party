@@ -166,3 +166,13 @@ Spiele der Familie „Bluff & geheime Wahl“ (`secretChoice`) brauchen am Contr
 - **Controller:** Leiste unter dem Kopf (iPhone, iPad-Zone, native App), nicht antippbar; gewählt wird weiter mit Stick und A.
 
 Verworfen: die Wahl per Tippen auf die Optionen (bräuchte einen neuen Eingabeweg Controller → Host; zurückgestellt) und die Rückmeldung im allgemeinen Hinweis `cue` (der geht an alle Controller).
+
+## Nachtrag 11 (2026-12-23, CHAOS-244): geheime Wahl per Antippen
+
+Löst die Zurückstellung aus Nachtrag 10 ein: Eine Option der Leiste lässt sich antippen und ist damit festgelegt, wie mit Stick und A. Stick und A bleiben daneben erhalten.
+
+- **Protokoll (v4-Nachtrag, additiv):** Aktion und Controller-Nachricht `pick` mit `option` (Kennung aus `minigame.secret.options`), als Eingabe-Intent `pick` an den Host.
+- **Server:** bietet `pick` nur dem Slot an, dessen Wahl offen ist. Unbekannte Kennung oder geschlossene Wahl: `invalid-choice`; keine Wahl im Gang: `out-of-phase`; Doppeltipp nach der Festlegung: still verworfen.
+- **SDK:** `MinigameInput` um `{ type: 'pick', option }` erweitert. Die Laufzeit reicht sie nur durch, wenn `getSecret(slot)` offen ist und die Option kennt. Jedes Spiel mit `getSecret` muss sie annehmen; im Baukasten genügt `SecretPicks.pick(slot, option)`.
+- **Controller:** gewählt wird beim Aufsetzen des Fingers wie bei Knopf A (kurze Wahlzeit, funktioniert auch neben gehaltenem Stick). iPad-Zone: Optionen sind Bedienelemente der Zonen-Geometrie (`secret:<option>`, 56 px hoch) mit eigener Zeile über Stick und Knöpfen. Native App: gleiche Regel (`PlayLayout.secretTappable`).
+- **Verträglichkeit:** Controller senden `pick` nur, wenn der Server es anbietet; ältere Controller wählen weiter mit Stick und A.

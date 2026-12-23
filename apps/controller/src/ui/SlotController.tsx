@@ -254,7 +254,12 @@ function PlayPanel({ context, slot, send }: PanelProps) {
           // CHAOS-242: eigene geheime Wahl unter dem Kopf (nur dieser Controller sieht sie).
           <div className="play-header play-header-stack">
             <MinigameHeader title={view.title} cue={view.cue} />
-            <MinigameSecretStrip secret={view.secret} />
+            <MinigameSecretStrip
+              secret={view.secret}
+              onPick={(option) => {
+                send({ type: 'pick', slot, option });
+              }}
+            />
           </div>
         ) : (
           <MinigameHeader title={view.title} cue={view.cue} className="play-header" />

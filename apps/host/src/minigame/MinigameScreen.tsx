@@ -340,7 +340,7 @@ export function MinigameScreen(props: MinigameScreenProps) {
         const { input } = mapped;
         if (input.type === 'move') last.move = { x: input.x, y: input.y };
         else if (input.type === 'press') last.presses += 1;
-        else last.releases += 1;
+        else if (input.type === 'release') last.releases += 1;
       }
       stageRef.current?.input(mapped.slot, mapped.input);
     });
