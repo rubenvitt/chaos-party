@@ -63,6 +63,8 @@ const test = base.extend<{ chaosServer: RunningServer }>({
 });
 
 const HOST_URL = '/host/?rounds=1';
+/** Trophäenzählung (rund 11 s) plus Aufbau des Podests unter Software-Rendering in der CI. */
+const FINALE_TIMEOUT = 45_000;
 
 declare global {
   interface Window {
@@ -207,6 +209,9 @@ test.describe('M2-Durchstich: Brettspiel mit echten Seiten', () => {
 
     // Beide Spieler waren dran (das zweite Handy hat mindestens einmal gewürfelt).
     expect(answered).toContain('choice-roll');
+    // Erst die Trophäenzählung in Echtzeit (rund 11 s, finalePlan.ts), dann der Sieger. Das
+    // Standard-Zeitlimit (15 s) ließ dem Podest-Aufbau unter Software-Rendering kaum Luft.
+    await expect(results).toHaveAttribute('data-done', 'true', { timeout: FINALE_TIMEOUT });
     await expect(host.getByTestId('board-winner')).toBeVisible();
     await expect(host.getByTestId('board-rank-1')).toBeVisible();
     await expect(host.getByTestId('board-rank-2')).toBeVisible();
