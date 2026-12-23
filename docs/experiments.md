@@ -2580,7 +2580,7 @@ Feinabstimmung innerhalb von C:
 - **Drehung je Runde, fest reihum (gewählt, ADR-022):** West (Spiegelkabinett) → Süd (Abkürzung zum Startplatz) → Ost (Ehrenrunde zurück in die Geisterbahn). Planbar, ohne Protokolländerung.
 - Drehung per Zufall je Runde: verworfen, nicht planbar.
 - Karussell als normale Gabel mit wechselnden Optionen: verworfen, dann entscheidet der Spieler statt des Karussells.
-- Losbude als neuer Feldtyp: zurückgestellt. Ein neuer `SpaceKind` hätte Protokoll, Controller und beide Hosts berührt. Die Losbudengasse ist stattdessen der Glücksweg (fünf Item- und zwei Ereignisfelder auf zehn Feldern).
+- Losbude als neuer Feldtyp: damals zurückgestellt, umgesetzt mit CHAOS-217 (EXP-047). Ein neuer `SpaceKind` hätte Protokoll, Controller und beide Hosts berührt. Die Losbudengasse war stattdessen der Glücksweg (vier Item- und zwei Ereignisfelder auf zehn Feldern).
 
 **Layout:** 81 Felder auf ≈ 44 × 24, drei Gabeln (Riesenradweg 10 / Geisterbahn 7 Felder, Zuckerwattenallee / Karussell, Losbudengasse 10 / Spiegelkabinett 7), neun Trophäen-Kandidaten, Runde über den Start 43–49 Felder (über das Karussell nach Westen 41–44), Schleife über das Karussell nach Süden 28–31.
 
@@ -3082,6 +3082,31 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 
 **Offen für Playtest (CHAOS-185):** Merkt man den Stil am Tisch, oder bleibt „KI · Saboteur“ nur ein Etikett? Ist der Saboteur lustig oder nervig?
 
+## EXP-049: Eiswürfel-Sumo – warum „schwer“ nicht besser war als „mittel“ (2026-12-23, CHAOS-250)
+
+**Ausgangslage:** Ein Bot auf „schwer“ kam gegen drei mittlere nur auf Ø Platz 2,75, ein mittlerer auf 2,54 (EXP-045).
+
+**Hypothese aus der Aufgabe:** „Schwer“ ist am schmelzenden Rand zu offensiv.
+
+**Messung** (echtes Modul, ein Platz gegen drei mittlere, Seeds 1–120, je Partie):
+
+| Bot | Ø Platz | Rauswürfe | Stürze | davon ohne fremden Rempler |
+| --- | ---: | ---: | ---: | ---: |
+| mittel, vorher | 2,58 | 2,08 | 2,88 | 0,72 |
+| schwer, vorher | 2,76 | 2,90 | 3,94 | **1,88** |
+| mittel, nachher | 2,65 | 1,93 | 2,13 | 0,07 |
+| schwer, nachher | 1,95 | 3,53 | 2,14 | 0,01 |
+
+**Ursache:** Die Hypothese stimmt nicht. Fast alle Eigenstürze folgten auf einen Rempler, bei dem Rempler oder Ziel nach der Rückkehr noch in der Luft war (Fall aus 2,2 m). Ein Rempler trifft nur unter 1 m Höhenunterschied; sonst fehlt der Rückstoß und der Antritt trägt über die Kante. „Schwer“ entscheidet öfter neu (alle 6 statt 15 Schritte) und rempelt lieber, also passierte ihm das häufiger. Der Bot sah die Höhe nicht.
+
+**Varianten:** (A) seltener rempeln: Ø Platz 2,24, macht „schwer“ aber zahm. (B) Landepunkt des Antritts prüfen: je nach Weite 2,20 bis 2,87, verhindert auch gute Rempler. (C) nur auf gleicher Höhe rempeln: 1,95.
+
+**Ergebnis mit C** (`EXPERIMENTS=skill GAMES=eiswuerfel-sumo`, Ø Platz und Anteil erster Plätze): leicht 3,21 (9 %), mittel 2,56 (21 %), schwer 2,01 (44 %); Können-Wirkung `low` 0,91, `high` 0,91 (vorher 0,74 / −0,16). Fairness mit 200 Seeds: Profi 28 → 39 %, Neuling 8 → 5 %, Dauerrempler 1,06 → 0,55. Ganze Partien (2000 Seeds, eine KI gegen drei typische Menschen): leicht 6,5 %, mittel 23,9 %, schwer 46,0 %, dynamisch 21,6 %; ein schwacher Mensch gegen drei leichte 25,0 %, ein typischer gegen drei schwere 7,9 %. Alle Zielwerte aus EXP-045 halten.
+
+**Entscheidung:** **C behalten.** Die Regel gilt für alle Bots, die auf Gefahren achten (mittel und schwer); „leicht“ macht den Fehler weiter.
+
+**Grenze:** Bot gegen Bot, kein Spaß-Beweis. Ob „schwer“ sich am Tisch fordernd, aber fair anfühlt, klärt der Playtest (CHAOS-185).
+
 ## EXP-045: KI-Stärken austarieren – Zielwerte, „dynamisch“, Aufholhilfe (2026-12-23, CHAOS-183)
 
 **Hypothese / gewünschtes Spielerlebnis:** Gegen „mittel“ gewinnt ein typischer Mensch etwa so oft wie gegen Menschen. „Leicht“ ist für Neulinge schlagbar, ohne wie ein Statist zu wirken; „schwer“ fordert Geübte und ist nicht unfehlbar. „Dynamisch“ liegt für jede Spielstärke näher an einer fairen Partie als jede feste Stufe.
@@ -3186,27 +3211,42 @@ Bei gleicher Stärke bevorzugt sie niemanden. Sie hilft dem, der besser spielt, 
 
 **Offen für Playtest (CHAOS-185):** Fühlt sich „mittel“ wie ein Mitspieler an? Ist „leicht“ für Neulinge gut schlagbar, ohne langweilig zu sein? Merkt man bei „dynamisch“, dass die KI nachlässt?
 
-## EXP-049: Eiswürfel-Sumo – warum „schwer“ nicht besser war als „mittel“ (2026-12-23, CHAOS-250)
+## EXP-047: Losbude als eigenes Glücksfeld (2026-12-23, CHAOS-217)
 
-**Ausgangslage:** Ein Bot auf „schwer“ kam gegen drei mittlere nur auf Ø Platz 2,75, ein mittlerer auf 2,54 (EXP-045).
+**Hypothese / gewünschtes Spielerlebnis:** Ein eigener Feldtyp „Los“ (`lot`) macht die Losbude zu einem kleinen Moment: Los ziehen, kurz hoffen, Gewinn, Hauptgewinn oder Niete. Er soll in fast jeder Partie vorkommen, ohne Tempo oder Fairness zu verschieben.
 
-**Hypothese aus der Aufgabe:** „Schwer“ ist am schmelzenden Rand zu offensiv.
+**Lostopf (gesetzt, nicht variiert):** 4 von 10 Losen bringen 4 Münzen, 1 von 10 den Hauptgewinn (10 Münzen, wie ein gewonnenes Minispiel), 3 von 10 ein Item, 2 von 10 sind Nieten. Im Schnitt 2,6 Münzen plus 0,3 Items, ein Plus-Feld gibt 3 Münzen. Eine Niete kostet nichts. Sind die Taschen voll, wird aus dem Item-Los der kleine Münzgewinn.
 
-**Messung** (echtes Modul, ein Platz gegen drei mittlere, Seeds 1–120, je Partie):
+**Varianten:** A ohne Lose (bisher) · B Lose nur in der Losbudengasse (s45, s48, s51, dort standen die Buden schon) · C dazu s64 · D dazu s36 und s64 · E dazu s03 und s64, also vor und hinter dem Start auf dem gemeinsamen Weg · F wie C, aber die Karussell-Ausfahrt West führt vor die Gabel C statt mitten ins Spiegelkabinett (nur Topologie, ohne neue Kulisse).
 
-| Bot | Ø Platz | Rauswürfe | Stürze | davon ohne fremden Rempler |
-| --- | ---: | ---: | ---: | ---: |
-| mittel, vorher | 2,58 | 2,08 | 2,88 | 0,72 |
-| schwer, vorher | 2,76 | 2,90 | 3,94 | **1,88** |
-| mittel, nachher | 2,65 | 1,93 | 2,13 | 0,07 |
-| schwer, nachher | 1,95 | 3,53 | 2,14 | 0,01 |
+**Objektive Messgrößen:** Lose je Partie, Anteil Partien mit mindestens einem Los, Wegwahl an Gabel C, Trophäen, Abstand Platz 1/2, Münzen, Siegquote der Personen, die mindestens einmal durch die Gasse gingen.
 
-**Ursache:** Die Hypothese stimmt nicht. Fast alle Eigenstürze folgten auf einen Rempler, bei dem Rempler oder Ziel nach der Rückkehr noch in der Luft war (Fall aus 2,2 m). Ein Rempler trifft nur unter 1 m Höhenunterschied; sonst fehlt der Rückstoß und der Antritt trägt über die Kante. „Schwer“ entscheidet öfter neu (alle 6 statt 15 Schritte) und rempelt lieber, also passierte ihm das häufiger. Der Bot sah die Höhe nicht.
+**Testumgebung:** `simulateGame` mit `DEFAULT_RULES`, echter Minispiel-Rotation und Standard-Bots, 12 Runden, Seeds 1–300 je Zeile. Wiederholen: `EXPERIMENTS=lose pnpm exec vitest run packages/game-core/src/rules/experimentsLot.test.ts --silent=false`.
 
-**Varianten:** (A) seltener rempeln: Ø Platz 2,24, macht „schwer“ aber zahm. (B) Landepunkt des Antritts prüfen: je nach Weite 2,20 bis 2,87, verhindert auch gute Rempler. (C) nur auf gleicher Höhe rempeln: 1,95.
+**Ergebnisse:**
 
-**Ergebnis mit C** (`EXPERIMENTS=skill GAMES=eiswuerfel-sumo`, Ø Platz und Anteil erster Plätze): leicht 3,21 (9 %), mittel 2,56 (21 %), schwer 2,01 (44 %); Können-Wirkung `low` 0,91, `high` 0,91 (vorher 0,74 / −0,16). Fairness mit 200 Seeds: Profi 28 → 39 %, Neuling 8 → 5 %, Dauerrempler 1,06 → 0,55. Ganze Partien (2000 Seeds, eine KI gegen drei typische Menschen): leicht 6,5 %, mittel 23,9 %, schwer 46,0 %, dynamisch 21,6 %; ein schwacher Mensch gegen drei leichte 25,0 %, ein typischer gegen drei schwere 7,9 %. Alle Zielwerte aus EXP-045 halten.
+| Brett | Sp. | Lose je Partie | Partien mit Los | Gasse / Spiegel gewählt | Trophäen | Abstand 1/2 | Münzen je Person | Sieg mit Gasse |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A ohne Lose (bisher) | 2 | 0,00 | 0 % | 0,40 / 1,14 | 6,48 | 1,32 | 115,6 | 49 % (fair 50 %) |
+| A ohne Lose (bisher) | 4 | 0,00 | 0 % | 0,76 / 1,91 | 9,00 | 1,00 | 81,6 | 21 % (fair 25 %) |
+| B Lose nur in der Gasse | 2 | 0,29 | 22 % | 0,40 / 1,15 | 6,46 | 1,33 | 115,6 | 44 % (fair 50 %) |
+| B Lose nur in der Gasse | 4 | 0,60 | 36 % | 0,78 / 1,91 | 8,94 | 0,98 | 81,7 | 19 % (fair 25 %) |
+| C Gasse + s64 | 2 | 0,64 | 46 % | 0,41 / 1,14 | 6,45 | 1,25 | 116,0 | 45 % (fair 50 %) |
+| C Gasse + s64 | 4 | 1,22 | 66 % | 0,78 / 1,91 | 8,89 | 0,99 | 82,0 | 18 % (fair 25 %) |
+| D Gasse + s36 + s64 | 2 | 1,01 | 66 % | 0,39 / 1,16 | 6,43 | 1,31 | 116,5 | 43 % (fair 50 %) |
+| D Gasse + s36 + s64 | 4 | 1,93 | 83 % | 0,82 / 1,88 | 8,89 | 0,97 | 82,3 | 18 % (fair 25 %) |
+| E Gasse + s03 + s64 | 2 | 1,39 | 76 % | 0,43 / 1,12 | 6,50 | 1,28 | 117,2 | 49 % (fair 50 %) |
+| E Gasse + s03 + s64 | 4 | 2,53 | 92 % | 0,76 / 2,05 | 9,12 | 0,94 | 82,7 | 21 % (fair 25 %) |
+| F wie C, West → Gabel C | 2 | 0,69 | 50 % | 0,46 / 1,33 | 6,27 | 1,22 | 116,2 | 40 % (fair 50 %) |
+| F wie C, West → Gabel C | 4 | 1,61 | 76 % | 1,09 / 2,29 | 8,56 | 0,97 | 82,3 | 20 % (fair 25 %) |
 
-**Entscheidung:** **C behalten.** Die Regel gilt für alle Bots, die auf Gefahren achten (mittel und schwer); „leicht“ macht den Fehler weiter.
+- Nur in der Gasse (B) sehen zu viert 36 % der Partien ein Los, zu zweit 22 %. Das ist für ein eigenes Feld zu selten.
+- Mit den Losfeldern um den Start (E) sind es 92 % bzw. 76 %, im Schnitt 2,5 bzw. 1,4 Lose. Trophäen, Abstand und Münzen bleiben nahe an A.
+- Die neue Karussell-Ausfahrt (F) hebt die Wahl der Gasse zu viert nur von 0,78 auf 1,09 je Partie und kostet Trophäen (8,56 statt 8,89).
+- Die Siegquote mit Gasse liegt in E bei 49 % bzw. 21 %, wie ohne Lose. Der Rückstand zu viert (fair wären 25 %) bestand schon vorher: Der lange Weg kostet Zeit.
 
-**Grenze:** Bot gegen Bot, kein Spaß-Beweis. Ob „schwer“ sich am Tisch fordernd, aber fair anfühlt, klärt der Playtest (CHAOS-185).
+**Entscheidung:** **E behalten.** Das Layout und das Karussell bleiben unverändert: Statt mehr Figuren in die Gasse zu lenken, kommen zwei Lose zu den Figuren. F verworfen (wenig Wirkung, neue Kulisse nötig, weniger Trophäen).
+
+**Grenzen:** Bots suchen den Weg zur Trophäe und kennen keinen Reiz am Losziehen. Menschen wählen die Gasse vielleicht öfter.
+
+**Offen für Playtest:** Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor (Gerätecheckliste §41, RP8 und RP9)?

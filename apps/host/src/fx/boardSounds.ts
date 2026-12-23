@@ -43,6 +43,12 @@ export function boardEventSound(event: BoardEvent): SoundCue | null {
       return { name: 'trophy' };
     case 'item-gained':
       return { name: 'pop', options: { pitch: 1.2 } };
+    case 'lot-drawn':
+      // Münzen und Item klingen selbst; Hauptgewinn und Niete bekommen einen eigenen Klang.
+      if (event.prize === 'jackpot') return { name: 'win', options: { volume: 0.7 } };
+      return event.prize === 'blank'
+        ? { name: 'buzz', options: { volume: 0.5 } }
+        : { name: 'whoosh', options: { volume: 0.5, pitch: 1.2 } };
     case 'game-ended':
       return { name: 'win' };
     case 'round-started':

@@ -25,9 +25,11 @@
  *   (s73–s76 → s02, mit Trophäen-Kandidat s73), Runde 3 Ost zurück in die Geisterbahn
  *   (s77–s81 → s21, eine Ehrenrunde), dann wieder West. Wohin es dreht, sagt die Wegwahl an
  *   Gabel B („Karussell → Startplatz“) und zeigt die Gondel im Host.
- * - Gabel C (s39): Losbudengasse außen (s44–s53, 10 Felder, Glücksweg mit fünf Item- und zwei
- *   Ereignisfeldern, „Losbuden“) oder Spiegelkabinett innen (s54–s60, 7 Felder).
+ * - Gabel C (s39): Losbudengasse außen (s44–s53, 10 Felder, Glücksweg mit drei Losbuden, vier
+ *   Item- und zwei Ereignisfeldern) oder Spiegelkabinett innen (s54–s60, 7 Felder).
  *   Beide treffen sich in s61.
+ * - Losbuden (`lot`, CHAOS-217, EXP-047): drei in der Losbudengasse, dazu je eine auf dem
+ *   gemeinsamen Weg vor (s64) und hinter dem Start (s03), damit fast jede Partie Lose sieht.
  * - Eine Runde über den Start ist 43–49 Felder lang (über das Karussell nach Westen 41–44);
  *   die Schleife über das Karussell nach Süden zurück auf s02 ist 28–31 Felder lang.
  * - Neun Trophäen-Kandidaten über das Brett verteilt, je einer auf jedem Gabel-Weg.
@@ -48,7 +50,7 @@ const ROWS: readonly Row[] = [
   // Unten rechts: Start → Gabel A (Riesenradweg oder Geisterbahn)
   ['s01', 'start', 0, -12, 's02'],
   ['s02', 'coins-plus', 2.4, -12, 's03'],
-  ['s03', 'item', 4.8, -12, 's04'],
+  ['s03', 'lot', 4.8, -12, 's04'],
   ['s04', 'coins-plus', 7.2, -12, 's05'],
   ['s05', 'trophy', 9.6, -12, 's06'],
   ['s06', 'coins-minus', 12, -12, 's07'],
@@ -95,15 +97,15 @@ const ROWS: readonly Row[] = [
   ['s42', 'item', 2.2, 4.7, 's43'],
   // Das Karussell in der Mitte: Ausgang dreht sich jede Runde (siehe `rotations`)
   ['s43', 'event', 0, 2, 's68|s73|s77'],
-  // Gabel C, langer Glücksweg außen: Losbudengasse (viele Item- und Ereignisfelder)
+  // Gabel C, langer Glücksweg außen: Losbudengasse (Lose, Items und Ereignisse)
   ['s44', 'item', -16.9, 10.9, 's45', 'Losbudengasse'],
-  ['s45', 'coins-plus', -18.9, 9.4, 's46'],
+  ['s45', 'lot', -18.9, 9.4, 's46'],
   ['s46', 'event', -20.6, 7.6, 's47'],
   ['s47', 'item', -21.6, 5.4, 's48'],
-  ['s48', 'coins-plus', -22, 3, 's49'],
+  ['s48', 'lot', -22, 3, 's49'],
   ['s49', 'item', -22, 0.6, 's50'],
   ['s50', 'event', -22, -1.8, 's51'],
-  ['s51', 'coins-plus', -21.8, -4.2, 's52'],
+  ['s51', 'lot', -21.8, -4.2, 's52'],
   ['s52', 'trophy', -21.2, -6.6, 's53'],
   ['s53', 'item', -19.9, -8.7, 's61'],
   // Gabel C, kurzer Weg innen durchs Spiegelkabinett
@@ -118,7 +120,7 @@ const ROWS: readonly Row[] = [
   ['s61', 'coins-plus', -17.8, -10.4, 's62'],
   ['s62', 'coins-minus', -15.4, -11.6, 's63'],
   ['s63', 'coins-plus', -13, -12, 's64'],
-  ['s64', 'item', -10.6, -12, 's65'],
+  ['s64', 'lot', -10.6, -12, 's65'],
   ['s65', 'event', -8.2, -12, 's66'],
   ['s66', 'coins-plus', -5.8, -12, 's67'],
   ['s67', 'trophy', -3.4, -12, 's01'],

@@ -54,6 +54,7 @@ function countKinds(board: BoardDefinition): Record<SpaceKind, number> {
     event: 0,
     item: 0,
     trophy: 0,
+    lot: 0,
   };
   for (const space of board.spaces) counts[space.kind]++;
   return counts;
@@ -302,6 +303,13 @@ describe('Brett „Rummelplatz“ (CHAOS-199)', () => {
       for (const next of fork.next) expect(byId.get(next)?.label).toBeTruthy();
     }
     expect(countKinds(RUMMELPLATZ).trophy).toBe(9);
+  });
+
+  it('hat fünf Losbuden: drei in der Losbudengasse, zwei auf dem gemeinsamen Weg (CHAOS-217)', () => {
+    const lots = RUMMELPLATZ.spaces.filter((s) => s.kind === 'lot').map((s) => s.id);
+    expect(lots).toEqual(['s03', 's45', 's48', 's51', 's64']);
+    expect(countKinds(WACKELWALD).lot).toBe(0);
+    expect(countKinds(FROSTGIPFEL).lot).toBe(0);
   });
 
   it('das Karussell ist kein Wegwahl-Feld und dreht reihum West → Süd → Ost', () => {
