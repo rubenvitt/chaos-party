@@ -2,8 +2,8 @@
  * Feldwirkung nach dem letzten Schritt (Phase `space-event`): zuerst eine fremde Falle
  * (falls sie nicht schon beim Darüberlaufen ausgelöst hat), dann der Feldtyp. Brett-Ereignisse werden seeded gezogen.
  */
-import { pickOne } from '../rng.ts';
-import type { BoardEventKind } from '../types.ts';
+import { pickOne, pickWeighted } from '../rng.ts';
+import type { BoardEventKind, LotPrize } from '../types.ts';
 import { changeCoins, wanderTrophy } from './economy.ts';
 import { activePlayer, schedule, spaceOf, type Ctx } from './internal.ts';
 import { gainRandomItem, triggerTrap } from './items.ts';
@@ -42,6 +42,20 @@ function rapidFireEventOpen(ctx: Ctx): boolean {
 export const COIN_RAIN_AMOUNT = 2;
 /** Glücksfund: der Spieler am Zug bekommt so viele Münzen. */
 export const LUCKY_FIND_AMOUNT = 5;
+/**
+ * Lostopf der Losbude (CHAOS-217, EXP-047): Gewicht je Los. Acht von zehn Losen gewinnen; die
+ * Niete kostet nichts, denn das Feld soll sich immer nach Glück anfühlen, nie nach Strafe.
+ */
+export const LOT_WEIGHTS: readonly (readonly [LotPrize, number])[] = [
+  ['coins', 4],
+  ['jackpot', 1],
+  ['item', 3],
+  ['blank', 2],
+];
+/** Kleiner Gewinn: etwas mehr als ein Plus-Feld. */
+export const LOT_COINS_AMOUNT = 4;
+/** Hauptgewinn: so viel wie ein gewonnenes Minispiel. */
+export const LOT_JACKPOT_AMOUNT = 10;
 /** Windstoß: so viele Felder vorwärts (gleichverteilt). */
 export const GUST_MIN_STEPS = 1;
 export const GUST_MAX_STEPS = 2;
@@ -76,6 +90,31 @@ export function applyBoardEvent(ctx: Ctx, event: BoardEventKind): void {
 }
 
 /**
+ * Ein Los ziehen (CHAOS-217). Sind die Item-Taschen voll, wird aus dem Item-Los der kleine
+ * Münzgewinn: Ein angesagter Gewinn kommt immer an.
+ */
+export function drawLot(ctx: Ctx): void {
+  const player = activePlayer(ctx);
+  const drawn = pickWeighted(ctx.rng, LOT_WEIGHTS) ?? 'blank';
+  const full = player.items.length >= ctx.rules.items.capacity;
+  const prize: LotPrize = drawn === 'item' && full ? 'coins' : drawn;
+  ctx.events.push({ type: 'lot-drawn', slot: player.slot, prize });
+  switch (prize) {
+    case 'coins':
+      changeCoins(ctx, player.slot, LOT_COINS_AMOUNT, 'event');
+      return;
+    case 'jackpot':
+      changeCoins(ctx, player.slot, LOT_JACKPOT_AMOUNT, 'event');
+      return;
+    case 'item':
+      gainRandomItem(ctx, player.slot);
+      return;
+    case 'blank':
+      return;
+  }
+}
+
+/**
  * Phase `space-event` betreten: auf Eis erst rutschen (CHAOS-198), dann Falle und Feldwirkung
  * des Felds, auf dem die Figur steht, dann Anzeige-Pause (gerutscht: so viel länger, wie die
  * Rutschpartie läuft).
@@ -98,6 +137,9 @@ export function enterSpaceEvent(ctx: Ctx, t: number): void {
       break;
     case 'event':
       applyBoardEvent(ctx, pickOne(ctx.rng, boardEventKinds(ctx)));
+      break;
+    case 'lot':
+      drawLot(ctx);
       break;
     case 'start':
     case 'trophy':

@@ -336,7 +336,7 @@ final class Primitives {
     ]
     private static let slotColors = ["#3b82f6", "#ef4444", "#22c55e", "#eab308"]
     private static let kindColors = [
-        "start": "#e2e8f0", "coins-plus": "#4ade80", "coins-minus": "#f87171", "event": "#a78bfa", "item": "#fbbf24", "trophy": "#f59e0b",
+        "start": "#e2e8f0", "coins-plus": "#4ade80", "coins-minus": "#f87171", "event": "#a78bfa", "item": "#fbbf24", "trophy": "#f59e0b", "lot": "#f472b6",
     ]
 
     init() {

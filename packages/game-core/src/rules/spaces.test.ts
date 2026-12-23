@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { BoardEventKind, GameState, Slot } from '../types.ts';
-import { BOARD_EVENT_KINDS, COIN_RAIN_AMOUNT, LUCKY_FIND_AMOUNT } from './spaces.ts';
+import type { BoardEventKind, GameState, ItemKind, LotPrize, Slot } from '../types.ts';
+import {
+  BOARD_EVENT_KINDS,
+  COIN_RAIN_AMOUNT,
+  LOT_COINS_AMOUNT,
+  LOT_JACKPOT_AMOUNT,
+  LOT_WEIGHTS,
+  LUCKY_FIND_AMOUNT,
+} from './spaces.ts';
 import { loopBoard } from './testBoards.ts';
 import {
   activeSlot,
@@ -58,6 +65,56 @@ describe('Münzfelder und neutrale Felder', () => {
         'turn-started',
       ]);
     }
+  });
+});
+
+describe('Losbude (CHAOS-217)', () => {
+  const board = loopBoard(['lot', 'coins-plus', 'trophy']);
+
+  function draw(seed: number, items: readonly ItemKind[] = []): Run & { slot: Slot } {
+    const s0 = startToRoll(newGame({ board, seed, rules: { diceFaces: [1] } })).state;
+    const slot = activeSlot(s0);
+    const s = patchPlayer(s0, slot, { coins: 10, items });
+    return { ...chain(s, (x) => choose(x, 'roll'), settle), slot };
+  }
+
+  const draws = Array.from({ length: 400 }, (_, i) => draw(i + 1));
+  const prizeOf = (r: Run): LotPrize | undefined => ofType(r.events, 'lot-drawn')[0]?.prize;
+
+  it('zieht genau ein Los, bei gleichem Seed dasselbe', () => {
+    for (const r of draws) expect(ofType(r.events, 'lot-drawn')).toHaveLength(1);
+    expect(draw(7).events).toEqual(draws[6]?.events);
+  });
+
+  it('alle Lose kommen etwa im Verhältnis der Gewichte vor', () => {
+    const total = LOT_WEIGHTS.reduce((sum, [, weight]) => sum + weight, 0);
+    for (const [prize, weight] of LOT_WEIGHTS) {
+      const share = draws.filter((r) => prizeOf(r) === prize).length / draws.length;
+      expect(Math.abs(share - weight / total), prize).toBeLessThan(0.08);
+    }
+  });
+
+  it('der Gewinn folgt dem Los: Münzen, Hauptgewinn, Item oder nichts', () => {
+    for (const r of draws) {
+      const prize = prizeOf(r);
+      const coins = ofType(r.events, 'coins-changed');
+      const items = ofType(r.events, 'item-gained');
+      const delta = { coins: LOT_COINS_AMOUNT, jackpot: LOT_JACKPOT_AMOUNT, item: 0, blank: 0 };
+      const expected = prize === undefined ? -1 : delta[prize];
+      expect(playerAt(r.state, r.slot).coins).toBe(10 + expected);
+      expect(coins.map((e) => [e.slot, e.delta, e.reason])).toEqual(
+        expected > 0 ? [[r.slot, expected, 'event']] : [],
+      );
+      expect(items).toHaveLength(prize === 'item' ? 1 : 0);
+    }
+  });
+
+  it('mit vollen Taschen wird aus dem Item-Los der kleine Münzgewinn', () => {
+    const seed = draws.findIndex((r) => prizeOf(r) === 'item') + 1;
+    const full = draw(seed, ['shield', 'shield', 'shield']);
+    expect(prizeOf(full)).toBe('coins');
+    expect(playerAt(full.state, full.slot).coins).toBe(10 + LOT_COINS_AMOUNT);
+    expect(playerAt(full.state, full.slot).items).toHaveLength(3);
   });
 });
 
