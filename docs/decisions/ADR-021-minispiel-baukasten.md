@@ -203,3 +203,31 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Toaster-Timing | 443 | 414 |
 
 **Zeilenziel nur zum Teil erreicht.** Das Ziel ≤ 500 verfehlen Nussregen-Netz, Bienenstock-Honig und vor allem Drei Türen. Bei Nussregen-Netz und Bienenstock-Honig ist der Rest eigene Kulisse und Kniff (Baum und Eichhörnchen, Weit-Schwung; Bienen auf Kreisbahnen). Drei Türen hat einen Bot, der Gewohnheiten aus den Aufdeckungen schätzt (167 Zeilen), und eine Türansicht mit eigenem Blatt. Das in den Baukasten zu schieben hieße, Spielcode mit genau einem Nutzer an eine Stelle zu legen, die nicht mitgezählt wird. Für die Wellen heißt das: 500 bleibt das Ziel, eine Überschreitung braucht einen Grund im Spiel und nicht im Unterbau.
+
+## Nachtrag 5 (2026-12-23, CHAOS-94): Kleine Ergänzungen aus Welle 1
+
+**Anlass.** Die neun Spiele der Welle 1 „Fangen & Sammeln“ laufen auf dem Baukasten nach Nachtrag 4. Zwei Bot-Helfer brauchten fast alle Bots, und sieben Katalog-Requisiten hatten noch keinen Grundkörper-Rückfall.
+
+| Baustein | Ort | Was er übernimmt |
+| --- | --- | --- |
+| `stickTo` | `bots.ts` | Stick von A nach B mit Lenkungsrauschen, bleibt nah am Ziel stehen |
+| `KitBot.looks()` | `bots.ts` | Taktet, wann ein Bot neu hinschaut (halbe Reaktionszeit); was er dabei entscheidet, schreibt das Spiel |
+| `sammelkorb`, `fliegenpilz`, `steg`, `baumstumpf`, `ast`, `quietscheente`, `seifenstueck` | `babylon/propParts.ts` | Grundkörper-Rückfall für weitere Katalog-Requisiten |
+
+**Magnet-Mäuse und Kirschbaum-Rütteln ohne Havok.** Beide Spiele haben die Kategorie Physik, rechnen Anziehung, Stoß und Kullern aber selbst (`physics: false`). Die Kräfte sind einfach (Punkt auf Ebene), der Ablauf bleibt bitgleich je Seed, und die Fairness-Prüfung dauert Sekunden statt Minuten.
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Glühwürmchen-Glas | 493 |
+| Pilzpflücker | 532 |
+| Krümelkarussell | 482 |
+| Magnet-Mäuse | 548 |
+| Beeren-Rally | 532 |
+| Seifenblasen-Platzer | 499 |
+| Goldfisch-Teich | 513 |
+| Sternschnuppen | 519 |
+| Kirschbaum-Rütteln | 519 |
+
+Ø 515, Ziel ≤ 500. Die Überschreitungen liegen bei höchstens 10 % und stecken im Spiel selbst: Magnet-Mäuse (Maus mit Magnet, Schrauben auf zwei Kreisbahnen, Magnetkraft), Pilzpflücker (drei Wuchsstufen, Lunte, Wolke), Beeren-Rally (Busch, Korb, Matsch), Kirschbaum-Rütteln (Hang, Wurzeln, kippende Schüssel), Sternschnuppen (Hüpfbahnen) und Goldfisch-Teich (Schwarmverhalten). Kein Teil davon kommt in zwei Spielen vor, darum wandert nichts davon in den Baukasten.

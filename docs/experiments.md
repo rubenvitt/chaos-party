@@ -3081,3 +3081,45 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 **Entscheidung:** **B behalten.** Grenze vorläufig ± 5 Prozentpunkte um 25 % bei vier gleich starken KI; die endgültige Grenze stellt CHAOS-183 ein. Bot gegen Bot ist eine Näherung, kein Spaß-Beweis.
 
 **Offen für Playtest (CHAOS-185):** Merkt man den Stil am Tisch, oder bleibt „KI · Saboteur“ nur ein Etikett? Ist der Saboteur lustig oder nervig?
+
+## EXP-046: Familien-Welle 1 „Fangen & Sammeln“ – neun Minispiele (2026-12-23, CHAOS-94)
+
+**Hypothese / gewünschtes Spielerlebnis:** Neun Skizzen derselben Familie werden neun verschiedene Spiele, obwohl alle „etwas einsammeln“ heißen und auf demselben Baukasten stehen (Rubens Auflage, README §5.5). Jedes Spiel hat eine eigene Abwägung: voll beladen oder sicher heim, früh pflücken oder warten, still bleiben oder zuschnappen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Steckbriefe vorab festgelegt: acht verschiedene Kernverben (nur „sammeln“ doppelt), Arenen von Insel bis Bahn, fünf Kamera-Arten, fünf Bedienungen (`S`, `A`, `SA`, `SAB`, `AB`).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei), Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> FAIRNESS_SEEDS=200 pnpm exec vitest run packages/minigames/src/checks/checks.test.ts --silent=false`; Seeds wie in der Vorlage. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-002 Glühwürmchen-Glas | 5 % | 15 % | 4,1 | 4 % | 93 % | 0,37 (Dauerdrücken (Deckel)) | 1,00 / 0,95 | 493 |
+| MG-003 Pilzpflücker | 4 % | 22 % | 3,9 | 4 % | 58 % | 1,30 (Hastig (pflückt sofort)) | 0,96 / 0,80 | 532 |
+| MG-004 Krümelkarussell | 4 % | 15 % | 4,5 | 12 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 0,80 / 0,71 | 482 |
+| MG-005 Magnet-Mäuse | 7 % | 25 % | 13,4 | 10 % | 56 % | 0,59 (Dauerdrücken (Umpolen)) | 0,85 / 0,73 | 548 |
+| MG-006 Beeren-Rally | 0 % | 11 % | 7,5 | 4 % | 49 % | 0,00 (Dauerdrücken (Werfen und Leeren)) | 0,84 / 0,86 | 532 |
+| MG-007 Seifenblasen-Platzer | 9 % | 12 % | 6,6 | 6 % | 68 % | 0,91 (Spielverderber) | 0,93 / 0,78 | 499 |
+| MG-009 Goldfisch-Teich | 4 % | 19 % | 3,7 | 18 % | 45 % | 0,92 (Gierig (ab 1)) | 0,82 / 0,60 | 513 |
+| MG-010 Sternschnuppen | 7 % | 15 % | 4,1 | 3 % | 86 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,96 | 519 |
+| MG-201 Kirschbaum-Rütteln | 10 % | 14 % | 3,7 | 5 % | 42 % | 0,30 (Schnorrer (rüttelt nie)) | 1,00 / 0,94 | 519 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Verworfene Fassungen:**
+- **Pilzpflücker:** Punkte 1/2/5 je Stufe: „sofort pflücken“ kam auf Siegfaktor 2,5 und war die beste Strategie, Warten lohnte nie. Gewählt: 1/3/10.
+- **Goldfisch-Teich:** Netz ohne Grenze: „warten, bis alle da sind“ kam auf 2,7. Gewählt: Das Netz reißt ab 5, damit gibt es ein Zuviel.
+- **Magnet-Mäuse:** Magnet zieht immer: Wer nur dastand, wurde nicht zuverlässig Letzter. Gewählt: volle Reichweite nur in Fahrt (Dynamo).
+- **Kirschbaum-Rütteln:** gleiche Wurzeln auf jeder Bahn: Die mittleren Plätze gewannen öfter. Gewählt: Nachbarbahnen sind gespiegelt.
+
+**Abweichungen von der Skizze:** Goldfisch-Teich nur mit `A` statt Stick und A (das Stillhalten ist der Kniff, Laufen würde ihn verwässern). Glühwürmchen-Glas bekam den Deckel (A), damit man sich gegen Motten wehren kann. Bei Sternschnuppen zerplatzt jeder Stern, große in mehr Funken.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die neun Spiele verschieden an, besonders Pilzpflücker, Krümelkarussell und Sternschnuppen (alle Laufen und Einsammeln)? Hilft der Deckel im Glühwürmchen-Glas gegen den Frust? Sieht man im Kirschbaum-Rütteln, dass die Schüssel gleich schwappt? Ist Seifenblasen-Platzer am iPhone schnell genug zu zielen?
+
+**Grenze der Messung:** Bei Glühwürmchen-Glas und Sternschnuppen gewinnt der Profi sehr oft (über 85 %). Die Schwelle nennt nur eine Untergrenze; für geübte gegen neue Mitspielende kann das deutlich sein.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): In der Partie mit elf Spielen lag der Bildabstand im Median bei 161–272 ms gegen 180 und 159 ms bei Sockenregen und Nussregen-Netz. Die vier langsamsten liefen zuletzt und wurden deshalb zusammen mit Sockenregen (227 ms) nachgemessen: Glühwürmchen-Glas 210, Beeren-Rally 202, Sternschnuppen 225, Kirschbaum-Rütteln 277 ms. Kirschbaum-Rütteln hatte 363 Draw Calls; weniger Kugeln an Ästen, Wurzeln und Schüsseln brachten 311, es bleibt mit Software-Rendering rund 22 % langsamer als Sockenregen. Magnet-Mäuse liegt bei 319 Draw Calls, die übrigen bei 190–289. Bildrate auf echter GPU: offen (Gerätecheckliste §53).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 22 Spiele). MG-008 bleibt verworfen (Dublette). Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §53).

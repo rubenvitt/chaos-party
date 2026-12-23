@@ -14,6 +14,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Pilotwelle** (von Ruben freigegeben, 2026-11-16): MG-001, MG-011, MG-023, MG-033, MG-045, MG-101, MG-111, MG-121 – im Katalog mit ★ markiert. **Umgesetzt (CHAOS-91, 2026-11-22):** sieben in der Rotation, MG-111 Drei Türen zunächst nur in der Galerie, seit CHAOS-243 (2026-11-22) ebenfalls in der Rotation, Zahlen in EXP-042, Bericht für die Zwischenabnahme in [`pilotwelle.md`](pilotwelle.md).
 
+**Welle 1 „Fangen & Sammeln“** (CHAOS-94, 2026-12-23): MG-002 … MG-007, MG-009, MG-010 und MG-201 sind in der Rotation. MG-008 war schon vorher verworfen (Dublette, ersetzt durch MG-201). Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-046.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -21,16 +23,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
 | MG-001 ★ | Nussregen-Netz | Hy | SA | Eichhörnchen werfen Nüsse vom Baum, fang sie mit dem Kescher. | A schwingt den Kescher weit, danach 1 s lahm. Faule Nüsse stinken: kurz langsamer. · **Rotation** (`nussregen-netz`, CHAOS-91, EXP-042) |
-| MG-002 | Glühwürmchen-Glas | Ar | SA | Nachts Glühwürmchen ins Glas fangen und am eigenen Nest abgeben. | Ein volles Glas leuchtet und lockt Motten, die Würmchen klauen. Rechtzeitig abliefern. |
-| MG-003 | Pilzpflücker | Ar | SA | Pilze sprießen im Moos, pflücken, bevor sie platzen. | Fliegenpilze platzen in eine Sporenwolke: Wer drinsteht, niest und stolpert. |
-| MG-004 | Krümelkarussell | Ar | S | Eine Riesentorte dreht sich, Krümel rutschen nach außen. | Einsammeln durch Drüberlaufen; die Fliehkraft schiebt auch euch Richtung Rand. |
-| MG-005 | Magnet-Mäuse | Ph | SA | Spielzeug-Roboter sammeln Schrauben mit einem Magneten. | A polt um: anziehen sammelt, abstoßen schleudert fremde Schrauben aus der Bahn. |
-| MG-006 | Beeren-Rally | Hy | SAB | Beeren in den Korb, Korb im Nest leeren. | Je voller der Korb, desto langsamer. B leert im Nest, A wirft eine Beere (Klecks = rutschen). |
-| MG-007 | Seifenblasen-Platzer | Ar | SA | Blasen in der eigenen Farbe platzen lassen. | Wer eine fremde Blase trifft, wird selbst eingeblasen und schwebt kurz hilflos. |
+| MG-002 | Glühwürmchen-Glas | Ar | SA | Nachts Glühwürmchen ins Glas fangen und am eigenen Nest abgeben. | Ein volles Glas zählt überproportional, leuchtet aber ab 4 Würmchen und lockt Motten, die daraus klauen. A macht kurz den Deckel zu: Motten prallen ab, sammeln geht dann nicht. · **Rotation** (`gluehwuermchen-glas`, CHAOS-94, EXP-046) |
+| MG-003 | Pilzpflücker | Ar | SA | Pilze sprießen im Moos; pflücken, bevor sie platzen. Klein zählt 1, mittel 3, groß 10. | A am Fliegenpilz zündet eine Lunte: Die Sporenwolke lässt alle niesen, die noch drinstehen. · **Rotation** (`pilzpfluecker`, CHAOS-94, EXP-046) |
+| MG-004 | Krümelkarussell | Ar | S | Eine Riesentorte dreht sich, Krümel rutschen nach außen. | Die Fliehkraft schiebt auch euch Richtung Rand; Tempo und Richtung wechseln mit Ansage. Wer rutscht, verliert 3 Punkte. · **Rotation** (`kruemelkarussell`, CHAOS-94, EXP-046) |
+| MG-005 | Magnet-Mäuse | Ph | SA | Aufzieh-Mäuse sammeln Schrauben mit einem Magneten. | Der Magnet zieht nur in Fahrt richtig (Dynamo). A stößt ab: Mäuse in der Nähe verlieren gut ein Drittel ihrer Schrauben. · **Rotation** (`magnet-maeuse`, CHAOS-94, EXP-046) |
+| MG-006 | Beeren-Rally | Hy | SAB | Beeren in den Korb, Korb im Nest leeren; wer zuerst 24 hat, gewinnt. | Je voller der Korb, desto langsamer. B leert im Nest, A wirft eine Beere (Klecks = ausrutschen). · **Rotation** (`beeren-rally`, CHAOS-94, EXP-046) |
+| MG-007 | Seifenblasen-Platzer | Ar | SA | Blasen in der eigenen Farbe mit dem Fadenkreuz pieksen, kleine zählen mehr. | Wer eine fremde Blase trifft, wird selbst eingeblasen und schwebt kurz hilflos. · **Rotation** (`seifenblasen-platzer`, CHAOS-94, EXP-046) |
 | MG-008 ✗ | ~~Laubbläser-Liga~~ | Ph | SA | **Verworfen** (Dublette von Krümel-Kehraus, ersetzt durch MG-201). Blätter in die eigene Ecke pusten. | Pusten schiebt auch Gegner. Liegen alle Blätter auf einem Haufen, wirbelt ein Laubtornado sie neu. |
-| MG-009 | Goldfisch-Teich | Ar | SA | Goldfische springen aus dem Teich, mit dem Kescher schnappen. | Fische springen nur, wo niemand am Ufer steht. Wer drängelt, verscheucht sie. |
-| MG-010 | Sternschnuppen | Ar | S | Sternschnuppen schlagen ein, ein Schatten zeigt wo. | Große Sterne zerplatzen in kleine Funken, die quer durch die Arena hüpfen. |
-| MG-201 | Kirschbaum-Rütteln | Ph | AB | Alle stehen unter einem Kirschbaum; A rüttelt am eigenen Ast, die Kirschen kullern den Hang hinab. | B kippt deine Schüssel: Sie fängt dann auch Kirschen der Nachbarn, verschüttet aber bei zu viel Neigung. |
+| MG-009 | Goldfisch-Teich | Ar | A | A halten = am Steg ducken, dann kommen die Fische; loslassen = zuschnappen. | Fische meiden Stege, an denen jemand steht. Mehrere auf einmal zählen mehr, aber ab 5 reißt das Netz. · **Rotation** (`goldfisch-teich`, CHAOS-94, EXP-046) |
+| MG-010 | Sternschnuppen | Ar | S | Sternschnuppen schlagen ein, ein Schatten zeigt wo. | Sterne zerplatzen in Funken, die in drei Hüpfern durch die Arena springen: 3, 2, 1 Punkte. · **Rotation** (`sternschnuppen`, CHAOS-94, EXP-046) |
+| MG-201 | Kirschbaum-Rütteln | Ph | AB | A rüttelt am eigenen Ast, reife Kirschen kullern über Wurzeln den Hang hinab. | B hält die Schüssel breit hin: Sie fängt dann auch Kirschen der Nachbarn, kippt aber und schwappt. · **Rotation** (`kirschbaum-ruetteln`, CHAOS-94, EXP-046) |
 
 ## 2. Ausweichen & Überleben (FFA)
 
