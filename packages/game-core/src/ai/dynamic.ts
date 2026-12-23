@@ -3,20 +3,19 @@
  * `s = 0,5` (mittel) und gleitet danach **nur am Rundenende** stufenlos zwischen leicht (0) und
  * schwer (1), je nach Abstand der KI zum Median der Menschen.
  *
- * Maß in fester Reihenfolge (wie die Wertung, ADR-015):
- * 1. **Trophäen:** Ab einer halben Trophäe Abstand (Median zweier Menschen) entscheidet allein sie;
- *    eine ganze Trophäe ist ein voller Schritt.
- * 2. **Münzen:** Bei gleichen Trophäen zählt der Münzabstand ab {@link DYNAMIC_COIN_DEAD_ZONE},
- *    voller Schritt ab {@link DYNAMIC_COIN_FULL_GAP}.
- * 3. **Letztes Minispiel:** Sonst der Platz der KI gegen den Median-Platz der Menschen, höchstens ein
- *    halber Schritt.
+ * Maß (CHAOS-183, EXP-045) ist die Summe aus drei Abständen in „Trophäen“:
+ * 1. **Trophäen:** eine Trophäe Vorsprung ist ein voller Schritt.
+ * 2. **Münzen:** {@link DYNAMIC_COINS_PER_TROPHY} Münzen zählen wie eine Trophäe (ihr Preis). Wer
+ *    gerade gekauft hat, liegt also nicht plötzlich vorn, nur weil er Münzen getauscht hat.
+ * 3. **Letztes Minispiel:** {@link DYNAMIC_PLACE_WEIGHT} je Platz gegen den Median-Platz der
+ *    Menschen. Es zeigt das Können am schnellsten, noch bevor Trophäen fallen.
  *
  * Liegt die KI vorn, sinkt `s`; liegt sie hinten, steigt `s`. Ein Schritt ist höchstens
  * {@link DYNAMIC_MAX_STEP} (eine halbe Stufe), damit kein Gummiband-Gefühl entsteht. Die Regel liest
  * nur den öffentlichen Spielstand und ist damit deterministisch; sie zieht keinen Zufall.
  *
- * Ob das zusammen mit Aufholhilfe (EXP-022) und Rückenwind (CHAOS-125) zu viel wird, misst das
- * Stärke-Experiment CHAOS-183; die Werte hier sind ein begründeter erster Stand.
+ * Gemessen in EXP-045: Gegen schwache, typische und starke Mensch-Näherungen bleibt die KI damit
+ * näher an der fairen Siegquote als mit jeder festen Stufe.
  */
 import { BOT_LEVEL_STRENGTH, clampStrength } from '@chaos-party/minigame-sdk';
 import type { GameState, Slot } from '../types.ts';
@@ -25,16 +24,10 @@ import type { GameState, Slot } from '../types.ts';
 export const DYNAMIC_STRENGTH_START = BOT_LEVEL_STRENGTH.mittel;
 /** Größter Schritt je Rundenende: eine halbe Stufe (ADR-020 §4). */
 export const DYNAMIC_MAX_STEP = 0.25;
-/** Ab so viel Trophäen-Abstand zählen nur noch Trophäen (Median zweier Menschen: halbe Trophäe). */
-export const DYNAMIC_TROPHY_MIN_GAP = 0.5;
-/** Kleinere Münzabstände gelten als gleichauf (dann entscheidet das letzte Minispiel). */
-export const DYNAMIC_COIN_DEAD_ZONE = 3;
-/** Ab diesem Münzabstand ein voller Schritt (etwa die Hälfte eines Trophäenpreises). */
-export const DYNAMIC_COIN_FULL_GAP = 10;
+/** So viele Münzen zählen wie eine Trophäe (Trophäenpreis der Standardregeln). */
+export const DYNAMIC_COINS_PER_TROPHY = 15;
 /** Anteil eines vollen Schritts je Platz Abstand im letzten Minispiel. */
 export const DYNAMIC_PLACE_WEIGHT = 0.25;
-/** Höchstens so viel eines vollen Schritts aus dem letzten Minispiel allein. */
-export const DYNAMIC_PLACE_MAX_LEAD = 0.5;
 
 /**
  * Abstand einer KI zum Median der Menschen nach einer Runde. Positiv = KI liegt vorn.
@@ -93,16 +86,15 @@ export function dynamicStanding(
 }
 
 /**
- * Vorsprung der KI als Zahl von −1 (weit hinten) bis 1 (weit vorn) nach der Reihenfolge
- * Trophäen → Münzen → letztes Minispiel.
+ * Vorsprung der KI als Zahl von −1 (weit hinten) bis 1 (weit vorn): Trophäen, Münzen und letztes
+ * Minispiel zusammen, begrenzt auf einen vollen Schritt.
  */
 export function dynamicLead(standing: DynamicStanding): number {
-  if (Math.abs(standing.trophyGap) >= DYNAMIC_TROPHY_MIN_GAP) return clamp(standing.trophyGap, 1);
-  if (Math.abs(standing.coinGap) >= DYNAMIC_COIN_DEAD_ZONE) {
-    return clamp(standing.coinGap / DYNAMIC_COIN_FULL_GAP, 1);
-  }
-  if (standing.placeGap === null || standing.placeGap === 0) return 0;
-  return clamp(standing.placeGap * DYNAMIC_PLACE_WEIGHT, DYNAMIC_PLACE_MAX_LEAD);
+  const lead =
+    standing.trophyGap +
+    standing.coinGap / DYNAMIC_COINS_PER_TROPHY +
+    (standing.placeGap ?? 0) * DYNAMIC_PLACE_WEIGHT;
+  return clamp(lead, 1);
 }
 
 /**

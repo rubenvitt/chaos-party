@@ -336,7 +336,7 @@ export function matchMetrics(records: readonly GameRecord[]): MatchMetrics {
 /**
  * Eckwerte der Stärke für Spiele mit `BotProfile`: leicht = Neuling, schwer = Profi (die
  * Spanne der Fairness-Messung, EXP-005). Auch „schwer“ hat Reaktionszeit, Zielrauschen und
- * Aussetzer. Die Werte stellt CHAOS-183 nach Messung ein.
+ * Aussetzer. In EXP-045 (CHAOS-183) gegen die Mensch-Näherung bestätigt.
  */
 export const BOT_STRENGTH_CORNERS = {
   leicht: BOT_PROFILES.neuling,

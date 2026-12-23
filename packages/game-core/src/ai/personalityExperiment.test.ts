@@ -46,7 +46,7 @@ describe('EXP-044: Spielstile der Brett-KI', () => {
   });
 
   it('kein Stil verschiebt die Siegquote um mehr als 5 Prozentpunkte (800 Seeds, mittel)', () => {
-    // Vorläufige Grenze bis CHAOS-183; Standardfehler bei 800 Partien ≈ 1,5 Prozentpunkte.
+    // Grenze aus EXP-045 (CHAOS-183) bestätigt; Standardfehler bei 800 Partien ≈ 1,5 Prozentpunkte.
     const rows = runPersonalityExperiment({
       seeds: Array.from({ length: 800 }, (_, i) => i + 1),
       strength: 0.5,
