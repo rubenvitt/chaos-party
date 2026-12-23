@@ -1,7 +1,7 @@
 /**
  * Schnapp den Käse (MG-045) – Ansicht: je Slot Mausefalle (Requisit `mausefalle`, längs zur Figur)
- * mit Käsestapel (Requisit `kaese`) und Figur mit Pfote. Der Bügel klappt und bleibt deshalb ein
- * eigener Knoten aus Grundkörpern.
+ * mit klappendem Bügel (Requisit `mausefalle-buegel` an einem Gelenk-Knoten) und Käsestapel
+ * (Requisit `kaese`), dazu die Figur mit Pfote.
  */
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { arenaLayout, type Zone } from '@chaos-party/minigame-kit';
@@ -26,10 +26,13 @@ import { KAESE_RULES, KaeseLogic, type KaeseEvent, type Trap } from './logic.ts'
 const ARENA = arenaLayout({ form: 'eigenbereiche', zoneHalf: 1.5, gap: 0.6 });
 const SNAP_S = 0.08;
 const WIRE = '#5b6470';
-/** Bügel im Silber des Modells: offen deckt er sich mit dem gespannten Bügel des Modells. */
+/** Blech der Falle im Rückfall ohne Modell. */
 const STEEL = '#c9ced6';
 /** Falle in Spielgröße: ≈ 1,6 m lang (Modell 0,8 m). */
 const TRAP_SCALE = 2;
+/** Gelenk des Bügels auf der Falle (an den Federn) und Mitte des Bügel-Modells davor. */
+const HINGE = { y: 0.08, z: 0.02 } as const;
+const BAR = { y: -0.015, z: 0.18 } as const;
 /** Käse: Höhe je Scheibe als Anteil der Modellhöhe (0,2 m), voller Stapel ≈ 0,9 m hoch. */
 const SLICE_Y = 0.22;
 const STATUS = { schnapp: '', gezwickt: 'gezwickt!', leer: 'zu spät' } as const;
@@ -44,8 +47,8 @@ const FX: Record<KaeseEvent['type'], readonly [Sdk.SoundId, number, Sdk.VfxId | 
 
 const metal = { finish: 'metall' } as const;
 /**
- * Grundkörper in Modell-Maßen (Rückfall ohne Requisiten-Modell): vorn (+Z) liegt der gespannte
- * Bügel, hinten (−Z) die Wippe mit dem Köder. Der Bügel klappt und ist immer Grundkörper.
+ * Grundkörper in Modell-Maßen (Rückfall ohne Requisiten-Modell): hinten (−Z) liegt die Wippe
+ * mit dem Köder, der Bügel ist nach hinten zum Gelenk offen.
  */
 const PARTS = {
   mausefalle: [
@@ -54,9 +57,9 @@ const PARTS = {
     ['box', [0.3, 0.07, 0.07], WIRE, [0, 0.095, 0.02], metal],
   ],
   buegel: [
-    ['box', [0.4, 0.025, 0.025], STEEL, [0, 0, 0.355], metal],
-    ['box', [0.025, 0.025, 0.35], STEEL, [-0.19, 0, 0.18], metal],
-    ['box', [0.025, 0.025, 0.35], STEEL, [0.19, 0, 0.18], metal],
+    ['box', [0.4, 0.025, 0.025], STEEL, [0, 0.015, 0.175], metal],
+    ['box', [0.025, 0.025, 0.35], STEEL, [-0.19, 0.015, 0], metal],
+    ['box', [0.025, 0.025, 0.35], STEEL, [0.19, 0.015, 0], metal],
   ],
   kaese: [['box', [0.32, 0.2, 0.22], '#ffcf33', [0, 0.1, 0], { finish: 'matt' }]],
   pfote: [['ball', [0.34], SLOT_COLOR, [], { finish: 'stoff', scale: [1, 0.7, 1.2] }]],
@@ -149,7 +152,15 @@ class SchnappDenKaese extends KitMinigame<KaeseLogic, KaeseEvent> {
     trap.scaling.setAll(TRAP_SCALE);
     await stage.pace();
     // Bügel: klappt am Gelenk (Federn in der Mitte) über die Oberseite auf die Wippe.
-    const bar = buildProp(stage, 'buegel', PARTS.buegel, slot, { y: 0.08, z: 0.02, parent: trap });
+    const bar = stage.node('buegel', 'buegel', slot);
+    bar.parent = trap;
+    bar.position.set(0, HINGE.y, HINGE.z);
+    stage
+      .prop('mausefalle-buegel', {
+        parent: bar,
+        fallback: fallbackParts(stage, 'buegel', PARTS.buegel, slot),
+      })
+      .root.position.set(0, BAR.y, BAR.z);
     const cheese = stage.prop('kaese', {
       role: 'kaese',
       key: slot,

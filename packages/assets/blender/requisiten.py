@@ -10,7 +10,7 @@ Sets (Familie aus `docs/minigames/katalog.md`):
 - ausweichen (2): rasensprenger, schlauchtrommel – MG-011 Rasensprenger-Rodeo
 - rempeln (3): eiswuerfel, limoglas, zitronenscheibe, strohhalm – MG-023 Eiswürfel-Sumo
 - timing (4): toaster, toast – MG-033 Toaster-Timing
-- reflex (5): mausefalle, kaese – MG-045 Schnapp den Käse
+- reflex (5): mausefalle, mausefalle-buegel, kaese – MG-045 Schnapp den Käse
 - zocken (11): bienenstock, honigtopf, biene – MG-101 Bienenstock-Honig
 - bluff (12): tuer, tuerschild – MG-111 Drei Türen
 - revier (13): matscheimer, regenwolke – MG-121 Matschmaler
@@ -218,13 +218,19 @@ def toast() -> Prop:
 
 
 def mausefalle() -> Prop:
-    """Mausefalle: Holzbrett, Bügel (dreht im Spiel um X am Gelenk vorn), Feder, Köderplatte."""
+    """Mausefalle: Holzbrett, Feder am Gelenk, Köderplatte (Bügel: `mausefalle-buegel`)."""
     p = Prop("mausefalle")
     r.brett(p, (0, 0, 0.03), (0.42, 0.8, 0.06), P["holz_hell"], grain=P["holz"])
-    r.stab(p, [(-0.17, -0.02, 0.07), (-0.17, -0.34, 0.07), (0.17, -0.34, 0.07), (0.17, -0.02, 0.07)], 0.014, P["blech"], "metall")
     for x in (-0.06, 0.06):
         r.ring(p, (x, 0.0, 0.1), 0.035, 0.012, P["blech_dunkel"], tilt=(0, 90, 0), mat="metall", segments=16)
     r.kasten(p, (0, 0.22, 0.075), (0.12, 0.14, 0.02), P["gelb"], radius=0.006, mat="metall")
+    return p
+
+
+def mausefalle_buegel() -> Prop:
+    """Bügel der Mausefalle: liegender Draht, offen nach hinten zum Gelenk (dreht im Spiel darum)."""
+    p = Prop("mausefalle-buegel")
+    r.stab(p, [(-0.17, -0.02, 0), (-0.17, -0.34, 0), (0.17, -0.34, 0), (0.17, -0.02, 0)], 0.016, P["blech"], "metall")
     return p
 
 
@@ -299,7 +305,9 @@ def honigtopf() -> Prop:
     p = Prop("honigtopf")
     r.drehkoerper(p, [(0.16, 0.0), (0.2, 0.05), (0.21, 0.26), (0.15, 0.36)], P["honig"], mat="glas", segments=28)
     r.kugel(p, (0, 0, 0.38), 0.21, P["creme"], scale=(1, 1, 0.3), mat="matt")
-    r.ring(p, (0, 0, 0.35), 0.16, 0.022, P["weiss"], mat="akzent")
+    # Band außen ums Glas, unter dem Deckel (Radius 0,21 m ab z 0,32): sonst verdeckt er es (CHAOS-247).
+    band = [(0.19, 0.13), (0.224, 0.145), (0.228, 0.2), (0.226, 0.265), (0.19, 0.28)]
+    p.add(k.lathe("honigtopf-band", band, segments=28), P["weiss"], "akzent")
     r.kugel(p, (0, -0.17, 0.42), 0.05, P["honig_dunkel"], scale=(0.6, 0.5, 1.2))  # Tropfen
     return p
 
@@ -733,6 +741,7 @@ PROPS: dict[str, Callable[[], Prop]] = {
     "toaster": toaster,
     "toast": toast,
     "mausefalle": mausefalle,
+    "mausefalle-buegel": mausefalle_buegel,
     "kaese": kaese,
     "bienenstock": bienenstock,
     "honigtopf": honigtopf,

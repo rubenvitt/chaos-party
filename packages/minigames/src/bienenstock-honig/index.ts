@@ -55,14 +55,12 @@ const PARTS = {
   ],
   honigtopf: [
     ['cyl', [0.42, 0.42, 0.32], '#dff4ff', [0, 0.16, 0], { alpha: 0.35, finish: 'glanz' }],
-    ['cyl', [0.38, 0.38, 0.04], 'slot', [0, 0.35, 0], { finish: 'lack' }],
+    ['cyl', [0.456, 0.456, 0.15], 'slot', [0, 0.205, 0], { finish: 'lack' }],
     ['cyl', [0.42, 0.42, 0.07], '#c4673a', [0, 0.405, 0], { finish: 'matt' }],
     ['box', [0.06, 0.08, 0.06], '#6b3415', [0, 0.44, 0.17]],
   ],
   /** Honighaube auf dem Topfdeckel (Topf-Maße, wächst nach oben). */
   honig: [['ball', [0.32, 0.6, 0.32], HONEY, [0, 0, 0], glow]],
-  /** Untersetzer in Slot-Farbe (das Band des Modells sitzt fast verdeckt unterm Deckel). */
-  untersetzer: [['cyl', [0.58, 0.58, 0.03], 'slot', [0, 0.015, 0], { finish: 'lack' }]],
   vorratsglas: [
     ['cyl', [0.75, 0.75, 1.2], '#dff4ff', [0, 0.6, 0], { alpha: 0.35, finish: 'glanz' }],
     ['cyl', [0.8, 0.8, 0.12], 'slot', [0, 1.25, 0], { finish: 'lack' }],
@@ -246,10 +244,6 @@ class BienenstockHonig extends KitMinigame<HoneyLogic, HoneyEvent> {
     honeyPot.position.set(pot.x, 0, pot.z);
     honeyPot.rotation.y = Math.PI;
     honeyPot.scaling.setAll(SCALE.pot);
-    const coaster = stage.node('untersetzer');
-    coaster.position.set(pot.x, 0, pot.z);
-    coaster.scaling.setAll(SCALE.pot);
-    buildParts(stage, coaster, PARTS.untersetzer, 'untersetzer', slot, player.color);
     // Honighaube auf dem Deckel (Grundkörper, wächst mit dem Topf-Honig; das Glas des Modells
     // ist selbst honigfarben, eine Füllung darin wäre nicht zu lesen).
     const honey = part(stage, 'honig', slot, { ...pot, y: POT_TOP * SCALE.pot, scale: SCALE.pot });
