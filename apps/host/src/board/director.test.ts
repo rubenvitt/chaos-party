@@ -61,6 +61,31 @@ describe('Rutschpartie auf Eis (CHAOS-198)', () => {
     );
   });
 
+  it('nennt den Fahrpreis der Seilbahn im Ticker (CHAOS-226)', () => {
+    const frost: BoardView = {
+      ...DEMO_VIEW,
+      boardId: 'frostgipfel',
+      players: DEMO_VIEW.players.map((p) => ({ ...p, spaceId: 'f04' })),
+    };
+    const director = createBoardDirector();
+    director.receive(msg(frost, [], 0));
+    director.receive(
+      msg(
+        moveBlue(frost, 'g06'),
+        [
+          { type: 'path-chosen', slot: 1, spaceId: 'g06' },
+          { type: 'coins-changed', slot: 1, delta: -8, balance: 4, reason: 'event' },
+          { type: 'moved', slot: 1, path: ['g06'] },
+        ],
+        0,
+      ),
+    );
+    for (let i = 0; i < 20; i++) director.advance(100);
+    const texts = director.getHud().messages.map((m) => m.text);
+    expect(texts).toContain('Blau zahlt 8 Münzen für die Seilbahn');
+    expect(texts).not.toContain('Blau verliert 8 Münzen');
+  });
+
   it('ein Lauf, der auf festem Feld endet, rutscht nicht', () => {
     const frost: BoardView = { ...DEMO_VIEW, boardId: 'frostgipfel' };
     const director = createBoardDirector();
