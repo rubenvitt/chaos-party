@@ -214,6 +214,13 @@ final class LanternRig {
 }
 
 extension RenderState.Light {
+    /// Mittag wie `LIGHT_MOODS.mittag` in `apps/host/src/lighting/moods.ts`, für die Lobby (CHAOS-255).
+    static let fixedDay = RenderState.Light(
+        mood: "mittag", keyIntensity: 3.4, keyTint: "#fffaf0", keyElevation: 0.7, skyIntensity: 1, fillIntensity: 0.35,
+        fillSky: "#d4e6f4", fillGround: "#7d8a52",
+        environment: .init(mood: "mittag-fest", sky: "#d4e6f4", ground: "#7d8a52", skyIntensity: 1, fillIntensity: 0.35),
+        haze: "#bfe3f6", exposure: 0.95, lampsOn: 0, lanternColor: "#ff9c4a", lanternIntensity: 0, lanternRange: 7, grassTip: "#acd462")
+
     /// Nacht wie `LIGHT_MOODS.nacht` in `apps/host/src/lighting/moods.ts` – für Szenen ohne Stimmung aus dem Kern:
     /// Siegerpodest (`SCENE_MOODS.finale`) und das Aufwärmen. Eigene Umgebungs-ID, damit sie nicht die echte Nacht ersetzt.
     static let fixedNight = RenderState.Light(

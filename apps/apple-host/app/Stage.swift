@@ -10,7 +10,8 @@ typealias PlatformColor = UIColor
 #endif
 
 /// Darstellung von `renderState` im `RealityRenderer` (CHAOS-142):
-/// - Lobby und Brett mit echter Grafik (`BoardScene`), sobald die USDZ-Assets geladen sind; je Brett eine Kulisse
+/// - Lobby mit den gewählten Figuren auf dem Festplatz (`LobbyScene`, CHAOS-255);
+/// - Brett mit echter Grafik (`BoardScene`), sobald die USDZ-Assets geladen sind; je Brett eine Kulisse
 ///   (CHAOS-212): Wackelwald beim Start, andere bei Bedarf (Lobby-Wahl lädt vor, Partie-Start lädt nach);
 /// - Minispiele mit echter Grafik (`MinigameScene`, CHAOS-144), auch in der Pause eines Minispiels;
 /// - Brett ohne Assets als Grundkörper (`Primitives`).
@@ -32,6 +33,8 @@ final class Stage {
     private var assetRoot: URL?
     private var models: [String: FigureModel] = [:]
     private var minigame: MinigameScene?
+    /// Lobby mit den gewählten Figuren (CHAOS-255); ohne Assets bleibt es bei Grundkörpern.
+    private var lobby: LobbyScene?
     /// Siegerpodest (CHAOS-145), mit den Figuren der Minispiel-Bühne.
     private var podium: PodiumScene?
     /// `pause`-/`resume`-Klang (CHAOS-145).
@@ -166,6 +169,12 @@ final class Stage {
         podium.root.isEnabled = false
         renderer.entities.append(podium.root)
         self.podium = podium
+        if let board, !models.isEmpty {
+            let lobby = LobbyScene(models: models, grass: board.grass, environment: board.sky, exponent: board.skyExponent)
+            lobby.root.isEnabled = false
+            renderer.entities.append(lobby.root)
+            self.lobby = lobby
+        }
     }
 
     func apply(_ s: RenderState) {
@@ -206,6 +215,14 @@ final class Stage {
         }
         let scene = boardScene(for: s)
         if scene !== board { switchBoard(to: scene) }
+        if s.phase == "lobby", let lobby {
+            // Die gewählte Kulisse lädt oben schon vor; zu sehen ist der Festplatz.
+            if !lobby.root.isEnabled { board?.showOverview(dt: 0) }
+            show(lobby: lobby)
+            lobby.apply(s.lobby?.players ?? [], dt: dt)
+            return
+        }
+        lobby?.root.isEnabled = false
         if let board {
             show(board: true)
             primitives.apply(RenderState(phase: "lobby"))
@@ -220,6 +237,7 @@ final class Stage {
     }
 
     private func show(minigame scene: MinigameScene) {
+        lobby?.root.isEnabled = false
         board?.root.isEnabled = false
         primitives.root.isEnabled = false
         scene.root.isEnabled = true
@@ -231,7 +249,19 @@ final class Stage {
         renderer.cameraSettings.colorBackground = .color(light.background)
     }
 
+    private func show(lobby scene: LobbyScene) {
+        board?.root.isEnabled = false
+        primitives.root.isEnabled = false
+        scene.root.isEnabled = true
+        renderer.activeCamera = scene.camera
+        let light = scene.sceneLight
+        renderer.lighting.resource = light.environment
+        renderer.lighting.intensityExponent = light.environment == nil ? 0 : light.exponent
+        renderer.cameraSettings.colorBackground = .color(light.background)
+    }
+
     private func show(podium scene: PodiumScene) {
+        lobby?.root.isEnabled = false
         board?.root.isEnabled = false
         primitives.root.isEnabled = false
         minigame?.root.isEnabled = false
@@ -293,8 +323,9 @@ final class Stage {
     /// Hauptthreads, das nächste Bild der Anzeige sieht nichts davon).
     private func renderOffscreen(_ scene: MinigameScene, output: RealityRenderer.CameraOutput) async -> Bool {
         let saved = (camera: renderer.activeCamera, lighting: renderer.lighting, background: renderer.cameraSettings.colorBackground,
-                     board: board?.root.isEnabled, primitives: primitives.root.isEnabled, minigame: scene.root.isEnabled)
+                     board: board?.root.isEnabled, lobby: lobby?.root.isEnabled, primitives: primitives.root.isEnabled, minigame: scene.root.isEnabled)
         board?.root.isEnabled = false
+        lobby?.root.isEnabled = false
         primitives.root.isEnabled = false
         scene.root.isEnabled = true
         renderer.activeCamera = scene.camera
@@ -309,6 +340,7 @@ final class Stage {
                 continuation.resume(returning: false)
             }
             board?.root.isEnabled = saved.board ?? false
+            lobby?.root.isEnabled = saved.lobby ?? false
             primitives.root.isEnabled = saved.primitives
             scene.root.isEnabled = saved.minigame
             renderer.activeCamera = saved.camera

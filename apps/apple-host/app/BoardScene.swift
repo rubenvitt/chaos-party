@@ -65,6 +65,9 @@ final class BoardScene {
     /// Export (dort in Ruhe, `boardExport.ts`), sonst leer.
     private var rides: [String: (entity: Entity, rest: simd_quatf)] = [:]
 
+    /// Meer um die Insel (CHAOS-255); fehlt bei Kulissen aus älteren Exporten.
+    private let sea: SeaView?
+
     // Lobby-Übersicht wie `BASE_OFFSET` in `apps/host/src/board/camera.ts`; im Spiel kommt die Pose aus der Regie.
     private static let cameraOffset = SIMD3<Float>(0, 28, -17.5)
     private static let cameraAimZ: Float = -1.6
@@ -144,6 +147,8 @@ final class BoardScene {
         for name in ["karussell_dreh", "riesenrad_rad"] {
             if let entity = board.findEntity(named: name) { rides[name] = (entity, entity.orientation(relativeTo: nil)) }
         }
+        sea = meta.sea.map { SeaView(shape: $0, mirror: .x, horizon: false) }
+        if let sea { root.addChild(sea.root) }
         root.addChild(board)
         root.addChild(popups.root)
         root.addChild(flightFx.root)
@@ -242,6 +247,7 @@ final class BoardScene {
     /// Lobby: Übersicht ohne Figuren.
     func showOverview(dt: Double) {
         sceneLight.reset()
+        sea?.update(dt: dt)
         lanterns.apply(nil)
         flightFx.clear()
         for (_, pawn) in pawns { pawn.root.removeFromParent() }
@@ -260,6 +266,7 @@ final class BoardScene {
     /// Ein Bild des Bretts nach der Regie: Figuren auf ihren Bahnen, Popups, Marker, Kamera, Klänge.
     func apply(_ board: RenderState.Board, players: [RenderState.Player], dt: Double) {
         time += dt
+        sea?.update(dt: dt)
         let spaces = Dictionary((board.spaces ?? []).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let colors = Dictionary(players.map { ($0.slot, $0.color ?? "") }, uniquingKeysWith: { a, _ in a })
         var seen = Set<Int>()
@@ -583,6 +590,8 @@ struct SceneMeta: Decodable {
     let sky: Sky?
     let clearColor: [Float]
     let fields: [Field]
+    /// Insel und Meer (CHAOS-255).
+    let sea: SeaShape?
     /// Brett-ID (CHAOS-212); fehlt in Exporten vor `version` 2.
     let board: String?
 }

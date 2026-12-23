@@ -10,18 +10,18 @@ struct GrassTemplate {
 }
 
 /// Kulisse um die Spielfläche eines Minispiels (CHAOS-144, CHAOS-193), angelehnt an `createStageLook` im Browser-Host
-/// (`apps/host/src/nature/stageLook.ts`): Wiese, auf Wunsch eine Picknickdecke mit Karomuster, Laub- und Nadelbäume
-/// hinten und seitlich (Kameras blicken von −z in Babylon), Steine, Blumen, Grashalme (die Halme des Bretts als
+/// (`apps/host/src/nature/stageLook.ts`): Insel mit Strand im Meer (`SeaView`, CHAOS-255), auf Wunsch eine
+/// Picknickdecke mit Karomuster, Laub- und Nadelbäume hinten und seitlich (Kameras blicken von −z in Babylon), Steine, Blumen, Grashalme (die Halme des Bretts als
 /// Instanzen) und vier Laternen an den Ecken (nachts leuchtend, `LanternRig`).
 ///
-/// Horizont (CHAOS-193): Babylon verdeckt das Ende der Wiese mit Nebel in Dunstfarbe und einer Dunst-Scheibe. Hier
-/// geht die Wiese zum Rand hin in Dunst über (Farb- und Leucht-Textur wie EXP2-Nebel mit fester Dichte), dahinter
+/// Horizont (CHAOS-193): Babylon verdeckt das Ende des Meers mit Nebel in Dunstfarbe und einer Dunst-Scheibe. Hier
+/// geht das Meer zum Rand hin in Dunst über (Farb- und Leucht-Textur wie EXP2-Nebel mit fester Dichte), dahinter
 /// schließt eine Himmelskuppel mit Verlauf vom Dunst am Horizont nach oben ab. Im flachen Blick (Kuckucks-Klatsche)
-/// bleibt so keine Kante zwischen Wiese und Hintergrund.
+/// bleibt so keine Kante zwischen Meer und Hintergrund.
 @MainActor
 final class MinigameBackdrop {
     let root = Entity()
-    private let ground: ModelEntity
+    private let sea: SeaView
     private let fog: ModelEntity
     private let dome: ModelEntity
     private let lanterns: LanternRig
@@ -34,20 +34,37 @@ final class MinigameBackdrop {
     static let domeRadius: Float = 500
     /// Dunst wie Babylons EXP2-Nebel (`hazeDensity` bei ≈ 15 m Kameraabstand): bei 100 m halb, ab 250 m ganz Dunst.
     static let hazeDensity: Float = 0.008
-    /// Dunkler als die alte Wiese (`#8aa55a`): Babylons Wiese ist eine dunkle Gras-Textur mit Relief.
-    static let groundColor = "#5d7238"
+    /// Wiese wie `MEADOW` und Meer wie `SEA_COLORS` in `apps/host/src/nature/shaders.ts`.
+    static let meadow = (base: "#6fae3c", light: "#a5cf55", dark: "#458f3a")
+    static let seaColors = (shallow: "#4fd0c4", deep: "#1577a8", foam: "#ffffff")
 
     init(area: RenderState.Backdrop, grass: [GrassTemplate]) {
         root.name = "minispiel-kulisse"
         let groundY = area.groundY ?? 0
         var rnd = SeededRandom(seed: 7)
 
-        ground = ModelEntity(mesh: .generatePlane(width: Self.groundSize, depth: Self.groundSize),
-                             materials: [Self.plain(Self.groundColor, roughness: 0.95)])
-        ground.name = "wiese"
-        ground.position = [0, groundY - 0.02, 0]
-        ground.components.set(DynamicLightShadowComponent(castsShadow: false))
-        root.addChild(ground)
+        // Umriss wie `createStageLook`; Meeresspiegel und Strand wie `SEA_LEVEL` und `BEACH_WIDTH`.
+        let island = SeaShape(centerX: 0, centerZ: 2, halfX: area.halfX + 10, halfZ: area.halfZ + 9, squareness: 3,
+                              level: groundY - 1.38, beach: 1.9, shallow: Self.seaColors.shallow, deep: Self.seaColors.deep,
+                              foam: Self.seaColors.foam)
+        let extent = 2.4 * max(island.halfX, island.halfZ)
+        let onMap: (Float, Float, Float) -> SIMD2<Float> = { _, x, z in [x / extent + 0.5, (z - island.centerZ) / extent + 0.5] }
+        // Boden bis zum Rand, darunter eine kurze Erdstufe, dann der Strand bis unter das Wasser.
+        let land: [(name: String, profile: [(offset: Float, y: Float)], material: RealityKit.Material)] = [
+            ("wiese", [(-1000, groundY - 0.02), (-0.6, groundY - 0.02), (0, groundY - 0.14)], Self.meadowMaterial()),
+            ("abhang", [(0, groundY - 0.14), (0.12, groundY - 1.05)], Self.plain("#b98a58", roughness: 0.95)),
+            ("strand", [(-0.3, groundY - 0.96), (0.9, groundY - 1.08), (1.9, groundY - 1.33), (4.6, groundY - 2.3)],
+             Self.plain("#f2dcaa", roughness: 0.95)),
+        ]
+        for (name, profile, material) in land {
+            guard let mesh = SeaView.rings(shape: island, mirror: .z, profile: profile, uv: onMap) else { continue }
+            let part = ModelEntity(mesh: mesh, materials: [material])
+            part.name = name
+            part.components.set(DynamicLightShadowComponent(castsShadow: false))
+            root.addChild(part)
+        }
+        sea = SeaView(shape: island, mirror: .z, horizon: true)
+        root.addChild(sea.root)
 
         fog = ModelEntity(mesh: .generatePlane(width: Self.groundSize, depth: Self.groundSize), materials: [])
         fog.name = "dunst"
@@ -70,16 +87,10 @@ final class MinigameBackdrop {
             root.addChild(blanket)
         }
 
-        let island = (centerZ: Float(2), halfX: area.halfX + 10, halfZ: area.halfZ + 9)
-        func rim(_ a: Float) -> Float {
-            // Superellipse wie `terrain.rim` (Eckigkeit 3).
-            let c = pow(abs(cos(a)) / island.halfX, 3), s = pow(abs(sin(a)) / island.halfZ, 3)
-            return pow(c + s, -1.0 / 3)
-        }
         func inIsland(_ x: Float, _ z: Float, _ margin: Float) -> Bool {
             let dz = z - island.centerZ
             let r = hypot(x, dz)
-            return r < 1e-3 || r < rim(atan2(dz, x)) - margin
+            return r < 1e-3 || r < island.rim(atan2(dz, x)) - margin
         }
         let blanketHalf = max(area.halfX, area.halfZ) + 2
         func inArea(_ x: Float, _ z: Float, _ margin: Float) -> Bool {
@@ -90,12 +101,12 @@ final class MinigameBackdrop {
             return abs(lx) < blanketHalf + margin && abs(lz) < blanketHalf + margin
         }
         let trunk = Self.plain("#7a5230", roughness: 0.9)
-        let leaves = [Self.plain("#4f9a3c", roughness: 0.8), Self.plain("#5fae45", roughness: 0.8), Self.plain("#3f8a3a", roughness: 0.8)]
-        let needles = Self.plain("#2f6f3e", roughness: 0.85)
+        let leaves = [Self.plain("#5a9c3c", roughness: 0.9), Self.plain("#6fae3f", roughness: 0.9), Self.plain("#86bd48", roughness: 0.9)]
+        let needles = Self.plain("#3f8a55", roughness: 0.9)
         for i in 0..<16 {
             let a = Float(i) / 16 * 2 * .pi + rnd.next() * 0.2
             if sin(a) < -0.2 { continue }
-            let r = rim(a) - 1.6 - rnd.next() * 1.4
+            let r = island.rim(a) - 1.6 - rnd.next() * 1.4
             let x = cos(a) * r, z = island.centerZ + sin(a) * r
             if inArea(x, z, 2.5) { continue }
             let scale = 0.9 + rnd.next() * 0.3
@@ -110,7 +121,7 @@ final class MinigameBackdrop {
         let stone = Self.plain("#9a9a92", roughness: 0.9)
         for _ in 0..<8 {
             let a = rnd.next() * 2 * .pi
-            let r = rim(a) - 1 - rnd.next() * 2
+            let r = island.rim(a) - 1 - rnd.next() * 2
             let x = cos(a) * r, z = island.centerZ + sin(a) * r
             if inArea(x, z, 1.5) { continue }
             let size = 0.3 + rnd.next() * 0.35
@@ -132,7 +143,7 @@ final class MinigameBackdrop {
         lanterns = LanternRig(glass: glass, maxLights: 4)
         root.addChild(lanterns.root)
 
-        let petals = ["#ffd23f", "#ff6f91", "#ffffff", "#9b8cff"].map { Self.plain($0, roughness: 0.7) }
+        let petals = ["#ffd84a", "#ff86b4", "#ffffff", "#a48cf5"].map { Self.plain($0, roughness: 0.7) }
         let blossom = MeshResource.generateSphere(radius: 0.09)
         for _ in 0..<90 {
             let x = (rnd.next() * 2 - 1) * island.halfX * 0.9
@@ -196,6 +207,11 @@ final class MinigameBackdrop {
         if let material = Self.skyDome(haze: haze, sky: sky) { dome.model?.materials = [material] }
     }
 
+    /// Brandung und Wellen bewegen.
+    func update(dt: Double) {
+        sea.update(dt: dt)
+    }
+
     // MARK: Horizont
 
     /// Dunstschleier über der Wiese wie EXP2-Nebel: unbeleuchtet in Dunstfarbe, Deckkraft nach Abstand zur Mitte. Ohne
@@ -241,15 +257,16 @@ final class MinigameBackdrop {
         return dome
     }
 
-    /// Textur ohne Mipmaps (glatte Verläufe; Mipmaps mischten im flachen Blick den ganzen Verlauf).
-    private static func texture(_ pixels: [UInt8], width: Int, height: Int) -> TextureResource? {
+    /// Textur aus RGBA-Pixeln. Standard ohne Mipmaps (glatte Verläufe; Mipmaps mischten im flachen Blick den ganzen
+    /// Verlauf), für feine Muster wie die Wellen mit.
+    static func texture(_ pixels: [UInt8], width: Int, height: Int, mipmaps: Bool = false) -> TextureResource? {
         guard let provider = CGDataProvider(data: Data(pixels) as CFData),
               let image = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
                                   space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                   bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue), provider: provider,
                                   decode: nil, shouldInterpolate: true, intent: .defaultIntent) else { return nil }
         do {
-            return try TextureResource(image: image, options: .init(semantic: .color, mipmapsMode: .none))
+            return try TextureResource(image: image, options: .init(semantic: .color, mipmapsMode: mipmaps ? .allocateAndGenerateAll : .none))
         } catch {
             hostLog("FEHLER Textur der Kulisse: \(error)")
             return nil
@@ -348,6 +365,29 @@ final class MinigameBackdrop {
         return pbr
     }
 
+    /// Wiese mit gemalten Farbflecken wie `cpMeadow` im Browser-Host, eine Textur über die ganze Insel.
+    private static func meadowMaterial() -> RealityKit.Material {
+        guard let map = meadowMap else { return plain(meadow.base, roughness: 0.95) }
+        var pbr = PhysicallyBasedMaterial()
+        pbr.baseColor = .init(tint: .white, texture: .init(map))
+        pbr.roughness = 0.95
+        return pbr
+    }
+
+    private static let meadowMap: TextureResource? = {
+        let base = rgb(meadow.base), light = rgb(meadow.light), dark = rgb(meadow.dark)
+        return SeaView.texture(width: 256, height: 256, mipmaps: false) { u, v in
+            let large = SeaView.noise(u, v, 7, 7), mid = SeaView.noise(u, v, 22, 31)
+            let lit = SeaView.smooth(0.45, 0.85, large * 0.7 + mid * 0.3)
+            let shade = 0.75 * SeaView.smooth(0.5, 0.9, (1 - large) * 0.65 + mid * 0.35)
+            var color = SIMD3<Float>()
+            for c in 0..<3 {
+                let sunny = base[c] + (light[c] - base[c]) * lit
+                color[c] = sunny + (dark[c] - sunny) * shade
+            }
+            return color
+        }
+    }()
 
     /// Glattes Rauschen 0…1 (Ersatz für `fbm`): Büschel und Flecken statt Salz und Pfeffer.
     static func noise(_ x: Float, _ z: Float, seed: Float) -> Float {
