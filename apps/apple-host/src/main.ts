@@ -26,6 +26,7 @@ import { ROTATION } from '@chaos-party/minigames/catalog';
 import type { HavokInstance, MinigameHud } from '@chaos-party/minigame-sdk/babylon';
 import {
   encode,
+  type BoardEvent,
   type BoardMessage,
   type BoardView,
   type LobbyMessage,
@@ -374,6 +375,8 @@ function create(env: HostEnv): ChaosHostInstance {
   let receivedAt = 0;
   let nextEventSeq: number | null = null;
   const messages: string[] = [];
+  /** Ereignis davor: Rutschpartie und Seilbahn-Fahrpreis erkennen (CHAOS-226). */
+  let previousEvent: BoardEvent | null = null;
   /** Große Einblendung „Sabotage wird stärker!“ (CHAOS-157). */
   const notices = createNoticeTracker();
   /** Brett-Regie des Browser-Hosts (CHAOS-143): Figurenbahnen, Popups, HUD, Kamera, Klänge. */
@@ -496,7 +499,8 @@ function create(env: HostEnv): ChaosHostInstance {
         : message.events.slice(Math.max(0, nextEventSeq - message.eventSeq));
     nextEventSeq = Math.max(nextEventSeq ?? 0, message.eventSeq + message.events.length);
     for (const event of fresh) {
-      const text = eventText(event, view, labelOf);
+      const text = eventText(event, view, labelOf, previousEvent);
+      previousEvent = event;
       if (text) messages.push(text.text);
       notices.push(event, receivedAt, view);
     }
@@ -542,6 +546,7 @@ function create(env: HostEnv): ChaosHostInstance {
           view = null;
           nextEventSeq = null;
           messages.length = 0;
+          previousEvent = null;
           notices.clear();
           direction = createBoardDirection();
           disposeStage();
