@@ -591,7 +591,8 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
 
     // Zugwechsel zu Grün (s34, Brettrand): Kamera nah bei Grün, die anderen stehen draußen.
     await feedDemo(page, 2);
-    await stepFrames(page, 200);
+    // Bis die Fahrt übers große Brett (CHAOS-196) steht und alle Marker eingeblendet sind.
+    await stepFrames(page, 300);
     const shown = await markers();
     expect(shown.length).toBeGreaterThan(0);
     for (const marker of shown) {
