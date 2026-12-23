@@ -146,6 +146,7 @@ Eingecheckt unter `tests/e2e/__screenshots__/<spec>/<name>-<projekt>-linux.png`,
 | `controller-lobby/-play-iphone-hoch/-quer` | Controller-Lobby und Spiel-Layout |
 | `ipad-2-zonen-spiel-ipad-quer/-hoch` | iPad mit zwei Zonen im Spiel |
 | `host-brett-kamera-laufen/-zugwechsel/-ereignis/-ueberblick-chromium` (CHAOS-194) | Kamera-Regie im Demo-Ablauf: Blau läuft (25 Frames nach dem Pfad), Grün nach der Fahrt (170 Frames), Grün würfelt (30 Frames), Rundenbeginn (75 Frames) |
+| `host-brett-randmarker-chromium` (CHAOS-210) | Randmarker: Grün nach der Fahrt an den Brettrand (200 Frames), Blau und Orange außerhalb des Bilds, Marker rechts und oben |
 | `gesamtablauf-*-chromium` (M4) | Gesamtablauf: Figurenwahl am iPhone, PC-Lobby mit Figuren, Siegerbildschirm mit 2 und 4 Spielern, Endstand am iPhone (Seed 2026, Test-Pacing) |
 | `endstand-ki-abzeichen` (`host-ki-partie`, CHAOS-184) | KI-Abzeichen je KI-Platz in der Rangliste des Endstands: nur Farbe, Rand und Form an fester Stelle, ohne Schrift und ohne Reihenfolge (die Partie läuft in Echtzeit) |
 

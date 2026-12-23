@@ -1009,3 +1009,18 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 | RL2 | Mac-App mit `--autostart --minispiele=toaster-timing,schnapp-den-kaese,nussregen-netz,rasensprenger-rodeo,eiswuerfel-sumo,bienenstock-honig,matschmaler --bild=/tmp/rq`, vier Bots | Jedes Spiel zeigt dieselben Requisiten wie der PC (Bilder `docs/screenshots/chaos237-requisiten-pc.jpg`): Toaster mit Slot-Streifen vorn, Mausefalle und Käse, Eicheln/Kescher/Korb, Rasensprenger, Eiswürfel im Limoglas, Bienenstock/Honigtopf/Bienen, Matscheimer und Regenwolke; nichts steht verkehrt herum, gespiegelt oder doppelt (Grundkörper unter dem Modell) | | `/tmp/rq-mg-*-play.png` neben den PC-Bildern |
 | RL3 | Wie RL2: Farben | `akzent` in Slot-Farbe (Toaster-Streifen, Korb-Band, Honigtopf-Band, Matsch), `zustand` folgt dem Spiel (Toast bräunt, Türen in eigenen Farben in der Galerie „Drei Türen“) | | Bilder |
 | RL4 | Apple TV: dieselbe Partie | Wie RL2, kein Ruckeln beim Wechsel Brett → Minispiel | | Log, Video |
+
+## 54. Randmarker für Figuren außerhalb des Bilds (für CHAOS-210)
+
+**Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-047](experiments.md)
+
+Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören, der Mac-Host in einem Fenster schmaler als 16:9.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RM1 | PC am Fernseher: Partie mit 3–4 Spielern, zwei Runden | Steht eine andere Figur außerhalb des Bilds, zeigt ein Tropfen in ihrer Farbe mit Symbol am Bildrand zu ihr; nicht für die Figur am Zug | | Foto |
+| RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
+| RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
+| RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
+| RM5 | Mac-App im Vollbild und in einem schmalen Fenster | Vollbild wie Apple TV; schmales Fenster: Marker stehen etwas zu weit innen (bekannte Grenze) | | |
+| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
