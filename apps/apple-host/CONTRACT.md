@@ -35,8 +35,9 @@ interface ChaosHostInstance {
   open(connId: number): void; // neue WebSocket-Verbindung an /ws (IDs > 0)
   message(connId: number, text: string): void; // eingehender Text-Frame
   closed(connId: number): void;
-  tick(nowMs: number): void; // ~60× pro s (Anzeige-Takt), monotone ms-Uhr; treibt
-  // Zeitgeber, Session-Fristen und 1/60-Schritte der Minispiele
+  tick(nowMs: number, aspect?: number): void; // ~60× pro s (Anzeige-Takt), monotone ms-Uhr; treibt
+  // Zeitgeber, Session-Fristen und 1/60-Schritte der Minispiele. aspect: Breite / Höhe der
+  // 3D-Fläche für die Randmarker (CHAOS-213), ohne Angabe 16:9
   renderState(): string; // JSON, siehe unten; je Bild nach tick
   hostCommand(cmd: string): void; // 'start' | 'pause' | 'resume' | 'end-game' | 'rematch' | 'configure:…' | 'practice:<id>' | 'skip-finale'
   //                                 | 'minigame:favorite=<id>' | 'minigame:blocked=<id>' (CHAOS-216)
@@ -101,6 +102,7 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
                                   "ai"?: "KI · Fuchs" }],  // CHAOS-182: KI-Abzeichen, fehlt bei Menschen
                     "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] } },
     "camera": { "pos": [3.9, 26.7, -14.3], "target": [3.9, 0, 2.4] },  // Pose der Kamera-Regie (camera.ts), Swift setzt sie
+    "markers": [{ "slot": 2, "x": 0.91, "y": 0.42, "angle": 0.21, "opacity": 1 }],  // Randmarker (edgeMarkers.ts, CHAOS-210): Anteile der 3D-Fläche, Winkel im Uhrzeigersinn
     "trophySpaces": ["s12"], "traps": [{ "spaceId": "s15", "owner": 2 }],
     "sounds": [{ "id": 3, "name": "dice", "voices": [{ "wave": "noise", "freq": 0, "attack": 0.002, "duration": 0.04, "gain": 0.26,
                                                        "filter": { "type": "bandpass", "freq": 1900, "q": 2 } }] }],
@@ -170,7 +172,7 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
 ```
 
 - `lobby.settings` (CHAOS-166) ist der Server-Stand der Lobby-Einstellungen für die nächste Partie: Rundenzahl, Vorschläge für die Rundenwahl (aufsteigend) und „Mehr Zeit zum Reagieren“ (CHAOS-124, Reaktionsfenster 5 s statt 3 s). `null` nur, bis die Host-Rolle ihre erste `lobby`-Nachricht hat (in der Praxis schon nach `create`). Ändern über `hostCommand('configure:…')`.
-- **Brett-Regie (CHAOS-143):** `round`, `activeSlot`, `messages` und `notice` folgen dem neuesten Stand (wie bisher). Alles andere zeigt den Stand, den die Regie gerade spielt (`apps/host/src/board/director.ts`, unverändert, in `src/boardDirection.ts`): `pawns` (Lage auf der Hüpf- bzw. Flugbahn, `heading` in Babylon-Konvention, RealityKit: negieren), `popups`, `ticker`, `hud` (Texte aus `texts.ts`, Münzen schon um gespielte Ereignisse aktualisiert), `camera`, `trophySpaces`, `traps`. Während eines Minispiels steht die Regie; danach holt sie ohne Animation auf.
+- **Brett-Regie (CHAOS-143):** `round`, `activeSlot`, `messages` und `notice` folgen dem neuesten Stand (wie bisher). Alles andere zeigt den Stand, den die Regie gerade spielt (`apps/host/src/board/director.ts`, unverändert, in `src/boardDirection.ts`): `pawns` (Lage auf der Hüpf- bzw. Flugbahn, `heading` in Babylon-Konvention, RealityKit: negieren), `popups`, `ticker`, `hud` (Texte aus `texts.ts`, Münzen schon um gespielte Ereignisse aktualisiert), `camera`, `markers` (Randmarker für Figuren außerhalb des Bilds, schon ein- und ausgeblendet; Swift zeichnet sie auf der 3D-Fläche über allem außer Pause), `trophySpaces`, `traps`. Während eines Minispiels steht die Regie; danach holt sie ohne Animation auf.
 - **KI-Plätze (CHAOS-182, ADR-020 Nachtrag 4):** `lobby.players[].kind`/`strength` zeigen KI-Plätze in der Lobby; Swift bietet „+ KI“ je freiem Platz, Stärke als Wechselknopf und „Entfernen“ (`configure:aiSeat=…`). Ab dem Start trägt jeder Spieler einer KI das optionale Feld `ai` mit dem Abzeichen-Text („KI“ bzw. „KI · Saboteur“): `board.hud.players`, `minigame.scoreboard.scores`, `minigame.readiness.players`, `minigame.teams.groups[].members`, `minigame.results.rows`, `final.cards` und `final.winner.ranking`. Swift zeigt es als Abzeichen (Creme auf Tinte), in Minispiel und Trophäenzählung statt der Figur. Die KI-Plätze spielen Minispiele über die Bots der Laufzeit mit (`bots` aus `botSeatsFromView`).
 - `board.sounds`: Klänge der letzten 1,5 s mit steigender `id` je Partie (neue Partie: ab 1). Swift spielt jede ID einmal und setzt den Zähler in der Lobby zurück. `voices` ist das Rezept aus `apps/host/src/fx/sounds.ts` mit Lautstärke und Tonhöhe angewandt. Seit CHAOS-223 trägt jeder Klang optional `sample` (`{ file, rate, gain }`): die Klang-Datei unter `web-assets/sounds/` (CC0, Wahl wie im Browser-Host über `apps/host/src/fx/samples.ts`), Abspiel-Rate (Tonhöhe samt Streuung) und Lautstärke 0…2. Swift spielt die Datei; fehlt `sample` oder die Datei, spielt es das Rezept.
 - `board.notice` kommt aus `eventNotice` (`apps/host/src/board/texts.ts`): bisher nur in Wachstumsrunden der Sabotage (`round-started` mit `sabotage`), bei `sabotageGrowthRounds: 0` nie. Der Kern hält sie 4 s (`src/notice.ts`); Swift zeigt sie nur in der Phase `board`.

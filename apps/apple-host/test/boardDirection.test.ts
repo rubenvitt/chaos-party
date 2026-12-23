@@ -3,6 +3,7 @@ import { createMessage, type BoardEvent, type BoardView } from '@chaos-party/pro
 import { describe, expect, it } from 'vitest';
 import { POPUP_MS } from '../../host/src/board/animation.ts';
 import { createDemoMessages, DEMO_VIEW } from '../../host/src/board/demo.ts';
+import { edgeSpot, outsideBy, projectPawn } from '../../host/src/board/edgeMarkers.ts';
 import { HOP_HEIGHT } from '../../host/src/board/layout.ts';
 import {
   createBoardDirection,
@@ -237,5 +238,76 @@ describe('Brett-Regie im JS-Kern (CHAOS-143)', () => {
     expect(reactionFor({ kind: 'coins', tone: 'good' })).toBe('jump');
     expect(reactionFor({ kind: 'coins', tone: 'gold' })).toBeNull();
     expect(reactionFor({ kind: 'dice', tone: 'neutral' })).toBeNull();
+  });
+
+  it('liefert Randmarker für Figuren außerhalb des Bilds (CHAOS-210)', () => {
+    const direction = createBoardDirection();
+    const seen = new Set<number>();
+    for (const message of createDemoMessages()) {
+      direction.receive(message);
+      for (let t = 0; t < 2000; t += STEP) {
+        direction.advance(STEP, true);
+        const fields = board(direction);
+        for (const marker of fields.markers) {
+          seen.add(marker.slot);
+          expect(marker.x).toBeGreaterThan(0);
+          expect(marker.x).toBeLessThan(1);
+        }
+      }
+    }
+    // Nah an der Figur am Zug stehen andere zeitweise außerhalb.
+    expect(seen.size).toBeGreaterThan(0);
+    // Während des Minispiels steht die Regie: Marker bleiben, wie sie waren.
+    const before = direction.fields().markers;
+    run(direction, 1000, false);
+    expect(direction.fields().markers).toEqual(before);
+  });
+
+  it.each([
+    ['4:3', 4 / 3],
+    ['16:9', 16 / 9],
+    ['21:9', 21 / 9],
+  ])('setzt Randmarker an den Rand der 3D-Fläche bei %s (CHAOS-213)', (_name, aspect) => {
+    const direction = createBoardDirection();
+    let checked = 0;
+    for (const message of createDemoMessages()) {
+      direction.receive(message);
+      for (let t = 0; t < 2000; t += STEP) {
+        direction.advance(STEP, true, aspect);
+        const fields = board(direction);
+        // Nur ein voll eingeblendeter Marker: Mehrere am selben Rand rücken auseinander.
+        const [marker, ...others] = fields.markers;
+        if (!marker || others.length > 0 || marker.opacity < 1) continue;
+        const pawn = fields.pawns.find((p) => p.slot === marker.slot);
+        if (!pawn || pawn.hop) continue;
+        const [px, py, pz] = fields.camera.pos;
+        const [tx, ty, tz] = fields.camera.target;
+        const pose = { position: { x: px, y: py, z: pz }, target: { x: tx, y: ty, z: tz } };
+        const point = projectPawn(pose, aspect, pawn);
+        if (outsideBy(point) <= 0) continue;
+        const spot = edgeSpot(point, aspect);
+        expect(marker.x).toBeCloseTo((spot.x + 1) / 2, 2);
+        expect(marker.y).toBeCloseTo((1 - spot.y) / 2, 2);
+        expect(marker.angle).toBeCloseTo(spot.angle, 1);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+  });
+
+  it('rechnet ohne brauchbares Seitenverhältnis mit 16:9 (CHAOS-213)', () => {
+    const markersWith = (...aspect: [number?]) => {
+      const direction = createBoardDirection();
+      const seen: unknown[] = [];
+      for (const message of createDemoMessages()) {
+        direction.receive(message);
+        for (let t = 0; t < 1000; t += STEP) direction.advance(STEP, true, ...aspect);
+        seen.push(direction.fields().markers);
+      }
+      return seen;
+    };
+    const standard = markersWith(16 / 9);
+    expect(markersWith()).toEqual(standard);
+    for (const broken of [0, -1, NaN, Infinity]) expect(markersWith(broken)).toEqual(standard);
   });
 });
