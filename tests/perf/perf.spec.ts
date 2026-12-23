@@ -34,7 +34,7 @@ import { summarizeTransitions } from '../../apps/host/src/debug/transitions.ts';
 import type {} from '../../apps/host/src/finale/testHook.ts';
 import { withRules } from '../../packages/game-core/src/index.ts';
 import { rotationInfos } from '../../packages/minigames/src/catalog.ts';
-import type { CharacterId } from '../../packages/protocol/src/index.ts';
+import { MAX_ROUNDS, type CharacterId } from '../../packages/protocol/src/index.ts';
 import { collectProblems, expectNoProblems } from '../e2e/fixtures/pages.ts';
 import { startChaosServer, type RunningServer } from '../e2e/fixtures/server.ts';
 import { PerfBot, startEventLoopMonitor } from './perfBot.ts';
@@ -218,17 +218,33 @@ async function updateBaseline(
   writeFileSync(BASELINE, await format(JSON.stringify(next), { ...options, filepath: BASELINE }));
 }
 
+/**
+ * Minispiele der Partie. Eine Partie hat höchstens `MAX_ROUNDS` Runden, die Rotation seit Welle 1
+ * (CHAOS-94) mehr Spiele. Ohne Angabe laufen die Spiele mit Baseline; neue misst man gezielt mit
+ * `PERF_MINIGAMES=<id>,<id>`.
+ */
+function measuredMinigames() {
+  const wanted = process.env.PERF_MINIGAMES?.split(',');
+  const known = readBaseline().partie ?? {};
+  const infos = rotationInfos().filter((info) =>
+    wanted ? wanted.includes(info.id) : `minispiel:${info.id}` in known,
+  );
+  if (infos.length === 0 || infos.length > MAX_ROUNDS || (wanted && infos.length < wanted.length))
+    throw new Error(`1 bis ${String(MAX_ROUNDS)} Spiele der Rotation wählen (PERF_MINIGAMES)`);
+  return infos;
+}
+
 test.describe('Messläufe (SwiftShader, nur relative Vergleiche)', () => {
   test('Partie: 4 Spieler, 3 Runden mit allen Minispielen, Finale und Podest', async ({
     browser,
   }) => {
-    const minigames = rotationInfos().map((info) => ({
+    const minigames = measuredMinigames().map((info) => ({
       id: info.id,
       playMs: PLAY_MS,
       scoring: info.scoring,
     }));
-    // Eine Runde je Minispiel der Rotation; unter SwiftShader ≈ 1 min je Runde (seit der
-    // Pilotwelle CHAOS-91 zwölf Runden), dazu Lobby, Finale und Podest.
+    // Eine Runde je gemessenem Minispiel; unter SwiftShader ≈ 1 min je Runde, dazu Lobby, Finale
+    // und Podest.
     const matchMinutes = 4 + minigames.length * 1.2;
     test.setTimeout((matchMinutes + 3) * 60_000);
     const server = await startChaosServer({
@@ -286,7 +302,7 @@ test.describe('Messläufe (SwiftShader, nur relative Vergleiche)', () => {
         ]),
       );
       const seenMinigames = Object.keys(scenes).filter((scene) => /^minispiel:[^:]+$/.test(scene));
-      expect(seenMinigames.sort(), 'jedes Minispiel der Rotation gemessen').toEqual(
+      expect(seenMinigames.sort(), 'jedes gewählte Minispiel gemessen').toEqual(
         minigames.map((m) => `minispiel:${m.id}`).sort(),
       );
       for (const scene of ['lobby', 'brett', 'finale', 'podest']) {

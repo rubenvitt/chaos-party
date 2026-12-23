@@ -53,6 +53,7 @@ PERF_LABEL=vorher pnpm perf            # Ergebnisdatei perf-results/partie-vorhe
 PERF_STRICT=1 pnpm perf                # zusätzlich zeitliche Schwellen prüfen (gleicher Rechner!)
 PERF_UPDATE_BASELINE=1 pnpm perf       # Baseline neu schreiben (nach bewusster Änderung)
 pnpm perf -g Revanche                  # nur ein Szenario
+PERF_MINIGAMES=pilzpfluecker,sternschnuppen pnpm perf -g Partie  # bestimmte Spiele (höchstens 20); ohne Angabe die Spiele mit Baseline; beim Neuschreiben der Baseline alle gewünschten nennen
 
 # Echte Grafikkarte (CHAOS-73): sichtbares Fenster, ohne VSync, ohne Baseline-Vergleich
 E2E_SKIP_BUILD=1 PERF_GPU=1 PERF_VIEWPORT=1920x1080 PERF_DPR=2 PERF_LABEL=gpu-4k pnpm perf -g Partie
