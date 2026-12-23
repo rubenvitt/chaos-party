@@ -20,6 +20,7 @@ import {
   type MinigameRng,
   type Slot,
 } from '@chaos-party/minigame-sdk';
+import type { Point } from './geometry.ts';
 import { LeadTracker } from './scoreboard.ts';
 
 export interface BotProfile {
@@ -153,6 +154,19 @@ export function noisyStick(
   return { x: Math.cos(noisy), y: Math.sin(noisy) };
 }
 
+/** Stick von `from` zu `to` mit Lenkungsrauschen; näher als `stopAt` bleibt er stehen. */
+export function stickTo(
+  from: Point,
+  to: Point,
+  profile: BotProfile,
+  rng: MinigameRng,
+  stopAt = 0.15,
+): { x: number; y: number } {
+  const [dx, dz] = [to.x - from.x, to.z - from.z];
+  if (Math.hypot(dx, dz) <= stopAt) return { x: 0, y: 0 };
+  return noisyStick(Math.atan2(dz, dx), profile, rng);
+}
+
 /**
  * Wahrnehmung eines Bots: Ein neues Ding (Socke, Signal, Gefahr) bemerkt er erst nach seiner
  * Reaktionszeit, Gefahren nur mit Wahrscheinlichkeit `awareness`.
@@ -211,6 +225,7 @@ export interface MinigameBot<G> {
  */
 export abstract class KitBot<G> implements MinigameBot<G> {
   protected readonly senses: BotSenses;
+  private calls = 0;
   decisions = 0;
 
   constructor(
@@ -219,6 +234,15 @@ export abstract class KitBot<G> implements MinigameBot<G> {
     protected readonly rng: MinigameRng,
   ) {
     this.senses = new BotSenses(profile, rng);
+  }
+
+  /**
+   * Schaut der Bot in diesem Schritt neu hin? Je langsamer die Reaktion, desto seltener (halbe
+   * Reaktionszeit). Einmal je `act` aufrufen.
+   */
+  protected looks(): boolean {
+    const every = Math.max(3, Math.round((this.profile.reactionMs / 1000) * 30));
+    return this.calls++ % every === 0;
   }
 
   abstract act(game: G): BotAction | null;

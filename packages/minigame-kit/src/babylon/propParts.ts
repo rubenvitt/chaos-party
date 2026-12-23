@@ -102,6 +102,33 @@ export const PROP_PARTS = {
     ['box', [1.02, 2.08, 0.08], STATE_COLOR, [0, 1.12, 0]],
     ['ball', [0.1], '#ffd43b', [0.34, 1.1, 0.08], METAL],
   ],
+  sammelkorb: [
+    ['cyl', [0.72, 0.48, 0.3], '#d9a95c', [0, 0.15, 0], MATT],
+    ['ring', [0.67, 0.05], SLOT_COLOR, [0, 0.2, 0], { finish: 'lack', detail: 24 }],
+    ['box', [0.05, 0.05, 0.05], '#8a5a3c', [0, 0.68, 0], MATT],
+  ],
+  fliegenpilz: [
+    ['cyl', [0.15, 0.2, 0.45], '#fff1d6', [0, 0.225, 0], MATT],
+    ['ball', [0.6, 0.33, 0.6], '#e0233d', [0, 0.45, 0], LACK],
+    ['ball', [0.12], '#ffffff', [0.12, 0.56, 0.1], ROUND],
+    ['ball', [0.12], '#ffffff', [-0.14, 0.55, -0.06], ROUND],
+  ],
+  baumstumpf: [
+    ['cyl', [0.7, 0.95, 0.56], '#8a5a3c', [0, 0.28, 0], MATT],
+    ['cyl', [0.64, 0.64, 0.05], '#e0b57c', [0, 0.585, 0], MATT],
+  ],
+  ast: [['cyl', [0.12, 0.2, 1.1], '#7a5230', [0, 0.1, 0], { ...MATT, rot: [0, 0, Math.PI / 2] }]],
+  steg: [
+    ['box', [1.2, 0.06, 0.8], '#a8784a', [0, 0.52, 0], MATT],
+    ['box', [1.1, 0.48, 0.06], '#6b4428', [0, 0.25, 0.3], MATT],
+    ['box', [1.1, 0.48, 0.06], '#6b4428', [0, 0.25, -0.3], MATT],
+  ],
+  quietscheente: [
+    ['ball', [0.4, 0.32, 0.6], '#ffd43b', [0, 0.16, 0], MATT],
+    ['ball', [0.28], '#ffd43b', [0, 0.38, 0.14], MATT],
+    ['box', [0.14, 0.05, 0.12], '#ff8c42', [0, 0.36, 0.3], MATT],
+  ],
+  seifenstueck: [['box', [0.7, 0.2, 0.5], '#ff9fc4', [0, 0.1, 0], MATT]],
   tuerschild: [['box', [0.46, 0.47, 0.08], '#c9a27a', [0, 0.235, 0], MATT]],
 } as const satisfies Record<string, readonly PropPart[]>;
 
