@@ -11,7 +11,7 @@ export const DREI_TUEREN_INFO: MinigameInfo = {
   title: 'Drei Türen',
   tagline: 'Wähl geheim eine Tür – aber stehst du dort allein?',
   instructions: [
-    'Die meisten Münzen gewinnen. Stick zeigt auf eine Tür, A wählt.',
+    'Die meisten Münzen gewinnen. Tür antippen oder Stick und A.',
     'Nur wer allein vor einer Tür steht, bekommt ihre Münzen.',
     'Merk dir, wohin die anderen gehen. Letzte Runde zählt doppelt!',
   ],

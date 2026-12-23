@@ -64,6 +64,9 @@ export type VoteControlKind = `vote:${Vote}`;
  */
 export type SeatControlKind = `seat:${SlotNumber}` | `seat-remove:${SlotNumber}`;
 
+/** Option der geheimen Wahl im Minispiel (CHAOS-244): `secret:<optionId>`. */
+export type SecretControlKind = `secret:${string}`;
+
 export type ControlKind =
   | 'stick'
   | 'button-a'
@@ -72,7 +75,8 @@ export type ControlKind =
   | ChoiceControlKind
   | PickControlKind
   | VoteControlKind
-  | SeatControlKind;
+  | SeatControlKind
+  | SecretControlKind;
 
 /** Ein Bedienelement in Zonen-lokalen Koordinaten. */
 export interface ControlGeometry {
@@ -110,6 +114,17 @@ export function parsePickControl(kind: ControlKind | null): string | null {
   if (!kind?.startsWith('pick:')) return null;
   const id = kind.slice('pick:'.length);
   return id.length > 0 ? id : null;
+}
+
+export function secretControl(option: string): SecretControlKind {
+  return `secret:${option}`;
+}
+
+/** Option einer geheimen Wahl, sonst `null`. */
+export function parseSecretControl(kind: ControlKind | null): string | null {
+  if (!kind?.startsWith('secret:')) return null;
+  const option = kind.slice('secret:'.length);
+  return option.length > 0 ? option : null;
 }
 
 export function voteControl(vote: Vote): VoteControlKind {
@@ -356,6 +371,11 @@ export interface ZoneControlsInput {
    * in der Fußzeile unter der Ergebniskarte. Beide bleiben antippbar (Umentscheiden).
    */
   readonly vote?: true;
+  /**
+   * Nur laufendes Minispiel mit geheimer Wahl (CHAOS-242/244): eigene Zeile mit den Optionen
+   * über Stick und Knöpfen; `tappable` = Wahl offen, sonst nur sichtbar (`inert`).
+   */
+  readonly secret?: { readonly options: readonly string[]; readonly tappable: boolean };
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -410,6 +430,31 @@ function control(kind: ControlKind, rect: Rect, slop = 0): ControlGeometry {
   return { kind, rect, hit: slop > 0 ? inflate(rect, slop) : rect };
 }
 
+/** Höhe der Options-Zeile bei geheimer Wahl (Touch-Ziel, CHAOS-244). */
+export const SECRET_ROW_HEIGHT = 56;
+/** Optionen werden höchstens so breit. */
+export const MAX_SECRET_WIDTH = 150;
+
+/**
+ * Optionen der geheimen Wahl: eine Zeile mittig unter dem Kopfstreifen (die Frage steht im
+ * Streifen darüber). Wählt beim Aufsetzen wie Knopf A – die Wahlzeit ist kurz.
+ */
+function secretControls(area: Rect, secret: NonNullable<ZoneControlsInput['secret']>) {
+  const count = secret.options.length;
+  const width = Math.min(MAX_SECRET_WIDTH, (area.width - (count - 1) * CHOICE_GAP) / count);
+  const left = area.x + (area.width - count * width - (count - 1) * CHOICE_GAP) / 2;
+  return secret.options.map((option, i): ControlGeometry => ({
+    ...control(secretControl(option), {
+      x: left + i * (width + CHOICE_GAP),
+      y: area.y,
+      width,
+      height: SECRET_ROW_HEIGHT,
+    }),
+    instant: true,
+    ...(!secret.tappable && { inert: true as const }),
+  }));
+}
+
 /**
  * Bedienelemente einer Zone in lokalen Koordinaten.
  *
@@ -422,7 +467,7 @@ function control(kind: ControlKind, rect: Rect, slop = 0): ControlGeometry {
  */
 export function layoutZoneControls(local: Size, input: ZoneControlsInput): ControlGeometry[] {
   const p = ZONE_PADDING;
-  const area: Rect = {
+  let area: Rect = {
     x: p,
     y: BADGE_STRIP,
     width: Math.max(0, local.width - 2 * p),
@@ -456,6 +501,14 @@ export function layoutZoneControls(local: Size, input: ZoneControlsInput): Contr
 
   if (input.layout !== 'joystick-buttons') return [];
 
+  const result: ControlGeometry[] = [];
+  if (input.secret) {
+    result.push(...secretControls(area, input.secret));
+    // Zugabe der Knöpfe eingerechnet: Trefferflächen von Zeile und Knöpfen überlappen nicht.
+    const used = SECRET_ROW_HEIGHT + HIT_SLOP;
+    area = { ...area, y: area.y + used, height: Math.max(0, area.height - used) };
+  }
+
   const buttons = (['a', 'b'] as const satisfies readonly Button[]).filter((button) =>
     input.actions.includes(button === 'a' ? 'button-a' : 'button-b'),
   );
@@ -487,7 +540,6 @@ export function layoutZoneControls(local: Size, input: ZoneControlsInput): Contr
   if (!canMove) buttonArea = area;
   if (buttons.length === 0) stickArea = area;
 
-  const result: ControlGeometry[] = [];
   if (buttons.length > 0 && !canMove) {
     // Ohne Joystick (Minispiel, CHAOS-33): Knöpfe größer und mittig, nebeneinander bzw.
     // in hohen Zonen übereinander – A links bzw. unten (Daumenruhe).

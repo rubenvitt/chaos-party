@@ -487,6 +487,8 @@ const controllerToServer = {
   // CHAOS-179: KI-Platz setzen bzw. entfernen (nur Spielleitung; Oberfläche folgt mit CHAOS-182).
   'ai-seat': createMessage('ai-seat', { slot: 1, seq: 11, seat: 3, strength: 'mittel' }),
   'ai-seat-remove': createMessage('ai-seat', { slot: 1, seq: 12, seat: 3, strength: null }),
+  // CHAOS-244: Option der geheimen Wahl antippen.
+  pick: createMessage('pick', { slot: 1, seq: 14, option: 'links' }),
   // CHAOS-87: Daumen nach dem Minispiel (native App: CHAOS-219).
   rate: createMessage('rate', {
     slot: 1,

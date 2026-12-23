@@ -323,3 +323,62 @@ describe('createZoneTracker', () => {
     }
   });
 });
+
+describe('Geheime Wahl antippen (CHAOS-244)', () => {
+  const options = ['links', 'mitte', 'rechts'];
+  const secret = (tappable: boolean): ZoneControlsInput => ({
+    layout: 'joystick-buttons',
+    actions: ['move', 'button-a', 'pick'],
+    secret: { options, tappable },
+  });
+
+  it('wählt beim Aufsetzen in der eigenen (auch gedrehten) Zone, neben gehaltenem Stick', () => {
+    const zones = zonesFor(LANDSCAPE, [1, 2, 3, 4], () => secret(true));
+    const t = createZoneTracker(zones);
+    t.start(1, at(zones, 3, 'stick'));
+    expect(t.start(2, at(zones, 3, 'secret:rechts'))).toEqual([
+      { type: 'secret', slot: 3, option: 'rechts' },
+    ]);
+    expect(t.end(2)).toEqual([]);
+    expect(t.start(3, at(zones, 1, 'secret:links'))).toEqual([
+      { type: 'secret', slot: 1, option: 'links' },
+    ]);
+  });
+
+  it('geschlossen reagiert die Zeile nicht, der Stick bleibt gehalten', () => {
+    const zones = zonesFor(LANDSCAPE, [1, 2], () => secret(true));
+    const t = createZoneTracker(zones);
+    t.start(1, at(zones, 1, 'stick'));
+    const closed = zonesFor(LANDSCAPE, [1, 2], () => secret(false));
+    expect(t.setZones(closed)).toEqual([]);
+    expect(t.owner(1)).toEqual({ slot: 1, control: 'stick' });
+    expect(t.start(2, at(closed, 1, 'secret:links'))).toEqual([]);
+  });
+
+  it.each([
+    ['iPad Pro 11 quer', LANDSCAPE],
+    ['iPad Pro 11 hoch', PORTRAIT],
+    ['iPad mini quer', { width: 1133, height: 744 }],
+    ['iPad mini hoch', { width: 744, height: 1133 }],
+  ])('Trefferflächen überlappen nicht und sind groß genug: %s', (_name, viewport) => {
+    for (const slots of [
+      [1, 2],
+      [1, 2, 3, 4],
+    ] as SlotNumber[][]) {
+      for (const z of zonesFor(viewport, slots, () => secret(true))) {
+        expect(z.controls).toHaveLength(5);
+        for (const [i, a] of z.controls.entries()) {
+          expect(a.rect.y + a.rect.height).toBeLessThanOrEqual(z.local.height);
+          expect(Math.min(a.rect.width, a.rect.height)).toBeGreaterThanOrEqual(56);
+          for (const b of z.controls.slice(i + 1)) {
+            const x =
+              Math.min(a.hit.x + a.hit.width, b.hit.x + b.hit.width) - Math.max(a.hit.x, b.hit.x);
+            const y =
+              Math.min(a.hit.y + a.hit.height, b.hit.y + b.hit.height) - Math.max(a.hit.y, b.hit.y);
+            expect(x > 0 && y > 0, `${a.kind} über ${b.kind}`).toBe(false);
+          }
+        }
+      }
+    }
+  });
+});

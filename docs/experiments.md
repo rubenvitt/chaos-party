@@ -3251,3 +3251,23 @@ Bei gleicher Stärke bevorzugt sie niemanden. Sie hilft dem, der besser spielt, 
 **Grenzen:** Bots suchen den Weg zur Trophäe und kennen keinen Reiz am Losziehen. Menschen wählen die Gasse vielleicht öfter.
 
 **Offen für Playtest:** Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor (Gerätecheckliste §41, RP8 und RP9)?
+
+## EXP-048: Geheime Wahl – Antippen oder Stick und A (2026-12-23, CHAOS-244)
+
+**Hypothese / gewünschtes Spielerlebnis:** In Drei Türen (2,3 s Wahlzeit) ist Antippen der Tür direkter als Stickrichtung plus A: eine Bewegung statt zwei, und auf dem Knopf steht, was man bekommt.
+
+**Varianten:** (A) nur Stick und A wie in CHAOS-242; (B) nur Antippen; (C) beides nebeneinander.
+
+**Verfahren:** Vergleich der Bedienschritte am Code und in den Browser-Tests (`geheime-wahl.spec.ts`, `ipad-m4.spec.ts`). **Kein** Spieltest mit Menschen und keine gemessenen Reaktionszeiten.
+
+| | Stick und A | Antippen |
+| --- | --- | --- |
+| Schritte bis zur Festlegung | Stick setzen, ziehen, halten, A drücken | ein Tipp |
+| Finger | zwei gleichzeitig | einer |
+| Verwechslung | Richtung muss der Tür zugeordnet werden; Ziel vor dem Festlegen sichtbar | Tür samt Münzwert steht auf dem Knopf; Fehltipp ist endgültig |
+| Blick | kann am Fernseher bleiben | muss kurz aufs Handy |
+| Mitlesen am iPad | Daumenrichtung verrät wenig, die Leiste zeigt Ziel und Wahl | Finger auf dem Knopf verrät die Wahl zusätzlich |
+
+**Entscheidung:** Variante C. Antippen kommt dazu, Stick und A bleiben, weil sie am geteilten iPad unauffälliger sind und den Blick am Fernseher lassen. Ausgelöst wird beim Aufsetzen des Fingers.
+
+**Offen für Spieltest (Gerätecheckliste §51, GW4–GW6):** Welchen Weg nehmen Menschen von selbst? Gibt es Fehltipps? Stört das Mitlesen am iPad?

@@ -149,6 +149,10 @@ final class LiveControllerSession: ControllerSessionProtocol {
         send(.release(slot: slot, button: button))
     }
 
+    func pick(slot: Int, option: String) {
+        send(.pick(slot: slot, option: option))
+    }
+
     func dismissNotice(id: Int) {
         dispatch(.noticeDismissed(id: id))
     }

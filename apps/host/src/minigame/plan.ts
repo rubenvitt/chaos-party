@@ -176,6 +176,8 @@ export function intentToMinigameInput(
     case 'press':
     case 'release':
       return { slot: intent.slot, input: { type: intent.type, button: intent.button } };
+    case 'pick':
+      return { slot: intent.slot, input: { type: 'pick', option: intent.option } };
     case 'gesture':
     case 'reaction':
       return null;

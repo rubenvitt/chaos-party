@@ -115,3 +115,51 @@ describe('Private Rückmeldung bei geheimer Wahl (CHAOS-242)', () => {
     expect(h.closes).toEqual([]);
   });
 });
+
+describe('Geheime Wahl antippen (CHAOS-244)', () => {
+  function tap(h: Harness, slot: 1 | 2, option: string, from: 1 | 2 = slot): void {
+    const controller = h.controllerOf(from);
+    h.send(controller.id, createMessage('pick', { slot, seq: ++controller.seq, option }));
+  }
+  const picks = (h: Harness) =>
+    h.hostInputs.flatMap(({ intent }) =>
+      intent.type === 'pick' ? [[intent.slot, intent.option]] : [],
+    );
+  const codes = (h: Harness) => h.errors.map((error) => error.code);
+
+  it('bietet pick nur dem Slot mit offener Wahl an und reicht es an den Host weiter', () => {
+    const h = playing();
+    expect(h.contexts.get(1)?.context.actions).not.toContain('pick');
+    sendSecret(h, 1, SECRET);
+    expect(h.contexts.get(1)?.context.actions).toContain('pick');
+    expect(h.contexts.get(2)?.context.actions).not.toContain('pick');
+    tap(h, 1, 'rechts');
+    expect(picks(h)).toEqual([[1, 'rechts']]);
+    expect(h.errors).toEqual([]);
+    // Festgelegt: kein Angebot mehr, ein Doppeltipp verpufft ohne Fehler.
+    sendSecret(h, 1, { ...SECRET, aim: null, pick: 'rechts' });
+    expect(h.contexts.get(1)?.context.actions).not.toContain('pick');
+    tap(h, 1, 'links');
+    expect(picks(h)).toHaveLength(1);
+    expect(h.errors).toEqual([]);
+    // Der andere Controller und das Brett erfahren nichts.
+    expect(JSON.stringify(h.contexts.get(2)?.context)).not.toContain('rechts');
+    expect(hostTraffic(h)).not.toContain('"pick"');
+  });
+
+  it('lehnt falsche Kennung, geschlossene Wahl, fehlende Wahl und fremden Slot ab', () => {
+    const h = playing();
+    tap(h, 1, 'links');
+    expect(codes(h)).toEqual(['out-of-phase']);
+    sendSecret(h, 1, SECRET);
+    tap(h, 1, 'oben');
+    expect(codes(h).at(-1)).toBe('invalid-choice');
+    sendSecret(h, 1, { ...SECRET, locked: true });
+    tap(h, 1, 'links');
+    expect(codes(h).at(-1)).toBe('invalid-choice');
+    sendSecret(h, 1, SECRET);
+    tap(h, 1, 'links', 2);
+    expect(codes(h).at(-1)).toBe('not-your-slot');
+    expect(picks(h)).toEqual([]);
+  });
+});

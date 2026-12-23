@@ -352,6 +352,43 @@ describe('Minispiel-Laufzeit', () => {
     headless.dispose();
   });
 
+  it('reicht eine angetippte Option nur bei offener geheimer Wahl durch (CHAOS-244)', async () => {
+    const { module: base } = probe({});
+    const options = [
+      { id: 'links', icon: '←', label: '5 Münzen' },
+      { id: 'rechts', icon: '→', label: '3 Münzen' },
+    ];
+    let locked = false;
+    let picked: string | null = null;
+    const inputs: [Slot, unknown][] = [];
+    const module: MinigameModule = {
+      info: base.info,
+      create: () => ({
+        ...base.create(),
+        handleInput: (slot, input) => {
+          inputs.push([slot, input]);
+          if (input.type === 'pick') picked = input.option;
+        },
+        getSecret: (slot) =>
+          slot === 1 ? { prompt: 'Tür?', options, aim: null, pick: picked, locked } : null,
+      }),
+    };
+    const { runner, headless } = await setup(module, 2);
+    await runner.prepare();
+    runner.start();
+    runner.input(1, { type: 'pick', option: 'oben' });
+    runner.input(2, { type: 'pick', option: 'links' });
+    locked = true;
+    runner.input(1, { type: 'pick', option: 'links' });
+    expect(inputs).toEqual([]);
+    locked = false;
+    runner.input(1, { type: 'pick', option: 'links' });
+    runner.input(1, { type: 'pick', option: 'rechts' });
+    expect(inputs).toEqual([[1, { type: 'pick', option: 'links' }]]);
+    runner.dispose();
+    headless.dispose();
+  });
+
   it('ersetzt ein ungültiges Ergebnis durch die HUD-Wertung', async () => {
     const run = await runMinigameHeadless(probe({ finishAfterMs: 500, badResult: true }).module);
     expect(run.outcome?.forced).toBe(true);
