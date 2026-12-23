@@ -1,12 +1,17 @@
 /*
- * Nur für die Bildprüfung der KI-Abzeichen im Endstand (host-ki-partie.spec.ts): feste Stelle je
- * Platz und eckig, damit Reihenfolge, Zeilenhöhe und Zeilenfarbe das Bild nicht verändern.
+ * Nur für die Bildprüfung der KI-Abzeichen im Endstand (host-ki-partie.spec.ts): feste Stelle und
+ * Größe, eckig und ohne Schrift. So verändern weder Reihenfolge und Zeilenfarbe der Rangliste noch
+ * die Schriftrasterung des Rechners das Bild (docs/testing.md, „Screenshot-Baselines“).
  */
 .finale-rank-ai {
   position: fixed !important;
   left: 20px;
   z-index: 1000;
+  box-sizing: border-box;
+  width: 130px;
+  height: 22px;
   border-radius: 0 !important;
+  color: transparent !important;
 }
 
 .finale-rank-ai[data-testid='board-rank-ai-2'] {

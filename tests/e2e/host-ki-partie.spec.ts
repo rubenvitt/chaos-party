@@ -67,9 +67,11 @@ const STRENGTHS = { 2: [0, 'mittel'], 3: [1, 'schwer'], 4: [2, 'dynamisch'] } as
 const HOST_URL = '/host/?test=1';
 
 /**
- * Nur die Abzeichen vergleichen: Die Partie läuft in Echtzeit, Reihenfolge und Gleichstände
- * hängen vom Tempo des Rechners ab. Das Stylesheet setzt jedes Abzeichen an eine feste Stelle.
+ * Im Bild nur Farbe und Form der Abzeichen: Die Partie läuft in Echtzeit, Reihenfolge und
+ * Gleichstände hängen vom Tempo des Rechners ab, die Schrift von seiner Rasterung. Den Text prüft
+ * `toHaveText` (`AI_BADGE`).
  */
+const AI_BADGE = /^KI · (Saboteur|Sammler|Draufgänger|Fuchs)$/;
 const BADGE_STYLE = fileURLToPath(new URL('./host-ki-partie.css', import.meta.url));
 
 /** Lässt Brett-Regie und Minispiele laufen, bis `done` gilt; liefert die gespielten Minispiele. */
@@ -129,7 +131,7 @@ test.describe('Ganze Partie mit KI am PC-Host (Node-Server, Production-Build)', 
       await expect(main).toHaveAttribute('data-phase', 'board');
       await page.waitForFunction(() => window.__chaos?.board?.ready === true);
       for (const slot of AI_SLOTS) {
-        await expect(page.getByTestId(`board-ai-${String(slot)}`)).toHaveText(/^KI · /);
+        await expect(page.getByTestId(`board-ai-${String(slot)}`)).toHaveText(AI_BADGE);
       }
       await expect(page.getByTestId('board-ai-1')).toHaveCount(0);
       await expect.poll(() => session.snapshot().pausedBy).toBeNull();
@@ -143,13 +145,13 @@ test.describe('Ganze Partie mit KI am PC-Host (Node-Server, Production-Build)', 
       const results = page.getByTestId('board-results');
       await expect(results).toHaveAttribute('data-beat', 'winner', { timeout: 60_000 });
       for (const slot of AI_SLOTS) {
-        await expect(page.getByTestId(`board-rank-ai-${String(slot)}`)).toHaveText(/^KI · /);
+        await expect(page.getByTestId(`board-rank-ai-${String(slot)}`)).toHaveText(AI_BADGE);
       }
       await expect(page.getByTestId('board-rank-1')).toBeVisible();
       await expect(page.getByTestId('board-rank-ai-1')).toHaveCount(0);
       for (const slot of AI_SLOTS) {
         await expect(page.getByTestId(`board-rank-ai-${String(slot)}`)).toHaveScreenshot(
-          `endstand-ki-${String(slot)}.png`,
+          'endstand-ki-abzeichen.png',
           { stylePath: BADGE_STYLE, timeout: 45_000 },
         );
       }
@@ -169,7 +171,7 @@ test.describe('Ganze Partie mit KI am PC-Host (Node-Server, Production-Build)', 
       // Auch in der zweiten Partie muss die Bühne die Minispiele zeigen und werten (CHAOS-184).
       const replayed = await playUntil(page, over, 'Endstand der Revanche');
       expect(replayed.size, 'Minispiele der Revanche mit Ergebnis der Laufzeit').toBe(ROUNDS);
-      await expect(page.getByTestId('board-rank-ai-2')).toHaveText(/^KI · /, { timeout: 60_000 });
+      await expect(page.getByTestId('board-rank-ai-2')).toHaveText(AI_BADGE, { timeout: 60_000 });
       expect(session.snapshot().aiRejected).toBe(0);
     } finally {
       bot.close();
