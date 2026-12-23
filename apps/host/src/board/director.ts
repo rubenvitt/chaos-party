@@ -19,7 +19,7 @@
  * Framework-frei: Die Szene liest `getFrame()` je Frame, der React-HUD abonniert
  * `getHud()` (ändert sich nur bei sichtbaren Änderungen, für `useSyncExternalStore`).
  */
-import { getBoard, isIce } from '@chaos-party/game-core';
+import { getBoard } from '@chaos-party/game-core';
 import type {
   BoardEvent,
   BoardMessage,
@@ -28,7 +28,7 @@ import type {
   SlotNumber,
 } from '@chaos-party/protocol';
 import { hopAt, planEvent, POPUP_MS, type MoveStyle, type PopupSpec } from './animation.ts';
-import { eventNotice, eventText, playerName, type EventText, type NoticeText } from './texts.ts';
+import { eventNotice, eventText, isIceSlide, type EventText, type NoticeText } from './texts.ts';
 
 export interface FrameHop {
   readonly from: string;
@@ -285,7 +285,7 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
   let playedMs = 0;
   let messages: TimedMessage[] = [];
   let notice: (HudNotice & { readonly createdAt: number }) | null = null;
-  /** Zuletzt gestartetes Ereignis (Rutschpartie erkennen, CHAOS-198). */
+  /** Zuletzt gestartetes Ereignis (Rutschpartie und Seilbahn erkennen, CHAOS-198/226). */
   let lastStarted: BoardEvent | null = null;
   let minigame: MinigameSummary | null = null;
   let nextId = 1;
@@ -321,10 +321,13 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
   }
 
   /** Meldung im Ticker und Ereignis-Abonnenten (Klänge). */
-  function announce(event: BoardEvent) {
+  function announce(event: BoardEvent, previous: BoardEvent | null) {
     const nameView = latest ?? committed?.view ?? null;
-    const text = eventText(event, nameView, (spaceId) =>
-      nameView ? labelOf(nameView.boardId, spaceId) : undefined,
+    const text = eventText(
+      event,
+      nameView,
+      (spaceId) => (nameView ? labelOf(nameView.boardId, spaceId) : undefined),
+      previous,
     );
     if (text) {
       messages.push({ ...text, id: nextId++, createdAt: now });
@@ -368,25 +371,13 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     return pawnSpaces.get(event.slot) ?? event.path[0] ?? '';
   }
 
-  /**
-   * Rutschpartie auf Eis (CHAOS-198): ein `moved` derselben Figur direkt nach ihrem Lauf, das
-   * auf einem Eisfeld beginnt. Der Regelkern schickt es ohne eigenes Ereignis.
-   */
-  function isSlide(event: BoardEvent, previous: BoardEvent | null): boolean {
-    if (event.type !== 'moved' || previous?.type !== 'moved' || previous.slot !== event.slot) {
-      return false;
-    }
-    const board = getBoard((latest ?? committed?.view)?.boardId ?? '');
-    const from = previous.path[previous.path.length - 1];
-    return board?.ice !== undefined && from !== undefined && isIce(board, from);
-  }
-
   function startEvent(item: EventItem, at: number) {
     const { event, style, partner } = item;
-    const slide = style === 'walk' && isSlide(event, lastStarted);
+    const previous = lastStarted;
+    const slide = isIceSlide(event, previous, (latest ?? committed?.view)?.boardId);
     lastStarted = event;
-    announce(event);
-    if (partner) announce(partner);
+    announce(event, previous);
+    if (partner) announce(partner, event);
     const plan = planEvent(event, stepMsOf(), style);
     const popup: PopupSpec | null =
       slide && event.type === 'moved'
@@ -394,17 +385,6 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
         : plan.popup;
     if (popup) {
       popups.push({ ...popup, id: nextId++, stack: freeStack(popup), startedAt: now });
-    }
-    if (slide && event.type === 'moved') {
-      const view = latest ?? committed?.view ?? null;
-      messages.push({
-        text: `${playerName(view, event.slot)} rutscht auf dem Eis weiter!`,
-        slot: event.slot,
-        tone: 'neutral',
-        id: nextId++,
-        createdAt: now,
-      });
-      if (messages.length > MAX_MESSAGES) messages = messages.slice(-MAX_MESSAGES);
     }
 
     switch (event.type) {
