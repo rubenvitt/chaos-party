@@ -35,8 +35,8 @@ export interface BoardAiStyle {
 }
 
 /**
- * Die vier Stile. Erster Stand, gemessen in EXP-044 (`personalityExperiment.ts`); die Grenze
- * für die Siegquote stellt CHAOS-183 ein.
+ * Die vier Stile. Erster Stand, gemessen in EXP-044 (`personalityExperiment.ts`): Die
+ * Siegquote je Stil bleibt bei ± 5 Prozentpunkten um fair (EXP-045).
  *
  * - **Saboteur:** setzt Items öfter ein und greift dabei zu Klau und Falle, klaut gezielt schon
  *   ab 3 Münzen, legt Fallen auch für weiter entfernte Verfolger; beklaut den Reichsten. In

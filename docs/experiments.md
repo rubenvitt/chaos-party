@@ -3123,3 +3123,107 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): In der Partie mit elf Spielen lag der Bildabstand im Median bei 161–272 ms gegen 180 und 159 ms bei Sockenregen und Nussregen-Netz. Die vier langsamsten liefen zuletzt und wurden deshalb zusammen mit Sockenregen (227 ms) nachgemessen: Glühwürmchen-Glas 210, Beeren-Rally 202, Sternschnuppen 225, Kirschbaum-Rütteln 277 ms. Kirschbaum-Rütteln hatte 363 Draw Calls; weniger Kugeln an Ästen, Wurzeln und Schüsseln brachten 311, es bleibt mit Software-Rendering rund 22 % langsamer als Sockenregen. Magnet-Mäuse liegt bei 319 Draw Calls, die übrigen bei 190–289. Bildrate auf echter GPU: offen (Gerätecheckliste §53).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 22 Spiele). MG-008 bleibt verworfen (Dublette). Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §53).
+
+## EXP-045: KI-Stärken austarieren – Zielwerte, „dynamisch“, Aufholhilfe (2026-12-23, CHAOS-183)
+
+**Hypothese / gewünschtes Spielerlebnis:** Gegen „mittel“ gewinnt ein typischer Mensch etwa so oft wie gegen Menschen. „Leicht“ ist für Neulinge schlagbar, ohne wie ein Statist zu wirken; „schwer“ fordert Geübte und ist nicht unfehlbar. „Dynamisch“ liegt für jede Spielstärke näher an einer fairen Partie als jede feste Stufe.
+
+**Zielwerte (eine KI allein gegen drei typische Menschen, fair 25 %):** leicht 5–15 %, mittel 20–35 %, schwer 35–50 %. Dazu zwei Untergrenzen für den Menschen allein gegen drei KI: ein schwacher Mensch gewinnt gegen „leicht“ mindestens 20 %, ein typischer gegen „schwer“ mindestens 7 %.
+
+**Methode in zwei Teilen:**
+
+1. **Minispiele** (`packages/minigames/src/checks/strengthPlacements.ts`): Die echten Minispiel-Module laufen mit den Bots der Laufzeit. Daraus kommt je Spiel, wie stark Können die Platzierung bestimmt (Schätzung `low`/`high` in `MINIGAME_SKILL`).
+2. **Ganze Partien** (`packages/game-core/src/ai/strengthExperiment.ts`): `simulateGame` mit echten Brett-Regeln, 10 Runden, echter Rotation, Live-Brett-KI samt Spielstilen und den Platzierungen aus Teil 1. Menschen sind drei **Mensch-Näherungen** (schwach, typisch, stark): Reaktion aus EXP-004, Tempo aus EXP-011, Minispiel-Können aus EXP-005 (Neuling, Normal, Profi), Brett-Entscheidungen geschätzt.
+
+**Testumgebung:** Teil 1: Schätzung mit 400 (Logik) bzw. 200 (Havok) Seeds ab 10001, Platzierung mit 200 bzw. 100 Seeds. Teil 2: Seeds 1–2000 je Aufstellung (Standardfehler ≈ 1 Prozentpunkt). Befehle: `EXPERIMENTS=skill [GAMES=a,b] pnpm exec vitest run packages/minigames/src/checks/strengthPlacements.test.ts --silent=false` und `EXPERIMENTS=strength pnpm exec vitest run packages/game-core/src/ai/strengthExperiment.test.ts --silent=false`. CI: `strengthExperiment.test.ts` prüft die Zielwerte und „dynamisch“ mit 600 Seeds.
+
+**Ergebnis 1: Platzierung je Minispiel** (ein Platz gegen drei Bots mit `s = 0,5`; Ø Platz, in Klammern Anteil erster Plätze):
+
+| Minispiel | leicht | mittel | schwer |
+| --- | ---: | ---: | ---: |
+| Sockenregen | 3,25 (8 %) | 2,56 (20 %) | 1,48 (68 %) |
+| Pudding-Gerangel | 3,24 (7 %) | 2,42 (28 %) | 2,02 (40 %) |
+| Wackelturm | 3,06 (12 %) | 2,59 (24 %) | 2,08 (42 %) |
+| Kuckucks-Klatsche | 3,01 (11 %) | 2,46 (28 %) | 1,84 (51 %) |
+| Krümel-Kehraus | 3,04 (11 %) | 2,62 (20 %) | 1,91 (47 %) |
+| Toaster-Timing | 3,34 (6 %) | 2,41 (26 %) | 1,46 (66 %) |
+| Nussregen-Netz | 2,87 (15 %) | 2,55 (24 %) | 1,81 (51 %) |
+| Matschmaler | 2,78 (20 %) | 2,64 (24 %) | 2,13 (35 %) |
+| Rasensprenger-Rodeo | 3,46 (4 %) | 2,54 (25 %) | 1,82 (51 %) |
+| Schnapp-den-Käse | 2,90 (14 %) | 2,50 (22 %) | 2,04 (42 %) |
+| Eiswürfel-Sumo | 3,00 (9 %) | 2,54 (22 %) | **2,75 (22 %)** |
+| Bienenstock-Honig | 3,40 (7 %) | 2,58 (20 %) | 1,75 (46 %) |
+| Drei Türen | 2,71 (21 %) | 2,52 (25 %) | 2,25 (34 %) |
+| Schnellfeuer | 3,85 (0 %) | 2,46 (24 %) | 1,11 (91 %) |
+
+In Eiswürfel-Sumo ist „schwer“ nicht besser als „mittel“; das ist ein eigener Befund für eine Folgeaufgabe. Überall sonst steigt die Platzierung mit der Stärke. Am stärksten wirkt Können in Schnellfeuer, weil dort fünf Mikro-Spiele zusammenzählen. Bis zu dieser Aufgabe stand die KI in Schnellfeuer still, weil dem Modul der Bot-Anschluss fehlte (gefunden und behoben mit CHAOS-184).
+
+**Ergebnis 2: Partien vor der Anpassung** (1500 Seeds, noch ohne Schnellfeuer, Siegquote einer KI gegen drei schwache / typische / starke Menschen): leicht 19,7 / 5,7 / 1,9 %, mittel 42,9 / 23,1 / 8,5 %, schwer 52,5 / 40,3 / 22,6 %, dynamisch 33,2 / 18,7 / 10,1 %. Mittel und schwer trafen die Ziele, leicht lag am unteren Rand. Schuld war das Brett: „leicht“ ließ Trophäen liegen und lief an ihnen vorbei.
+
+**Ergebnis 3: Partien nach der Anpassung** (2000 Seeds, mit Schnellfeuer wie in der App):
+
+| Eine KI gegen drei Menschen | Siegquote | Trophäen-Abstand | Münz-Abstand | Ø Platz im Minispiel | Dauer (min) | `s` am Ende |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| leicht gegen schwach | 22,4 % | −0,06 | −0,9 | 2,15 | 15,6 | 0 |
+| leicht gegen typisch | 6,9 % | −0,42 | −18,6 | 2,83 | 15,4 | 0 |
+| leicht gegen stark | 2,1 % | −0,78 | −27,0 | 3,25 | 13,9 | 0 |
+| mittel gegen schwach | 44,6 % | 0,25 | 18,6 | 1,61 | 15,5 | 0,5 |
+| mittel gegen typisch | 23,9 % | −0,03 | −1,1 | 2,15 | 15,6 | 0,5 |
+| mittel gegen stark | 6,9 % | −0,38 | −17,1 | 2,80 | 14,0 | 0,5 |
+| schwer gegen schwach | 56,9 % | 0,53 | 27,9 | 1,37 | 15,3 | 1 |
+| schwer gegen typisch | 44,3 % | 0,20 | 16,6 | 1,64 | 15,4 | 1 |
+| schwer gegen stark | 23,1 % | −0,07 | −0,3 | 2,14 | 14,0 | 1 |
+| dynamisch gegen schwach | 31,4 % | 0,04 | 8,3 | 1,89 | 15,5 | 0,14 |
+| dynamisch gegen typisch | 22,5 % | −0,02 | −1,3 | 2,18 | 15,5 | 0,52 |
+| dynamisch gegen stark | 13,8 % | −0,16 | −9,1 | 2,48 | 14,0 | 0,86 |
+
+Abstand = KI minus Mittel der anderen.
+
+| Ein Mensch gegen drei KI, Siegquote des Menschen | schwach | typisch | stark | Dauer (min) |
+| --- | ---: | ---: | ---: | ---: |
+| leicht | 24,6 % | 51,4 % | 59,1 % | 14,1–14,7 |
+| mittel | 8,1 % | 30,3 % | 45,5 % | 14,0–14,5 |
+| schwer | 2,6 % | 9,3 % | 27,6 % | 13,8–14,2 |
+| dynamisch | 14,9 % | 28,1 % | 40,3 % | 13,9–14,6 |
+
+KI unter sich (eine gegen drei): leicht gegen mittel 8,2 %, leicht gegen schwer 2,4 %, mittel gegen leicht 46,2 %, mittel gegen schwer 8,8 %, schwer gegen leicht 58,5 %, schwer gegen mittel 44,6 %. Eine Partie mit KI dauert so lange wie unter Menschen.
+
+**Varianten für „dynamisch“** (1500 Seeds, ohne Schnellfeuer, Spanne = höchste minus niedrigste Siegquote über schwach/typisch/stark; links eine KI gegen drei Menschen, rechts ein Mensch gegen drei KI):
+
+| Variante | Spanne KI | Spanne Mensch |
+| --- | ---: | ---: |
+| bisher: Trophäen, sonst Münzen, sonst Platz | 26,4 | 31,2 |
+| Summe aus Trophäen und Münzen (15 = eine Trophäe) | 23,5 | 24,7 |
+| **Summe plus 0,25 je Platz im letzten Minispiel (gewählt)** | **20,5** | **23,0** |
+| Summe plus 0,5 je Platz | 20,8 | 22,5 |
+| nur Platz im letzten Minispiel | 23,4 | 23,7 |
+| fest leicht / mittel / schwer | 20,0 / 34,4 / 30,0 | 30,9 / 32,1 / 25,1 |
+
+- Mit der bisherigen Reihenfolge zählte die Münzlücke nicht mehr, sobald eine Trophäe Unterschied da war. Wer 15 Münzen gegen eine Trophäe getauscht hatte, galt sofort als weit vorn.
+- **Kriterium aus CHAOS-187 („enger als feste Stufen“):** Als größte Abweichung von fairen 25 % gemessen ist „dynamisch“ immer am engsten: rund 11 Punkte gegenüber 23 / 20 / 32 (eine KI) und rund 15 gegenüber 34 / 21 / 22 (ein Mensch) für leicht / mittel / schwer. In der reinen Spanne ist es bei einer KI gegen drei Menschen nur gleichauf mit „leicht“, weil „leicht“ gegen alle fast immer verliert und die Spanne dadurch klein aussieht.
+
+**Aufholhilfe (EXP-022):** Hilft die wandernde Trophäe eher KI oder Mensch? Siegquote eines typischen Menschen gegen drei KI:
+
+| Gegner | Standard (Trophäe vor die Letzten) | Trophäe zufällig | Standard + Rückenwind |
+| --- | ---: | ---: | ---: |
+| leicht | 51,4 % | 45,1 % | 45,7 % |
+| mittel | 30,3 % | 29,3 % | 27,9 % |
+| schwer | 9,3 % | 15,2 % | 12,3 % |
+| dynamisch | 28,1 % | 29,1 % | 28,1 % |
+
+Bei gleicher Stärke bevorzugt sie niemanden. Sie hilft dem, der besser spielt, egal ob Mensch oder KI, wie schon in EXP-022 beim „Profi“. Mit „dynamisch“ ändern Wanderung und Rückenwind fast nichts; ein doppelter Gummiband-Effekt ist nicht zu sehen.
+
+**Spielstile:**
+
+- **Siegquote:** ein typischer Mensch mit drei KI auf mittel, 4000 Partien: Saboteur 25,4 %, Sammler 22,2 %, Draufgänger 24,8 %, Fuchs 23,1 %. Die Grenze **± 5 Prozentpunkte** aus EXP-044 gilt damit endgültig.
+- **Draufgänger in Zeit-Spielen:** Mit 240 statt 60 Seeds liegt er in Toaster-Timing bei 0,53 (EXP-044: 0,38), der alte Wert war Rauschen. Nur Nussregen-Netz bleibt mit 0,40 niedrig. Der Fehlstart-Zuschlag ist nicht der Grund: Mit 0,25 statt 0,6 bleibt der Wert gleich. Alle acht gemessenen Spiele liegen für Draufgänger und Sammler zwischen 0,40 und 0,62; akzeptiert ist 0,35–0,65.
+
+**Entscheidung:**
+
+- **leicht anheben** (`BOARD_AI_LEICHT`): Trophäenkauf 0,85 → 0,95, Weg zur Trophäe 0,3 → 0,45, gezielter Item-Einsatz 0 → 0,15, reichstes Klau-Ziel 0,3 → 0,4, Reaktionschance 0,6 → 0,65. **mittel, schwer und die Minispiel-Eckwerte behalten.**
+- **„Dynamisch“ auf die Summe umstellen** (`DYNAMIC_COINS_PER_TROPHY` 15, `DYNAMIC_PLACE_WEIGHT` 0,25), Schritt weiter höchstens 0,25 je Runde.
+- **Spielstile und Aufholhilfe behalten.**
+
+**Grenzen:** Die Mensch-Näherungen sind Annahmen, keine gemessenen Menschen, und in den Minispielen spielen sie mit denselben Bots wie die KI. Die Zahlen zeigen, dass die Stufen zueinander passen, nicht, dass die Partie Spaß macht.
+
+**Offen für Playtest (CHAOS-185):** Fühlt sich „mittel“ wie ein Mitspieler an? Ist „leicht“ für Neulinge gut schlagbar, ohne langweilig zu sein? Merkt man bei „dynamisch“, dass die KI nachlässt?

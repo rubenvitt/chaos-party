@@ -108,8 +108,14 @@ export interface SimulationOptions {
     prompt: Prompt,
     state: GameState,
   ) => { readonly option: string | null; readonly delayMs: number } | undefined;
-  /** Jedes Regel-Ereignis mit Zeitpunkt, z. B. für Kennzahlen je Platz. */
-  readonly onEvent?: (event: GameEvent, at: number) => void;
+  /**
+   * Punkte je Platz in einem echten Minispiel (CHAOS-183: Können je Platz und Spiel). Fehlt der
+   * Haken, würfelt die `policy` (`minigameScoreSpread`, `minigameSkill`). Der Haken zieht aus
+   * eigenen Strömen; der Bot-Strom der Simulation bleibt dann unberührt.
+   */
+  readonly minigameScores?: (minigameId: string) => ReadonlyMap<Slot, number>;
+  /** Jedes Regel-Ereignis mit Zeitpunkt und Stand danach, z. B. für Kennzahlen je Platz. */
+  readonly onEvent?: (event: GameEvent, at: number, state: GameState) => void;
 }
 
 /** Ein gewertetes Minispiel der Partie (Reihenfolge wie gespielt). */
@@ -290,7 +296,7 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
 
   const record = (event: GameEvent, at: number): void => {
     eventCount += 1;
-    options.onEvent?.(event, at);
+    options.onEvent?.(event, at, state);
     const blockedTrap = trapWithoutLoss && event.type === 'item-used' && event.item === 'shield';
     trapWithoutLoss = event.type === 'trap-triggered' && event.amount === 0;
     if (blockedTrap) {
@@ -449,7 +455,9 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
       ...(options.rapidFire ? [options.rapidFire] : []),
     ].find((m) => m.id === minigame.id);
     const spread = Math.max(0, Math.round(policy.minigameScoreSpread));
+    const given = options.minigameScores?.(minigame.id);
     const scores = state.players.map((p) => {
+      if (given) return { slot: p.slot, score: given.get(p.slot) ?? 0 };
       const base = bot.int(0, spread);
       const skill = policy.minigameSkill[p.slot] ?? 0;
       return { slot: p.slot, score: spec?.scoring === 'lower' ? base - skill : base + skill };

@@ -85,4 +85,21 @@ describe('createBoardFeed', () => {
     feed.receive(msg(minigameView('minigame-intro'), [], 1));
     expect(feed.getSnapshot().view).toBe(newer);
   });
+
+  it('neue Partie nach „Nochmal spielen“: nach reset zählt eventSeq wieder ab 0 (CHAOS-184)', () => {
+    const feed = createBoardFeed(() => 0);
+    const listener = vi.fn();
+    feed.subscribe(listener);
+    feed.receive(msg(minigameView('minigame-results'), RESULTS_EVENTS, 400));
+    feed.reset();
+    expect(feed.getSnapshot()).toEqual({ view: null, receivedAt: 0, rewards: null });
+    expect(listener).toHaveBeenCalledTimes(2);
+    // Weitere Lobby-Stände ohne Partie melden nichts.
+    feed.reset();
+    expect(listener).toHaveBeenCalledTimes(2);
+    const intro = minigameView('minigame-intro');
+    feed.receive(msg(intro, [{ type: 'minigame-started', minigame: 'pump-parade' }], 0));
+    expect(feed.getSnapshot().view).toBe(intro);
+    expect(feed.getSnapshot().rewards).toEqual({ round: 2, bySlot: {} });
+  });
 });

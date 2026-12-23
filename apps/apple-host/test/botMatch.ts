@@ -10,6 +10,7 @@
 import { setImmediate as nextMacrotask } from 'node:timers/promises';
 import { createContext, runInContext } from 'node:vm';
 import { RAPID_FIRE_RULE } from '@chaos-party/game-core';
+import type { AiStrength } from '@chaos-party/protocol';
 import { parseRapidFire } from '../../server/src/rapidFire.ts';
 import {
   RenderStateSchema,
@@ -140,8 +141,15 @@ export interface BotMatchOptions {
    * kommt in einer ganzen Partie sicher vor. Die Rotation des Katalogs prüft der Lauf ohne.
    */
   readonly teamGames?: boolean;
-  /** So viele Bot-Controller (2–4, Standard 2): Team-Formen hängen an der Personenzahl. */
-  readonly players?: 2 | 3 | 4;
+  /** So viele Bot-Controller (1–4, Standard 2): Team-Formen hängen an der Personenzahl. */
+  readonly players?: 1 | 2 | 3 | 4;
+  /**
+   * KI-Plätze nach den Bot-Controllern (CHAOS-184), z. B. `['leicht', 'mittel', 'schwer']` bei
+   * `players: 1`. Der Lauf prüft ihr Abzeichen in jedem Minispiel-Ergebnis und im Endstand und
+   * dass sie in den Minispielen selbst spielen. Mit `exercise` trennt sich der Mensch, während
+   * eine KI am Zug ist.
+   */
+  readonly ai?: readonly AiStrength[];
   /**
    * CHAOS-145 (nur mit `full`): In der ersten Partie Pause im Brett und im Minispiel, Ben
    * trennt sich sauber und kommt zurück, dann verliert er das Netz (Funkstille, der Server wirft
@@ -212,6 +220,8 @@ export interface BotMatchResult {
   /** Erfüllte Prüfungen von `exercise` (`EXERCISE_CHECKS`, dazu `finale-skip` je Revanche). */
   readonly exercised: readonly string[];
   readonly exerciseErrors: readonly string[];
+  /** Verstöße an den KI-Plätzen (`BotMatchOptions.ai`): Abzeichen fehlt, KI spielt nicht mit. */
+  readonly aiErrors: readonly string[];
 }
 
 /**
@@ -243,6 +253,7 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
   const phases: string[] = [];
   const exercised: string[] = [];
   const exerciseErrors: string[] = [];
+  const aiErrors: string[] = [];
   /** Verbindungen, die der Server schließen darf (Funkstille, CHAOS-145). */
   const expectedCloses = new Set<number>();
   const closedByHost: number[] = [];
@@ -312,6 +323,14 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     token: null,
     offline: false,
   }));
+
+  const aiSeats = options.ai ?? [];
+  /** Plätze der KI: die nächsten nach den Bot-Controllern (diese treten zuerst bei). */
+  const aiSlots = aiSeats.map((_, index) => controllers.length + index + 1);
+  const seatCount = controllers.length + aiSeats.length;
+  /** Plätze, die ein Minispiel gewonnen haben: Ohne Bots stünden die KI-Figuren nur herum. */
+  const aiWon = new Set<number>();
+  let aiCheckedRound = '';
 
   let now = 0;
   const send = (c: Controller, type: string, fields: Record<string, unknown>) => {
@@ -401,6 +420,13 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     });
     send(c, 'join', { joinCode: JOIN_CODE, seats: 1, names: [c.name] });
   }
+  await settle();
+  drain();
+  aiSeats.forEach((strength, index) => {
+    guard('hostCommand', () => {
+      instance.hostCommand(`configure:aiSeat=${String(aiSlots[index])}:${strength}`);
+    });
+  });
   await settle();
   drain();
 
@@ -532,7 +558,7 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     }
     if (
       !started &&
-      raw.lobby.players.length === controllers.length &&
+      raw.lobby.players.length === seatCount &&
       raw.lobby.players.every((p) => p.ready)
     ) {
       started = true;
@@ -546,6 +572,13 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     }
     if (key === 'minigame-results' && logLines.some((line) => line.includes('angenommen'))) {
       firstResults = true;
+    }
+    const rows = raw.minigame?.results?.rows ?? [];
+    const resultsKey = `${String(matchesPlayed)}:${String(raw.board?.round ?? 0)}`;
+    if (key === 'minigame-results' && rows.length > 0 && aiCheckedRound !== resultsKey) {
+      aiCheckedRound = resultsKey;
+      checkAiBadges(`Ergebnis ${raw.minigame?.id ?? '?'}`, rows);
+      for (const row of rows) if (row.place === 1) aiWon.add(row.slot);
     }
     if (!options.full && firstResults) break;
     if (exercise && changed && key === 'board') ex.boardSince = now;
@@ -598,9 +631,24 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
 
   return summary();
 
+  /** Genau die KI-Plätze tragen das Abzeichen „KI …“ (CHAOS-182). */
+  function checkAiBadges(
+    where: string,
+    rows: readonly { slot: number; ai?: string | undefined }[],
+  ) {
+    if (aiSlots.length === 0) return;
+    const badged = rows.filter((row) => row.ai?.startsWith('KI') === true).map((row) => row.slot);
+    if (badged.toSorted((a, b) => a - b).join() !== aiSlots.join()) {
+      aiErrors.push(
+        `${where}: Abzeichen an ${badged.join() || '–'} statt ${aiSlots.join() || '–'}`,
+      );
+    }
+  }
+
   /** Pause, Wiederverbindung (CHAOS-145) in der ersten Partie, je Bild. */
   async function exerciseMatch(raw: RenderState, key: string) {
-    const ben = controllers[1];
+    // Ben; spielt nur ein Mensch mit KI, trennt sich dieser (die Partie wartet dann auf ihn).
+    const ben = controllers[1] ?? controllers[0];
     if (!ben) return;
     for (const cue of raw.pause.sounds) ex.pauseSounds.add(cue.name);
     const round = raw.board?.round ?? 0;
@@ -664,7 +712,9 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     }
 
     // Ben trennt sich sauber (Runde 2), dann Funkstille (Runde 3): der Server wirft ihn raus.
-    if (idle && key === 'board' && settled('pause-minigame')) {
+    // Mit KI trennt er sich, während eine KI am Zug ist (CHAOS-184).
+    const aiTurn = aiSlots.length === 0 || aiSlots.includes(raw.board?.activeSlot ?? 0);
+    if (idle && key === 'board' && settled('pause-minigame') && aiTurn) {
       const kind =
         !settled('reconnect') && round >= 2
           ? 'clean'
@@ -768,6 +818,7 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
   /** Erstes Finale bis zum Siegerbildschirm: Abschnitte, Klänge, Podest, Befehle (CHAOS-145). */
   async function checkFinale(raw: RenderState) {
     const final = raw.final;
+    if (final) checkAiBadges('Endstand', final.winner.ranking);
     const beats = ex.finaleBeats.join(' → ');
     const ordered =
       ex.finaleBeats[0] === 'intro' &&
@@ -777,8 +828,8 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
     else if (!ex.finaleSounds.has('win') || !ex.finaleSounds.has('trophy')) {
       exerciseErrors.push(`finale-winner: Klänge ${[...ex.finaleSounds].join(', ')}`);
     } else if (
-      final.podium.length !== controllers.length ||
-      final.winner.ranking.length !== controllers.length ||
+      final.podium.length !== seatCount ||
+      final.winner.ranking.length !== seatCount ||
       !final.canRematch ||
       final.winner.headline === ''
     ) {
@@ -820,6 +871,10 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
   }
 
   function summary(): BotMatchResult {
+    // Über eine ganze Partie gewinnt „irgendeine“ KI mindestens ein Minispiel.
+    if (options.full && aiSlots.length > 0 && !aiSlots.some((slot) => aiWon.has(slot))) {
+      aiErrors.push('keine KI hat ein Minispiel gewonnen');
+    }
     const problems = logLines.filter((line) => PROBLEM_MARKERS.some((m) => line.includes(m)));
     const minigamesBuilt = logLines
       .map((line) => /^Minispiel (\S+) \(Runde/.exec(line)?.[1])
@@ -848,6 +903,7 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
         (finalReached && allRotation && noticeRounds.join() === FULL_MATCH_NOTICE_ROUNDS)) &&
       (options.full || firstResults) &&
       exerciseErrors.length === 0 &&
+      aiErrors.length === 0 &&
       (!exercise ||
         (EXERCISE_CHECKS.every((check) => exercised.includes(check)) &&
           (matches < 2 || exercised.includes('end-game-board')) &&
@@ -879,6 +935,7 @@ export async function runBotMatch(options: BotMatchOptions): Promise<BotMatchRes
       rotation,
       exercised,
       exerciseErrors,
+      aiErrors,
     };
   }
 }

@@ -225,6 +225,18 @@ describe('createBoardDirector', () => {
     expect(director.getHud().view?.round).toBe(1);
   });
 
+  it('neue Partie nach einer Übungsrunde (kein Endstand): restart springt auf den Stand (CHAOS-184)', () => {
+    const director = started();
+    const practice: BoardView = { ...DEMO_VIEW, gamePhase: 'minigame-results', round: 1 };
+    director.receive(msg(practice, [{ type: 'turn-ended', slot: 1 }], 12));
+    director.restart();
+    director.receive(
+      msg({ ...DEMO_VIEW, round: 1 }, [{ type: 'turn-started', slot: 1, round: 1 }], 0),
+    );
+    expect(director.getHud().view?.gamePhase).toBe(DEMO_VIEW.gamePhase);
+    expect(director.stats.nextEventSeq).toBe(1);
+  });
+
   it('übernimmt Nachrichten ohne Ereignisse sofort', () => {
     const director = started();
     director.receive(msg({ ...DEMO_VIEW, gamePhase: 'turn-start' }, [], 0));
