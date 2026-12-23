@@ -122,6 +122,21 @@ describe('Flug bei Windstoß und Platztausch (CHAOS-52)', () => {
     );
   });
 
+  it('Los (CHAOS-217): kurzes Popup, Ansage und Münzen passen in die Server-Pause', () => {
+    const coins = planEvent(
+      { type: 'coins-changed', slot: 1, delta: 10, balance: 20, reason: 'event' },
+      320,
+    );
+    for (const prize of ['coins', 'jackpot', 'item', 'blank'] as const) {
+      const plan = planEvent({ type: 'lot-drawn', slot: 1, prize }, 320);
+      expect(plan.popup?.text.length).toBeLessThanOrEqual(12);
+      expect(plan.popup?.tone).toBe(
+        prize === 'jackpot' ? 'gold' : prize === 'blank' ? 'neutral' : 'good',
+      );
+      expect(plan.durationMs + coins.durationMs).toBeLessThanOrEqual(1500);
+    }
+  });
+
   it('startet und landet auf den Feldern, Scheitel in der Mitte des Wegs', () => {
     for (const shape of [GUST_FLIGHT, SWAP_FLIGHT]) {
       expect(flightPoint(a, b, 0, shape)).toEqual({ x: 0, y: 0, z: 0 });

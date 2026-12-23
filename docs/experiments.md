@@ -2572,6 +2572,32 @@ Feinabstimmung innerhalb von C:
 
 **Offen für Playtest:** Der menschliche Spieltest am Fernseher (PC-Host und Apple TV) steht aus: Nähe, Tempo, Übelkeit und ob man die anderen Figuren vermisst. Randmarker für Figuren außerhalb des Bilds gibt es noch nicht. Betroffene Figuren werden stattdessen eingepasst; Folgeaufgabe CHAOS-210.
 
+## EXP-050: Randmarker für Figuren außerhalb des Bilds (2026-11-20, CHAOS-210)
+
+**Hypothese / gewünschtes Spielerlebnis:** Seit EXP-033 bleibt die Kamera nah an der Figur am Zug, die anderen stehen oft außerhalb. Ein kleiner Marker am Bildrand in ihrer Farbe zeigt, in welcher Richtung sie stehen. So weiß man, wo die anderen sind, ohne den Überblick zurückzuholen. Der Marker soll ruhig sein: kein Aufblitzen bei Kamerafahrten, kein Flackern am Rand.
+
+**Varianten:**
+- **A (verworfen, nicht gebaut):** Lage als Text in der Spielerleiste („3 Felder voraus“). Braucht Lesen statt Hinsehen und sagt nichts über die Richtung im Bild.
+- **B:** Marker unter dem HUD. Im PC-Host lag der Marker von Orange oben rechts unter dem Ereignis-Ticker und war nicht zu sehen (Playwright-Bild, Demo-Ablauf nach dem Zugwechsel zu Grün). Ein erster Simulator-Lauf mit B zeigte unten liegende Marker richtig, oben hätte dasselbe gedroht.
+- **C (gewählt):** Marker über dem HUD (`apps/host/src/board/edgeMarkers.ts`): Projektion der Figurenmitte (1,2 über dem Boden) mit der nachgezogenen Pose. Außerhalb des sicheren Bildbereichs aus EXP-033 (oben Titel und Banner, unten die Spielerleiste) sitzt der Marker dort, wo der Strahl von der Mitte des sicheren Bereichs zur Figur den um 0,1 halbe Bildhöhen eingerückten Rand trifft. Tropfen in Slot-Farbe mit Symbol, die Spitze zeigt zur Figur. Mehrere Marker am selben Rand halten 0,17 halbe Bildhöhen Abstand. Erscheinen erst nach 350 ms draußen, Schwelle ±0,04 gegen Flackern, Ein- und Ausblenden in 300 ms, beim Ausblenden bleibt der Marker stehen. Keine Marker im Überblick, außerhalb der Züge, für die Figur am Zug und für Figuren im Flug (Windstoß, Platztausch: Marker bleibt, wie er war).
+
+**Objektive Messgrößen:** Rand und Richtung je Lage (vier Ränder, unter der Spielerleiste, hinter der Kamera); Abstand gleichzeitiger Marker; Verzögerung und Deckkraft bei festen Schritten; Gleichheit bei 20 und 60 Schritten je Sekunde; Determinismus über den Demo-Ablauf; Marker im PC-Host oberhalb der Spielerleiste und von nichts verdeckt.
+
+**Subjektive Playtest-Fragen (für Ruben):** Helfen die Marker, oder lenken sie ab? Sind sie am Fernseher groß genug (6,4 % der Bildhöhe)? Kommen sie zu spät oder zu früh? Stört es, wenn ein Marker oben rechts über dem Ticker liegt?
+
+**Testumgebung:** MacBook (Apple Silicon); Chromium mit SwiftShader (Playwright, Testmodus 1/60 s); tvOS-Simulator Apple TV 4K (3. Generation, 1080p), 4 Bots mit `--bunt`, `--ereignisbild`. Branch `claude/chaos-210-randmarker` auf `claude/chaos-194-brett-kamera`.
+
+**Ergebnisse:**
+- Unit-Tests: alle vier Ränder mit passender Richtung, Figur unter der Spielerleiste zählt als außerhalb, hinter der Kamera endlich und am Rand, drei Figuren rechts außerhalb ohne Überdeckung. Kurz draußen (280 ms, fünfmal hintereinander) kein Marker; Wackeln um die Kante (±0,15 Einheiten) lässt den Marker stehen.
+- Demo-Ablauf mit Regie und Kamera: zweimal gespielt identisch; Marker nur für andere Figuren (ein Marker der neuen Figur am Zug blendet nach dem Zugwechsel nur noch aus), immer im sicheren Bereich.
+- PC-Host: [`chaos210-randmarker.jpg`](screenshots/chaos210-randmarker.jpg) (Grün am Zug am linken Brettrand, Blau rechts, Orange oben rechts). Zu Rundenbeginn (Überblick) nach 40 Bildern keine Marker mehr.
+- Apple-Host im tvOS-Simulator (Marker über dem HUD, 4 Bots, 3 Minispiele): keine `FEHLER` im Log, Marker wie am PC. [`chaos210-apple-tv-platztausch.jpg`](screenshots/chaos210-apple-tv-platztausch.jpg): Anna am Zug, Rosa, Orange und Grün stehen vorn unter der Spielerleiste, drei Marker nebeneinander am unteren Rand.
+- Grenze: Der Apple-Host rechnet für 16:9 (Fernseher). Ein Mac-Fenster schmaler als 16:9 zeigt das HUD verkleinert, die Marker stehen dort etwas zu weit innen.
+
+**Entscheidung:** **C behalten.** B verdeckt Marker am oberen Rand. Die Zahlen sind ein erster Wurf aus Bildern, kein Spieltest.
+
+**Offen für Playtest:** Spieltest am Fernseher (Gerätecheckliste §36a): Helfen die Marker oder stören sie?
+
 ## EXP-034: Rummelplatz – Karussell dreht den Weg (2026-11-20, CHAOS-199)
 
 **Hypothese / gewünschtes Spielerlebnis:** Ein drittes, großes Brett mit eigenem Thema bringt Abwechslung. Das Karussell in der Mitte ändert jede Runde, wohin seine Abkürzung führt. Spieler sehen die Stellung (Tor am Karussell, Zusatz an der Wegwahl) und planen danach. Die Wegwahl bleibt fair: Kein Weg gewinnt deutlich öfter, alle Trophäen-Kandidaten kommen ins Spiel.
@@ -2580,7 +2606,7 @@ Feinabstimmung innerhalb von C:
 - **Drehung je Runde, fest reihum (gewählt, ADR-022):** West (Spiegelkabinett) → Süd (Abkürzung zum Startplatz) → Ost (Ehrenrunde zurück in die Geisterbahn). Planbar, ohne Protokolländerung.
 - Drehung per Zufall je Runde: verworfen, nicht planbar.
 - Karussell als normale Gabel mit wechselnden Optionen: verworfen, dann entscheidet der Spieler statt des Karussells.
-- Losbude als neuer Feldtyp: zurückgestellt. Ein neuer `SpaceKind` hätte Protokoll, Controller und beide Hosts berührt. Die Losbudengasse ist stattdessen der Glücksweg (fünf Item- und zwei Ereignisfelder auf zehn Feldern).
+- Losbude als neuer Feldtyp: damals zurückgestellt, umgesetzt mit CHAOS-217 (EXP-047). Ein neuer `SpaceKind` hätte Protokoll, Controller und beide Hosts berührt. Die Losbudengasse war stattdessen der Glücksweg (vier Item- und zwei Ereignisfelder auf zehn Feldern).
 
 **Layout:** 81 Felder auf ≈ 44 × 24, drei Gabeln (Riesenradweg 10 / Geisterbahn 7 Felder, Zuckerwattenallee / Karussell, Losbudengasse 10 / Spiegelkabinett 7), neun Trophäen-Kandidaten, Runde über den Start 43–49 Felder (über das Karussell nach Westen 41–44), Schleife über das Karussell nach Süden 28–31.
 
@@ -3186,28 +3212,42 @@ Bei gleicher Stärke bevorzugt sie niemanden. Sie hilft dem, der besser spielt, 
 
 **Offen für Playtest (CHAOS-185):** Fühlt sich „mittel“ wie ein Mitspieler an? Ist „leicht“ für Neulinge gut schlagbar, ohne langweilig zu sein? Merkt man bei „dynamisch“, dass die KI nachlässt?
 
-## EXP-047: Randmarker für Figuren außerhalb des Bilds (2026-11-20, CHAOS-210)
+## EXP-047: Losbude als eigenes Glücksfeld (2026-12-23, CHAOS-217)
 
-**Hypothese / gewünschtes Spielerlebnis:** Seit EXP-033 bleibt die Kamera nah an der Figur am Zug, die anderen stehen oft außerhalb. Ein kleiner Marker am Bildrand in ihrer Farbe zeigt, in welcher Richtung sie stehen. So weiß man, wo die anderen sind, ohne den Überblick zurückzuholen. Der Marker soll ruhig sein: kein Aufblitzen bei Kamerafahrten, kein Flackern am Rand.
+**Hypothese / gewünschtes Spielerlebnis:** Ein eigener Feldtyp „Los“ (`lot`) macht die Losbude zu einem kleinen Moment: Los ziehen, kurz hoffen, Gewinn, Hauptgewinn oder Niete. Er soll in fast jeder Partie vorkommen, ohne Tempo oder Fairness zu verschieben.
 
-**Varianten:**
-- **A (verworfen, nicht gebaut):** Lage als Text in der Spielerleiste („3 Felder voraus“). Braucht Lesen statt Hinsehen und sagt nichts über die Richtung im Bild.
-- **B:** Marker unter dem HUD. Im PC-Host lag der Marker von Orange oben rechts unter dem Ereignis-Ticker und war nicht zu sehen (Playwright-Bild, Demo-Ablauf nach dem Zugwechsel zu Grün). Ein erster Simulator-Lauf mit B zeigte unten liegende Marker richtig, oben hätte dasselbe gedroht.
-- **C (gewählt):** Marker über dem HUD (`apps/host/src/board/edgeMarkers.ts`): Projektion der Figurenmitte (1,2 über dem Boden) mit der nachgezogenen Pose. Außerhalb des sicheren Bildbereichs aus EXP-033 (oben Titel und Banner, unten die Spielerleiste) sitzt der Marker dort, wo der Strahl von der Mitte des sicheren Bereichs zur Figur den um 0,1 halbe Bildhöhen eingerückten Rand trifft. Tropfen in Slot-Farbe mit Symbol, die Spitze zeigt zur Figur. Mehrere Marker am selben Rand halten 0,17 halbe Bildhöhen Abstand. Erscheinen erst nach 350 ms draußen, Schwelle ±0,04 gegen Flackern, Ein- und Ausblenden in 300 ms, beim Ausblenden bleibt der Marker stehen. Keine Marker im Überblick, außerhalb der Züge, für die Figur am Zug und für Figuren im Flug (Windstoß, Platztausch: Marker bleibt, wie er war).
+**Lostopf (gesetzt, nicht variiert):** 4 von 10 Losen bringen 4 Münzen, 1 von 10 den Hauptgewinn (10 Münzen, wie ein gewonnenes Minispiel), 3 von 10 ein Item, 2 von 10 sind Nieten. Im Schnitt 2,6 Münzen plus 0,3 Items, ein Plus-Feld gibt 3 Münzen. Eine Niete kostet nichts. Sind die Taschen voll, wird aus dem Item-Los der kleine Münzgewinn.
 
-**Objektive Messgrößen:** Rand und Richtung je Lage (vier Ränder, unter der Spielerleiste, hinter der Kamera); Abstand gleichzeitiger Marker; Verzögerung und Deckkraft bei festen Schritten; Gleichheit bei 20 und 60 Schritten je Sekunde; Determinismus über den Demo-Ablauf; Marker im PC-Host oberhalb der Spielerleiste und von nichts verdeckt.
+**Varianten:** A ohne Lose (bisher) · B Lose nur in der Losbudengasse (s45, s48, s51, dort standen die Buden schon) · C dazu s64 · D dazu s36 und s64 · E dazu s03 und s64, also vor und hinter dem Start auf dem gemeinsamen Weg · F wie C, aber die Karussell-Ausfahrt West führt vor die Gabel C statt mitten ins Spiegelkabinett (nur Topologie, ohne neue Kulisse).
 
-**Subjektive Playtest-Fragen (für Ruben):** Helfen die Marker, oder lenken sie ab? Sind sie am Fernseher groß genug (6,4 % der Bildhöhe)? Kommen sie zu spät oder zu früh? Stört es, wenn ein Marker oben rechts über dem Ticker liegt?
+**Objektive Messgrößen:** Lose je Partie, Anteil Partien mit mindestens einem Los, Wegwahl an Gabel C, Trophäen, Abstand Platz 1/2, Münzen, Siegquote der Personen, die mindestens einmal durch die Gasse gingen.
 
-**Testumgebung:** MacBook (Apple Silicon); Chromium mit SwiftShader (Playwright, Testmodus 1/60 s); tvOS-Simulator Apple TV 4K (3. Generation, 1080p), 4 Bots mit `--bunt`, `--ereignisbild`. Branch `claude/chaos-210-randmarker` auf `claude/chaos-194-brett-kamera`.
+**Testumgebung:** `simulateGame` mit `DEFAULT_RULES`, echter Minispiel-Rotation und Standard-Bots, 12 Runden, Seeds 1–300 je Zeile. Wiederholen: `EXPERIMENTS=lose pnpm exec vitest run packages/game-core/src/rules/experimentsLot.test.ts --silent=false`.
 
 **Ergebnisse:**
-- Unit-Tests: alle vier Ränder mit passender Richtung, Figur unter der Spielerleiste zählt als außerhalb, hinter der Kamera endlich und am Rand, drei Figuren rechts außerhalb ohne Überdeckung. Kurz draußen (280 ms, fünfmal hintereinander) kein Marker; Wackeln um die Kante (±0,15 Einheiten) lässt den Marker stehen.
-- Demo-Ablauf mit Regie und Kamera: zweimal gespielt identisch; Marker nur für andere Figuren (ein Marker der neuen Figur am Zug blendet nach dem Zugwechsel nur noch aus), immer im sicheren Bereich.
-- PC-Host: [`chaos210-randmarker.jpg`](screenshots/chaos210-randmarker.jpg) (Grün am Zug am linken Brettrand, Blau rechts, Orange oben rechts). Zu Rundenbeginn (Überblick) nach 40 Bildern keine Marker mehr.
-- Apple-Host im tvOS-Simulator (Marker über dem HUD, 4 Bots, 3 Minispiele): keine `FEHLER` im Log, Marker wie am PC. [`chaos210-apple-tv-platztausch.jpg`](screenshots/chaos210-apple-tv-platztausch.jpg): Anna am Zug, Rosa, Orange und Grün stehen vorn unter der Spielerleiste, drei Marker nebeneinander am unteren Rand.
-- Grenze: Der Apple-Host rechnet für 16:9 (Fernseher). Ein Mac-Fenster schmaler als 16:9 zeigt das HUD verkleinert, die Marker stehen dort etwas zu weit innen.
 
-**Entscheidung:** **C behalten.** B verdeckt Marker am oberen Rand. Die Zahlen sind ein erster Wurf aus Bildern, kein Spieltest.
+| Brett | Sp. | Lose je Partie | Partien mit Los | Gasse / Spiegel gewählt | Trophäen | Abstand 1/2 | Münzen je Person | Sieg mit Gasse |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A ohne Lose (bisher) | 2 | 0,00 | 0 % | 0,40 / 1,14 | 6,48 | 1,32 | 115,6 | 49 % (fair 50 %) |
+| A ohne Lose (bisher) | 4 | 0,00 | 0 % | 0,76 / 1,91 | 9,00 | 1,00 | 81,6 | 21 % (fair 25 %) |
+| B Lose nur in der Gasse | 2 | 0,29 | 22 % | 0,40 / 1,15 | 6,46 | 1,33 | 115,6 | 44 % (fair 50 %) |
+| B Lose nur in der Gasse | 4 | 0,60 | 36 % | 0,78 / 1,91 | 8,94 | 0,98 | 81,7 | 19 % (fair 25 %) |
+| C Gasse + s64 | 2 | 0,64 | 46 % | 0,41 / 1,14 | 6,45 | 1,25 | 116,0 | 45 % (fair 50 %) |
+| C Gasse + s64 | 4 | 1,22 | 66 % | 0,78 / 1,91 | 8,89 | 0,99 | 82,0 | 18 % (fair 25 %) |
+| D Gasse + s36 + s64 | 2 | 1,01 | 66 % | 0,39 / 1,16 | 6,43 | 1,31 | 116,5 | 43 % (fair 50 %) |
+| D Gasse + s36 + s64 | 4 | 1,93 | 83 % | 0,82 / 1,88 | 8,89 | 0,97 | 82,3 | 18 % (fair 25 %) |
+| E Gasse + s03 + s64 | 2 | 1,39 | 76 % | 0,43 / 1,12 | 6,50 | 1,28 | 117,2 | 49 % (fair 50 %) |
+| E Gasse + s03 + s64 | 4 | 2,53 | 92 % | 0,76 / 2,05 | 9,12 | 0,94 | 82,7 | 21 % (fair 25 %) |
+| F wie C, West → Gabel C | 2 | 0,69 | 50 % | 0,46 / 1,33 | 6,27 | 1,22 | 116,2 | 40 % (fair 50 %) |
+| F wie C, West → Gabel C | 4 | 1,61 | 76 % | 1,09 / 2,29 | 8,56 | 0,97 | 82,3 | 20 % (fair 25 %) |
 
-**Offen für Playtest:** Spieltest am Fernseher (Gerätecheckliste §54): Helfen die Marker oder stören sie?
+- Nur in der Gasse (B) sehen zu viert 36 % der Partien ein Los, zu zweit 22 %. Das ist für ein eigenes Feld zu selten.
+- Mit den Losfeldern um den Start (E) sind es 92 % bzw. 76 %, im Schnitt 2,5 bzw. 1,4 Lose. Trophäen, Abstand und Münzen bleiben nahe an A.
+- Die neue Karussell-Ausfahrt (F) hebt die Wahl der Gasse zu viert nur von 0,78 auf 1,09 je Partie und kostet Trophäen (8,56 statt 8,89).
+- Die Siegquote mit Gasse liegt in E bei 49 % bzw. 21 %, wie ohne Lose. Der Rückstand zu viert (fair wären 25 %) bestand schon vorher: Der lange Weg kostet Zeit.
+
+**Entscheidung:** **E behalten.** Das Layout und das Karussell bleiben unverändert: Statt mehr Figuren in die Gasse zu lenken, kommen zwei Lose zu den Figuren. F verworfen (wenig Wirkung, neue Kulisse nötig, weniger Trophäen).
+
+**Grenzen:** Bots suchen den Weg zur Trophäe und kennen keinen Reiz am Losziehen. Menschen wählen die Gasse vielleicht öfter.
+
+**Offen für Playtest:** Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor (Gerätecheckliste §41, RP8 und RP9)?

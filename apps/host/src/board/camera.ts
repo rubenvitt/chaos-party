@@ -390,6 +390,7 @@ export function cueHoldMs(cue: FrameCue): number {
     case 'coins-changed':
     case 'coins-stolen':
     case 'item-gained':
+    case 'lot-drawn':
     case 'item-used':
     case 'trap-placed':
     case 'trap-triggered':
@@ -453,6 +454,7 @@ function cueShot(
     case 'dice-rolled':
     case 'coins-changed':
     case 'item-gained':
+    case 'lot-drawn':
     case 'trap-triggered':
     case 'trophy-bought':
     case 'reaction-resolved':

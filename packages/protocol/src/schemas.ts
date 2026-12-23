@@ -72,6 +72,8 @@ export const BOARD_EVENT_KINDS = [
   /** v4-Nachtrag CHAOS-90: Das Minispiel der Runde wird Schnellfeuer. */
   'rapid-fire',
 ] as const;
+/** v4-Nachtrag (CHAOS-217): Los an der Losbude – Münzen, Hauptgewinn, Item oder Niete. */
+export const LOT_PRIZES = ['coins', 'jackpot', 'item', 'blank'] as const;
 /** `tailwind` (v4-Nachtrag CHAOS-125): Rückenwind-Münzen für Zurückliegende nach dem Minispiel. */
 export const COIN_REASONS = [
   'space',
@@ -1354,6 +1356,8 @@ export const BoardEventSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('trophy-moved'), from: SpaceIdSchema, to: SpaceIdSchema }),
   z.strictObject({ type: z.literal('item-gained'), ...slotField, item: ItemKindSchema }),
   z.strictObject({ type: z.literal('board-event'), ...slotField, event: BoardEventKindSchema }),
+  /** v4-Nachtrag (CHAOS-217, additiv): Los gezogen; der Gewinn folgt als eigenes Ereignis. */
+  z.strictObject({ type: z.literal('lot-drawn'), ...slotField, prize: z.enum(LOT_PRIZES) }),
   z.strictObject({ type: z.literal('trap-placed'), ...slotField, spaceId: SpaceIdSchema }),
   z.strictObject({
     type: z.literal('trap-triggered'),

@@ -713,6 +713,21 @@ Automatisch geprüft: Einstellungen je Phase und Feder (Unit-Tests `apps/host/sr
 | KA7 | Mac-App: KA1–KA3 | Wie auf der Apple TV | | |
 | KA8 | Ruben: Urteil | Nähe richtig? Tempo ruhig genug? Überblick oft genug? Fehlt ein Hinweis, wo die anderen stehen (→ CHAOS-210)? | | Kommentar an CHAOS-194 |
 
+## 36a. Randmarker für Figuren außerhalb des Bilds (für CHAOS-210)
+
+**Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-050](experiments.md)
+
+Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören. Seit CHAOS-213 folgen die Marker am Mac dem Seitenverhältnis des Fensters (Unit-Test für 4:3, 16:9 und 21:9).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RM1 | PC am Fernseher: Partie mit 3–4 Spielern, zwei Runden | Steht eine andere Figur außerhalb des Bilds, zeigt ein Tropfen in ihrer Farbe mit Symbol am Bildrand zu ihr; nicht für die Figur am Zug | | Foto |
+| RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
+| RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
+| RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
+| RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
+| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
+
 ## 37. Brett-Auswahl in der Lobby (für CHAOS-197)
 
 **Stand:** 2026-11-20 · **Aufgabe:** CHAOS-197 · **Entscheidung:** ADR-015 Nachtrag 6
@@ -797,6 +812,8 @@ Automatisch geprüft (Mac): Regeln und Validierung (Unit- und Integrationstests,
 | RP4 | An Gabel B (oben Mitte) wählen | Controller zeigt „Karussell“ mit Zusatz „Karussell → …“ passend zum Tor; die Figur fährt ohne Nachfrage über das Karussell zum angesagten Ausgang | | Foto |
 | RP5 | Geisterbahn und Losbudengasse ansehen | Portale, Gespenster, Losbuden erkennbar, kein Feld verdeckt | | Foto |
 | RP6 | Apple TV: ganze Partie mit 4 Spielern | Bildrate wie auf dem Wackelwald (Gerätecheckliste §34), Log „Brett rummelplatz geladen … in … ms“ notieren | | Log |
+| RP8 | Losfeld ansehen und darauf landen (CHAOS-217), PC und Apple TV | Rosa Fünfeck mit Los und Losbude dahinter erkennbar; „Gewinn!“, „Hauptgewinn!“ oder „Niete!“ über der Figur, danach Münzen bzw. Item | | Foto |
+| RP9 | Spieltest-Frage (CHAOS-217) | Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor? | | Notiz |
 | RP7 | Spieltest-Frage | Ist die Ost-Ausfahrt (Ehrenrunde zurück in die Geisterbahn) lustig oder ärgerlich? Ist klar, wohin das Karussell gerade fährt? | | Notiz |
 
 ## 42. Minispiel-Galerie und Daumen (für CHAOS-87)
@@ -1009,18 +1026,3 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 | RL2 | Mac-App mit `--autostart --minispiele=toaster-timing,schnapp-den-kaese,nussregen-netz,rasensprenger-rodeo,eiswuerfel-sumo,bienenstock-honig,matschmaler --bild=/tmp/rq`, vier Bots | Jedes Spiel zeigt dieselben Requisiten wie der PC (Bilder `docs/screenshots/chaos237-requisiten-pc.jpg`): Toaster mit Slot-Streifen vorn, Mausefalle und Käse, Eicheln/Kescher/Korb, Rasensprenger, Eiswürfel im Limoglas, Bienenstock/Honigtopf/Bienen, Matscheimer und Regenwolke; nichts steht verkehrt herum, gespiegelt oder doppelt (Grundkörper unter dem Modell) | | `/tmp/rq-mg-*-play.png` neben den PC-Bildern |
 | RL3 | Wie RL2: Farben | `akzent` in Slot-Farbe (Toaster-Streifen, Korb-Band, Honigtopf-Band, Matsch), `zustand` folgt dem Spiel (Toast bräunt, Türen in eigenen Farben in der Galerie „Drei Türen“) | | Bilder |
 | RL4 | Apple TV: dieselbe Partie | Wie RL2, kein Ruckeln beim Wechsel Brett → Minispiel | | Log, Video |
-
-## 54. Randmarker für Figuren außerhalb des Bilds (für CHAOS-210)
-
-**Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-047](experiments.md)
-
-Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören. Seit CHAOS-213 folgen die Marker am Mac dem Seitenverhältnis des Fensters (Unit-Test für 4:3, 16:9 und 21:9).
-
-| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
-| --- | ------- | --------- | -------- | -------- |
-| RM1 | PC am Fernseher: Partie mit 3–4 Spielern, zwei Runden | Steht eine andere Figur außerhalb des Bilds, zeigt ein Tropfen in ihrer Farbe mit Symbol am Bildrand zu ihr; nicht für die Figur am Zug | | Foto |
-| RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
-| RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
-| RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
-| RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
-| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
