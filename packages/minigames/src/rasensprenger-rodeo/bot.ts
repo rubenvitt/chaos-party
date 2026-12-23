@@ -4,55 +4,31 @@
  * spätesten erreicht – gern dicht hinter einem Strahl (Rodeo-Bonus).
  */
 import {
-  BotSenses,
-  kitBotDriver,
+  KitBot,
+  kitBotAdapter,
+  kitIntruder,
   noisyStick,
-  profileForStrength,
+  timeToSweep,
   type BotAction,
-  type BotMatchAdapter,
-  type BotProfile,
-  type MinigameBot,
 } from '@chaos-party/minigame-kit';
-import type {
-  MinigameBotDriver,
-  MinigameBotOptions,
-  MinigameRng,
-  Slot,
-} from '@chaos-party/minigame-sdk';
 import { RODEO_RULES, RodeoLogic, jetHits, type Sprinkler } from './logic.ts';
 
 /** So weit schaut der Bot voraus (s); sicherer wird es nicht. */
 const HORIZON_S = 2.5;
 const DIRECTIONS = 12;
 const RIDE = { safeS: 0.8, bonus: 0.8 } as const;
-const { bodyRadius, jetHalfWidth, radius, speed, thrill } = RODEO_RULES;
+const { bodyRadius, radius, speed, thrill } = RODEO_RULES;
 
 /** Zeit, bis der Strahl von `sprinkler` den Punkt erreicht (∞ = außer Reichweite). */
 function timeToJet(sprinkler: Sprinkler, x: number, z: number, now: number): number {
-  const d = Math.hypot(x - sprinkler.x, z - sprinkler.z);
-  if (sprinkler.phase === 'idle' || d > sprinkler.reach + bodyRadius + 0.5) return Infinity;
+  if (sprinkler.phase === 'idle') return Infinity;
   const wait = Math.max(0, sprinkler.sprayAt - now);
-  const width = Math.atan2(jetHalfWidth + bodyRadius + 0.2, d);
-  const toward = Math.atan2(z - sprinkler.z, x - sprinkler.x) - sprinkler.angle;
-  const ahead = (toward * Math.sign(sprinkler.spin || 1) + Math.PI * 4) % (Math.PI * 2);
-  if (ahead < width || Math.PI * 2 - ahead < width) return wait;
-  return wait + (ahead - width) / (Math.abs(sprinkler.spin) || 1);
+  return wait + timeToSweep(sprinkler, { x, z }, bodyRadius + 0.2, bodyRadius + 0.5);
 }
 
-export class RodeoBot implements MinigameBot<RodeoLogic> {
-  private readonly senses: BotSenses;
-  private readonly thinkSteps: number;
+export class RodeoBot extends KitBot<RodeoLogic> {
+  private readonly thinkSteps = Math.max(3, Math.round((this.profile.reactionMs / 1000) * 30));
   private step = 0;
-  decisions = 0;
-
-  constructor(
-    readonly slot: Slot,
-    readonly profile: BotProfile,
-    private readonly rng: MinigameRng,
-  ) {
-    this.senses = new BotSenses(profile, rng);
-    this.thinkSteps = Math.max(3, Math.round((profile.reactionMs / 1000) * 30));
-  }
 
   act(game: RodeoLogic): BotAction | null {
     const me = game.runner(this.slot);
@@ -98,49 +74,21 @@ export class RodeoBot implements MinigameBot<RodeoLogic> {
 }
 
 /** Rasensprenger-Rodeo für `runBotMatch` und die Fairness-Prüfung (`kitHarness`). */
-export const RODEO_BOT_ADAPTER: BotMatchAdapter<RodeoLogic> = {
-  create: (slots, rng, durationMs) => new RodeoLogic(slots, rng, durationMs),
-  bot: (slot, profile, rng) => new RodeoBot(slot, profile, rng),
+export const RODEO_BOT_ADAPTER = kitBotAdapter(RodeoLogic, RodeoBot, {
   apply: (game, slot, action) => {
     if (action.stick) game.setStick(slot, action.stick.x, action.stick.y);
   },
-  step: (game, dt) => void game.step(dt),
-  finished: (game) => game.finished,
-  scores: (game) => game.board.entries().map((entry) => entry.score),
-  elapsedMs: (game) => game.clock.time * 1000,
-};
+});
 
 /** Störer für den Eindringling-Test (`kitHarness`): Stillsteher und Randläufer. */
 export const RODEO_INTRUDERS = [
-  { id: 'still', label: 'Stillsteher', act: () => ({ x: 0, y: 0 }) },
-  {
-    id: 'rand',
-    label: 'Randläufer (im Kreis am Rand)',
-    act: (me: { x: number; z: number }) => {
-      const a = Math.atan2(me.z, me.x);
-      const out = Math.hypot(me.x, me.z) < radius - 0.8 ? 1 : 0;
-      return { x: -Math.sin(a) + out * Math.cos(a), y: Math.cos(a) + out * Math.sin(a) };
-    },
-  },
-].map(({ id, label, act }) => ({
-  id,
-  label,
-  bot: (slot: Slot, _rng: MinigameRng, normal: MinigameBot<RodeoLogic>) => ({
-    slot,
-    profile: normal.profile,
-    act: (game: RodeoLogic): BotAction => ({ stick: act(game.runner(slot) ?? { x: 0, z: 0 }) }),
+  kitIntruder<RodeoLogic>('still', 'Stillsteher', () => ({ stick: { x: 0, y: 0 } })),
+  kitIntruder<RodeoLogic>('rand', 'Randläufer (im Kreis am Rand)', (game, slot) => {
+    const { x, z } = game.runner(slot) ?? { x: 0, z: 0 };
+    const a = Math.atan2(z, x);
+    const out = Math.hypot(x, z) < radius - 0.8 ? 1 : 0;
+    return {
+      stick: { x: -Math.sin(a) + out * Math.cos(a), y: Math.cos(a) + out * Math.sin(a) },
+    };
   }),
-}));
-
-/** Laufzeit-Bot für einen KI-Platz (`Minigame.createBot`). */
-export function createRodeoBot(
-  options: MinigameBotOptions,
-  observe: () => RodeoLogic | null,
-): MinigameBotDriver {
-  const bot = new RodeoBot(
-    options.slot,
-    profileForStrength(options.strength, options.style),
-    options.rng,
-  );
-  return kitBotDriver(bot, observe);
-}
+];

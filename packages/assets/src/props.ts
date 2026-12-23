@@ -45,7 +45,11 @@ export const PROP_SETS = {
     props: ['eiswuerfel', 'limoglas', 'zitronenscheibe', 'strohhalm'],
   },
   timing: { family: 4, title: 'Timing & Rhythmus', props: ['toaster', 'toast'] },
-  reflex: { family: 5, title: 'Reflex & Reaktion', props: ['mausefalle', 'kaese'] },
+  reflex: {
+    family: 5,
+    title: 'Reflex & Reaktion',
+    props: ['mausefalle', 'mausefalle-buegel', 'kaese'],
+  },
   zocken: {
     family: 11,
     title: 'Zocken & Push-your-luck',

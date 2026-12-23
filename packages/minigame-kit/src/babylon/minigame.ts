@@ -33,6 +33,8 @@ import { MinigameStage } from './stage.ts';
 export interface KitLogic<E> {
   readonly clock: { readonly time: number; readonly remainingMs: number };
   readonly finished: boolean;
+  /** Punktestand für HUD und Wertung; wer anders zählt, ersetzt `KitMinigame.scores`. */
+  readonly board?: { entries(): readonly KitScore[] };
   step(dt: number): Iterable<E>;
   highlights(names: ReadonlyMap<Slot, string>): readonly string[];
 }
@@ -70,8 +72,11 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
   protected abstract onEvent(event: E, fx: MinigameFx, logic: L): void;
   /** Ansicht an die Logik angleichen (jeder Schritt, auch vor dem Start und nach dem Ende). */
   protected abstract sync(dt: number, logic: L, stage: MinigameStage): void;
-  /** Punkte je Slot für HUD und Wertung. */
-  protected abstract scores(logic: L): readonly KitScore[];
+  /** Punkte je Slot für HUD und Wertung (Standard: `board` der Logik). */
+  protected scores(logic: L): readonly KitScore[] {
+    if (!logic.board) throw new Error(`${this.info.id}: Logik ohne board braucht scores()`);
+    return logic.board.entries();
+  }
 
   /** Reine Logik für diese Partie (Standard: `new Logic(slots, rng, timeLimitMs)`). */
   protected createLogic(ctx: MinigameContext): L {

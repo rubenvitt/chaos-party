@@ -69,7 +69,6 @@ export const KAESE_BOT_ADAPTER = kitBotAdapter(KaeseLogic, KaeseBot, {
   apply: (game, slot, action) => {
     if (action.press?.includes('a')) game.grab(slot);
   },
-  scores: (game) => game.board.entries().map((entry) => entry.score),
 });
 
 /** Störer (`kitHarness`): „Signal → drücken“ wie im Reaktionsspiel (wartet nie von selbst). */

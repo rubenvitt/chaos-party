@@ -133,7 +133,7 @@ toast.tint('zustand', breadColor(browning), { finish: 'matt' });
 ```
 
 - **Rückfall Pflicht:** Ohne Modell (Unit-Tests mit NullEngine, headless Apple-Host, Laden gescheitert, Requisit nicht im Set) baut `fallback(root)` Grundkörper in den Maßen des Modells. So bleiben Tests, Bot-Fairness und Darstellungs-Vertrag ohne GLB-Dateien lauffähig, und der Apple-Host hat etwas zu zeigen, falls ein USDZ fehlt.
-- **Statisch:** Requisiten haben keine beweglichen Teile. Was sich im Spiel bewegt (Mausefallen-Bügel, Sprenger-Arm), bleibt ein eigener Knoten mit Rolle, oder das ganze Requisit bewegt sich.
+- **Statisch:** Requisiten haben keine beweglichen Teile. Was sich im Spiel bewegt (Mausefallen-Bügel, Sprenger-Arm), bleibt ein eigener Knoten mit Rolle, an dem auch ein eigenes Requisit hängen kann (`mausefalle-buegel`, CHAOS-246), oder das ganze Requisit bewegt sich.
 - **Farbe:** `tint('akzent' | 'zustand', hex)` färbt Modell und Grundkörper gleich und hält die Farbe in der Requisit-Kennung fest (`markProp`), die der Apple-Host liest (ADR-019 Nachtrag 8). Gleiche Farbe zweimal kostet nichts (Spiele färben je Bild).
 - **Neue Spiele:** Sets in `MINIGAME_PROP_SETS` eintragen, dann `stage.prop`. `check:assets` rechnet das Budget je Spiel, `apps/apple-host/test/stage.test.ts` prüft, dass ein Spiel nur Requisiten seiner Sets nennt.
 
@@ -163,4 +163,43 @@ toast.tint('zustand', breadColor(browning), { finish: 'matt' });
 
 Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und `index.ts`, mit `wc -l` nach Prettier. Die Logik bleibt unverändert, Bots werden je ≈ 20 Zeilen kürzer.
 
-**Offen** (CHAOS-245): Die übrigen Bausteine aus der Pilotwelle fehlen noch: Raster, drehende Gefahr, rutschiges Laufen mit runden Hindernissen, Herzen-Zähler, Halten im Bot-Treiber, `KitIntruder` im Baukasten, Höhepunkt „Höchstwert“, Kamera-Optionen und 1-D-Laufen. Ebenso fehlt die Umstellung von Nussregen-Netz, Rasensprenger-Rodeo, Matschmaler und Drei Türen (alle noch über 500 Zeilen). Havok-Figur und Havok-Harness sind mit CHAOS-241 da (Nachtrag 1).
+**Offen:** Die übrigen Bausteine aus der Pilotwelle und die Umstellung der restlichen vier Spiele kommen mit CHAOS-245 (Nachtrag 4).
+
+## Nachtrag 4 (2026-12-23, CHAOS-245): Übrige Bausteine der Pilotwelle
+
+**Anlass.** Nach Nachtrag 3 lagen Nussregen-Netz, Rasensprenger-Rodeo, Matschmaler und Drei Türen noch bei 644–819 Zeilen Spielcode, Bienenstock-Honig bei 553. Vor den Familien-Wellen sollten die Bausteine heraus, die dort wieder gebraucht werden.
+
+| Baustein | Ort | Was er übernimmt |
+| --- | --- | --- |
+| `Raster`, `countOwned` | `raster.ts` | Felder 1 × 1 um die Mitte: Mitte, Feld unter einem Punkt, Felder im Umkreis oder nach Bedingung |
+| `Beam`, `beamContains`, `timeToSweep` | `hazards.ts` | Drehende Gefahr: Treffer mit Körperbreite, Sekunden bis zum Überstreichen (für Bots) |
+| `slideWalker` (`slip`, `obstacles`), `pushOutOf`, `polar` | `movement.ts`, `geometry.ts` | Laufen mit Trägheit und runden Hindernissen |
+| `LaneWalker`, `setLaneStick`, `stepLane` | `movement.ts` | Laufen auf einer Linie (Seitenansicht) |
+| `HeartState`, `loseHeart`, `heartsText` | `status.ts` | Herzen mit Schonzeit |
+| `EventTally.peak` | `highlights.ts` | Höhepunkt „Höchstwert“ statt Summe |
+| `SecretPicks` | `secret.ts` | Geheime Wahl: zeigen, einmal festlegen, aufdecken; die Wahl ist von außen nicht lesbar |
+| `BotAction.hold`, `KitBot`, `KitIntruder`, `kitIntruder`, `dauerDruecker` | `bots.ts` | Halten im Bot-Treiber, Grundausstattung eines Bots, Eindringlinge (bisher in `checks/kitHarness.ts`) |
+| `MatchRules` | `rules.ts` | Uhr, Punkte, Zählung, Ende nach Zeit und Höhepunkte einer Logik |
+| `zoom`, `targetY` | `babylon/camera.ts` | Abstand und Blickhöhe der Kamera-Vorlage anpassen |
+| `placeProp`, `PROP_PARTS`; Formen `ring`, `disc`, Optionen `rot`, `detail`, `STATE_COLOR`, `turn` | `babylon/props.ts`, `propParts.ts`, `parts.ts` | Katalog-Requisit mit Lage, Größe und Farben in einem Zug aufstellen; der Grundkörper-Rückfall steht einmal je Requisit im Baukasten statt in jedem Spiel |
+
+`scores` hat in `KitMinigame` und `kitBotAdapter` jetzt einen Standard aus `logic.board`; Bienenstock-Honig (Konto) ersetzt ihn.
+
+**Keine Spielvorlage.** `MatchRules` und `KitBot` legen nur an, was jedes Spiel wortgleich angelegt hatte. Beide haben keinen Spiel-Hook (`onSpawn`, `onScore` …): `step`, Eingaben, Wertung, Höhepunkt-Sätze und `act` schreibt das Spiel. `PROP_PARTS` gehört zum Requisiten-Katalog, nicht zu einem Spiel: Die Tabelle ersetzt ein fehlendes Modell, und mehrere Spiele stellen dasselbe Requisit auf. Eigene Grundkörper eines Spiels (Eichhörnchen, Strahl, Münzraster) bleiben im Spiel und zählen dort.
+
+**Nachweis ohne Verhaltensänderung.** Vergleichslauf wie in Nachtrag 3 (2026-12-23, nicht eingecheckt): 2, 3 und 4 Spieler, Seeds, Bots auf allen Plätzen, mit und ohne Requisiten-Modelle, dazu die Punkte aus Fairness-Partien. Verglichen wurden Szenengraph samt Weltlage von Eckpunkten je Mesh, HUD, Effekte und Ergebnis. Matschmaler, Drei Türen, Toaster-Timing, Schnapp den Käse und Bienenstock-Honig sind gleich. Zwei Unterschiede:
+
+- **Nussregen-Netz:** Kamera-Abstand 14,5018 statt 14,5, weil `zoom` ein Faktor auf die Vorlage ist (≈ 2 mm, nicht sichtbar).
+- **Rasensprenger-Rodeo:** Die Umstellung selbst ist gleich. Der Vergleich deckte aber einen Fehler im alten Bot auf: Nach mehr als zwei Umdrehungen rechnete er mit negativer Restzeit und hielt einen fernen Strahl für schon da. Das ist getrennt behoben. Fairness mit 200 Seeds: Neuling 7 % (vorher 8 %), Profi 56 % (52 %), stärkster Eindringling 0,99 (1,06), alle Schwellen erfüllt.
+
+| Spiel | vorher | nachher |
+| --- | --- | --- |
+| Nussregen-Netz | 724 | 525 |
+| Rasensprenger-Rodeo | 716 | 500 |
+| Matschmaler | 644 | 481 |
+| Drei Türen | 819 | 624 |
+| Bienenstock-Honig | 553 | 515 |
+| Schnapp den Käse | 458 | 418 |
+| Toaster-Timing | 443 | 414 |
+
+**Zeilenziel nur zum Teil erreicht.** Das Ziel ≤ 500 verfehlen Nussregen-Netz, Bienenstock-Honig und vor allem Drei Türen. Bei Nussregen-Netz und Bienenstock-Honig ist der Rest eigene Kulisse und Kniff (Baum und Eichhörnchen, Weit-Schwung; Bienen auf Kreisbahnen). Drei Türen hat einen Bot, der Gewohnheiten aus den Aufdeckungen schätzt (167 Zeilen), und eine Türansicht mit eigenem Blatt. Das in den Baukasten zu schieben hieße, Spielcode mit genau einem Nutzer an eine Stelle zu legen, die nicht mitgezählt wird. Für die Wellen heißt das: 500 bleibt das Ziel, eine Überschreitung braucht einen Grund im Spiel und nicht im Unterbau.

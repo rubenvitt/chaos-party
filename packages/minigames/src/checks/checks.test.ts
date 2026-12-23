@@ -34,13 +34,13 @@ import {
 } from './fairness.ts';
 import { FAIRNESS_HARNESSES } from './harnesses.ts';
 import { havokHarness } from './havokHarness.ts';
-import { dauerDruecker, kitHarness } from './kitHarness.ts';
+import { kitHarness } from './kitHarness.ts';
 import { sumoDecision } from '../eiswuerfel-sumo/bot.ts';
 import { EiswuerfelSumo } from '../eiswuerfel-sumo/index.ts';
 import { EISWUERFEL_SUMO_INFO } from '../eiswuerfel-sumo/info.ts';
 import { HALLO_BOT_ADAPTER } from '../hallo-baukasten/bot.ts';
 import { HALLO_BAUKASTEN_INFO } from '../hallo-baukasten/info.ts';
-import type { Steckbrief } from '@chaos-party/minigame-kit';
+import { dauerDruecker, type Steckbrief } from '@chaos-party/minigame-kit';
 import { getSteckbrief } from '../steckbriefe.ts';
 import { checkVariety, nearestGame, varietyTable, VARIETY_EXCEPTIONS } from './variety.ts';
 

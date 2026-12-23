@@ -724,12 +724,24 @@
       "kind": "prop",
       "source": "generated",
       "path": "packages/assets/models/props/mausefalle.glb",
-      "description": "Requisit „mausefalle“ (Set reflex, CHAOS-88): Mausefalle: Holzbrett, Bügel (dreht im Spiel um X am Gelenk vorn), Feder, Köderplatte.",
+      "description": "Requisit „mausefalle“ (Set reflex, CHAOS-88): Mausefalle: Holzbrett, Feder am Gelenk, Köderplatte (Bügel: `mausefalle-buegel`).",
       "generator": "packages/assets/blender/props-all.sh",
       "license": "GPL-3.0-only",
       "attribution": "Chaos Party – eigener Entwurf, mit Blender aus Skript erzeugt (CHAOS-88)",
       "budgetBytes": 40960,
       "height": 0.147
+    },
+    {
+      "id": "requisit-mausefalle-buegel",
+      "kind": "prop",
+      "source": "generated",
+      "path": "packages/assets/models/props/mausefalle-buegel.glb",
+      "description": "Requisit „mausefalle-buegel“ (Set reflex, CHAOS-246): Bügel der Mausefalle: liegender Draht, offen nach hinten zum Gelenk (dreht im Spiel darum).",
+      "generator": "packages/assets/blender/props-all.sh",
+      "license": "GPL-3.0-only",
+      "attribution": "Chaos Party – eigener Entwurf, mit Blender aus Skript erzeugt (CHAOS-246)",
+      "budgetBytes": 40960,
+      "height": 0.03
     },
     {
       "id": "requisit-kaese",
@@ -1755,6 +1767,14 @@
           "description": "Requisit „mausefalle“ (Set reflex) als USDZ direkt aus dem bpy-Skript (CHAOS-221): Vertexfarben als Farbtextur (256²) gebacken, UsdPreviewSurface je Material, Laufzeit-Materialien akzent/zustand weiß.",
           "license": "GPL-3.0-only",
           "from": ["requisit-mausefalle"],
+          "budgetBytes": 163840
+        },
+        {
+          "id": "apple-requisit-mausefalle-buegel",
+          "path": "requisiten/mausefalle-buegel.usdz",
+          "description": "Requisit „mausefalle-buegel“ (Set reflex) als USDZ direkt aus dem bpy-Skript (CHAOS-246): Vertexfarben als Farbtextur (256²) gebacken, UsdPreviewSurface je Material, Laufzeit-Materialien akzent/zustand weiß.",
+          "license": "GPL-3.0-only",
+          "from": ["requisit-mausefalle-buegel"],
           "budgetBytes": 163840
         },
         {

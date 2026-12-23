@@ -8,7 +8,7 @@
  * `steeringDeltaV` und `clampHorizontalSpeed` als Grundlage und baut seine Körper selbst.
  */
 import type { Slot } from '@chaos-party/minigame-sdk';
-import { clampToBounds, type Bounds } from './geometry.ts';
+import { clampToBounds, pushOutOf, type Bounds, type Point } from './geometry.ts';
 
 export interface WalkerState {
   x: number;
@@ -330,4 +330,80 @@ export function clampHorizontalSpeed(
   if (speed <= limit || speed === 0) return { x: velocity.x, y: velocity.y, z: velocity.z };
   const scale = limit / speed;
   return { x: velocity.x * scale, y: velocity.y, z: velocity.z * scale };
+}
+
+// ---------------------------------------------------------------------------
+// Rutschiges Laufen ohne Physik (aus Rasensprenger-Rodeo herausgelöst, CHAOS-245)
+// ---------------------------------------------------------------------------
+
+/** Figur mit eigener Geschwindigkeit (`createWalker` plus `vx`/`vz`). */
+export interface SlidingWalker extends WalkerState {
+  vx: number;
+  vz: number;
+}
+
+export interface SlideRules {
+  /** Laufgeschwindigkeit bei vollem Stick. */
+  readonly speed: number;
+  /** Rutschig: folgt dem Stick nur träge. Fehlt = griffig (sofort). */
+  readonly slip?: Pick<SteeringRules, 'responsiveness' | 'maxAcceleration'>;
+  /** Runde Hindernisse und der Mindestabstand der Figur zu ihrer Mitte. */
+  readonly obstacles?: readonly Point[];
+  readonly obstacleGap?: number;
+}
+
+/** Ab diesem Tempo blickt eine rutschende Figur in ihre Bewegungsrichtung. */
+const SLIDE_TURN_SPEED = 0.3;
+
+/**
+ * Laufschritt mit Trägheit: griffig wie `stepWalker`, mit `slip` rutscht die Figur nach. Blickt
+ * dorthin, wohin sie sich wirklich bewegt, und bleibt in `bounds` und vor Hindernissen.
+ */
+export function slideWalker(
+  walker: SlidingWalker,
+  dt: number,
+  rules: SlideRules,
+  bounds: Bounds,
+): void {
+  const stick = { x: walker.stickX, y: walker.stickY };
+  if (rules.slip) {
+    const velocity = { x: walker.vx, z: walker.vz };
+    const delta = steeringDeltaV(velocity, stick, dt, { maxSpeed: rules.speed, ...rules.slip });
+    walker.vx += delta.x;
+    walker.vz += delta.z;
+  } else {
+    walker.vx = stick.x * rules.speed;
+    walker.vz = stick.y * rules.speed;
+  }
+  const { vx, vz } = walker;
+  if (Math.hypot(vx, vz) > SLIDE_TURN_SPEED) walker.heading = Math.atan2(vx, vz);
+  ({ x: walker.x, z: walker.z } = clampToBounds(walker.x + vx * dt, walker.z + vz * dt, bounds));
+  pushOutOf(walker, rules.obstacles ?? [], rules.obstacleGap ?? 0);
+}
+
+// ---------------------------------------------------------------------------
+// Laufen auf einer Linie (Seitenansicht, aus Nussregen-Netz herausgelöst, CHAOS-245)
+// ---------------------------------------------------------------------------
+
+export interface LaneWalker {
+  x: number;
+  /** Blickrichtung entlang x. */
+  facing: 1 | -1;
+  stickX: number;
+}
+
+/** Stick-Achse x (−1…1); ungültige Werte werden 0. */
+export function setLaneStick(walker: LaneWalker, x: number): void {
+  walker.stickX = Number.isFinite(x) ? Math.max(-1, Math.min(1, x)) : 0;
+}
+
+export function isLaneMoving(walker: LaneWalker): boolean {
+  return Math.abs(walker.stickX) > TURN_DEADZONE;
+}
+
+/** Schritt nach links oder rechts, höchstens bis ±`halfX`; blickt in Laufrichtung. */
+export function stepLane(walker: LaneWalker, dt: number, speed: number, halfX: number): void {
+  const x = walker.x + walker.stickX * speed * dt;
+  walker.x = Math.max(-halfX, Math.min(halfX, x));
+  if (isLaneMoving(walker)) walker.facing = walker.stickX > 0 ? 1 : -1;
 }

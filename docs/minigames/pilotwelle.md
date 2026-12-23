@@ -32,7 +32,7 @@ Volle Tabelle: [`pruefbericht.md`](pruefbericht.md). Alle sieben Rotationsspiele
 | Toaster-Timing | 5 % | 10 % | 9,2 | 8 % | 75 % | 0,00 (Dauerdrücken) | 1,00 |
 | Nussregen-Netz | 1 % | 21 % | 4,9 | 18 % | 57 % | 0,00 (immer weit schwingen) | 0,75 |
 | Matschmaler | 10 % | 14 % | 17,0 | 20 % | 45 % | 0,83 (Dauerplatschen) | 0,74 |
-| Rasensprenger-Rodeo | 2 % | 2 % | 3,6 | 8 % | 52 % | 1,06 (Dauerdrücken, A wirkungslos) | 1,00 |
+| Rasensprenger-Rodeo | 2 % | 2 % | 3,6 | 8 % (7 % nach CHAOS-245) | 52 % (56 %) | 1,06 (0,99) (Dauerdrücken, A wirkungslos) | 1,00 |
 | Schnapp den Käse | 6 % | 15 % | 5,9 | 11 % | 44 % | 0,76 (greift beim Zucken) | 0,84 |
 | Eiswürfel-Sumo | 3 % | 23 % | 2,0 (2,1 nach CHAOS-241) | 7 % (8 %) | 30 % (28 %) | 0,88 (1,06) (Dauerrempler) | 0,85 |
 | Bienenstock-Honig | 2 % | 13 % | 5,7 | 7 % | 51 % | 0,92 (nur zapfen) | 0,95 |
@@ -59,6 +59,8 @@ KI-Stärke: Siegquote zweier „schwer“ gegen zwei „leicht“ (40 Seeds, Toa
 Zum Vergleich die Bestandsspiele ohne Baukasten: Sockenregen ≈ 1 430, Krümel-Kehraus ≈ 1 880 Zeilen.
 
 **Nachtrag 2026-11-22 (CHAOS-240):** Mit Ablauf-Rahmen `KitMinigame`, Requisiten-Teilen `buildProp`/`fallbackParts` und Bot-Anschluss `kitBotAdapter` liegen zwei Spiele unter dem Ziel, bei gleichem Verhalten: Toaster-Timing 443, Schnapp den Käse 447 Zeilen (nach den Katalog-Requisiten aus CHAOS-237, vorher 535 und 527). Bienenstock-Honig sinkt von 693 auf 559 (ADR-021 Nachtrag 3). Eiswürfel-Sumo liegt mit CHAOS-241 bei 500, die übrigen vier folgen mit den restlichen Bausteinen (CHAOS-245).
+
+**Nachtrag 2026-12-23 (CHAOS-245):** Mit den übrigen Bausteinen liegt das Mittel bei 497 Zeilen: Toaster-Timing 414, Schnapp den Käse 418, Matschmaler 481, Rasensprenger-Rodeo 500, Eiswürfel-Sumo 500, Bienenstock-Honig 515, Nussregen-Netz 525, Drei Türen 624. Drei Spiele bleiben über 500, weil der Rest eigene Kulisse, eigener Kniff oder eigener Bot ist (ADR-021 Nachtrag 4).
 
 - **Tests ≤ 300:** erfüllt (Mittel 118).
 - **Spielcode ≤ 500:** verfehlt (Mittel 607). Größter Posten ist die Szene (Mittel 264 Zeilen): Jedes Spiel schreibt denselben Rahmen (prepare/start/createBot/update/getHud/finish/dispose, ≈ 50–90 Zeilen) und baut seine Requisiten aus Grundkörpern, die Prettier je Mesh auf fünf Zeilen bricht. Havok-Spiele bauen Figuren-Physik und Harness jeweils neu (≈ 150 Zeilen). Folgeaufgabe: Baukasten-Rahmen und Requisiten-Helfer (unten).
@@ -104,4 +106,5 @@ Abbruchkriterium der Fabrik (README §5.5): Fühlen sich die Spiele gleich an? B
 - CHAOS-240: Baukasten-Rahmen und Helfer aus der Pilotwelle (Zeilenbudget).
 - CHAOS-241: Havok-Figur und Havok-Harness im Baukasten (erledigt: `havokPawn`, `bonkPawns`, `HavokBlock`, eckige Insel, `checks/havokHarness.ts`; Eiswürfel-Sumo jetzt 500 Zeilen, ADR-021 Nachtrag 1).
 - CHAOS-242: private Rückmeldung bei geheimer Wahl am Controller.
+- CHAOS-245: übrige Bausteine und Umstellung der letzten vier Spiele (erledigt, ADR-021 Nachtrag 4).
 - CHAOS-243: Drei Türen in die Rotation (KI-Stärke für Anti-Koordinations-Spiele).

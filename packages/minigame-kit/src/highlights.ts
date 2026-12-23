@@ -19,7 +19,7 @@ export function nameOf(names: ReadonlyMap<Slot, string>, slot: Slot): string {
   return names.get(slot) ?? `Spieler ${String(slot)}`;
 }
 
-/** Zählt Ereignisse je Slot und Art. */
+/** Zählt Ereignisse je Slot und Art (`count` = Summe, `peak` = Höchstwert). */
 export class EventTally<K extends string> {
   private readonly counts = new Map<string, number>();
   /** Zuletzt betroffener Slot je Art („fängt die letzte Socke“). */
@@ -28,6 +28,13 @@ export class EventTally<K extends string> {
   count(slot: Slot, kind: K, amount = 1): void {
     const key = `${String(slot)}:${kind}`;
     this.counts.set(key, this.get(slot, kind) + amount);
+    this.lastSlot.set(kind, slot);
+  }
+
+  /** Höchstwert statt Summe („größter Turm“): behält den größten gemeldeten Wert. */
+  peak(slot: Slot, kind: K, value: number): void {
+    if (value <= this.get(slot, kind)) return;
+    this.counts.set(`${String(slot)}:${kind}`, value);
     this.lastSlot.set(kind, slot);
   }
 

@@ -6,17 +6,19 @@
  * alle gleichzeitig. Je Zehntelsekunde: trocken 2 Punkte, dicht am Strahl 3, nass 1, raus 0.
  */
 import {
-  EventTally,
-  MatchClock,
-  Scoreboard,
-  buildHighlights,
-  clampToRadius,
+  MatchRules,
+  beamContains,
   createWalker,
+  loseHeart,
+  polar,
   setWalkerStick,
-  steeringDeltaV,
-  tallyFacts,
+  slideWalker,
+  type Beam,
+  type Bounds,
+  type HeartState,
   type HighlightRule,
-  type WalkerState,
+  type Point,
+  type SlidingWalker,
 } from '@chaos-party/minigame-kit';
 import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 
@@ -43,16 +45,12 @@ export const RODEO_RULES = {
 } as const;
 
 /** Nasse Figuren folgen dem Stick nur träge (Kniff: Nasse rutschen nach). */
-const WET_STEERING = { maxSpeed: RODEO_RULES.speed, responsiveness: 1.4, maxAcceleration: 6 };
-const polar = (deg: number, r: number) => ({
-  x: Math.cos((deg * Math.PI) / 180) * r,
-  z: Math.sin((deg * Math.PI) / 180) * r,
-});
+const WET_SLIP = { responsiveness: 1.4, maxAcceleration: 6 };
+const LAWN: Bounds = { kind: 'circle', radius: RODEO_RULES.radius - RODEO_RULES.bodyRadius };
+const DEG = Math.PI / 180;
 
-export interface Sprinkler {
+export interface Sprinkler extends Beam {
   readonly index: number;
-  readonly x: number;
-  readonly z: number;
   phase: 'idle' | 'warn' | 'spray';
   /** Laufende Nummer des Einsatzes (Bot erkennt einen neuen). */
   serial: number;
@@ -67,12 +65,8 @@ export interface Sprinkler {
   reverseAt: number | null;
 }
 
-export interface Runner extends WalkerState {
+export interface Runner extends SlidingWalker, HeartState {
   readonly slot: Slot;
-  hearts: number;
-  vx: number;
-  vz: number;
-  safeUntil: number;
   wetUntil: number;
 }
 
@@ -86,37 +80,27 @@ const HIGHLIGHTS: readonly HighlightRule[] = [
   { kind: 'last', stat: 'nass', text: (name) => `${name} kriegt den letzten Spritzer ab.` },
 ];
 
-export class RodeoLogic {
-  readonly clock: MatchClock;
-  readonly board: Scoreboard;
-  readonly tally = new EventTally<'nass'>();
+export class RodeoLogic extends MatchRules<'nass'> {
+  protected readonly highlightRules = HIGHLIGHTS;
   readonly runners: Runner[];
   readonly sprinklers: Sprinkler[];
   private nextAt = 0.8;
   private tenths = 0;
 
-  constructor(
-    slots: readonly Slot[],
-    private readonly rng: MinigameRng,
-    timeLimitMs: number,
-  ) {
-    this.clock = new MatchClock(timeLimitMs, RODEO_RULES.finale.seconds);
-    this.board = new Scoreboard(slots);
+  constructor(slots: readonly Slot[], rng: MinigameRng, timeLimitMs: number) {
+    super(slots, rng, timeLimitMs, RODEO_RULES.finale.seconds);
     this.runners = slots.map((slot, index) => {
-      const { x, z } = polar(45 + index * 90, 1.3);
+      const { x, z } = polar((45 + index * 90) * DEG, 1.3);
       const hearts = RODEO_RULES.hearts;
       return { slot, ...createWalker(x, z), hearts, vx: 0, vz: 0, safeUntil: 0, wetUntil: 0 };
     });
     this.sprinklers = [90, 210, 330].map((deg, index) => ({
       index,
-      ...polar(deg, 3),
+      ...polar(deg * DEG, 3),
+      halfWidth: RODEO_RULES.jetHalfWidth,
       ...{ phase: 'idle', serial: 0, angle: 0, spin: 0, reach: 0, sprayAt: 0, stopAt: 0 },
       ...{ stutterUntil: 0, reverseAt: null },
     }));
-  }
-
-  get finished(): boolean {
-    return this.clock.expired;
   }
 
   runner(slot: Slot): Runner | undefined {
@@ -133,7 +117,7 @@ export class RodeoLogic {
   }
 
   /** Tanzt dicht am Strahl eines spritzenden Sprengers (Rodeo-Bonus)? */
-  riding(point: { x: number; z: number }): boolean {
+  riding(point: Point): boolean {
     return this.sprinklers.some((sprinkler) => jetHits(sprinkler, point, RODEO_RULES.thrill));
   }
 
@@ -154,10 +138,11 @@ export class RodeoLogic {
     for (const sprinkler of this.sprinklers) events.push(...this.turn(sprinkler, now, dt));
     for (const runner of this.runners) {
       if (runner.hearts <= 0) continue;
-      this.move(runner, dt);
-      if (now >= runner.safeUntil && this.sprinklers.some((s) => jetHits(s, runner))) {
-        runner.hearts--;
-        runner.safeUntil = now + RODEO_RULES.invulnerableS;
+      const slip = this.isWet(runner) ? { slip: WET_SLIP } : {};
+      const rules = { speed: RODEO_RULES.speed, obstacles: this.sprinklers, obstacleGap: 0.95 };
+      slideWalker(runner, dt, { ...rules, ...slip }, LAWN);
+      const hit = this.sprinklers.some((sprinkler) => jetHits(sprinkler, runner));
+      if (hit && loseHeart(runner, now, RODEO_RULES.invulnerableS)) {
         runner.wetUntil = now + RODEO_RULES.wetS;
         this.tally.count(runner.slot, 'nass');
         events.push({ type: 'hit', runner });
@@ -172,12 +157,8 @@ export class RodeoLogic {
     return events;
   }
 
-  highlights(names: ReadonlyMap<Slot, string>): string[] {
-    const trocken = (slot: Slot) => (this.tally.get(slot, 'nass') === 0 ? 1 : 0);
-    return buildHighlights(
-      HIGHLIGHTS,
-      tallyFacts(this.board.slots, names, this.tally, { trocken }),
-    );
+  protected override facts() {
+    return { trocken: (slot: Slot) => (this.tally.get(slot, 'nass') === 0 ? 1 : 0) };
   }
 
   private activate(sprinkler: Sprinkler, now: number): RodeoEvent {
@@ -229,45 +210,11 @@ export class RodeoLogic {
     sprinkler.angle += sprinkler.spin * speed * dt;
     return events;
   }
-
-  private move(runner: Runner, dt: number): void {
-    const { speed, radius, bodyRadius } = RODEO_RULES;
-    const stick = { x: runner.stickX, y: runner.stickY };
-    if (this.isWet(runner)) {
-      const delta = steeringDeltaV({ x: runner.vx, z: runner.vz }, stick, dt, WET_STEERING);
-      runner.vx += delta.x;
-      runner.vz += delta.z;
-    } else {
-      runner.vx = stick.x * speed;
-      runner.vz = stick.y * speed;
-    }
-    if (Math.hypot(runner.vx, runner.vz) > 0.3) runner.heading = Math.atan2(runner.vx, runner.vz);
-    const next = { x: runner.x + runner.vx * dt, z: runner.z + runner.vz * dt };
-    ({ x: runner.x, z: runner.z } = clampToRadius(next.x, next.z, radius - bodyRadius));
-    for (const sprinkler of this.sprinklers) {
-      const dx = runner.x - sprinkler.x;
-      const dz = runner.z - sprinkler.z;
-      const d = Math.hypot(dx, dz);
-      if (d < 0.95 && d > 1e-6) {
-        runner.x = sprinkler.x + (dx / d) * 0.95;
-        runner.z = sprinkler.z + (dz / d) * 0.95;
-      }
-    }
-  }
 }
 
 /** Trifft der Strahl eines spritzenden Sprengers diesen Punkt (mit Körperbreite + `margin`)? */
-export function jetHits(sprinkler: Sprinkler, point: { x: number; z: number }, margin = 0) {
-  const dx = point.x - sprinkler.x;
-  const dz = point.z - sprinkler.z;
-  const cos = Math.cos(sprinkler.angle);
-  const sin = Math.sin(sprinkler.angle);
-  const along = dx * cos + dz * sin;
-  const near = RODEO_RULES.bodyRadius + margin;
+export function jetHits(sprinkler: Sprinkler, point: Point, margin = 0): boolean {
   return (
-    sprinkler.phase === 'spray' &&
-    along > 0 &&
-    along <= sprinkler.reach + near &&
-    Math.abs(dz * cos - dx * sin) <= RODEO_RULES.jetHalfWidth + near
+    sprinkler.phase === 'spray' && beamContains(sprinkler, point, RODEO_RULES.bodyRadius + margin)
   );
 }

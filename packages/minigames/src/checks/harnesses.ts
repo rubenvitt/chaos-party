@@ -11,7 +11,7 @@
  * (CHAOS-215), Havok-Spiele die `SKILLS` aus EXP-006 plus eine Profi-Stufe (schneller planen,
  * genauer zielen).
  */
-import { PAWN_BOT_SKILLS } from '@chaos-party/minigame-kit';
+import { PAWN_BOT_SKILLS, dauerDruecker } from '@chaos-party/minigame-kit';
 import { createMinigameRng, type Slot } from '@chaos-party/minigame-sdk';
 import { KRUEMEL_KEHRAUS_INFO } from '../kruemel-kehraus/info.ts';
 import { TOASTER_BOT_ADAPTER } from '../toaster-timing/bot.ts';
@@ -62,7 +62,7 @@ import {
   type FairnessSkill,
 } from './fairness.ts';
 import { havokHarness } from './havokHarness.ts';
-import { dauerDruecker, kitHarness } from './kitHarness.ts';
+import { kitHarness } from './kitHarness.ts';
 
 const ARCADE_PROFILES: Record<FairnessSkill, BotProfile> = {
   profi: BOT_PROFILES.profi,
