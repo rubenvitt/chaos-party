@@ -124,6 +124,17 @@ describe('eventText', () => {
     expect(text({ type: 'path-chosen', slot: 4, spaceId: 's35' })).toBe('Rosa wählt einen Weg');
   });
 
+  it('meldet jedes Los der Losbude (CHAOS-217)', () => {
+    expect(text({ type: 'lot-drawn', slot: 1, prize: 'coins' })).toBe(
+      'Blau zieht ein Los: Gewinn!',
+    );
+    expect(text({ type: 'lot-drawn', slot: 1, prize: 'item' })).toBe('Blau zieht ein Los: Gewinn!');
+    expect(text({ type: 'lot-drawn', slot: 1, prize: 'jackpot' })).toBe('Hauptgewinn für Blau!');
+    expect(text({ type: 'lot-drawn', slot: 1, prize: 'blank' })).toBe(
+      'Blau zieht ein Los: leider eine Niete!',
+    );
+  });
+
   it('meldet Items, Trophäe, Ereignisse, Reaktionen und Rundenwechsel', () => {
     expect(text({ type: 'item-gained', slot: 3, item: 'shield' })).toBe(
       'Grün findet ein Item: Schild',
