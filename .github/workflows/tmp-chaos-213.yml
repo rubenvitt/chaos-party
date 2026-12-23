@@ -1,0 +1,50 @@
+name: tmp CHAOS-213
+on:
+  push:
+    branches: [claude/project-thread-j9nscl]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bild:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: brew install xcodegen
+      - run: gh run download 51438287196 -n apple-assets -D build/apple-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          pnpm --filter @chaos-party/apple-host --filter @chaos-party/controller build
+          pnpm notices
+          cd apps/apple-host
+          SKIP_BUILD=1 ./prepare.sh
+          xcodegen generate
+          for d in macOS tvOS; do
+            xcodebuild -quiet -project ChaosHost.xcodeproj -scheme ChaosHost -destination "generic/platform=$d" -configuration Release -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build
+          done
+      - run: |
+          mkdir -p out
+          app="apps/apple-host/build/ci/Build/Products/Release/Chaos Party.app/Contents/MacOS/Chaos Party"
+          for f in 1024x768 1280x720 1500x600; do
+            "$app" -ApplePersistenceIgnoreState YES --autostart --stumm --fenster=$f --bild=out/$f --ereignisbild=out/$f-e > out/$f.log 2>&1 &
+            pid=$!
+            for i in $(seq 60); do grep -q JOIN-URL out/$f.log && break; sleep 1; done
+            url=$(grep -o 'http://[^ ]*code=[A-Z0-9]*' out/$f.log | head -1)
+            node apps/apple-host/scripts/live-bots.mjs "$url" --sekunden 150 --spieler 4 --bunt > out/$f-bots.log 2>&1 &
+            for i in $(seq 30); do sleep 5; screencapture -x -t jpg out/$f-s$i.jpg || true; done
+            kill $pid || true; wait || true
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: chaos-213
+          path: out/
+          retention-days: 3
