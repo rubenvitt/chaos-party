@@ -216,6 +216,29 @@ export function eventText(
         slot: event.slot,
         tone: 'neutral',
       };
+    case 'lot-drawn':
+      switch (event.prize) {
+        case 'blank':
+          return {
+            text: `${name(event.slot)} zieht ein Los: leider eine Niete!`,
+            slot: event.slot,
+            tone: 'neutral',
+          };
+        case 'jackpot':
+          return {
+            text: `Hauptgewinn für ${name(event.slot)}!`,
+            slot: event.slot,
+            tone: 'gold',
+          };
+        case 'coins':
+        case 'item':
+          return {
+            text: `${name(event.slot)} zieht ein Los: Gewinn!`,
+            slot: event.slot,
+            tone: 'good',
+          };
+      }
+      return null;
     case 'trap-placed':
       return {
         text: `${name(event.slot)} versteckt eine Falle`,

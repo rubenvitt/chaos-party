@@ -13,6 +13,7 @@ import type {
   ControllerLobbyInfoSchema,
   EndGameMessageSchema,
   LobbySettingsSchema,
+  LOT_PRIZES,
   LobbyBoardSchema,
   LobbyMinigameSchema,
   ControllerMinigameTeamSchema,
@@ -99,6 +100,7 @@ export type GameMode = (typeof GAME_MODES)[number];
 export type GamePhaseName = (typeof GAME_PHASES)[number];
 export type ItemKindName = (typeof ITEM_KINDS)[number];
 export type PromptKindName = (typeof PROMPT_KINDS)[number];
+export type LotPrizeName = (typeof LOT_PRIZES)[number];
 export type BoardEventKindName = (typeof BOARD_EVENT_KINDS)[number];
 export type CoinReasonName = (typeof COIN_REASONS)[number];
 export type RankingCriterion = (typeof RANKING_CRITERIA)[number];

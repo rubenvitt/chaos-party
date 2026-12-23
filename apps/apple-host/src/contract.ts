@@ -276,7 +276,7 @@ export const BoardSpaceSchema = z.strictObject({
   id: z.string(),
   x: z.number(),
   z: z.number(),
-  /** `SpaceKind` aus game-core (`start`, `coins-plus`, `coins-minus`, `event`, `item`, `trophy`). */
+  /** `SpaceKind` aus game-core (`start`, `coins-plus`, `coins-minus`, `event`, `item`, `trophy`, `lot`). */
   kind: z.string(),
 });
 
