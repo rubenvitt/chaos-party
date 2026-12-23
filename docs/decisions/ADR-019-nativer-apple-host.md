@@ -225,6 +225,8 @@ Der JS-Kern enthält alle Minispiele (ADR-004 Nachtrag 2). Mit Welle 1 war er 56
 
 Nicht die Spiele füllten das Budget, sondern Leerraum und Kern. Ein Versuchsbündel mit 200 Spielordnern (171 Kopien echter Baukasten-Spiele) ist 5535 KiB groß, also kleiner als das Bündel von heute. In Node ohne JIT lädt es in ≈ 157 statt ≈ 95 ms und belegt danach 10,8 statt 6,5 MB. Das ist nur eine Näherung an JavaScriptCore.
 
+In JavaScriptCore selbst (Swift-Harness und Selbsttest auf dem macOS-Runner der CI) lädt das Bündel ohne Leerraum nicht messbar schneller: 126–243 ms statt 134–229 ms vorher, die Streuung ist größer als der Unterschied. Der Gewinn ist Platz, nicht Startzeit.
+
 - **Entscheidung:** Weiter **ein** Bündel, aber ohne Leerraum (`minifyWhitespace` in `build.mjs`). Das Gesamtbudget bleibt bei 5888 KiB.
 - **Namen bleiben ungekürzt**, und `lineLimit` hält die Zeilen kurz: `JS-FEHLER`-Stacks vom Gerät nennen weiter die echte Funktion. Namen zu kürzen brächte ein weiteres Viertel (≈ 2,7 MiB) und bleibt als Reserve.
 - **Budget aufgeteilt** (`pnpm check:bundle`): Kern höchstens 3584 KiB, je Minispiel höchstens 16 KiB (sechs Spiele von vor dem Baukasten bzw. Schnellfeuer: 40 KiB), gesamt 5888 KiB = Kern + 200 × 11,5 KiB. So fällt ein zu schweres Spiel in seinem eigenen PR auf, nicht erst nach der zehnten Welle. Das Skript gibt dazu eine Prognose für 200 Spiele aus.
