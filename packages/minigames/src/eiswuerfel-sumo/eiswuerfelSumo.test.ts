@@ -1,7 +1,8 @@
 import { createMinigameRng, type MinigameInput, type Slot } from '@chaos-party/minigame-sdk';
 import { runMinigameHeadless } from '@chaos-party/minigame-sdk/testing';
 import { describe, expect, it } from 'vitest';
-import type { SumoBotPawn } from './bot.ts';
+import { PAWN_BOT_SKILLS } from '@chaos-party/minigame-kit';
+import { sumoDecision, type SumoBotPawn } from './bot.ts';
 import { EiswuerfelSumo, eiswuerfelSumo } from './index.ts';
 import { LIMO, MELT, POINTS, SumoRules, bannerFor, cubeHalf, meltLevel } from './logic.ts';
 import { meltWarning, respawnPoint, statusFor } from './logic.ts';
@@ -105,6 +106,26 @@ describe('Eiswürfel-Sumo – Wertung', () => {
     rules.fall(2);
     const lines = rules.highlights(new Map([[1, 'Blau']]));
     expect(lines[0]).toBe('Blau schubst 1× jemanden in die Limo.');
+  });
+});
+
+describe('Eiswürfel-Sumo – Bot (CHAOS-250)', () => {
+  const pawn = (slot: Slot, x: number, y: number): SumoBotPawn => {
+    return { slot, x, y, z: 0, vx: 0, vz: 0, out: false, canDash: true };
+  };
+  /** Rempelt der Profi in 40 Versuchen mindestens einmal? */
+  const dashes = (me: SumoBotPawn, target: SumoBotPawn): boolean => {
+    const rng = createMinigameRng(3);
+    const view = { pawns: [me, target], half: 3, nextHalf: 3 };
+    return Array.from({ length: 40 }).some(
+      () => sumoDecision(me, view, PAWN_BOT_SKILLS.profi, rng).dash,
+    );
+  };
+
+  it('rempelt auf gleicher Höhe, aber nicht aus der Luft oder unter einem Fallenden', () => {
+    expect(dashes(pawn(1, 0, 0), pawn(2, 1, 0))).toBe(true);
+    expect(dashes(pawn(1, 0, 2), pawn(2, 1, 0))).toBe(false);
+    expect(dashes(pawn(1, 0, 0), pawn(2, 1, 2))).toBe(false);
   });
 });
 

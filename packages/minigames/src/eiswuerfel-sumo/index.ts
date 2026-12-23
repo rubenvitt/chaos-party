@@ -74,7 +74,7 @@ export class EiswuerfelSumo implements Sdk.Minigame {
     if (!this.rules) return null;
     const now = this.rules.clock.time;
     const level = meltLevel(now);
-    const pawns = this.pawns.map((pawn) => pawn.view(now));
+    const pawns = this.pawns.map((pawn) => ({ ...pawn.view(now), y: pawn.position.y }));
     return { pawns, half: cubeHalf(level), nextHalf: cubeHalf(level + +meltWarning(now)) };
   }
 

@@ -53,7 +53,7 @@ export const MINIGAME_SKILL: Readonly<Record<string, { low: number; high: number
   matschmaler: { low: 0.46, high: 0.61 },
   'rasensprenger-rodeo': { low: 1.31, high: 1.08 },
   'schnapp-den-kaese': { low: 0.64, high: 0.55 },
-  'eiswuerfel-sumo': { low: 0.74, high: -0.16 },
+  'eiswuerfel-sumo': { low: 0.91, high: 0.91 },
   'bienenstock-honig': { low: 1.15, high: 1.04 },
   'drei-tueren': { low: 0.03, high: 0.2 },
 };
