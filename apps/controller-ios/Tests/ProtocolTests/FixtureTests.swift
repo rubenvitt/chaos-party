@@ -208,6 +208,7 @@ private func jsonObject(_ data: Data) throws -> NSDictionary {
         let cases: [(String, ControllerMessage)] = [
             ("rate.json", .intent(.rate(slot: 1, minigameId: "sockenregen", round: 2, vote: .up), seq: 10)),
             ("rate-down.json", .intent(.rate(slot: 1, minigameId: "pump-race", round: 1, vote: .down), seq: 11)),
+            ("pick.json", .intent(.pick(slot: 1, option: "links"), seq: 14)),
         ]
         for (name, message) in cases {
             let fixture = Data(try Fixtures.text("controller-to-server", name).utf8)

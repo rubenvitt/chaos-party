@@ -1,6 +1,6 @@
 /**
  * Logik von Drei Türen (rein, MG-111): mehrere Runden; je Runde zeigen drei Türen ihren Wert
- * (Münzen), alle wählen geheim eine Tür (Stick links/oben/rechts, A legt fest). Beim Aufdecken
+ * (Münzen), alle wählen geheim eine Tür (Tür antippen oder Stick links/oben/rechts und A). Beim Aufdecken
  * zahlt eine Tür nur aus, wenn genau eine Person davorsteht; volle Türen gehen leer aus, wer
  * nicht gewählt hat, auch. Öffentlich sind nur „hat gewählt“ und die aufgedeckten Runden.
  */
@@ -106,9 +106,18 @@ export class DoorLogic extends MatchRules<'alone' | 'crowd' | 'late'> {
     this.#picks.aim(slot, doorOf(x, y));
   }
 
-  /** A: Tür der aktuellen Stick-Richtung festlegen (einmal je Runde; ohne Richtung nichts). */
-  choose(slot: Slot): DoorEvent | null {
-    if (!this.open || this.finished || !this.#picks.pick(slot)) return null;
+  /**
+   * Tür festlegen, einmal je Runde: angetippte Option (`option`, CHAOS-244) oder mit A die der
+   * aktuellen Stick-Richtung (ohne Richtung nichts).
+   */
+  choose(slot: Slot, option?: string): DoorEvent | null {
+    if (!this.open || this.finished) return null;
+    if (option === undefined) {
+      if (!this.#picks.pick(slot)) return null;
+    } else {
+      const door = DOOR_OPTIONS.findIndex((entry) => entry.id === option);
+      if (door < 0 || !this.#picks.pick(slot, door as Door)) return null;
+    }
     return { type: 'chosen', slot };
   }
 

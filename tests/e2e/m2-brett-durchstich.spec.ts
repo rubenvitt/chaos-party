@@ -63,6 +63,8 @@ const test = base.extend<{ chaosServer: RunningServer }>({
 });
 
 const HOST_URL = '/host/?rounds=1';
+/** Trophäenzählung (rund 11 s) plus Aufbau des Podests unter Software-Rendering in der CI. */
+const FINALE_TIMEOUT = 45_000;
 
 declare global {
   interface Window {
@@ -130,7 +132,7 @@ async function answerPrompt(phone: Page): Promise<string | null> {
 }
 
 test.describe('M2-Durchstich: Brettspiel mit echten Seiten', () => {
-  test.setTimeout(210_000);
+  test.setTimeout(180_000);
 
   test('zwei iPhones spielen eine komplette Runde bis zum Endstand', async ({
     page: host,
@@ -207,10 +209,10 @@ test.describe('M2-Durchstich: Brettspiel mit echten Seiten', () => {
 
     // Beide Spieler waren dran (das zweite Handy hat mindestens einmal gewürfelt).
     expect(answered).toContain('choice-roll');
-    // Der Sieger steht erst nach der Trophäenzählung: Bei Gleichstand (nach einer Runde die
-    // Regel) dauert sie 11 s, unter Software-Rendering gemessen 10,8–12,3 s. Mit der
-    // Standardfrist von 15 s reichte ein blockiertes Bild auf dem CI-Runner für ein Rot.
-    await expect(host.getByTestId('board-winner')).toBeVisible({ timeout: 45_000 });
+    // Erst die Trophäenzählung in Echtzeit (rund 11 s, finalePlan.ts), dann der Sieger. Das
+    // Standard-Zeitlimit (15 s) ließ dem Podest-Aufbau unter Software-Rendering kaum Luft.
+    await expect(results).toHaveAttribute('data-done', 'true', { timeout: FINALE_TIMEOUT });
+    await expect(host.getByTestId('board-winner')).toBeVisible();
     await expect(host.getByTestId('board-rank-1')).toBeVisible();
     await expect(host.getByTestId('board-rank-2')).toBeVisible();
     for (const phone of [phone1, phone2]) {

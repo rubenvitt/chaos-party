@@ -51,6 +51,8 @@ struct Overlay: Equatable {
 /// One JSContext on a serial queue; the network runs on the same queue. Frames come from the main thread.
 final class HostRuntime: ObservableObject {
     @Published private(set) var overlay = Overlay()
+    /// Randmarker (CHAOS-210) getrennt vom übrigen HUD: Sie ändern sich bei jeder Kamerafahrt.
+    let markers = EdgeMarkerModel()
 
     private let queue = DispatchQueue(label: "dev.rubeen.chaosparty.host.js")
     private let context = JSContext()!
@@ -196,7 +198,8 @@ final class HostRuntime: ObservableObject {
     }
 
     /// Main thread, once per displayed frame. Skips the JS tick while the previous one still runs.
-    func frame(dtMs: Double, apply: @escaping (RenderState) -> Void) {
+    /// `aspect`: Breite / Höhe der 3D-Fläche für die Randmarker (CHAOS-213).
+    func frame(dtMs: Double, aspect: Double = 16.0 / 9, apply: @escaping (RenderState) -> Void) {
         if dtMs > 0 { frameMs.append(dtMs) }
         report()
         guard ready, backgroundSince == nil else { return }
@@ -205,7 +208,7 @@ final class HostRuntime: ObservableObject {
         let now = CACurrentMediaTime() * 1000 - suspendedMs // monotonic without background time, as jscore expects
         queue.async {
             let t0 = CACurrentMediaTime()
-            _ = self.instance?.invokeMethod("tick", withArguments: [now])
+            _ = self.instance?.invokeMethod("tick", withArguments: [now, aspect])
             let json = self.instance?.invokeMethod("renderState", withArguments: [])?.toString() ?? ""
             let ms = (CACurrentMediaTime() - t0) * 1000
             var state: RenderState?
@@ -291,6 +294,8 @@ final class HostRuntime: ObservableObject {
         o.pause = PauseScreen(s.pause)
         o.finale = s.phase == "final" ? s.final.map(FinaleScreen.init) : nil
         if o != overlay { overlay = o }
+        let marks = o.board == nil ? [] : (s.board?.markers ?? [])
+        if marks != markers.markers { markers.markers = marks }
         let players = s.lobby?.players ?? []
         if autostart, overlay.sceneLoaded, s.phase == "lobby", !players.isEmpty, players.allSatisfy({ $0.ready == true }) {
             command("start")

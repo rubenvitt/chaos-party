@@ -155,6 +155,10 @@ describe('intentToMinigameInput', () => {
       null,
     );
     expect(intentToMinigameInput({ type: 'reaction', slot: 1, seq: 5, windowId: 1 })).toBeNull();
+    expect(intentToMinigameInput({ type: 'pick', slot: 1, seq: 6, option: 'links' })).toEqual({
+      slot: 1,
+      input: { type: 'pick', option: 'links' },
+    });
   });
 });
 

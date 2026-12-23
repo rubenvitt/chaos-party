@@ -352,6 +352,18 @@ export function createMinigameRunner(
     if (state === 'running') settle(game.getResult());
   };
 
+  /** Ist die geheime Wahl des Slots offen und kennt sie diese Option (CHAOS-244)? */
+  const secretAccepts = (slot: Slot, option: string): boolean => {
+    try {
+      const secret = game.getSecret?.(slot);
+      if (!secret || secret.locked || secret.pick !== null) return false;
+      return secret.options.some((entry) => entry.id === option);
+    } catch (error) {
+      console.error(error);
+      return false;
+    }
+  };
+
   /** Eingang für Controller und Bots: nur laufend, nur Teilnehmer, Achsen begrenzt. */
   const acceptInput = (slot: Slot, input: MinigameInput) => {
     if (state !== 'running' || paused || !slots.includes(slot) || disconnected.has(slot)) return;
@@ -361,6 +373,10 @@ export function createMinigameRunner(
       if (x === 0 && y === 0) stickActive.delete(slot);
       else stickActive.add(slot);
       game.handleInput(slot, { type: 'move', x, y });
+      return;
+    }
+    if (input.type === 'pick') {
+      if (secretAccepts(slot, input.option)) game.handleInput(slot, input);
       return;
     }
     const buttons = held.get(slot) ?? new Set();

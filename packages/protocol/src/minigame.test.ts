@@ -331,3 +331,27 @@ describe('v4-Nachtrag CHAOS-242: private Rückmeldung bei geheimer Wahl', () => 
     );
   });
 });
+
+describe('Geheime Wahl antippen (CHAOS-244)', () => {
+  it('nimmt pick vom Controller an und reicht es als Intent an den Host weiter', () => {
+    const ok = createMessage('pick', { slot: 2, seq: 4, option: 'links' });
+    expect(parseControllerMessage(ok)).toEqual({ ok: true, message: ok });
+    expect(parseHostMessage(ok).ok).toBe(false);
+    const intent = { type: 'pick' as const, slot: 2 as const, seq: 4, option: 'links' };
+    expect(parseServerToHostMessage(createMessage('input', { intent, at: 1 }))).toMatchObject({
+      ok: true,
+    });
+  });
+
+  it.each([
+    ['ohne Option', { option: undefined }],
+    ['Kennung zu lang', { option: 'x'.repeat(17) }],
+    ['Kennung mit Sonderzeichen', { option: 'Tür 1' }],
+    ['Slot 5', { slot: 5 }],
+    ['ohne seq', { seq: undefined }],
+    ['unbekanntes Feld', { round: 1 }],
+  ])('lehnt ab: %s', (_name, patch) => {
+    const message = { v: PROTOCOL_VERSION, type: 'pick', slot: 1, seq: 1, option: 'links' };
+    expect(parseControllerMessage({ ...message, ...patch }).ok).toBe(false);
+  });
+});

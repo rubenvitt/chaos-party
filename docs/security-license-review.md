@@ -2,7 +2,7 @@
 
 **Stand:** 2026-11-15 · **Aufgabe:** CHAOS-42 · **Geprüfter Stand:** Branch mit Commit `85f9fbc` (Basis `f5307ef`, Performance-Pass M4) · **Umgebung:** Linux x64, Node 22.23.4, pnpm 10.28.0
 
-Kurz: **Keine Secrets im Repository, keine bekannten Schwachstellen in Laufzeit-Abhängigkeiten, alle Lizenzen auf der Positivliste.** Ein Befund wurde behoben: Die Controller-Schrift Inter fehlte im Asset-Manifest. Offen bleiben eine mittlere Schwachstelle in einem Entwicklungswerkzeug (`minimatch` über ESLint, nicht im Spiel) und Hinweise für den Fall, dass jemand einen fertigen Build weitergibt.
+Kurz: **Keine Secrets im Repository, keine bekannten Schwachstellen in Laufzeit-Abhängigkeiten, alle Lizenzen auf der Positivliste.** Ein Befund wurde behoben: Die Controller-Schrift Inter fehlte im Asset-Manifest. Die mittlere Schwachstelle in einem Entwicklungswerkzeug (`minimatch` über ESLint) ist seit CHAOS-70 (2026-12-23) behoben, `pnpm audit` meldet nichts mehr. Offen bleiben Hinweise für den Fall, dass jemand einen fertigen Build weitergibt.
 
 ## 1. Befehle und Ergebnisse
 
@@ -12,7 +12,7 @@ Kurz: **Keine Secrets im Repository, keine bekannten Schwachstellen in Laufzeit-
 | `pnpm check:licenses` | „Lizenzen ok: 13 Laufzeit-Pakete, alle auf der Positivliste“ (seit CHAOS-69 zusätzlich: „Lizenzhinweise ok: 3 Builds …“) | ok, Liste unten |
 | `pnpm check:assets` | „Assets ok: 23 Manifest-Einträge geprüft“ (vorher 22, siehe Befund B1) | ok |
 | `pnpm audit --prod` | „No known vulnerabilities found“ | ok |
-| `pnpm audit` (inkl. Entwicklung) | 1 × moderate: `minimatch` 10.2.6 über `eslint` ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) | nur Entwicklungswerkzeug, siehe O1 |
+| `pnpm audit` (inkl. Entwicklung) | 1 × moderate: `minimatch` 10.2.6 über `eslint` ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) | nur Entwicklungswerkzeug; seit CHAOS-70 (2026-12-23) „No known vulnerabilities found“, siehe O1 |
 | Secret-Suche über alle 591 versionierten Dateien (`git ls-files`, Muster siehe Abschnitt 3) | keine Treffer | ok |
 | Laufzeit-Netzwerkprüfung (Playwright/Chromium, Host und Controller, Abschnitt 4) | keine Anfrage an fremde Hosts, keine Seitenfehler | ok, siehe O2 |
 
@@ -25,7 +25,7 @@ Die Audit-Abfrage braucht Netz zur npm-Registry; sie lief in dieser Umgebung üb
 | Lizenz | Pakete |
 |---|---|
 | Apache-2.0 | `@babylonjs/core` 9.35.0, `@babylonjs/loaders` 9.35.0, `babylonjs-gltf2interface` 9.35.0 |
-| MIT | `@babylonjs/havok` 1.3.14, `@types/emscripten` 1.41.6, `react` 19.3.1, `react-dom` 19.3.1, `scheduler` 0.28.0, `uqr` 0.1.3, `ws` 8.22.1, `zod` 4.6.7 |
+| MIT | `@babylonjs/havok` 1.3.14, `@types/emscripten` 1.41.6, `react` 19.3.1, `react-dom` 19.3.1, `scheduler` 0.28.0, `uqr` 0.1.3, `ws` 8.23.3, `zod` 4.6.7 |
 | OFL-1.1 | `@fontsource-variable/nunito` 5.3.0 (Host), `@fontsource-variable/inter` 5.3.0 (Controller) |
 
 Alle stehen auf der Positivliste in `scripts/check-licenses.mjs` (MIT, ISC, BSD, Apache-2.0, 0BSD, BlueOak, CC0, OFL-1.1). Keine Copyleft-Lizenz (GPL/LGPL/AGPL) im Spiel.
@@ -108,7 +108,7 @@ Keine fremden Bilder, Texturen, Modelle oder Klänge im Spiel. Die Look-Dev-Asse
 
 | Nr. | Punkt | Bewertung / Vorschlag |
 |---|---|---|
-| O1 | `minimatch` 10.2.6 (moderate, Denial of Service über Glob-Muster) über `eslint` und `typescript-eslint` | Nur Entwicklungsrechner/CI beim Lint; verarbeitet nur eigene Konfigurationsmuster. Behoben ab `minimatch` 11.0.1; ein Override wäre ein Major-Sprung unter ESLint. Abwarten, bis ESLint/typescript-eslint aktualisieren, dann `pnpm update`. |
+| O1 | **Erledigt (CHAOS-70, 2026-12-23):** ESLint 10.17.0 und typescript-eslint 8.76.0 bringen `minimatch` 11.0.13. Im selben Zug wegen neuer Befunde angehoben: `ws` 8.23.3 (Server, Laufzeit), `vite` 8.4.4 (nur Entwicklungsserver betroffen), `cross-spawn` 7.1.2 (ESLint, semantic-release). Kein Override, 7-Tage-Sperre eingehalten. Ursprünglich: `minimatch` 10.2.6 (moderate, Denial of Service über Glob-Muster) über `eslint` und `typescript-eslint` | Nur Entwicklungsrechner/CI beim Lint; verarbeitet nur eigene Konfigurationsmuster. |
 | O2 | Kein automatischer Wächter gegen Anfragen an fremde Hosts | Heute 0 Anfragen (Abschnitt 4). Vorschlag: In die E2E-Fixture ein `page.route` einbauen, das fremde Hosts blockiert und den Test scheitern lässt. |
 | O3 | Look-Dev-Assets landen im Build, falls ein Entwickler sie lokal geladen hat (`apps/host/public/lookdev-assets/`, Vite kopiert `public/`) | CC0, also lizenzrechtlich frei; nur unnötige Größe. Auf einem frischen PC nicht vorhanden. Vor einer Weitergabe von Builds Ordner löschen oder aus `public/` herausnehmen. |
 | O4 | **Erledigt (CHAOS-69, ADR-018):** `pnpm build` schreibt `LICENSE.txt` und `THIRD-PARTY-NOTICES.txt` in jedes `dist/`, `pnpm check:licenses` prüft sie. Ursprünglich: Weitergabe eines fertigen Builds (`dist/`) | Heute wird nur der Quellcode geklont und lokal gebaut; die Lizenztexte liegen dann in `node_modules`. Wer `dist/` weitergibt, muss Lizenzhinweise beilegen (Apache-2.0 für Babylon, OFL-1.1 für die Schriften: Copyright und Lizenztext). Dann `THIRD-PARTY-NOTICES` erzeugen. Weitergabe/Veröffentlichung braucht ohnehin Rubens Freigabe (CLAUDE.md). |

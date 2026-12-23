@@ -102,6 +102,7 @@ struct PauseLayerView: View {
     let pause: PauseScreen
     let confirming: Bool
     var control: PauseControl?
+    @Environment(\.hudCanvas) private var canvas
     #if os(tvOS)
     @Namespace private var focus
     #endif
@@ -119,7 +120,7 @@ struct PauseLayerView: View {
                 chip.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing).padding(.top, 26).padding(.trailing, 30)
             }
         }
-        .frame(width: 1920, height: 1080)
+        .frame(width: canvas.size.width, height: canvas.size.height)
         .foregroundStyle(Self.ink)
         #if os(tvOS)
         .focusScope(focus)

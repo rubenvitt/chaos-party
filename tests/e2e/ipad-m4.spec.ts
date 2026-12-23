@@ -554,7 +554,7 @@ test('Schnellfeuer (CHAOS-231): jede Zone zeigt das Bildwort und nur die Knöpfe
   await expect(zone(page, 2).getByTestId('button-a')).toContainText('Los!');
 });
 
-test('Geheime Wahl (CHAOS-242): jede Zone zeigt nur ihre eigene Wahl, Bedienung bleibt frei', async ({
+test('Geheime Wahl (CHAOS-242): jede Zone zeigt nur ihre eigene Wahl, Antippen legt fest (CHAOS-244)', async ({
   page,
 }) => {
   await joinLobby(page, 2);
@@ -580,7 +580,10 @@ test('Geheime Wahl (CHAOS-242): jede Zone zeigt nur ihre eigene Wahl, Bedienung 
         slot,
         phase: 'board',
         layout: 'joystick-buttons',
-        actions: ['move', 'button-a'],
+        actions:
+          secret?.pick === null && !secret.locked
+            ? ['move', 'button-a', 'pick']
+            : ['move', 'button-a'],
         board: boardInfo({ gamePhase: 'minigame-play', activeSlot: null }),
         minigame: secret ? { ...tueren, secret } : tueren,
       }),
@@ -605,35 +608,36 @@ test('Geheime Wahl (CHAOS-242): jede Zone zeigt nur ihre eigene Wahl, Bedienung 
   expect(await states(2)).toEqual(['idle', 'aimed', 'idle']);
   await expectInsideZones(page, 2);
 
-  // Die Leiste nimmt keine Berührung: Stick und Knopf liegen nicht darunter.
+  // Zone 2 tippt ihre Tür an (CHAOS-244); Zone 1 hat schon gewählt, dort wirkt Tippen nicht.
+  await zone(page, 1).getByTestId('minigame-secret-links').tap({ force: true });
+  await zone(page, 2).getByTestId('minigame-secret-links').tap({ force: true });
+  await expect
+    .poll(() => fake.ofType('pick').map((m) => [m.slot, m.option]))
+    .toEqual([[2, 'links']]);
+
+  // Optionen liegen frei neben Stick und Knopf.
   for (const slot of [1, 2] as const) {
-    const strip = await zone(page, slot).getByTestId('minigame-secret').boundingBox();
-    // Die Stick-Fläche ist groß (Daumen setzt irgendwo auf); geprüft wird der sichtbare Kreis.
-    // Über dem Rand der Fläche liegt die Leiste, lässt Berührungen aber durch (unten).
     const stick = await zone(page, slot).locator('[data-role="stick-base"]').boundingBox();
     const button = await zone(page, slot).getByTestId('button-a').boundingBox();
-    expect(strip && stick && button).toBeTruthy();
-    if (!strip || !stick || !button) continue;
-    for (const box of [stick, button]) {
-      const overlapX =
-        Math.min(strip.x + strip.width, box.x + box.width) - Math.max(strip.x, box.x);
-      const overlapY =
-        Math.min(strip.y + strip.height, box.y + box.height) - Math.max(strip.y, box.y);
-      expect(
-        overlapX > 0 && overlapY > 0,
-        `Leiste überdeckt Bedienung in Zone ${String(slot)}`,
-      ).toBe(false);
+    for (const { id } of options) {
+      const option = await zone(page, slot).getByTestId(`minigame-secret-${id}`).boundingBox();
+      if (!option || !stick || !button) throw new Error('Bedienelement fehlt');
+      expect(option.height).toBeGreaterThanOrEqual(56);
+      for (const box of [stick, button]) {
+        const overlapX =
+          Math.min(option.x + option.width, box.x + box.width) - Math.max(option.x, box.x);
+        const overlapY =
+          Math.min(option.y + option.height, box.y + box.height) - Math.max(option.y, box.y);
+        expect(overlapX > 0 && overlapY > 0, `${id} überdeckt Bedienung in Zone ${slot}`).toBe(
+          false,
+        );
+      }
     }
   }
-
-  const passThrough = await zone(page, 1)
-    .getByTestId('minigame-secret')
-    .evaluate((element) => getComputedStyle(element).pointerEvents);
-  expect(passThrough).toBe('none');
+  await page.screenshot({ path: test.info().outputPath('zonen-geheime-wahl.png') });
 
   // Ohne Rückmeldung (älterer Host) keine Leiste.
   play(2, undefined);
   await expect(zone(page, 2).getByTestId('minigame-secret')).toHaveCount(0);
   await expect(zone(page, 1).getByTestId('minigame-secret')).toBeVisible();
-  await page.screenshot({ path: test.info().outputPath('zonen-geheime-wahl.png') });
 });

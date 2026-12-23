@@ -74,6 +74,8 @@ struct PlayLayout: Equatable {
     let cue: MinigameCue?
     /// Private feedback of a secret choice (CHAOS-242), `nil` otherwise. Only this slot gets it.
     let secret: MinigameSecret?
+    /// Options can be tapped (CHAOS-244): the server offers `pick` and the choice is open.
+    let secretTappable: Bool
 
     /// Like `describePlay`: a cue's controls replace the minigame's (only what the section needs).
     init(actions: [Action], minigame: ControllerMinigameInfo?) {
@@ -90,11 +92,12 @@ struct PlayLayout: Equatable {
         title = playing?.title
         cue = playing?.cue
         secret = playing?.secret
+        secretTappable = actions.contains(.pick) && playing?.secret.map { !$0.locked && $0.pick == nil } == true
     }
 
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.stick == rhs.stick && lhs.stickHint == rhs.stickHint && lhs.title == rhs.title
-            && lhs.cue == rhs.cue && lhs.secret == rhs.secret
+            && lhs.cue == rhs.cue && lhs.secret == rhs.secret && lhs.secretTappable == rhs.secretTappable
             && lhs.buttons.map(\.button) == rhs.buttons.map(\.button)
             && lhs.buttons.map(\.label) == rhs.buttons.map(\.label)
     }
@@ -119,10 +122,15 @@ struct PlayPanel: View {
         let buttons = ButtonArea(buttons: layout.buttons, tint: tint, online: online) { button, edge in
             if edge == .press { session.press(slot: slot, button) } else { session.release(slot: slot, button) }
         }
+        let strip = layout.secret.map { secret in
+            SecretStrip(secret: secret, tint: tint, tappable: layout.secretTappable && online) {
+                session.pick(slot: slot, option: $0)
+            }
+        }
         VStack(spacing: 12) {
             if let title = layout.title, !landscape {
                 MinigameHeader(title: title, cue: layout.cue)
-                if let secret = layout.secret { SecretStrip(secret: secret, tint: tint) }
+                strip
             }
             if landscape {
                 HStack(spacing: 16) {
@@ -131,7 +139,7 @@ struct PlayPanel: View {
                         VStack {
                             if let title = layout.title {
                                 MinigameHeader(title: title, cue: layout.cue).padding(.top, 52)
-                                if let secret = layout.secret { SecretStrip(secret: secret, tint: tint) }
+                                strip
                             }
                             buttons
                         }
@@ -191,11 +199,13 @@ struct MinigameHeader: View {
 }
 
 /// Private feedback of a secret choice (CHAOS-242, web: `MinigameSecretStrip`): the options with
-/// where the stick points (dashed) and the locked-in choice (filled in the player colour). Not
-/// tappable – choosing stays stick plus A.
+/// where the stick points (dashed) and the locked-in choice (filled in the player colour).
+/// Tapping an option locks it in on touch down, like button A (CHAOS-244); stick plus A stays.
 struct SecretStrip: View {
     let secret: MinigameSecret
     let tint: Tint
+    var tappable = false
+    var onPick: (String) -> Void = { _ in }
 
     enum OptionState: Equatable { case picked, aimed, idle }
 
@@ -216,14 +226,14 @@ struct SecretStrip: View {
     var body: some View {
         VStack(spacing: 4) {
             Text("🔒 \(secret.prompt)").font(.caption.bold()).opacity(0.8).lineLimit(1)
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 ForEach(secret.options, id: \.id) { option in
                     let state = Self.state(of: option, in: secret)
                     VStack(spacing: 0) {
                         Text(option.icon).font(.title3.weight(.heavy))
                         Text(option.label).font(.caption2.bold()).lineLimit(1)
                     }
-                    .frame(minWidth: 64)
+                    .frame(minWidth: 72, minHeight: 48)
                     .padding(.vertical, 4)
                     .padding(.horizontal, 8)
                     .foregroundStyle(state == .picked ? tint.on : Color.primary)
@@ -238,13 +248,32 @@ struct SecretStrip: View {
                                 style: StrokeStyle(lineWidth: 2, dash: state == .aimed ? [5, 3] : [])))
                     .scaleEffect(state == .picked ? 1.1 : state == .aimed ? 1.05 : 1)
                     .opacity(secret.locked && state != .picked ? 0.45 : 1)
+                    .modifier(TouchDown(enabled: tappable) { onPick(option.id) })
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(option.icon) \(option.label)")
+                    .accessibilityAddTraits(state == .picked ? [.isButton, .isSelected] : .isButton)
+                    .accessibilityAction { if tappable { onPick(option.id) } }
                 }
             }
         }
         .animation(.easeOut(duration: 0.12), value: secret)
-        .allowsHitTesting(false)
-        .accessibilityElement(children: .ignore)
+        .allowsHitTesting(tappable)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel("\(secret.prompt). \(Self.spoken(secret))")
+    }
+}
+
+/// Fires once when a finger lands, also while another finger holds the stick (CHAOS-244).
+private struct TouchDown: ViewModifier {
+    let enabled: Bool
+    let action: () -> Void
+    @GestureState private var touching = false
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 0).updating($touching) { _, state, _ in state = true })
+            .onChange(of: touching) { _, down in if down && enabled { action() } }
     }
 }
 

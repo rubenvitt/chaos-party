@@ -2572,6 +2572,32 @@ Feinabstimmung innerhalb von C:
 
 **Offen für Playtest:** Der menschliche Spieltest am Fernseher (PC-Host und Apple TV) steht aus: Nähe, Tempo, Übelkeit und ob man die anderen Figuren vermisst. Randmarker für Figuren außerhalb des Bilds gibt es noch nicht. Betroffene Figuren werden stattdessen eingepasst; Folgeaufgabe CHAOS-210.
 
+## EXP-050: Randmarker für Figuren außerhalb des Bilds (2026-11-20, CHAOS-210)
+
+**Hypothese / gewünschtes Spielerlebnis:** Seit EXP-033 bleibt die Kamera nah an der Figur am Zug, die anderen stehen oft außerhalb. Ein kleiner Marker am Bildrand in ihrer Farbe zeigt, in welcher Richtung sie stehen. So weiß man, wo die anderen sind, ohne den Überblick zurückzuholen. Der Marker soll ruhig sein: kein Aufblitzen bei Kamerafahrten, kein Flackern am Rand.
+
+**Varianten:**
+- **A (verworfen, nicht gebaut):** Lage als Text in der Spielerleiste („3 Felder voraus“). Braucht Lesen statt Hinsehen und sagt nichts über die Richtung im Bild.
+- **B:** Marker unter dem HUD. Im PC-Host lag der Marker von Orange oben rechts unter dem Ereignis-Ticker und war nicht zu sehen (Playwright-Bild, Demo-Ablauf nach dem Zugwechsel zu Grün). Ein erster Simulator-Lauf mit B zeigte unten liegende Marker richtig, oben hätte dasselbe gedroht.
+- **C (gewählt):** Marker über dem HUD (`apps/host/src/board/edgeMarkers.ts`): Projektion der Figurenmitte (1,2 über dem Boden) mit der nachgezogenen Pose. Außerhalb des sicheren Bildbereichs aus EXP-033 (oben Titel und Banner, unten die Spielerleiste) sitzt der Marker dort, wo der Strahl von der Mitte des sicheren Bereichs zur Figur den um 0,1 halbe Bildhöhen eingerückten Rand trifft. Tropfen in Slot-Farbe mit Symbol, die Spitze zeigt zur Figur. Mehrere Marker am selben Rand halten 0,17 halbe Bildhöhen Abstand. Erscheinen erst nach 350 ms draußen, Schwelle ±0,04 gegen Flackern, Ein- und Ausblenden in 300 ms, beim Ausblenden bleibt der Marker stehen. Keine Marker im Überblick, außerhalb der Züge, für die Figur am Zug und für Figuren im Flug (Windstoß, Platztausch: Marker bleibt, wie er war).
+
+**Objektive Messgrößen:** Rand und Richtung je Lage (vier Ränder, unter der Spielerleiste, hinter der Kamera); Abstand gleichzeitiger Marker; Verzögerung und Deckkraft bei festen Schritten; Gleichheit bei 20 und 60 Schritten je Sekunde; Determinismus über den Demo-Ablauf; Marker im PC-Host oberhalb der Spielerleiste und von nichts verdeckt.
+
+**Subjektive Playtest-Fragen (für Ruben):** Helfen die Marker, oder lenken sie ab? Sind sie am Fernseher groß genug (6,4 % der Bildhöhe)? Kommen sie zu spät oder zu früh? Stört es, wenn ein Marker oben rechts über dem Ticker liegt?
+
+**Testumgebung:** MacBook (Apple Silicon); Chromium mit SwiftShader (Playwright, Testmodus 1/60 s); tvOS-Simulator Apple TV 4K (3. Generation, 1080p), 4 Bots mit `--bunt`, `--ereignisbild`. Branch `claude/chaos-210-randmarker` auf `claude/chaos-194-brett-kamera`.
+
+**Ergebnisse:**
+- Unit-Tests: alle vier Ränder mit passender Richtung, Figur unter der Spielerleiste zählt als außerhalb, hinter der Kamera endlich und am Rand, drei Figuren rechts außerhalb ohne Überdeckung. Kurz draußen (280 ms, fünfmal hintereinander) kein Marker; Wackeln um die Kante (±0,15 Einheiten) lässt den Marker stehen.
+- Demo-Ablauf mit Regie und Kamera: zweimal gespielt identisch; Marker nur für andere Figuren (ein Marker der neuen Figur am Zug blendet nach dem Zugwechsel nur noch aus), immer im sicheren Bereich.
+- PC-Host: [`chaos210-randmarker.jpg`](screenshots/chaos210-randmarker.jpg) (Grün am Zug am linken Brettrand, Blau rechts, Orange oben rechts). Zu Rundenbeginn (Überblick) nach 40 Bildern keine Marker mehr.
+- Apple-Host im tvOS-Simulator (Marker über dem HUD, 4 Bots, 3 Minispiele): keine `FEHLER` im Log, Marker wie am PC. [`chaos210-apple-tv-platztausch.jpg`](screenshots/chaos210-apple-tv-platztausch.jpg): Anna am Zug, Rosa, Orange und Grün stehen vorn unter der Spielerleiste, drei Marker nebeneinander am unteren Rand.
+- Grenze: Der Apple-Host rechnet für 16:9 (Fernseher). Ein Mac-Fenster schmaler als 16:9 zeigt das HUD verkleinert, die Marker stehen dort etwas zu weit innen.
+
+**Entscheidung:** **C behalten.** B verdeckt Marker am oberen Rand. Die Zahlen sind ein erster Wurf aus Bildern, kein Spieltest.
+
+**Offen für Playtest:** Spieltest am Fernseher (Gerätecheckliste §36a): Helfen die Marker oder stören sie?
+
 ## EXP-034: Rummelplatz – Karussell dreht den Weg (2026-11-20, CHAOS-199)
 
 **Hypothese / gewünschtes Spielerlebnis:** Ein drittes, großes Brett mit eigenem Thema bringt Abwechslung. Das Karussell in der Mitte ändert jede Runde, wohin seine Abkürzung führt. Spieler sehen die Stellung (Tor am Karussell, Zusatz an der Wegwahl) und planen danach. Die Wegwahl bleibt fair: Kein Weg gewinnt deutlich öfter, alle Trophäen-Kandidaten kommen ins Spiel.
@@ -3267,3 +3293,23 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Grenzen:** Bots suchen den Weg zur Trophäe und kennen keinen Reiz am Losziehen. Menschen wählen die Gasse vielleicht öfter.
 
 **Offen für Playtest:** Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor (Gerätecheckliste §41, RP8 und RP9)?
+
+## EXP-048: Geheime Wahl – Antippen oder Stick und A (2026-12-23, CHAOS-244)
+
+**Hypothese / gewünschtes Spielerlebnis:** In Drei Türen (2,3 s Wahlzeit) ist Antippen der Tür direkter als Stickrichtung plus A: eine Bewegung statt zwei, und auf dem Knopf steht, was man bekommt.
+
+**Varianten:** (A) nur Stick und A wie in CHAOS-242; (B) nur Antippen; (C) beides nebeneinander.
+
+**Verfahren:** Vergleich der Bedienschritte am Code und in den Browser-Tests (`geheime-wahl.spec.ts`, `ipad-m4.spec.ts`). **Kein** Spieltest mit Menschen und keine gemessenen Reaktionszeiten.
+
+| | Stick und A | Antippen |
+| --- | --- | --- |
+| Schritte bis zur Festlegung | Stick setzen, ziehen, halten, A drücken | ein Tipp |
+| Finger | zwei gleichzeitig | einer |
+| Verwechslung | Richtung muss der Tür zugeordnet werden; Ziel vor dem Festlegen sichtbar | Tür samt Münzwert steht auf dem Knopf; Fehltipp ist endgültig |
+| Blick | kann am Fernseher bleiben | muss kurz aufs Handy |
+| Mitlesen am iPad | Daumenrichtung verrät wenig, die Leiste zeigt Ziel und Wahl | Finger auf dem Knopf verrät die Wahl zusätzlich |
+
+**Entscheidung:** Variante C. Antippen kommt dazu, Stick und A bleiben, weil sie am geteilten iPad unauffälliger sind und den Blick am Fernseher lassen. Ausgelöst wird beim Aufsetzen des Fingers.
+
+**Offen für Spieltest (Gerätecheckliste §51, GW4–GW6):** Welchen Weg nehmen Menschen von selbst? Gibt es Fehltipps? Stört das Mitlesen am iPad?

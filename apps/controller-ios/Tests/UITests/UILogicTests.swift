@@ -155,6 +155,29 @@ import Testing
         #expect(PlayLayout(actions: [.move, .buttonA], minigame: minigame).secret == nil)
     }
 
+    /// CHAOS-244: options are tappable only while the server offers `pick` and the choice is open.
+    @Test func secretIsTappableOnlyWhileOpen() throws {
+        var minigame = try #require(ControllerState.minigamePlaySample.contexts[1]?.minigame)
+        var secret = MinigameSecret(
+            prompt: "Runde 1/8: deine Tür?",
+            options: [
+                MinigameSecretOption(id: "links", icon: "←", label: "5 Münzen"),
+                MinigameSecretOption(id: "rechts", icon: "→", label: "2 Münzen"),
+            ], aim: nil, pick: nil, locked: false)
+        func tappable(_ actions: [Action]) -> Bool {
+            minigame.secret = secret
+            return PlayLayout(actions: actions, minigame: minigame).secretTappable
+        }
+        #expect(tappable([.move, .buttonA, .pick]))
+        // Older server: no `pick`, choosing stays stick plus A.
+        #expect(!tappable([.move, .buttonA]))
+        secret.pick = "links"
+        #expect(!tappable([.move, .buttonA, .pick]))
+        secret.pick = nil
+        secret.locked = true
+        #expect(!tappable([.move, .buttonA, .pick]))
+    }
+
     @Test func controlsCanHideOfferedElements() throws {
         var minigame = try #require(ControllerState.minigamePlaySample.contexts[1]?.minigame)
         minigame.controls = MinigameControls(joystick: nil, a: "Springen", b: nil)

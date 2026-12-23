@@ -44,6 +44,9 @@ export default defineConfig(
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // Neu in `strict` ab typescript-eslint 8.73 (CHAOS-70). Erkennt Klassen mit Mixin-Basis nicht:
+      // Babylons `StandardMaterial` gilt dort nicht als `Material` (typescript-eslint #13214).
+      '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
   },
   {

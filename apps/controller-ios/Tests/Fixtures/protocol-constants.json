@@ -30,7 +30,8 @@
       "reaction",
       "choose",
       "pick-character",
-      "rate"
+      "rate",
+      "pick"
     ],
     "feedbackKinds": [
       "confirm",
