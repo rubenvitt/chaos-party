@@ -2,7 +2,7 @@
  * Licht, Himmel und Nachbearbeitung des Natur-Looks (CHAOS-62): setzt eine `LightMood`
  * (`../lighting/moods.ts`) in einer Szene um – HDRI als Umgebungslicht und Himmel, Sonne aus
  * den Harmonischen des HDRI (schräg von vorn, kein Gegenlicht), Bodenlicht, Schatten, Dunst,
- * Nachtlichter (Laternen, Glühwürmchen) und Nachbearbeitung (ACES, Bloom, SSAO, Unschärfe).
+ * Nachtlichter (Laternen, Glühwürmchen) und Nachbearbeitung (neutrale Farbabstimmung, Bloom, SSAO, Unschärfe).
  *
  * Die teuren Teile hängen an der Grafikstufe (`quality.ts`); `setQuality` stuft zur Laufzeit
  * ab (Gras, SSAO, Unschärfe, Kantenglättung, Bloom), ohne die Szene neu zu bauen.
@@ -33,7 +33,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js';
 import { CreateDisc } from '@babylonjs/core/Meshes/Builders/discBuilder.js';
-import type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js';
 import { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.js';
 import { SSAO2RenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/ssao2RenderingPipeline.js';
 import { DepthOfFieldEffectBlurLevel } from '@babylonjs/core/PostProcesses/depthOfFieldEffect.js';
@@ -51,8 +52,10 @@ import {
   type Rgb,
 } from '../lighting/transition.ts';
 import { skyUrl } from './assets.ts';
-import { fireflies } from './geometry.ts';
+import { fireflies, SEA_LEVEL } from './geometry.ts';
 import { seeded } from './noise.ts';
+import { buildSea } from './sea.ts';
+import type { SurfaceClock, WaterColors } from './shaders.ts';
 import { QUALITY, type QualityLevel } from './quality.ts';
 import type { Terrain } from './terrain.ts';
 
@@ -76,8 +79,12 @@ export interface NatureLookOptions {
   readonly focus: { readonly distance: number; readonly fStop: number };
   /** Laternen (Weltposition des Glases) und ihr Glas-Mesh (leuchtet nachts). */
   readonly lanterns?: readonly { readonly light: Vector3; readonly glass: Mesh }[];
-  /** Für Glühwürmchen (nur nachts). */
+  /** Insel: Meer mit Brandung drumherum, nachts Glühwürmchen darüber. */
   readonly terrain?: Terrain;
+  /** Uhr für Wellen und Wind; `update` stellt sie. Ohne Angabe eine eigene. */
+  readonly clock?: SurfaceClock;
+  /** Farben des Meers (Standard {@link SEA_COLORS}). */
+  readonly sea?: WaterColors;
   /** Grasmeshes, die abgestuft werden (Anteil je Stufe). */
   readonly grass?: { setDensity(fraction: number): void };
   /**
@@ -179,6 +186,57 @@ interface Sky {
   readonly toSun: Vector3;
 }
 
+const SKY_TINT = new Color3(0.84, 1, 1.24);
+
+/** Himmel und Dunst: nie Schattenwerfer (sie zögen die Schattenkarte bis zum Horizont auf). */
+export const isSkyMesh = (name: string): boolean =>
+  name.startsWith('himmel') || name.startsWith('dunst');
+
+/** Zylinderwand am Horizont, unten in Dunstfarbe deckend, nach oben durchsichtig. */
+function horizonBand(scene: Scene, radius: number, bottom: number): PBRMaterial {
+  const steps = 64;
+  const levels = [
+    [0, 1],
+    [0.05, 0.8],
+    [0.14, 0.38],
+    [0.3, 0],
+  ] as const;
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  for (const [height, alpha] of levels) {
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      positions.push(Math.cos(a) * radius, bottom + height * radius, Math.sin(a) * radius);
+      colors.push(1, 1, 1, alpha);
+    }
+  }
+  const row = steps + 1;
+  for (let level = 0; level < levels.length - 1; level++) {
+    for (let i = 0; i < steps; i++) {
+      const p = level * row + i;
+      indices.push(p, p + 1, p + row, p + 1, p + row + 1, p + row);
+    }
+  }
+  const data = new VertexData();
+  data.positions = positions;
+  data.colors = colors;
+  data.indices = indices;
+  data.normals = positions.map((_, i) => (i % 3 === 1 ? 1 : 0));
+  const mesh = new Mesh('dunst-horizont', scene);
+  data.applyToMesh(mesh);
+  mesh.hasVertexAlpha = true;
+  mesh.isPickable = false;
+  mesh.alphaIndex = -1;
+  mesh.freezeWorldMatrix();
+  const material = new PBRMaterial('dunst-horizont', scene);
+  material.unlit = true;
+  material.backFaceCulling = false;
+  material.fogEnabled = false;
+  mesh.material = material;
+  return material;
+}
+
 export async function applyNatureLook(
   scene: Scene,
   camera: Camera,
@@ -207,8 +265,8 @@ export async function applyNatureLook(
     env.name = `himmel-${m.sky.hdri}`;
     const background = new HDRCubeTexture(url, scene, 256, false, false, false, false);
     background.coordinatesMode = Texture.SKYBOX_MODE;
-    // Nachthimmel sind sehr dunkel: der sichtbare Himmel folgt der Umgebungsstärke.
-    background.level = Math.max(1, m.sky.intensity * 0.6);
+    // Der sichtbare Himmel darf heller sein als das Umgebungslicht: klares Blau statt Grau.
+    background.level = 1.45;
     const box = CreateBox(`himmel-${m.sky.hdri}`, { size: skySize }, scene);
     const material = (name: string, blend: boolean): PBRMaterial => {
       const mat = new PBRMaterial(name, scene);
@@ -216,6 +274,8 @@ export async function applyNatureLook(
       mat.reflectionTexture = background;
       mat.microSurface = 1;
       mat.disableLighting = true;
+      // Die Puresky-Himmel sind oben eher grau: etwas mehr Blau.
+      mat.reflectionColor = SKY_TINT;
       mat.fogEnabled = false;
       if (blend) {
         mat.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHABLEND;
@@ -362,7 +422,11 @@ export async function applyNatureLook(
   const needsNight = (): boolean => [...moods.values()].some((m) => m.night !== null);
   if (needsNight()) rig = buildNightRig();
 
-  // Dunst unter der Insel: Kameras blicken unter den Horizont, wo Puresky-HDRIs schwarz sind.
+  // Meer um die Insel (CHAOS-253). Kameras blicken unter den Horizont, wo Puresky-HDRIs schwarz
+  // sind; weit draußen geht das Wasser im Dunst in den Himmel über.
+  const clock: SurfaceClock = options.clock ?? { seconds: 0 };
+  if (options.terrain) buildSea(scene, options.terrain, clock, skySize * 0.5, options.sea);
+  // Dunst darunter (Szenen ohne Gelände und als Abschluss am Horizont).
   const haze = CreateDisc('dunst', { radius: skySize * 0.5, tessellation: 64 }, scene);
   haze.rotation.x = Math.PI / 2;
   haze.position.y = options.hazeY ?? -9;
@@ -370,6 +434,12 @@ export async function applyNatureLook(
   hazeMat.unlit = true;
   haze.material = hazeMat;
   haze.isPickable = false;
+  // Dunst über dem Horizont: Das ferne Wasser läuft weich in den Himmel aus statt an einer Linie.
+  const band = horizonBand(
+    scene,
+    skySize * 0.4,
+    options.terrain ? options.terrain.baseY + SEA_LEVEL : haze.position.y,
+  );
   scene.fogMode = 2; // FOGMODE_EXP2
   const hazeScale = Math.min(1, 20 / (options.viewDistance ?? 20));
 
@@ -395,9 +465,9 @@ export async function applyNatureLook(
   >;
   const gradeBase = (config: Grade): void => {
     config.toneMappingEnabled = true;
-    config.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
+    config.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_KHR_PBR_NEUTRAL;
     config.vignetteEnabled = true;
-    config.vignetteWeight = 1.4;
+    config.vignetteWeight = 0.9;
     config.vignetteColor = new Color4(0.05, 0.06, 0.08, 0);
   };
   let grade: Grade;
@@ -410,7 +480,7 @@ export async function applyNatureLook(
     pipeline.sharpenEnabled = true;
     pipeline.sharpen.edgeAmount = 0.2;
     pipeline.grainEnabled = true;
-    pipeline.grain.intensity = 4;
+    pipeline.grain.intensity = 2;
     pipeline.grain.animated = false;
   } else {
     grade = scene.imageProcessingConfiguration;
@@ -457,6 +527,7 @@ export async function applyNatureLook(
 
     const hazeColor = color3(s.hazeColor);
     hazeMat.albedoColor = hazeColor.toLinearSpace();
+    band.albedoColor = hazeMat.albedoColor;
     scene.fogColor = hazeColor;
     scene.fogDensity = s.hazeDensity * hazeScale;
     scene.clearColor = new Color4(hazeColor.r, hazeColor.g, hazeColor.b, 1);
@@ -467,7 +538,7 @@ export async function applyNatureLook(
       pipeline.bloomThreshold = s.bloomThreshold;
       pipeline.bloomWeight = s.bloomWeight;
     }
-    if (ssao) ssao.totalStrength = 1.2 - 0.3 * s.lampsOn;
+    if (ssao) ssao.totalStrength = 0.95 - 0.25 * s.lampsOn;
 
     if (rig) {
       const on = s.lampsOn;
@@ -622,6 +693,7 @@ export async function applyNatureLook(
     update(seconds) {
       const dtMs = lastSeconds === null ? 0 : Math.max(0, (seconds - lastSeconds) * 1000);
       lastSeconds = seconds;
+      clock.seconds = seconds;
       rig?.flies?.update(seconds);
       if (transition.active) {
         const snap = transition.advance(dtMs);

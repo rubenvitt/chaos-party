@@ -16,6 +16,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder.js';
 import { CreateDisc } from '@babylonjs/core/Meshes/Builders/discBuilder.js';
+import { CreateRibbon } from '@babylonjs/core/Meshes/Builders/ribbonBuilder.js';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder.js';
 import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
@@ -44,7 +45,14 @@ import {
   type Grass,
 } from '../nature/geometry.ts';
 import type { NatureMaterials, PlainOptions } from '../nature/materials.ts';
-import { seeded } from '../nature/noise.ts';
+import { fbm, seeded } from '../nature/noise.ts';
+import {
+  SEA_COLORS,
+  waterMaterial,
+  type MeadowColors,
+  type SurfaceClock,
+  type WaterColors,
+} from '../nature/shaders.ts';
 import { createTerrain, type Terrain } from '../nature/terrain.ts';
 import { buildFairground, type FairgroundWorld } from './fairground.ts';
 import { buildFrostpeak, type FrostpeakWorld } from './frostpeak.ts';
@@ -87,6 +95,20 @@ export const KIND_STYLES: Readonly<Record<SpaceKind, KindStyle>> = {
 /** Eisfeld (CHAOS-198): hellblaue Einlage mit Schneeflocke statt des Feldtyps (man bleibt nie). */
 export const ICE_STYLE: KindStyle = { paint: '#9fd6ee', tessellation: 6, rotation: Math.PI / 6 };
 
+/** Breite der Wege zwischen den Feldern. */
+const PATH_WIDTH = 0.92;
+/** Wegbelag und Saum je Thema: Sandweg im Wald, Bohlenfarbe am Rummel, festgetretener Schnee. */
+const PATH_COLORS = {
+  wald: { fill: '#ecd09a', edge: '#b98f5c' },
+  rummel: { fill: '#dcb98c', edge: '#8f6a58' },
+  frost: { fill: '#b9d3e8', edge: '#8fb2d0' },
+} as const satisfies Record<string, { readonly fill: string; readonly edge: string }>;
+/** Teich und Bach: ruhiges, klares Wasser. */
+export const POND_COLORS: WaterColors = { shallow: '#4fb8ae', deep: '#1f7f8f', foam: '#ffffff' };
+/** Frostgipfel: kaltes, blasses Meer; Büschel bereift. */
+const FROST_SEA: WaterColors = { shallow: '#a6dcea', deep: '#3f86ae', foam: '#ffffff' };
+const FROST_MEADOW: MeadowColors = { base: '#cfdcd8', light: '#e9f1ee', dark: '#a9c0b8' };
+
 const CREAM = '#f6efe2';
 const INK = '#2a2420';
 
@@ -100,6 +122,10 @@ export interface NatureBoardWorld {
   readonly casters: readonly Mesh[];
   readonly lanterns: readonly { readonly light: Vector3; readonly glass: Mesh }[];
   readonly grass: Grass;
+  /** Uhr für Wind und Wasser (stellt die Beleuchtung je Bild). */
+  readonly clock: SurfaceClock;
+  /** Farben des Meers rund um die Insel. */
+  readonly sea: WaterColors;
   /** Fahrgeschäfte des Rummelplatzes (CHAOS-199), sonst `null`. */
   readonly fair: FairgroundWorld | null;
   /** Berg, Seilbahn und Lawinenhänge des Frostgipfels (CHAOS-198), sonst `null`. */
@@ -194,6 +220,7 @@ export function buildNatureBoard(
   const pond = scenery?.pond ?? null;
   const shape = terrain.shape;
   const casters: Mesh[] = [];
+  const clock: SurfaceClock = { seconds: 0 };
   casters.push(
     ...buildIsland(
       scene,
@@ -207,6 +234,7 @@ export function buildNatureBoard(
               bumpScale: 0.35,
             }),
             cliffTint: '#c9c4c4',
+            beach: '#dfe9f1',
           }
         : {},
     ).slice(1),
@@ -214,7 +242,8 @@ export function buildNatureBoard(
 
   const statics = new StaticBatch('brett');
   const setTileGlow = buildTiles(scene, mats, board, glow, rnd, statics);
-  buildPathMarkers(scene, mats, edges, terrain, rnd, statics);
+  buildPaths(scene, mats, board, edges, terrain, PATH_COLORS[theme ?? 'wald']);
+  buildPathMarkers(scene, mats, edges, statics);
 
   // Trophäen: Pokal über dem Feld, ein weicher Lichtring darunter.
   const trophies = new Map<string, TransformNode>();
@@ -272,7 +301,7 @@ export function buildNatureBoard(
     water.rotation.x = Math.PI / 2;
     water.scaling.set(pond.rx * 0.92, pond.rz * 0.92, 1);
     water.position.set(pond.x, -0.2, pond.z);
-    water.material = mats.plain('#3b6e6a', { roughness: 0.05, alpha: 0.9, clearCoat: 1 });
+    water.material = waterMaterial(scene, 'teich', clock, { colors: POND_COLORS });
     water.receiveShadows = true;
     water.isPickable = false;
     for (let i = 0; i < 12; i++) {
@@ -322,7 +351,7 @@ export function buildNatureBoard(
 
   // Bach zwischen Uferweg und Baumkronenweg, Hexenring auf der Lichtung (CHAOS-196).
   if (scenery) {
-    buildStream(scene, mats, terrain, scenery.stream, rnd, statics);
+    buildStream(scene, mats, terrain, scenery.stream, clock, rnd, statics);
     buildFairyRing(scene, mats, terrain, scenery.clearing, rnd, statics);
   }
 
@@ -428,7 +457,7 @@ export function buildNatureBoard(
     board.spaces.some(
       (s) => Math.hypot(s.position.x - x, s.position.z - z) < TILE_DIAMETER / 2 + 0.2,
     ) ||
-    edges.some(([a, b]) => segmentDistance({ x, z }, a, b) < 0.3) ||
+    edges.some(([a, b]) => segmentDistance({ x, z }, a, b) < PATH_WIDTH / 2) ||
     (pond !== null && Math.hypot((x - pond.x) / pond.rx, (z - pond.z) / pond.rz) < 0.95) ||
     nearStream(scenery?.stream ?? [], { x, z }, 0.6) ||
     (frost?.avoid(x, z) ?? false);
@@ -457,9 +486,23 @@ export function buildNatureBoard(
     tipHex: frosty ? '#d9e3dc' : options.grassTip,
     rnd,
     scale: frosty ? 1.05 : 1.25,
+    clock,
+    ...(frosty ? { colors: FROST_MEADOW } : {}),
   });
 
-  return { terrain, trees, trophies, casters, lanterns, grass, fair, frost, setTileGlow };
+  return {
+    terrain,
+    trees,
+    trophies,
+    casters,
+    lanterns,
+    grass,
+    clock,
+    sea: frosty ? FROST_SEA : SEA_COLORS,
+    fair,
+    frost,
+    setTileGlow,
+  };
 }
 
 /** Felder ab `start` bis zur nächsten Zusammenführung (beschrifteter Abzweig einer Gabel). */
@@ -648,13 +691,74 @@ function buildTiles(
   return setGlow;
 }
 
-/** Wegpfeil in der Mitte jeder Verbindung, Trittsteine bei langen Wegen. */
+/**
+ * Wege als Bänder auf dem Gelände (CHAOS-253): Saum etwas breiter und tiefer, Belag darüber,
+ * unter jedem Feld eine runde Fläche. Der Verlauf ist so auch vom Sofa aus auf einen Blick
+ * lesbar; vorher verbanden nur Pfeile und einzelne Steine die Felder.
+ */
+function buildPaths(
+  scene: Scene,
+  mats: NatureMaterials,
+  board: BoardDefinition,
+  edges: readonly [Point2, Point2][],
+  terrain: Terrain,
+  colors: { readonly fill: string; readonly edge: string },
+): void {
+  const layer = (name: string, hex: string, half: number, lift: number): void => {
+    const parts: Mesh[] = [];
+    const point = (x: number, z: number): Vector3 => new Vector3(x, terrain.height(x, z) + lift, z);
+    for (const [a, b] of edges) {
+      const dx = b.x - a.x;
+      const dz = b.z - a.z;
+      const length = Math.hypot(dx, dz);
+      if (length === 0) continue;
+      const steps = Math.max(2, Math.ceil(length / 0.35));
+      const left: Vector3[] = [];
+      const middle: Vector3[] = [];
+      const right: Vector3[] = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = a.x + dx * t;
+        const z = a.z + dz * t;
+        // Ränder leicht unruhig, beide Lagen gleich (Rauschen aus der Weltposition).
+        const l = half + (fbm(x * 1.3, 1, z * 1.3) - 0.5) * 0.24;
+        const r = half + (fbm(x * 1.3, 9, z * 1.3) - 0.5) * 0.24;
+        left.push(point(x - (dz / length) * l, z + (dx / length) * l));
+        middle.push(point(x, z));
+        right.push(point(x + (dz / length) * r, z - (dx / length) * r));
+      }
+      parts.push(
+        CreateRibbon('weg', { pathArray: [left, middle, right], sideOrientation: 0 }, scene),
+      );
+    }
+    for (const space of board.spaces) {
+      const { x, z } = space.position;
+      const disc = CreateDisc('weg-platz', { radius: half + 0.52, tessellation: 28 }, scene);
+      disc.rotation.x = Math.PI / 2;
+      disc.position.set(x, terrain.baseY + lift, z);
+      parts.push(disc);
+    }
+    const mesh = Mesh.MergeMeshes(parts, true, true);
+    if (!mesh) return;
+    mesh.name = name;
+    mesh.material = mats.plain(hex, {
+      roughness: 0.95,
+      bumpFrom: 'brown_mud_rocks_01',
+      bumpScale: 1,
+    });
+    mesh.receiveShadows = true;
+    mesh.isPickable = false;
+    mesh.freezeWorldMatrix();
+  };
+  layer('weg-saum', colors.edge, PATH_WIDTH / 2 + 0.1, 0.022);
+  layer('weg-belag', colors.fill, PATH_WIDTH / 2, 0.04);
+}
+
+/** Wegpfeil in der Mitte jeder Verbindung. */
 function buildPathMarkers(
   scene: Scene,
   mats: NatureMaterials,
   edges: readonly [Point2, Point2][],
-  terrain: Terrain,
-  rnd: () => number,
   batch: StaticBatch,
 ): void {
   const paint = mats.plain(CREAM, { roughness: 0.55, clearCoat: 0.2 });
@@ -677,14 +781,6 @@ function buildPathMarkers(
     chevron.scaling.x = 1.2;
     chevron.rotation.y = Math.atan2(-dz, dx);
     batch.add(chevron, paint);
-    chevron.position.set(a.x + ux * mid, 0.04, a.z + uz * mid);
-    const stones = Math.max(0, Math.floor(inner / 0.7) - 1);
-    for (let k = 0; k < stones; k++) {
-      const d = start + ((k + 0.5) / stones) * inner;
-      if (Math.abs(d - mid) < 0.4) continue;
-      const x = a.x + ux * d + (rnd() - 0.5) * 0.1;
-      const z = a.z + uz * d + (rnd() - 0.5) * 0.1;
-      rock(scene, mats, new Vector3(x, terrain.height(x, z) - 0.06, z), 0.16, rnd, batch, 0.4);
-    }
+    chevron.position.set(a.x + ux * mid, 0.07, a.z + uz * mid);
   }
 }

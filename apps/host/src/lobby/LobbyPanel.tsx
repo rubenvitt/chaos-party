@@ -173,259 +173,253 @@ export function LobbyPanel({
   };
   return (
     <section className="lobby" aria-label="Lobby">
-      <div className="lobby-card">
-        <div className="lobby-join">
-          <h2>Mitspielen!</h2>
-          {baseUrl !== undefined && (
-            <div className="join-device" role="group" aria-label="Womit spielt ihr?">
-              {DEVICE_OPTIONS.map((option) => (
-                <button
-                  key={option.device}
-                  type="button"
-                  className="join-device-option"
-                  data-testid={`join-device-${option.device}`}
-                  aria-pressed={device === option.device}
-                  onClick={() => {
-                    setDevice(option.device);
-                  }}
-                >
-                  <span className="join-device-label">{option.label}</span>
-                  <span className="join-device-seats">{option.seats}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          <p className="lobby-lead" data-testid="join-lead">
-            {device === 'ipad'
-              ? 'iPad-Kamera auf den Code – zwei Spieler teilen sich ein iPad.'
-              : 'Handy-Kamera auf den Code – gleiches WLAN wie dieser PC.'}
-          </p>
-          {joinUrl ? (
-            <QrCode value={joinUrl} size={260} />
-          ) : (
-            <p className="lobby-warning">
-              Der Server kennt keinen Join-Link – nur den Code nutzen.
-            </p>
-          )}
-          <div className="join-code">
-            <span>Join-Code</span>
-            <strong data-testid="join-code">{lobby.joinCode}</strong>
-          </div>
-          {joinUrl && (
-            <p className="join-url" data-testid="join-url">
-              {joinUrl}
-            </p>
-          )}
-          {urls.length > 1 && (
-            <label className="join-address">
-              Andere Adresse:{' '}
-              <select
-                data-testid="join-address"
-                value={baseUrl}
-                onChange={(event) => {
-                  setChosenUrl(event.target.value);
+      <div className="lobby-card lobby-join">
+        <h2>Mitspielen!</h2>
+        {baseUrl !== undefined && (
+          <div className="join-device" role="group" aria-label="Womit spielt ihr?">
+            {DEVICE_OPTIONS.map((option) => (
+              <button
+                key={option.device}
+                type="button"
+                className="join-device-option"
+                data-testid={`join-device-${option.device}`}
+                aria-pressed={device === option.device}
+                onClick={() => {
+                  setDevice(option.device);
                 }}
               >
-                {urls.map((url) => (
-                  <option key={url} value={url}>
-                    {hostLabel(url)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
+                <span className="join-device-label">{option.label}</span>
+                <span className="join-device-seats">{option.seats}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="lobby-lead" data-testid="join-lead">
+          {device === 'ipad'
+            ? 'iPad-Kamera auf den Code – zwei Spieler teilen sich ein iPad.'
+            : 'Handy-Kamera auf den Code – gleiches WLAN wie dieser PC.'}
+        </p>
+        {joinUrl ? (
+          <QrCode value={joinUrl} size={248} />
+        ) : (
+          <p className="lobby-warning">Der Server kennt keinen Join-Link – nur den Code nutzen.</p>
+        )}
+        <div className="join-code">
+          <span>Join-Code</span>
+          <strong data-testid="join-code">{lobby.joinCode}</strong>
         </div>
-
-        <div className="lobby-side">
-          <h2>
-            Spieler{' '}
-            <span className="lobby-count">
-              {players.length}/{MAX_PLAYERS}
-            </span>
-          </h2>
-          {players.length === 0 ? (
-            <p className="lobby-empty">Noch niemand da – scannt den QR-Code!</p>
-          ) : (
-            <ul className="lobby-players" aria-label="Beigetretene Spieler">
-              {players.map((p) => (
-                <LobbyPlayerCard key={p.slot} player={p} all={players} onAiSeat={onAiSeat} />
+        {joinUrl && (
+          <p className="join-url" data-testid="join-url">
+            {joinUrl}
+          </p>
+        )}
+        {urls.length > 1 && (
+          <label className="join-address">
+            Andere Adresse:{' '}
+            <select
+              data-testid="join-address"
+              value={baseUrl}
+              onChange={(event) => {
+                setChosenUrl(event.target.value);
+              }}
+            >
+              {urls.map((url) => (
+                <option key={url} value={url}>
+                  {hostLabel(url)}
+                </option>
               ))}
-              {freeSlots.map((slot) => (
-                <li
-                  key={`frei-${String(slot)}`}
-                  className="lobby-player lobby-player--free"
-                  data-testid={`lobby-free-${String(slot)}`}
-                >
-                  <span className="lobby-free-symbol" aria-hidden="true">
-                    {PLAYER_SLOTS[slot].symbol}
-                  </span>
-                  <span className="lobby-free-text">Platz frei</span>
-                  {onAiSeat !== undefined && (
-                    <button
-                      type="button"
-                      className="lobby-ai-add"
-                      data-testid={`lobby-ai-add-${String(slot)}`}
-                      aria-label={`KI auf Platz ${PLAYER_SLOTS[slot].label} setzen`}
-                      onClick={() => {
-                        onAiSeat(slot, DEFAULT_AI_STRENGTH);
-                      }}
-                    >
-                      + <span className="ai-badge">{AI_BADGE}</span>
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
+            </select>
+          </label>
+        )}
+      </div>
 
-          <div className="lobby-settings-row">
-            {currentBoard !== undefined && (
-              <fieldset className="lobby-rounds lobby-boards" data-testid="lobby-boards">
-                <legend>Brett</legend>
-                <button
-                  type="button"
-                  className="lobby-rounds-option lobby-board-option"
-                  data-testid="board-choice"
-                  data-board={currentBoard.id}
-                  data-random={currentBoard.random}
-                  aria-label={`Brett: ${currentBoard.name}. ${currentBoard.tagline}${
-                    boards.length > 1 ? ' Klicken wählt das nächste Brett.' : ''
-                  }`}
-                  title={currentBoard.tagline}
-                  onClick={() => {
-                    onBoard(nextBoardId(boards));
-                  }}
-                >
-                  <span className="lobby-board-name">
-                    {currentBoard.random && <span aria-hidden="true">🎲 </span>}
-                    {currentBoard.name}
-                    {boards.length > 1 && (
-                      <span className="lobby-board-next" aria-hidden="true">
-                        {' '}
-                        ›
-                      </span>
-                    )}
-                  </span>
-                  <span className="lobby-rounds-time">{currentBoard.detail}</span>
-                </button>
-              </fieldset>
-            )}
-
-            <fieldset className="lobby-rounds" data-testid="lobby-rounds">
-              <legend>Runden</legend>
-              <div className="lobby-rounds-options">
-                {options.map((option) => (
+      {showJoinHelp && (
+        <div className="join-help" role="note" data-testid="join-help">
+          <strong>Noch kein Handy verbunden? Firewall/WLAN prüfen:</strong>
+          <ul>
+            <li>
+              Handy im selben WLAN wie der PC – kein Gäste-WLAN (Geräte sind dort oft abgeschirmt).
+            </li>
+            <li>
+              PC-Firewall: Zugriff für Node.js im <em>privaten</em> Netzwerk erlauben (Port{' '}
+              {joinUrl ? new URL(joinUrl).port || '80' : '8787'}).
+            </li>
+            <li>
+              Seite lädt nicht? {urls.length > 1 ? '„Andere Adresse“ wählen oder ' : ''}
+              Server mit <code>PUBLIC_HOST=&lt;IP des PCs&gt;</code> starten.
+            </li>
+          </ul>
+          <p>
+            Ausführlich: <code>docs/network-setup.md</code>
+          </p>
+        </div>
+      )}
+      <div className="lobby-card lobby-side">
+        <h2>
+          Spieler{' '}
+          <span className="lobby-count">
+            {players.length}/{MAX_PLAYERS}
+          </span>
+        </h2>
+        {players.length === 0 ? (
+          <p className="lobby-empty">Noch niemand da – scannt den QR-Code!</p>
+        ) : (
+          <ul className="lobby-players" aria-label="Beigetretene Spieler">
+            {players.map((p) => (
+              <LobbyPlayerCard key={p.slot} player={p} all={players} onAiSeat={onAiSeat} />
+            ))}
+            {freeSlots.map((slot) => (
+              <li
+                key={`frei-${String(slot)}`}
+                className="lobby-player lobby-player--free"
+                data-testid={`lobby-free-${String(slot)}`}
+              >
+                <span className="lobby-free-symbol" aria-hidden="true">
+                  {PLAYER_SLOTS[slot].symbol}
+                </span>
+                <span className="lobby-free-text">Platz frei</span>
+                {onAiSeat !== undefined && (
                   <button
-                    key={option.rounds}
                     type="button"
-                    className="lobby-rounds-option"
-                    data-testid={`rounds-${String(option.rounds)}`}
-                    data-custom={option.custom}
-                    aria-pressed={option.selected}
-                    aria-label={`${String(option.rounds)} Runden`}
+                    className="lobby-ai-add"
+                    data-testid={`lobby-ai-add-${String(slot)}`}
+                    aria-label={`KI auf Platz ${PLAYER_SLOTS[slot].label} setzen`}
                     onClick={() => {
-                      onRounds(option.rounds);
+                      onAiSeat(slot, DEFAULT_AI_STRENGTH);
                     }}
                   >
-                    <span className="lobby-rounds-value">{option.rounds}</span>
-                    <span className="lobby-rounds-time">
-                      {roundsDuration(option.rounds, players.length)}
-                    </span>
+                    + <span className="ai-badge">{AI_BADGE}</span>
                   </button>
-                ))}
-              </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="lobby-settings-row">
+          {currentBoard !== undefined && (
+            <fieldset className="lobby-rounds lobby-boards" data-testid="lobby-boards">
+              <legend>Brett</legend>
+              <button
+                type="button"
+                className="lobby-rounds-option lobby-board-option"
+                data-testid="board-choice"
+                data-board={currentBoard.id}
+                data-random={currentBoard.random}
+                aria-label={`Brett: ${currentBoard.name}. ${currentBoard.tagline}${
+                  boards.length > 1 ? ' Klicken wählt das nächste Brett.' : ''
+                }`}
+                title={currentBoard.tagline}
+                onClick={() => {
+                  onBoard(nextBoardId(boards));
+                }}
+              >
+                <span className="lobby-board-name">
+                  {currentBoard.random && <span aria-hidden="true">🎲 </span>}
+                  {currentBoard.name}
+                  {boards.length > 1 && (
+                    <span className="lobby-board-next" aria-hidden="true">
+                      {' '}
+                      ›
+                    </span>
+                  )}
+                </span>
+                <span className="lobby-rounds-time">{currentBoard.detail}</span>
+              </button>
             </fieldset>
-          </div>
+          )}
 
-          <div className="lobby-extras-row">
-            <button
-              type="button"
-              role="switch"
-              className="lobby-toggle"
-              data-testid="more-reaction-time"
-              aria-checked={moreReactionTime}
-              onClick={() => {
-                onMoreReactionTime(!moreReactionTime);
-              }}
-            >
-              <span className="lobby-toggle-track" aria-hidden="true">
-                <span className="lobby-toggle-thumb" />
-              </span>
-              <span className="lobby-toggle-text">
-                <span className="lobby-toggle-label">Mehr Zeit zum Reagieren</span>
-                <span className="lobby-toggle-detail">
-                  {moreReactionTime ? 'An: 5 s zum Festhalten' : 'Aus: 3 s zum Festhalten'}
-                </span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className="lobby-toggle lobby-minigames"
-              data-testid="minigames-open"
-              aria-haspopup="dialog"
-              aria-label={`Minispiele: ${minigamesDetail.long}`}
-              onClick={() => {
-                setGalleryOpen(true);
-              }}
-            >
-              <span className="lobby-toggle-text">
-                <span className="lobby-toggle-label">
-                  Minispiele{' '}
-                  <span className="lobby-board-next" aria-hidden="true">
-                    ›
+          <fieldset className="lobby-rounds" data-testid="lobby-rounds">
+            <legend>Runden</legend>
+            <div className="lobby-rounds-options">
+              {options.map((option) => (
+                <button
+                  key={option.rounds}
+                  type="button"
+                  className="lobby-rounds-option"
+                  data-testid={`rounds-${String(option.rounds)}`}
+                  data-custom={option.custom}
+                  aria-pressed={option.selected}
+                  aria-label={`${String(option.rounds)} Runden`}
+                  onClick={() => {
+                    onRounds(option.rounds);
+                  }}
+                >
+                  <span className="lobby-rounds-value">{option.rounds}</span>
+                  <span className="lobby-rounds-time">
+                    {roundsDuration(option.rounds, players.length)}
                   </span>
-                </span>
-                <span className="lobby-toggle-detail" data-testid="minigames-summary">
-                  {minigamesDetail.short}
-                </span>
-              </span>
-            </button>
-          </div>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
 
+        <div className="lobby-extras-row">
           <button
             type="button"
-            className="start-button"
-            data-testid="start-button"
-            data-readiness={start.readiness}
-            data-highlight={start.highlighted}
-            disabled={!start.enabled}
+            role="switch"
+            className="lobby-toggle"
+            data-testid="more-reaction-time"
+            aria-checked={moreReactionTime}
             onClick={() => {
-              onStart();
+              onMoreReactionTime(!moreReactionTime);
             }}
           >
-            Los geht’s!
-            <span className="start-button-rounds" data-testid="start-button-detail">
-              {lobby.settings.rounds === 1 ? '1 Runde' : `${String(lobby.settings.rounds)} Runden`}
-              {boardName === null ? '' : ` · ${boardName}`}
+            <span className="lobby-toggle-track" aria-hidden="true">
+              <span className="lobby-toggle-thumb" />
+            </span>
+            <span className="lobby-toggle-text">
+              <span className="lobby-toggle-label">Mehr Zeit zum Reagieren</span>
+              <span className="lobby-toggle-detail">
+                {moreReactionTime ? 'An: 5 s zum Festhalten' : 'Aus: 3 s zum Festhalten'}
+              </span>
             </span>
           </button>
-          <p className="start-hint" data-testid="start-hint">
-            {start.hint}
-          </p>
-
-          {showJoinHelp && (
-            <div className="join-help" role="note" data-testid="join-help">
-              <strong>Noch kein Handy verbunden? Firewall/WLAN prüfen:</strong>
-              <ul>
-                <li>
-                  Handy im selben WLAN wie der PC – kein Gäste-WLAN (Geräte sind dort oft
-                  abgeschirmt).
-                </li>
-                <li>
-                  PC-Firewall: Zugriff für Node.js im <em>privaten</em> Netzwerk erlauben (Port{' '}
-                  {joinUrl ? new URL(joinUrl).port || '80' : '8787'}).
-                </li>
-                <li>
-                  Seite lädt nicht? {urls.length > 1 ? '„Andere Adresse“ wählen oder ' : ''}
-                  Server mit <code>PUBLIC_HOST=&lt;IP des PCs&gt;</code> starten.
-                </li>
-              </ul>
-              <p>
-                Ausführlich: <code>docs/network-setup.md</code>
-              </p>
-            </div>
-          )}
+          <button
+            type="button"
+            className="lobby-toggle lobby-minigames"
+            data-testid="minigames-open"
+            aria-haspopup="dialog"
+            aria-label={`Minispiele: ${minigamesDetail.long}`}
+            onClick={() => {
+              setGalleryOpen(true);
+            }}
+          >
+            <span className="lobby-toggle-text">
+              <span className="lobby-toggle-label">
+                Minispiele{' '}
+                <span className="lobby-board-next" aria-hidden="true">
+                  ›
+                </span>
+              </span>
+              <span className="lobby-toggle-detail" data-testid="minigames-summary">
+                {minigamesDetail.short}
+              </span>
+            </span>
+          </button>
         </div>
+
+        <button
+          type="button"
+          className="start-button"
+          data-testid="start-button"
+          data-readiness={start.readiness}
+          data-highlight={start.highlighted}
+          disabled={!start.enabled}
+          onClick={() => {
+            onStart();
+          }}
+        >
+          Los geht’s!
+          <span className="start-button-rounds" data-testid="start-button-detail">
+            {lobby.settings.rounds === 1 ? '1 Runde' : `${String(lobby.settings.rounds)} Runden`}
+            {boardName === null ? '' : ` · ${boardName}`}
+          </span>
+        </button>
+        <p className="start-hint" data-testid="start-hint">
+          {start.hint}
+        </p>
       </div>
       {galleryOpen && (
         <MinigameGallery

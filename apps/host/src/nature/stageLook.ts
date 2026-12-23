@@ -10,6 +10,7 @@
  */
 import type { Camera } from '@babylonjs/core/Cameras/camera.js';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture.js';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture.js';
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
@@ -34,10 +35,12 @@ import {
   tree,
   type Grass,
 } from './geometry.ts';
-import { applyNatureLook, type NatureLook } from './lighting.ts';
+import { applyNatureLook, isSkyMesh, type NatureLook } from './lighting.ts';
 import { NatureMaterials, type PlainOptions } from './materials.ts';
 import { fbm, seeded } from './noise.ts';
 import { QUALITY } from './quality.ts';
+import { isSeaMesh } from './sea.ts';
+import type { SurfaceClock } from './shaders.ts';
 import type { LookSettings } from './settings.ts';
 import { createTerrain, type Terrain } from './terrain.ts';
 
@@ -114,6 +117,9 @@ function blanketTexture(scene: Scene): DynamicTexture {
     ctx.fillRect(0, i, 512, 2);
   }
   tex.update();
+  // Dynamische Texturen klemmen sonst am Rand: Das Karo zöge sich ab der zweiten Kachel lang.
+  tex.wrapU = Texture.WRAP_ADDRESSMODE;
+  tex.wrapV = Texture.WRAP_ADDRESSMODE;
   tex.uScale = 3;
   tex.vScale = 3;
   return tex;
@@ -129,6 +135,7 @@ export function createStageLook(
     reflections: quality.environment,
     detail: quality.materialDetail,
   });
+  const clock: SurfaceClock = { seconds: 0 };
   const casters = new Set<AbstractMesh>();
   const own = new Set<AbstractMesh>();
   let world: {
@@ -250,6 +257,7 @@ export function createStageLook(
       avoid: (x, z) => inArea(x, z, 0.3),
       tipHex: settings.mood.grassTip,
       rnd,
+      clock,
     });
     for (const mesh of scene.meshes) if (!before.has(mesh)) own.add(mesh);
     world = { terrain, grass, lanterns };
@@ -289,6 +297,7 @@ export function createStageLook(
         viewDistance: distance,
         lanterns: world.lanterns,
         terrain: world.terrain,
+        clock,
         grass: world.grass,
         ...(options.extraLights ? { extraLights: options.extraLights } : {}),
       });
@@ -296,7 +305,11 @@ export function createStageLook(
       // Schatten: alles Sichtbare der Szene (ohne Kulisse) plus Bäume und Requisiten.
       for (const mesh of scene.meshes) {
         if (own.has(mesh) || !mesh.isVisible || !mesh.isEnabled()) continue;
-        if (mesh.skeleton) continue; // Figuren werfen über ihren Schattenkörper
+        // Meer, Himmel und Dunst reichen bis zum Horizont: Als Schattenwerfer zögen sie die
+        // Schattenkarte so weit auf, dass kein Schatten mehr zu sehen wäre.
+        if (isSeaMesh(mesh.name) || isSkyMesh(mesh.name)) continue;
+        // Figuren werfen über ihren Schattenkörper; ihr Abzeichen läge sonst selbst darin.
+        if (mesh.skeleton || mesh.name.startsWith('figur-')) continue;
         casters.add(mesh);
         if (mesh.getClassName() !== 'InstancedMesh') mesh.receiveShadows = true;
       }

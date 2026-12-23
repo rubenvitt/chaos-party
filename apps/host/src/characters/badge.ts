@@ -20,11 +20,15 @@ export interface Badge {
   dispose(): void;
 }
 
-function flat(mat: StandardMaterial, hex: string, emissive: number): StandardMaterial {
-  const color = Color3.FromHexString(hex);
-  mat.diffuseColor = color;
-  mat.emissiveColor = color.scale(emissive);
-  mat.specularColor = new Color3(0.05, 0.05, 0.05);
+/**
+ * Farbe ohne Licht: Slot-Farbe und Symbol sehen in Sonne, Schatten und Nacht gleich aus. (Als
+ * beleuchtetes `StandardMaterial` überstrahlte die PBR-Sonne das Weiß samt Symbol, CHAOS-253.)
+ */
+function flat(mat: StandardMaterial, hex: string): StandardMaterial {
+  mat.disableLighting = true;
+  mat.diffuseColor = Color3.Black();
+  mat.specularColor = Color3.Black();
+  mat.emissiveColor = Color3.FromHexString(hex);
   return mat;
 }
 
@@ -75,9 +79,9 @@ export function createBadge(
   color: string,
   prefix: string,
 ): Badge {
-  const plateMat = flat(new StandardMaterial(`${prefix}-abzeichen-weiss`, scene), '#ffffff', 0.45);
-  const rimMat = flat(new StandardMaterial(`${prefix}-abzeichen-rand`, scene), INK, 0);
-  const symbolMat = flat(new StandardMaterial(`${prefix}-abzeichen-symbol`, scene), color, 0.3);
+  const plateMat = flat(new StandardMaterial(`${prefix}-abzeichen-weiss`, scene), '#ffffff');
+  const rimMat = flat(new StandardMaterial(`${prefix}-abzeichen-rand`, scene), INK);
+  const symbolMat = flat(new StandardMaterial(`${prefix}-abzeichen-symbol`, scene), color);
 
   const rim = CreateCylinder(
     `${prefix}-abzeichen-rand`,

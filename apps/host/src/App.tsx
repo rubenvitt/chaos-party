@@ -80,7 +80,7 @@ const isKnownMinigame = (id: string) => getMinigameInfo(id) !== undefined;
 const BoardStage = lazy(() => loadBoardStage().then((m) => ({ default: m.BoardStage })));
 
 export function App({ config }: AppProps) {
-  const { seed, test, local, debug } = config;
+  const { seed, test, local, debug, arena } = config;
   const localBoard = local && config.board;
   // Nur mit `?debug=1` (CHAOS-45, CHAOS-39): Bildrate, Eingang→Frame und Kennzahlen je Szene.
   const [monitor] = useState<PerfMonitor | null>(() => (debug ? createPerfMonitor() : null));
@@ -166,7 +166,11 @@ export function App({ config }: AppProps) {
       canvas.setAttribute('aria-label', 'Spielszene');
       stage.appendChild(canvas);
 
-      const scene = createGameScene(canvas, { seed, testMode: test });
+      const scene = createGameScene(canvas, {
+        seed,
+        testMode: test,
+        view: local || arena ? 'arena' : 'lobby',
+      });
       sceneRef.current = scene;
       scene.setPlayers(playersRef.current);
 
@@ -232,7 +236,7 @@ export function App({ config }: AppProps) {
         if (hook && window.__chaos === hook) delete window.__chaos;
       };
     }
-  }, [seed, test, local, hub, boardMode]);
+  }, [seed, test, local, arena, hub, boardMode]);
 
   // Sobald die Arena steht, Brett und Minispiel-Bühne im Hintergrund laden (CHAOS-53), damit
   // der Start der Partie nicht auf den Chunk wartet. Nicht im rein lokalen Arena-Modus.
@@ -340,7 +344,6 @@ export function App({ config }: AppProps) {
   const onBoardScene = useCallback((scene: BoardScene | null) => {
     boardSceneRef.current = scene;
   }, []);
-  const { arena } = config;
   const { start, results, submitMinigameResult, command } = session;
   // Rundenzahl (CHAOS-36): Die Lobby zeigt die Server-Einstellung (`lobby.settings.rounds`).
   // `?rounds=` stellt sie beim ersten Lobby-Stand per `configure` ein; eine Wahl in der Lobby

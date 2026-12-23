@@ -48,8 +48,8 @@ export function symbolMesh(scene: Scene, name: string, symbol: string, radius = 
   for (let index = 0; index < outline.length; index++) {
     indices.push(0, 1 + ((index + 1) % outline.length), 1 + index);
   }
-  const normals: number[] = [];
-  VertexData.ComputeNormals(positions, indices, normals);
+  // Zum Betrachter (−Z der Tafel), sonst läge die Slot-Farbe immer im eigenen Schatten.
+  const normals = positions.map((_, index) => (index % 3 === 2 ? -1 : 0));
   const data = new VertexData();
   data.positions = positions;
   data.indices = indices;
@@ -77,7 +77,7 @@ export function createSlotBadge(stage: MinigameStage, player: MinigamePlayer): T
   const symbol = stage.track(symbolMesh(scene, stage.name('symbol', slot), player.symbol));
   symbol.parent = badge;
   symbol.position.z = -0.01;
-  symbol.material = stage.material(player.color, { emissive: 0.5 });
+  symbol.material = stage.material(player.color, { emissive: 0.15 });
   plate.material.backFaceCulling = false;
   symbol.material.backFaceCulling = false;
   return badge;
