@@ -965,6 +965,9 @@ Automatisch geprüft: PC-Lobby mit 1 Mensch (synthetischer Controller) und KI pe
 | KI16 | Start mit 1 Mensch + 3 KI (für CHAOS-186, ADR-020 Nachtrag 7) | In der Lobby nur „KI“; ab dem Start trägt jede KI einen anderen Stil („KI · Saboteur“, „KI · Sammler“, „KI · Draufgänger“ oder „KI · Fuchs“) im HUD, im Minispiel und im Endstand, auch am Fernseher lesbar | | Foto |
 | KI17 | „Nochmal spielen“ (für CHAOS-186) | Die Stile werden neu gezogen (kann zufällig gleich bleiben), Stärken bleiben | | Foto |
 | KI18 | Ganze Partie gegen „Saboteur“ und „Sammler“ (für CHAOS-186, Spielgefühl in CHAOS-185) | Der Saboteur klaut und legt spürbar öfter Fallen; fühlt sich ein Stil unfair stark an? | | Notiz |
+| KI19 | Schnellfeuer mit KI (für CHAOS-184), z. B. „Minispiele üben“ oder in der Partie | Die KI spielt alle Mikro-Spiele mit und bekommt Punkte | | Video |
+| KI20 | „Nochmal spielen“ am PC und die zweite Partie bis zum ersten Minispiel (für CHAOS-184) | Anleitung und Minispiel erscheinen wie in der ersten Partie | | Video |
+| KI21 | Stärken im Vergleich (für CHAOS-183, Spielgefühl in CHAOS-185) | Leicht ist gut schlagbar, wirkt aber nicht wie ein Statist; schwer fordert und macht auch Fehler | | Notiz |
 
 ## 50. Pilotwelle: acht neue Minispiele (für CHAOS-91, Zwischenabnahme CHAOS-92)
 
