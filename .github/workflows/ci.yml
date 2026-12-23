@@ -317,7 +317,10 @@ jobs:
         env:
           # Ohne JIT wie auf tvOS; JSC im Harness läuft auf macOS ohnehin faktisch ohne (EXP-024).
           JSC_useJIT: 'false'
-        run: apps/apple-host/harness/run.sh full
+        # Die Rotation hat mehr Spiele als eine Partie Runden: zwei Teile bauen zusammen alle auf.
+        run: |
+          apps/apple-host/harness/run.sh full teil=1/2
+          apps/apple-host/harness/run.sh full teil=2/2
 
       # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
       # Ende des Countdowns fertig sein (Aufbau-Budget wächst mit der Tick-Dauer).
@@ -325,7 +328,9 @@ jobs:
         if: hashFiles('apps/apple-host/project.yml') != ''
         env:
           JSC_useJIT: 'false'
-        run: apps/apple-host/harness/run.sh full hz=10
+        run: |
+          apps/apple-host/harness/run.sh full teil=1/2 hz=10
+          apps/apple-host/harness/run.sh full teil=2/2 hz=10
 
       # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in
       # die Lobby. Der zweite Lauf lädt die Stimmen-Datei des ersten wie nach einem App-Neustart.
