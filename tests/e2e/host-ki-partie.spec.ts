@@ -11,6 +11,7 @@
  *
  * Was das **nicht** beweist: ob die KI Spaß macht (Rubens Playtest, CHAOS-185).
  */
+import { fileURLToPath } from 'node:url';
 import type { Page } from '@playwright/test';
 import { withRules } from '../../packages/game-core/src/index.ts';
 import { rotationInfos } from '../../packages/minigames/src/catalog.ts';
@@ -65,18 +66,11 @@ const AI_SLOTS = [2, 3, 4] as const;
 const STRENGTHS = { 2: [0, 'mittel'], 3: [1, 'schwer'], 4: [2, 'dynamisch'] } as const;
 const HOST_URL = '/host/?test=1';
 
-/** Alles außer den Abzeichen: Namen, Zahlen und Figuren hängen an Schrift und Spielverlauf. */
-const rankingMask = (page: Page) => [
-  page.locator(
-    [
-      '.finale-rank-place',
-      '.finale-rank-figure',
-      '.finale-rank-name',
-      '.finale-rank-badge',
-      '.finale-rank-values',
-    ].join(', '),
-  ),
-];
+/**
+ * Nur die Abzeichen vergleichen: Die Partie läuft in Echtzeit, Reihenfolge und Gleichstände
+ * hängen vom Tempo des Rechners ab. Das Stylesheet setzt jedes Abzeichen an eine feste Stelle.
+ */
+const BADGE_STYLE = fileURLToPath(new URL('./host-ki-partie.css', import.meta.url));
 
 /** Lässt Brett-Regie und Minispiele laufen, bis `done` gilt; liefert die gespielten Minispiele. */
 async function playUntil(host: Page, done: () => boolean, what: string): Promise<Set<string>> {
@@ -153,10 +147,12 @@ test.describe('Ganze Partie mit KI am PC-Host (Node-Server, Production-Build)', 
       }
       await expect(page.getByTestId('board-rank-1')).toBeVisible();
       await expect(page.getByTestId('board-rank-ai-1')).toHaveCount(0);
-      await expect(page.locator('.finale-ranking')).toHaveScreenshot('endstand-ki.png', {
-        mask: rankingMask(page),
-        timeout: 45_000,
-      });
+      for (const slot of AI_SLOTS) {
+        await expect(page.getByTestId(`board-rank-ai-${String(slot)}`)).toHaveScreenshot(
+          `endstand-ki-${String(slot)}.png`,
+          { stylePath: BADGE_STYLE, timeout: 45_000 },
+        );
+      }
 
       // Revanche: dieselben KI-Plätze mit ihrer Stärke; die zweite Partie läuft wieder durch.
       await page.getByTestId('rematch-button').click();

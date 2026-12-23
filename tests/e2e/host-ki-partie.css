@@ -1,0 +1,22 @@
+/*
+ * Nur für die Bildprüfung der KI-Abzeichen im Endstand (host-ki-partie.spec.ts): feste Stelle je
+ * Platz und eckig, damit Reihenfolge, Zeilenhöhe und Zeilenfarbe das Bild nicht verändern.
+ */
+.finale-rank-ai {
+  position: fixed !important;
+  left: 20px;
+  z-index: 1000;
+  border-radius: 0 !important;
+}
+
+.finale-rank-ai[data-testid='board-rank-ai-2'] {
+  top: 20px;
+}
+
+.finale-rank-ai[data-testid='board-rank-ai-3'] {
+  top: 60px;
+}
+
+.finale-rank-ai[data-testid='board-rank-ai-4'] {
+  top: 100px;
+}
