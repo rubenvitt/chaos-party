@@ -172,6 +172,12 @@ describe('describePlay', () => {
     expect(picked.options.map((option) => option.state)).toEqual(['idle', 'idle', 'picked']);
     expect(picked).toMatchObject({ locked: true, spoken: 'Deine Wahl: → 2 Münzen' });
     expect(describeSecret({ ...secret, aim: null }).spoken).toBe('Noch keine Wahl');
+    // Antippbar nur mit Angebot des Servers und offener Wahl (CHAOS-244).
+    const tap: Action[] = [...actions, 'pick'];
+    expect(aimed.secret?.tappable).toBe(false);
+    expect(describePlay(play(tap, { ...tueren, secret })).secret?.tappable).toBe(true);
+    expect(describeSecret({ ...secret, aim: null, pick: 'links' }, tap).tappable).toBe(false);
+    expect(describeSecret({ ...secret, locked: true }, tap).tappable).toBe(false);
     // Außerhalb von `play` keine Rückmeldung.
     const intro = { ...tueren, stage: 'intro' as const, secret };
     expect(describePlay(play(actions, intro)).secret).toBeNull();

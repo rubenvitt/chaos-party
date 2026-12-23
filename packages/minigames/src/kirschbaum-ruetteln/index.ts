@@ -100,7 +100,7 @@ class KirschbaumRuetteln extends KitMinigame<KirschLogic, KirschEvent> {
   }
 
   protected input(slot: Slot, input: MinigameInput, logic: KirschLogic): KirschEvent | null {
-    if (input.type === 'move') return null;
+    if (input.type === 'move' || input.type === 'pick') return null;
     if (input.button === 'b') logic.setReaching(slot, input.type === 'press');
     return input.type === 'press' && input.button === 'a' ? logic.shake(slot) : null;
   }

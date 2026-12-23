@@ -1095,6 +1095,18 @@ export class Session {
       this.reject(conn, 'paused', 'Spiel ist pausiert', seq);
       return;
     }
+    if (message.type === 'pick') {
+      const check = this.game?.checkPick(player.slot, message.option) ?? 'none';
+      if (check === 'invalid') {
+        this.reject(conn, 'invalid-choice', 'Option steht nicht zur Wahl', seq);
+        return;
+      }
+      if (check === 'done') {
+        // Doppeltipp: Die Wahl steht schon, kein Fehler.
+        conn.seq.accept(seq);
+        return;
+      }
+    }
     const action = actionOf(message);
     if (!this.contextFor(player).actions.includes(action)) {
       this.reject(conn, 'out-of-phase', `${action} wird gerade nicht angeboten`, seq);
@@ -1886,7 +1898,7 @@ export class Session {
         : { layout: 'board', actions: [], board };
     }
     if (minigame?.stage === 'play') {
-      return { layout: 'joystick-buttons', actions: game.minigameActions(), board, minigame };
+      return { layout: 'joystick-buttons', actions: game.minigameActions(slot), board, minigame };
     }
     if (minigame?.stage === 'results') {
       // Daumen (CHAOS-87): freiwillig, nur in der Ergebnisanzeige; die eigene Stimme steht dabei.
@@ -2040,6 +2052,8 @@ function actionOf(message: InputMessage): Action {
       return 'gesture';
     case 'reaction':
       return 'reaction';
+    case 'pick':
+      return 'pick';
   }
 }
 
@@ -2061,5 +2075,7 @@ function toIntent(message: InputMessage): InputIntent {
         seq: message.seq,
         windowId: message.windowId,
       };
+    case 'pick':
+      return { type: 'pick', slot: message.slot, seq: message.seq, option: message.option };
   }
 }

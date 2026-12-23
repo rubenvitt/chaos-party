@@ -37,6 +37,8 @@
  * 10. Reihe „Mitspieler“ der Lobby (CHAOS-238, `seat:<n>`/`seat-remove:<n>`, nur Spielleitung)
  *    wirkt beim Abheben auf dem Knopf. Was das Tippen bewirkt (KI setzen, nächste Stärke,
  *    entfernen), entscheidet der Aufrufer aus dem dann aktuellen Kontext.
+ * 11. Optionen der geheimen Wahl (CHAOS-244, `secret:<option>`) legen wie Knopf A schon beim
+ *    Aufsetzen fest. Geschlossen oder schon gewählt sind sie `inert`.
  */
 import {
   isCharacterId,
@@ -52,6 +54,7 @@ import {
   parseChoiceControl,
   parsePickControl,
   parseSeatControl,
+  parseSecretControl,
   parseVoteControl,
   rectContains,
   sameFrame,
@@ -75,6 +78,7 @@ export type ZoneEffect =
       readonly option: string;
     }
   | { readonly type: 'pick'; readonly slot: SlotNumber; readonly character: CharacterId }
+  | { readonly type: 'secret'; readonly slot: SlotNumber; readonly option: string }
   | { readonly type: 'vote'; readonly slot: SlotNumber; readonly vote: Vote }
   | {
       readonly type: 'seat';
@@ -247,6 +251,8 @@ export function createZoneTracker(initialZones: readonly ZoneGeometry[] = []): Z
       if (button !== null) effects.push({ type: 'press', slot: zone.slot, button });
       const choice = instant ? parseChoiceControl(control) : null;
       if (choice !== null) effects.push({ type: 'choose', slot: zone.slot, ...choice });
+      const option = parseSecretControl(control);
+      if (option !== null) effects.push({ type: 'secret', slot: zone.slot, option });
       return effects;
     },
 

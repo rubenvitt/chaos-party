@@ -4,7 +4,7 @@
 import type { CharacterId, SlotNumber } from '@chaos-party/protocol';
 import { describePrompt, isLocked, ownPrompt } from '../board/prompt.ts';
 import { describeLobby, describeSeats, type SiblingCharacter } from '../lobby/view.ts';
-import { describeVote, introReadyState, offeredActions } from '../minigame/view.ts';
+import { describePlay, describeVote, introReadyState, offeredActions } from '../minigame/view.ts';
 import type { PendingChoice, SlotContext } from '../state/reducer.ts';
 import type { ZoneChoicesInput, ZoneControlsInput, ZoneLobbyInput } from './geometry.ts';
 
@@ -87,6 +87,8 @@ export function zoneControlsInput(
       : 'timer';
   // Daumen nach dem Minispiel (CHAOS-218), nur solange der Server `rate` anbietet.
   const vote = context.layout === 'board' && describeVote(context).open;
+  // Geheime Wahl im laufenden Minispiel (CHAOS-244).
+  const secret = context.layout === 'joystick-buttons' ? describePlay(context).secret : null;
   return {
     layout: context.layout,
     // Minispiel (CHAOS-33): nur Elemente, die der Steckbrief auch beschriftet.
@@ -96,5 +98,8 @@ export function zoneControlsInput(
     ...(lobby !== undefined && { lobby }),
     ...(introReady !== 'timer' && { introReady }),
     ...(vote && { vote: true as const }),
+    ...(secret && {
+      secret: { options: secret.options.map((option) => option.id), tappable: secret.tappable },
+    }),
   };
 }

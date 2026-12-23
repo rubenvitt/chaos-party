@@ -73,8 +73,11 @@ struct Action: OpenStringEnum {
     static let pickCharacter: Self = "pick-character"
     /// Thumbs up/down after a minigame (CHAOS-87; native UI: CHAOS-219).
     static let rate: Self = "rate"
+    /// Tap an option of the own secret choice (CHAOS-244), offered while it is open.
+    static let pick: Self = "pick"
     static let known: [Self] = [
         .ready, .move, .buttonA, .buttonB, .gesture, .reaction, .choose, .pickCharacter, .rate,
+        .pick,
     ]
 }
 
@@ -562,6 +565,8 @@ enum SlotIntent: Equatable, Sendable {
     /// Thumbs after a minigame (CHAOS-87, CHAOS-219): `minigameId` and `round` name the run
     /// (`minigame.id`, `board.round`); sending again changes the vote.
     case rate(slot: Int, minigameId: String, round: Int, vote: Vote)
+    /// Tap an option of the own secret choice (CHAOS-244): `option` from `minigame.secret.options`.
+    case pick(slot: Int, option: String)
     /// Lobby, lead only (CHAOS-179): set/change an AI seat (`strength` from `AI_STRENGTHS`) or
     /// remove it (`nil`, wire `null`). No UI yet (CHAOS-182).
     case aiSeat(slot: Int, seat: Int, strength: String?)
@@ -571,7 +576,7 @@ enum SlotIntent: Equatable, Sendable {
         case .ready(let slot), .move(let slot, _, _), .press(let slot, _),
             .release(let slot, _), .gesture(let slot, _), .reaction(let slot, _),
             .choose(let slot, _, _), .pickCharacter(let slot, _), .rate(let slot, _, _, _),
-            .aiSeat(let slot, _, _):
+            .aiSeat(let slot, _, _), .pick(let slot, _):
             slot
         }
     }
@@ -588,6 +593,7 @@ enum SlotIntent: Equatable, Sendable {
         case .pickCharacter: "pick-character"
         case .rate: "rate"
         case .aiSeat: "ai-seat"
+        case .pick: "pick"
         }
     }
 }
@@ -667,6 +673,8 @@ extension ControllerMessage: Codable {
                 try c.encode(minigameId, forKey: .minigameId)
                 try c.encode(round, forKey: .round)
                 try c.encode(vote, forKey: .vote)
+            case .pick(_, let option):
+                try c.encode(option, forKey: .option)
             case .aiSeat(_, let seat, let strength):
                 try c.encode(seat, forKey: .seat)
                 // `null` removes the AI seat: the key must be present (zod `nullable`, not optional).
@@ -728,6 +736,8 @@ extension ControllerMessage: Codable {
                 slot: slot, minigameId: try c.decode(String.self, forKey: .minigameId),
                 round: try c.decode(Int.self, forKey: .round),
                 vote: try c.decode(Vote.self, forKey: .vote))
+        case "pick":
+            intent = .pick(slot: slot, option: try c.decode(String.self, forKey: .option))
         case "ai-seat":
             intent = .aiSeat(
                 slot: slot, seat: try c.decode(Int.self, forKey: .seat),

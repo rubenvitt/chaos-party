@@ -425,7 +425,7 @@ function payoutRule(
   }
   const winners = outcome.winner === null ? null : (teams.teams[outcome.winner] ?? []);
   const losers = teams.teams.filter((team) => team !== winners).flat();
-  const soloWin = winners !== null && winners.length === 1 && losers.length > 1;
+  const soloWin = winners?.length === 1 && losers.length > 1;
   return {
     coins: (entry) => {
       if (winners === null) return rule.draw;

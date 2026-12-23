@@ -56,6 +56,7 @@ import {
   parseVoteControl,
   rectCenter,
   seatControl,
+  secretControl,
   seatParts,
   seatRects,
   seatsCompact,
@@ -336,6 +337,11 @@ export function ZoneBoard({
           case 'release':
             sendIntent({ type: effect.type, slot: effect.slot, button: effect.button });
             break;
+          case 'secret':
+            // Geheime Wahl antippen (CHAOS-244), nur solange der Server `pick` anbietet.
+            if (!ctxs[effect.slot]?.actions.includes('pick')) break;
+            sendIntent({ type: 'pick', slot: effect.slot, option: effect.option });
+            break;
           case 'ready': {
             const context = ctxs[effect.slot];
             if (!context?.actions.includes('ready')) break;
@@ -583,7 +589,18 @@ const Zone = memo(function Zone({
         )}
         {play?.secret && (
           // CHAOS-242: geheime Wahl der Zone (die Nachbarin sieht sie mit, README §7 Nr. 4).
-          <MinigameSecretStrip secret={play.secret} className="zone-minigame-secret" />
+          <MinigameSecretStrip
+            secret={play.secret}
+            className="zone-minigame-secret"
+            rects={
+              new Map(
+                play.secret.options.flatMap(({ id }) => {
+                  const geometry = control(secretControl(id));
+                  return geometry ? [[id, rectStyle(geometry.rect)] as const] : [];
+                }),
+              )
+            }
+          />
         )}
 
         {lobby && <ZoneLobby zone={zone} view={lobby} seats={seats} />}
