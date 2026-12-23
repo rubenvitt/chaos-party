@@ -126,6 +126,9 @@ describe('Seilbahn', () => {
     expect(ofType(r.events, 'coins-changed')[0]).toEqual(
       expect.objectContaining({ slot, delta: -8, balance: 12, reason: 'event' }),
     );
+    // Daran erkennen die Hosts den Fahrpreis (CHAOS-226): direkt nach der Wegwahl.
+    const chosen = r.events.findIndex((e) => e.type === 'path-chosen');
+    expect(r.events[chosen + 1]).toMatchObject({ type: 'coins-changed', slot, reason: 'event' });
     // Von f04 noch zwei Schritte: Bergstation g06, dann g07 (Trophäenfeld, ohne Trophäe dort).
     expect(ofType(r.events, 'moved').find((e) => e.slot === slot)?.path).toEqual([
       MOUNTAIN_STATION,
