@@ -81,7 +81,7 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
                                                               "long": "4 im Topf, 2 Favoriten, 1 gesperrt" } } },
   "board": null | {
     "round": 1, "rounds": 10, "activeSlot": 1 | null,
-    "spaces": [{ "id": "s01", "x": 0, "z": 0, "kind": "start" | "coins-plus" | "coins-minus" | "event" | "item" | "trophy" }],
+    "spaces": [{ "id": "s01", "x": 0, "z": 0, "kind": "start" | "coins-plus" | "coins-minus" | "event" | "item" | "trophy" | "lot" }],
     "pawns": [{ "slot": 1, "spaceId": "s03", "x": 1.2, "z": -3.4, "character": "raccoon",
                 "y": 0.4, "hop": null | { "from": "s03", "to": "s04", "t": 0.5, "style": "walk" | "gust" | "swap" },
                 "heading": null | 1.57, "connected": true }],                   // Lage aus der Brett-Regie (CHAOS-143)

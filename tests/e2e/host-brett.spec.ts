@@ -6,6 +6,7 @@
  * Zeit vergeht nur über `stepFrames` (je 1/60 s), damit Animationen und Screenshots stabil sind.
  */
 import type { Page } from '@playwright/test';
+import { PROTOCOL_VERSION } from './fixtures/fakeSession.ts';
 import { expect, test } from './fixtures/test.ts';
 import type {} from '../../apps/host/src/testHook.ts';
 
@@ -196,6 +197,46 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
     await stepFrames(page, 30);
     await settleGpu(page);
     await expect(page).toHaveScreenshot('host-brett-rummelplatz.png', { mask: hudMask(page) });
+    expectNoProblems(problems);
+  });
+
+  test('Losbude: Figur zieht ein Los, Ansage und Münzen erscheinen (CHAOS-217)', async ({
+    page,
+  }) => {
+    const problems = collectProblems(page);
+    await openBoard(page, '&brett=rummelplatz');
+    const start = await demoView(page, 0);
+    const players = start.players as { slot: number; spaceId: string; coins: number }[];
+    const viewWith = (spaceId: string, coins: number) => ({
+      ...start,
+      boardId: 'rummelplatz',
+      gamePhase: 'space-event',
+      prompt: null,
+      traps: [],
+      trophySpaces: ['s05', 's12', 's20'],
+      players: players.map((p) => ({
+        ...p,
+        ...(p.slot === 1 ? { spaceId, coins } : { spaceId: 's01' }),
+      })),
+    });
+    const message = { v: PROTOCOL_VERSION, type: 'board' };
+    // Lücke in `eventSeq`: springt ohne Animation auf das Feld vor der Losbude.
+    await feed(page, { ...message, view: viewWith('s02', 12), events: [], eventSeq: 500 });
+    await playUntilIdle(page);
+    await feed(page, {
+      ...message,
+      view: viewWith('s03', 22),
+      events: [
+        { type: 'moved', slot: 1, path: ['s03'] },
+        { type: 'lot-drawn', slot: 1, prize: 'jackpot' },
+        { type: 'coins-changed', slot: 1, delta: 10, balance: 22, reason: 'event' },
+      ],
+      eventSeq: 500,
+    });
+    await playUntilIdle(page);
+    expect((await pawnSpaces(page))[1]).toBe('s03');
+    await expect(page.locator('.board-messages')).toContainText('Hauptgewinn für Blau!');
+    await expect(page.locator('.board-messages')).toContainText('Blau bekommt 10 Münzen');
     expectNoProblems(problems);
   });
 

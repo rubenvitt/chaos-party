@@ -22,6 +22,9 @@ export {
   COIN_RAIN_AMOUNT,
   GUST_MAX_STEPS,
   GUST_MIN_STEPS,
+  LOT_COINS_AMOUNT,
+  LOT_JACKPOT_AMOUNT,
+  LOT_WEIGHTS,
   LUCKY_FIND_AMOUNT,
 } from './spaces.ts';
 export { ITEM_KINDS } from './items.ts';
