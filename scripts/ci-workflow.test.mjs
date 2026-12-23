@@ -9,7 +9,7 @@ const jobIds = [...jobs.matchAll(/^ {2}([\w-]+):$/gm)].map((match) => match[1]);
 describe('Sammel-Check in ci.yml', () => {
   it('hängt über `needs` von allen anderen Jobs ab', () => {
     const block = jobs.slice(jobs.indexOf('\n  all:\n'));
-    const needs = /^ {4}needs: \[(.+)\]$/m.exec(block)?.[1].split(', ') ?? [];
+    const needs = /^ {4}needs: \[(.+)\]$/m.exec(block)?.[1]?.split(', ') ?? [];
 
     expect(jobIds).toContain('all');
     expect([...needs].sort()).toEqual(jobIds.filter((id) => id !== 'all').sort());
