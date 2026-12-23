@@ -1,4 +1,5 @@
 import { getMinigameInfo } from '@chaos-party/minigames/catalog';
+import { preloadMinigameModule } from '@chaos-party/minigames/lazy';
 import {
   lazy,
   Suspense,
@@ -106,6 +107,12 @@ export function App({ config }: AppProps) {
   // Modul des Minispiels der Runde (eigener Chunk, CHAOS-86) laden, sobald der Stand es nennt;
   // die Bühne hängt erst ein, wenn es da ist (kein Suspense, keine 300-ms-Drossel).
   const minigameModule = useMinigameModuleStatus(minigameInfo?.id);
+  // CHAOS-225: Im letzten Zug der Runde nennt der Stand das nächste Minispiel vorab. Nur im
+  // Hintergrund laden, nichts anzeigen – das Spiel bleibt bis zur Anleitung geheim.
+  const nextMinigame = local ? undefined : latest.view?.nextMinigame;
+  useEffect(() => {
+    if (nextMinigame !== undefined) preloadMinigameModule(nextMinigame);
+  }, [nextMinigame]);
   // Bühnen-Chunk ohne `React.lazy` (keine Suspense-Drossel beim ersten Minispiel, CHAOS-86).
   const MinigameScreenById = useMinigameStage(!local && boardMode);
   // Messung (nur `?debug=1`): Brett → Minispiel zählt ab Empfang des Stands, der das Minispiel

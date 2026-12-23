@@ -167,7 +167,18 @@ Spiele der Familie „Bluff & geheime Wahl“ (`secretChoice`) brauchen am Contr
 
 Verworfen: die Wahl per Tippen auf die Optionen (bräuchte einen neuen Eingabeweg Controller → Host; zurückgestellt) und die Rückmeldung im allgemeinen Hinweis `cue` (der geht an alle Controller).
 
-## Nachtrag 11 (2026-12-23, CHAOS-244): geheime Wahl per Antippen
+## Nachtrag 11 (2026-12-23, CHAOS-225): nächstes Minispiel vorab an den Host
+
+Der Host im Browser lädt jedes Minispiel als eigenen Chunk (ADR-004 Nachtrag 2). Damit er damit nicht bis zur Anleitung warten muss, nennt der Brett-Stand das Spiel schon im letzten Zug der Runde: `BoardView.nextMinigame` (v4-Nachtrag, optional).
+
+- **game-core:** `upcomingMinigame(state)` zieht probeweise auf einer Kopie, mit derselben Funktion wie der echte Start. Der Spielstand und der Seed-Verlauf bleiben unverändert; bestehende Partien laufen Wurf für Wurf gleich.
+- **Zeitpunkt:** Liegt noch etwas in der Mischung, steht das Spiel ab Beginn des letzten Zugs fest. Muss die Mischung erst neu gefüllt werden (erstes Minispiel jeder Partie), hängt sie von allen Würfen davor ab; dann kommt der Hinweis in `turn-end` (0,6 s vor der Anleitung). Nur das Brett-Ereignis „Schnellfeuer!“ kann ihn vorher noch ändern; dann lädt der Host zusätzlich Schnellfeuer.
+- **Geheim bis zur Anleitung:** Der Hinweis geht nur an den Host und löst dort nur `preloadMinigameModule` aus. Controller bekommen ihn nicht (Test `nextMinigame.integration.test.ts`). Maßgeblich bleibt `minigame`.
+- **Apple-Host:** hat alle Spiele im Bündel und ignoriert das Feld.
+
+Verworfen: die Mischung früher füllen (verschöbe den Seed-Verlauf aller Partien) und alle Spiele im Hintergrund laden (wächst mit dem Katalog auf ~200 Spiele).
+
+## Nachtrag 12 (2026-12-23, CHAOS-244): geheime Wahl per Antippen
 
 Löst die Zurückstellung aus Nachtrag 10 ein: Eine Option der Leiste lässt sich antippen und ist damit festgelegt, wie mit Stick und A. Stick und A bleiben daneben erhalten.
 

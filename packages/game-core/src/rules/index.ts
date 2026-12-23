@@ -53,6 +53,7 @@ export {
   DEFAULT_MINIGAME_RESULT_GRACE_MS,
   PLACEHOLDER_MINIGAME,
   playedMinigames,
+  upcomingMinigame,
 } from './minigame.ts';
 export {
   FAVORITE_WEIGHT,
