@@ -1009,3 +1009,12 @@ Automatisch geprüft (Linux): Browser-Host lädt je Spiel nur seine Sets, färbt
 | RL2 | Mac-App mit `--autostart --minispiele=toaster-timing,schnapp-den-kaese,nussregen-netz,rasensprenger-rodeo,eiswuerfel-sumo,bienenstock-honig,matschmaler --bild=/tmp/rq`, vier Bots | Jedes Spiel zeigt dieselben Requisiten wie der PC (Bilder `docs/screenshots/chaos237-requisiten-pc.jpg`): Toaster mit Slot-Streifen vorn, Mausefalle und Käse, Eicheln/Kescher/Korb, Rasensprenger, Eiswürfel im Limoglas, Bienenstock/Honigtopf/Bienen, Matscheimer und Regenwolke; nichts steht verkehrt herum, gespiegelt oder doppelt (Grundkörper unter dem Modell) | | `/tmp/rq-mg-*-play.png` neben den PC-Bildern |
 | RL3 | Wie RL2: Farben | `akzent` in Slot-Farbe (Toaster-Streifen, Korb-Band, Honigtopf-Band, Matsch), `zustand` folgt dem Spiel (Toast bräunt, Türen in eigenen Farben in der Galerie „Drei Türen“) | | Bilder |
 | RL4 | Apple TV: dieselbe Partie | Wie RL2, kein Ruckeln beim Wechsel Brett → Minispiel | | Log, Video |
+
+## 54. Grafik-Aufwertung: PC und Apple-Host (für CHAOS-253)
+
+Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Geräten:
+
+- [ ] PC, `?debug=1`: Brett (Wackelwald, Rummelplatz, Frostgipfel), Lobby und zwei Minispiele laufen flüssig (Ziel 60 Bilder je Sekunde bei 1080p). Sonst stellt die Automatik eine Stufe herunter; notieren, welche.
+- [ ] Vom Sofa: Wege, Felder und Schilder sind auch in der letzten Runde (Nacht) gut zu lesen.
+- [ ] Lobby auf dem Fernseher: QR-Code lässt sich aus der Entfernung scannen, Figuren laufen mit dem Stick.
+- [ ] Mac/Apple TV: Wege, Bäume und Strand sind auf allen drei Brettern zu sehen, nichts flackert.

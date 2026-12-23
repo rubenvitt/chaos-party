@@ -3185,3 +3185,22 @@ Bei gleicher Stärke bevorzugt sie niemanden. Sie hilft dem, der besser spielt, 
 **Grenzen:** Die Mensch-Näherungen sind Annahmen, keine gemessenen Menschen, und in den Minispielen spielen sie mit denselben Bots wie die KI. Die Zahlen zeigen, dass die Stufen zueinander passen, nicht, dass die Partie Spaß macht.
 
 **Offen für Playtest (CHAOS-185):** Fühlt sich „mittel“ wie ein Mitspieler an? Ist „leicht“ für Neulinge gut schlagbar, ohne langweilig zu sein? Merkt man bei „dynamisch“, dass die KI nachlässt?
+
+## EXP-047: Grafik-Aufwertung – Insel im Meer statt Insel im Dunst (2026-12-23, CHAOS-253)
+
+**Hypothese / gewünschtes Spielerlebnis:** Das Spiel wirkt auf den ersten Blick wie ein fertiges Party-Spiel. Der Weg über das Brett ist vom Sofa aus sofort zu erkennen, die Figuren stehen im Mittelpunkt.
+
+**Ausgangslage (Bildvergleich, Grafikstufe `hoch`):** Gras bräunlich und unruhig, Inseln vor leerer Dunstfläche, Nächte fast schwarz, Felder nur durch Pfeile verbunden, Lobby-Karte verdeckt die 3D-Szene.
+
+**Varianten:**
+
+- A: Stand vorher (ACES, Dunstscheibe, Texturwiese).
+- B: Meer, Strand, gemalte Wiese, Wege, neue Bäume, neutrale Farbabstimmung (Khronos PBR Neutral), Lobby mit Figuren in der Mitte.
+
+**Testumgebung:** Production-Build, Chromium mit Software-Rendering, 1280×720, Bilder je Brett, Stimmung und Minispiel; Bildvergleich in `docs/screenshots/chaos-253-*.jpg`.
+
+**Ergebnis:** B ist in allen geprüften Szenen klarer: Slot-Farben und Feldtypen heben sich ab, Wege sind durchgehend, Nächte lesbar. Beim Vergleich fiel auf, dass Minispiele und Lobby in A gar keine Schatten hatten (Dunstscheibe als Schattenwerfer); behoben.
+
+**Was das nicht beweist:** Bildrate auf echten Grafikkarten (hier nur Software-Rendering) und ob es den Spielern gefällt.
+
+**Entscheidung:** B behalten. **Offen für Playtest:** Gerätecheckliste §54.
