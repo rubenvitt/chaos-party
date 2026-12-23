@@ -6,8 +6,26 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-/** Obergrenze roh in Bytes (Stand CHAOS-139: ≈ 4,9 MiB, davon Babylon-Kern und Minispiele). */
+/**
+ * Größenplan bis 200 Minispiele (CHAOS-252, ADR-019 Nachtrag): Kern 3584 KiB + 200 × 11,5 KiB
+ * = 5888 KiB. Alle Spiele bleiben in einem Bündel; geladen wird es einmal beim Start.
+ */
 const BUDGET_BYTES = 5.75 * 1024 * 1024;
+/** Alles außer den Minispiel-Ordnern: Babylon-Kern, zod, Server, Regeln, Baukasten, Host-Logik. */
+const CORE_BUDGET_BYTES = 3.5 * 1024 * 1024;
+/** Je Minispiel-Ordner; Wellen-Spiele brauchen rund 10 KiB. Mehr gehört in den Baukasten. */
+const MINIGAME_BUDGET_BYTES = 16 * 1024;
+/** Spiele aus der Zeit vor dem Baukasten (CHAOS-87) und die Spielesammlung Schnellfeuer. */
+const LARGE_MINIGAME_BUDGET_BYTES = 40 * 1024;
+const LARGE_MINIGAMES = new Set([
+  'kruemel-kehraus',
+  'kuckucks-klatsche',
+  'pudding-gerangel',
+  'schnellfeuer',
+  'sockenregen',
+  'wackelturm',
+]);
+const PLANNED_MINIGAMES = 200;
 /** Havok kommt als eigene Datei; Wachstum hier hieße ein Versionssprung. */
 const WASM_BUDGET_BYTES = 2.5 * 1024 * 1024;
 /**
@@ -29,6 +47,14 @@ try {
   console.error('apps/apple-host/dist/chaos-host.js fehlt – vorher `pnpm build` ausführen.');
   process.exit(1);
 }
+/** @type {{ outputs: Record<string, { inputs: Record<string, { bytesInOutput: number }> }> }} */
+let meta;
+try {
+  meta = JSON.parse(readFileSync(join(dist, 'chaos-host.meta.json'), 'utf8'));
+} catch {
+  console.error('apps/apple-host/dist/chaos-host.meta.json fehlt – vorher `pnpm build` ausführen.');
+  process.exit(1);
+}
 let wasm = 0;
 try {
   wasm = statSync(join(dist, 'HavokPhysics.wasm')).size;
@@ -43,7 +69,46 @@ console.log(
   `Apple-Host-Bündel: ${kib(code.length)} (gzip ${kib(gzipSync(code).length)}), Budget ${kib(BUDGET_BYTES)}; ` +
     `Havok ${kib(wasm)}, Budget ${kib(WASM_BUDGET_BYTES)}`,
 );
+
+/** Bytes je Minispiel-Ordner @type {Map<string, number>} */
+const minigames = new Map();
+for (const output of Object.values(meta.outputs)) {
+  for (const [file, { bytesInOutput }] of Object.entries(output.inputs)) {
+    const id = /packages\/minigames\/src\/([^/]+)\//.exec(file)?.[1];
+    if (id) minigames.set(id, (minigames.get(id) ?? 0) + bytesInOutput);
+  }
+}
+const minigameBytes = [...minigames.values()].reduce((sum, bytes) => sum + bytes, 0);
+const coreBytes = code.length - minigameBytes;
+// Prognose mit dem Median der Baukasten-Spiele: Die großen alten kommen nicht mehr dazu, und die
+// winzigen Testspiele (pump-*) sollen sie nicht schönrechnen.
+const kitSizes = [...minigames]
+  .filter(([id]) => !LARGE_MINIGAMES.has(id))
+  .map(([, bytes]) => bytes)
+  .sort((a, b) => a - b);
+const kitMedian = kitSizes[Math.floor(kitSizes.length / 2)] ?? 0;
+const forecast = code.length + Math.max(0, PLANNED_MINIGAMES - minigames.size) * kitMedian;
+console.log(
+  `  Kern ${kib(coreBytes)}, Budget ${kib(CORE_BUDGET_BYTES)}; ${minigames.size} Minispiel-Ordner ` +
+    `${kib(minigameBytes)}; Prognose bei ${PLANNED_MINIGAMES} Spielen ${kib(forecast)}`,
+);
+
 let failed = false;
+if (minigames.size === 0) {
+  console.error('Kein Minispiel im Metafile gefunden – Pfad in diesem Skript prüfen.');
+  failed = true;
+}
+if (coreBytes > CORE_BUDGET_BYTES) {
+  console.error(`Kern über Budget: ${kib(coreBytes)} > ${kib(CORE_BUDGET_BYTES)}.`);
+  failed = true;
+}
+for (const [id, bytes] of minigames) {
+  const budget = LARGE_MINIGAMES.has(id) ? LARGE_MINIGAME_BUDGET_BYTES : MINIGAME_BUDGET_BYTES;
+  if (bytes > budget) {
+    console.error(`Minispiel ${id} über Budget: ${kib(bytes)} > ${kib(budget)}.`);
+    failed = true;
+  }
+}
 if (code.length > BUDGET_BYTES) {
   console.error(`Apple-Host-Bündel über Budget: ${kib(code.length)} > ${kib(BUDGET_BYTES)}.`);
   failed = true;
