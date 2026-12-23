@@ -8,7 +8,8 @@
  *   lädt die App vorab, sobald die Arena steht ({@link prefetchGameScenes}), damit der
  *   Wechsel in die Partie nicht auf das Netz wartet.
  * - **Je Minispiel** ein eigener Chunk (CHAOS-86, `@chaos-party/minigames/lazy`): lädt die App,
- *   sobald der Stand das Minispiel der Runde nennt (ab der Anleitung). So wächst weder Start
+ *   sobald der Stand das Minispiel der Runde nennt: vorab im letzten Zug der Runde (`nextMinigame`,
+ *   CHAOS-225), spätestens ab der Anleitung. So wächst weder Start
  *   noch Bühne mit dem Katalog.
  * - **Entwickler-Ansichten** (`?local=1&minigame=…`): nur bei Bedarf.
  *

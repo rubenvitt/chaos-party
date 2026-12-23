@@ -1300,6 +1300,12 @@ export const BoardViewSchema = z.strictObject({
     })
     .nullable(),
   /**
+   * v4-Nachtrag (CHAOS-225, optional): Kennung des Minispiels nach dem laufenden letzten Zug der
+   * Runde, nur damit der Host den Spiel-Chunk vorlädt. Nie anzeigen: Das Spiel bleibt bis zur
+   * Anleitung geheim. Kann sich bis dahin ändern; maßgeblich ist `minigame`.
+   */
+  nextMinigame: MinigameIdSchema.optional(),
+  /**
    * v4-Nachtrag (CHAOS-87, optional): Übungsrunde aus der Minispiel-Galerie (ein Minispiel, keine
    * Münzen; nach dem Ergebnis geht es zurück in die Lobby). Fehlt = `false`.
    */

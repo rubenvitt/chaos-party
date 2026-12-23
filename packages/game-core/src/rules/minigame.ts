@@ -26,7 +26,7 @@ import type {
 } from '../types.ts';
 import { DEFAULT_TEAM_REWARDS } from './defaults.ts';
 import { changeCoins, rankPlayers } from './economy.ts';
-import { playerOf, schedule, type Ctx } from './internal.ts';
+import { openDraft, playerOf, readInternal, schedule, type Ctx } from './internal.ts';
 import { gainRandomItem } from './items.ts';
 import {
   eligibleMinigames,
@@ -95,6 +95,26 @@ export function rapidFireDue(ctx: Ctx): MinigameSpec | null {
 export function playedMinigames(state: GameState): readonly string[] {
   const played = (state.internal as { minigamePlayed?: unknown }).minigamePlayed;
   return Array.isArray(played) ? played.filter((id): id is string => typeof id === 'string') : [];
+}
+
+/**
+ * Minispiel, das nach dem laufenden letzten Zug der Runde kommt (CHAOS-225): nur ein Hinweis zum
+ * Vorladen, der Stand ändert sich nicht. Zieht probeweise auf einer Kopie, also mit denselben
+ * Regeln wie {@link enterMinigame}. `null` außerhalb des letzten Zugs und ohne Minispiele.
+ *
+ * Muss die Mischung erst neu gefüllt werden (erstes Minispiel der Partie), hängt sie von allen
+ * Würfen davor ab; dann steht das Spiel erst in `turn-end` fest. Davor kann höchstens das
+ * Brett-Ereignis „Schnellfeuer!“ den Hinweis noch ändern.
+ */
+export function upcomingMinigame(state: GameState): string | null {
+  if (state.activeSlot === null || state.minigame !== null) return null;
+  const internal = readInternal(state);
+  if (internal.turnIndex !== state.turnOrder.length - 1) return null;
+  const ctx = openDraft(state);
+  if (state.phase !== 'turn-end' && internal.minigameBag.length === 0 && !rapidFireDue(ctx)) {
+    return null;
+  }
+  return drawMinigame(ctx)?.id ?? null;
 }
 
 /** Nach dem letzten Zug der Runde: Minispiel wählen und Anleitung zeigen. */
