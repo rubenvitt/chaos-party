@@ -25,6 +25,9 @@ describe('boardEventSound', () => {
     expect(name({ type: 'item-used', slot: 1, item: 'shield' })).toBe('shield');
     expect(name({ type: 'reaction-resolved', slot: 1, result: 'shield' })).toBe('shield');
     expect(name({ type: 'trophy-bought', slot: 1, spaceId: 's12' })).toBe('trophy');
+    // CHAOS-217: Hauptgewinn und Niete klingen verschieden.
+    expect(name({ type: 'lot-drawn', slot: 1, prize: 'jackpot' })).toBe('win');
+    expect(name({ type: 'lot-drawn', slot: 1, prize: 'blank' })).toBe('buzz');
   });
 
   it('keine Doppel-Klänge: Münzänderungen mit eigenem Ereignis bleiben stumm', () => {

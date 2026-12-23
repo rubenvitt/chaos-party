@@ -797,6 +797,8 @@ Automatisch geprüft (Mac): Regeln und Validierung (Unit- und Integrationstests,
 | RP4 | An Gabel B (oben Mitte) wählen | Controller zeigt „Karussell“ mit Zusatz „Karussell → …“ passend zum Tor; die Figur fährt ohne Nachfrage über das Karussell zum angesagten Ausgang | | Foto |
 | RP5 | Geisterbahn und Losbudengasse ansehen | Portale, Gespenster, Losbuden erkennbar, kein Feld verdeckt | | Foto |
 | RP6 | Apple TV: ganze Partie mit 4 Spielern | Bildrate wie auf dem Wackelwald (Gerätecheckliste §34), Log „Brett rummelplatz geladen … in … ms“ notieren | | Log |
+| RP8 | Losfeld ansehen und darauf landen (CHAOS-217), PC und Apple TV | Rosa Fünfeck mit Los und Losbude dahinter erkennbar; „Gewinn!“, „Hauptgewinn!“ oder „Niete!“ über der Figur, danach Münzen bzw. Item | | Foto |
+| RP9 | Spieltest-Frage (CHAOS-217) | Macht das Los Spaß, auch bei einer Niete? Kommen Lose oft genug vor? | | Notiz |
 | RP7 | Spieltest-Frage | Ist die Ost-Ausfahrt (Ehrenrunde zurück in die Geisterbahn) lustig oder ärgerlich? Ist klar, wohin das Karussell gerade fährt? | | Notiz |
 
 ## 42. Minispiel-Galerie und Daumen (für CHAOS-87)

@@ -122,8 +122,8 @@ Wege wie im Wackelwald, aber statt Wald ein Jahrmarkt bei Nacht. Thema per `Boar
 (Plattform unter dem Feld, Drehteil mit Pferdchen, rot-cremefarbenem Baldachin-Ring und
 goldenem Ausfahrt-Tor mit rotem Pfeil: zeigt auf den Ausgang der Runde, dreht beim
 Rundenwechsel eine volle Runde weiter), Riesenrad hinten rechts (dreht langsam, verdeckt keine
-Felder), Portale, Gespenster und Grabsteine an der Geisterbahn, Losbuden mit gestreiftem
-Vordach an der Losbudengasse, Spiegelkabinett, Zuckerwatte-Wagen hinten, Autoscooter, Zelte und
+Felder), Portale, Gespenster und Grabsteine an der Geisterbahn, je eine Losbude mit gestreiftem
+Vordach an jedem Losfeld (rosa Fünfeck mit gekipptem Los, CHAOS-217), Spiegelkabinett, Zuckerwatte-Wagen hinten, Autoscooter, Zelte und
 „Hau den Lukas“ auf den freien Flächen, Lichterketten vom Karussell zu einem Mastenring und
 entlang der hinteren Reihe. Glühbirnen sind unbeleuchtete Kugeln, nachts trägt das Bloom das
 Leuchten (keine zusätzlichen Punktlichter). Hohe Teile stehen hinten oder zwischen den Wegen,

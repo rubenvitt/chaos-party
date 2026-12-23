@@ -5,7 +5,7 @@
  * Die Dauern sind bewusst kurz; der Server taktet die Brettphase selbst (`Pacing`). Gerät der
  * Host trotzdem in Rückstand, spielt die Regie schneller ab oder springt (siehe `director.ts`).
  */
-import type { BoardEvent, SlotNumber } from '@chaos-party/protocol';
+import type { BoardEvent, LotPrizeName, SlotNumber } from '@chaos-party/protocol';
 import { ITEM_NAMES, signedAmount, type MessageTone } from './texts.ts';
 
 export type PopupKind =
@@ -67,6 +67,14 @@ const BOARD_EVENT_POPUP: Readonly<Record<string, string>> = {
   'trophy-shuffle': 'Wirbel!',
   'lucky-find': 'Glück!',
   'rapid-fire': 'Schnellfeuer!',
+};
+
+/** Los an der Losbude (CHAOS-217). */
+const LOT_POPUP: Readonly<Record<LotPrizeName, { text: string; tone: MessageTone }>> = {
+  coins: { text: 'Gewinn!', tone: 'good' },
+  jackpot: { text: 'Hauptgewinn!', tone: 'gold' },
+  item: { text: 'Gewinn!', tone: 'good' },
+  blank: { text: 'Niete!', tone: 'neutral' },
 };
 
 function popup(
@@ -139,6 +147,10 @@ export function planEvent(event: BoardEvent, stepMs: number, style: MoveStyle = 
         durationMs: event.event === 'gust' || event.event === 'swap' ? FLIGHT_EVENT_MS : 1000,
         popup: popup('event', event.slot, BOARD_EVENT_POPUP[event.event] ?? 'Ereignis!', 'neutral'),
       };
+    case 'lot-drawn': {
+      const { text, tone } = LOT_POPUP[event.prize];
+      return { durationMs: 800, popup: popup('event', event.slot, text, tone) };
+    }
     case 'reaction-resolved': {
       const text =
         event.result === 'shield'

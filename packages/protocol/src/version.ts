@@ -72,6 +72,9 @@
  * (optional, nur bei gesetztem `activeSlot`): Name und Platzart des Platzes am Zug, damit
  * Controller „<Name> (KI) ist dran“ zeigen (ADR-020 §7). Controller ohne den Nachtrag zeigen
  * weiter den Farbnamen.
+ * v4-Nachtrag (CHAOS-225, additiv, ohne Versionssprung): `BoardView.nextMinigame` (optional, nur im
+ * letzten Zug der Runde): Vorlade-Hinweis für den Host, wird nirgends angezeigt und geht nie an
+ * Controller.
  */
 export const PROTOCOL_VERSION = 4;
 

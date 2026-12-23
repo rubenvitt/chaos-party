@@ -28,8 +28,10 @@ export type Slot = 1 | 2 | 3 | 4;
  * - `event`: zufälliges Brett-Ereignis (seeded).
  * - `item`: zufälliges Item (Gewichte: `RuleSet.items.weights`).
  * - `trophy`: möglicher Standort der Trophäe (siehe `RuleSet.trophy.mode`).
+ * - `lot`: Losbude (CHAOS-217): ein Los ziehen – Münzen, Hauptgewinn, Item oder Niete (seeded).
  */
-export type SpaceKind = 'start' | 'coins-plus' | 'coins-minus' | 'event' | 'item' | 'trophy';
+export type SpaceKind =
+  'start' | 'coins-plus' | 'coins-minus' | 'event' | 'item' | 'trophy' | 'lot';
 
 export interface BoardSpace {
   /** Eindeutige, stabile ID (z. B. `s07`). */
@@ -730,6 +732,12 @@ export type BoardEventKind =
   /** CHAOS-90: Das Minispiel dieser Runde wird Schnellfeuer (nur mit `rules.rapidFire`). */
   | 'rapid-fire';
 
+/**
+ * Los an der Losbude (CHAOS-217, `lot`-Feld): Münzen, Hauptgewinn (viele Münzen), Item oder
+ * Niete (nichts).
+ */
+export type LotPrize = 'coins' | 'jackpot' | 'item' | 'blank';
+
 /** Sabotage-Stärke einer Runde (CHAOS-67/120): Münzen je Klau bzw. Falle. */
 export interface SabotageLevel {
   readonly steal: number;
@@ -774,6 +782,11 @@ export type GameEvent =
   | { readonly type: 'trophy-moved'; readonly from: string; readonly to: string }
   | { readonly type: 'item-gained'; readonly slot: Slot; readonly item: ItemKind }
   | { readonly type: 'board-event'; readonly slot: Slot; readonly event: BoardEventKind }
+  /**
+   * Los gezogen (CHAOS-217). Der Gewinn folgt als `coins-changed` (Grund `event`) bzw.
+   * `item-gained`; nach einer Niete kommt nichts.
+   */
+  | { readonly type: 'lot-drawn'; readonly slot: Slot; readonly prize: LotPrize }
   | { readonly type: 'trap-placed'; readonly slot: Slot; readonly spaceId: string }
   | {
       readonly type: 'trap-triggered';
