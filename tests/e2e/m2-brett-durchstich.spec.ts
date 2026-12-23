@@ -130,7 +130,7 @@ async function answerPrompt(phone: Page): Promise<string | null> {
 }
 
 test.describe('M2-Durchstich: Brettspiel mit echten Seiten', () => {
-  test.setTimeout(180_000);
+  test.setTimeout(210_000);
 
   test('zwei iPhones spielen eine komplette Runde bis zum Endstand', async ({
     page: host,
@@ -207,7 +207,10 @@ test.describe('M2-Durchstich: Brettspiel mit echten Seiten', () => {
 
     // Beide Spieler waren dran (das zweite Handy hat mindestens einmal gewürfelt).
     expect(answered).toContain('choice-roll');
-    await expect(host.getByTestId('board-winner')).toBeVisible();
+    // Der Sieger steht erst nach der Trophäenzählung: Bei Gleichstand (nach einer Runde die
+    // Regel) dauert sie 11 s, unter Software-Rendering gemessen 10,8–12,3 s. Mit der
+    // Standardfrist von 15 s reichte ein blockiertes Bild auf dem CI-Runner für ein Rot.
+    await expect(host.getByTestId('board-winner')).toBeVisible({ timeout: 45_000 });
     await expect(host.getByTestId('board-rank-1')).toBeVisible();
     await expect(host.getByTestId('board-rank-2')).toBeVisible();
     for (const phone of [phone1, phone2]) {
