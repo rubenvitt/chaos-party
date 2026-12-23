@@ -319,7 +319,17 @@ Was mit jedem neuen Spiel im Start bleibt: sein Steckbrief (`info.ts`, ≈ 0,3�
 
 - **Gefunden dabei: Suspense-Drossel.** Hat React einmal einen Fallback gezeigt, deckt es den Inhalt frühestens nach 300 ms auf. Der erste Entwurf (`use()` in der Bühne) kostete so jedes Minispiel 300 ms. Dasselbe galt schon vorher für das **erste** Minispiel jeder Partie (302 ms): `React.lazy` hält auch einen längst vorgeladenen Chunk beim ersten Rendern an. Jetzt lädt die App Bühnen-Chunk und Spiel-Modul selbst (`useMinigameStage`, `useMinigameModuleStatus`) und hängt die Bühne erst ein, wenn beides da ist.
 - **Ergebnis:** Über die Partie wartet der Host weniger als vorher (Summe 163–192 statt 331 ms), weil die 300 ms am ersten Minispiel wegfallen. Je späterem Minispiel kommen ≈ 10 ms dazu (Chunk holen und ausführen, lokal ausgeliefert), bei einem Spiel 70–120 ms. Gegenüber 1,0–2,1 s bis zum ersten Bild der Anleitung liegt das im Rauschen der Wartezeit (±30 %, §2).
-- **Nicht geprüft:** Ladezeit auf Rubens PC und am Fernseher (N4 der Gerätecheckliste). Früher vorladen ginge nur, wenn der Server das Minispiel vor `minigame-intro` nennt (CHAOS-225).
+- **Nicht geprüft:** Ladezeit auf Rubens PC und am Fernseher (N4 der Gerätecheckliste). Früher vorladen: siehe Nachtrag.
+
+**Nachtrag CHAOS-225 (2026-12-23): vorgeladen im letzten Zug der Runde.** Der Stand nennt das nächste Minispiel jetzt vorab (`BoardView.nextMinigame`, [ADR-012 Nachtrag 11](decisions/ADR-012-minispiele.md)), der Host lädt den Chunk im Hintergrund. Perf-Partie mit allen 13 Spielen der Rotation, SwiftShader, ein Lauf:
+
+| | Anfrage → Aufbau je Wechsel ms | Median | Maximum |
+|---|---|---|---|
+| CHAOS-86 (Tabelle oben) | 9–142 | 14–16 | 142 |
+| mit Vorladen | 26 · 2 · 2 · 2 · 2 · 1 · 2 · 15 · 2 · 2 · 2 · 2 · 2 | 2 | 26 |
+
+- Das entspricht dem Stand vor CHAOS-86 (2–24 ms). Das erste Minispiel (26 ms) kommt aus einer frisch gefüllten Mischung; sein Hinweis steht erst 0,6 s vor der Anleitung fest.
+- Die alten Werte stammen aus einem anderen Lauf mit weniger Spielen und einem anderen Rechner; ein neuer Vorher-Lauf wurde nicht gemacht. Die Wartezeit bis zum ersten Bild (Median 1,1 s) bestimmt weiter der Bühnenaufbau, nicht das Laden.
 
 ## 4. Umgesetzte Optimierungen
 

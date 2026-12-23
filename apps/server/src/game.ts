@@ -18,6 +18,7 @@ import {
   getBoard,
   playedMinigames,
   step,
+  upcomingMinigame,
   viewClock,
   type BoardDefinition,
   type GameCommand,
@@ -418,6 +419,7 @@ export class BoardGame {
     const state = this.stateValue;
     // In der Pause stehen alle Restzeiten auf dem Stand des Pausenbeginns.
     const now = viewClock(state, time);
+    const nextMinigame = upcomingMinigame(state);
     return {
       boardId: state.boardId,
       gamePhase: state.phase,
@@ -485,6 +487,8 @@ export class BoardGame {
         : null,
       paused: state.paused,
       endedEarly: state.endedEarly,
+      // CHAOS-225: nur Vorlade-Hinweis, der Host zeigt das Spiel erst in der Anleitung.
+      ...(nextMinigame === null ? {} : { nextMinigame }),
       ...(this.practice ? { practice: true } : {}),
     };
   }

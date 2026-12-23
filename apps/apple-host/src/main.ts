@@ -722,7 +722,7 @@ function create(env: HostEnv): ChaosHostInstance {
       apply(session.disconnect(connId));
       flush();
     },
-    tick(nowMs) {
+    tick(nowMs, aspect) {
       // Beliebige monotone ms-Uhr (z. B. CACurrentMediaTime) wird auf „ab erstem tick“ verschoben;
       // ein Sprung von 0 auf Epoch-ms hielte sonst den Host für 30 s still und würfe ihn raus.
       clockBase ??= nowMs;
@@ -737,7 +737,11 @@ function create(env: HostEnv): ChaosHostInstance {
       flush();
       // Brett-Regie (CHAOS-143): steht, solange ein Minispiel zu sehen ist (wie `BoardStage`),
       // auch in dessen Pause (CHAOS-145).
-      direction.advance(lastDirectionAt === null ? 0 : now() - lastDirectionAt, !minigameShown());
+      direction.advance(
+        lastDirectionAt === null ? 0 : now() - lastDirectionAt,
+        !minigameShown(),
+        aspect,
+      );
       lastDirectionAt = now();
       // Pause-Klang beim Wechsel des Server-Stands, nicht beim ersten Stand (CHAOS-145).
       if (inGame() && view) {

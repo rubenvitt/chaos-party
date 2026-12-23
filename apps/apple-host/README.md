@@ -46,7 +46,7 @@ node scripts/export-apple-host-fixtures.mjs        # Beispielnachrichten für Sw
 
 ### Uhr und Koordinaten
 
-- `tick(nowMs)`: jede monotone ms-Uhr (`CACurrentMediaTime() * 1000`). Der Kern zählt ab dem ersten `tick` von 0; Rücksprünge werden ignoriert, Vorsprünge lassen Fristen ablaufen.
+- `tick(nowMs)`: jede monotone ms-Uhr (`CACurrentMediaTime() * 1000`). Der Kern zählt ab dem ersten `tick` von 0; Rücksprünge werden ignoriert, Vorsprünge lassen Fristen ablaufen. Das zweite Argument `aspect` (CHAOS-213) ist Breite / Höhe der 3D-Fläche: Damit sitzen die Randmarker auch in Mac-Fenstern abseits von 16:9 am Bildrand.
 - Koordinaten sind roh aus Babylon/game-core: linkshändig, y oben, x rechts, z nach hinten. Grundkörper (Minispiele) in RealityKit (rechtshändig): `z → -z`, Quaternion `(x, y, z, w) → (-x, -y, z, w)`.
 - Achtung, das Brett: `brett.usdz` entsteht mit `(x, y, z) → (-x, y, z)` (`apps/host/src/export/boardExport.ts`). Figuren stehen darum auf den Feld-Ankern; nur der Versatz mehrerer Figuren auf einem Feld wird mit `x → -x` übernommen, ebenso der Kamerafokus. Geprüft: Die Felder einer Bot-Partie liegen mit `-x` auf 0 mm genau auf `fields` aus `brett.szene.json`.
 
@@ -119,6 +119,8 @@ Der Join-Link steht im Log (`JOIN-URL …`).
 curl -s -o /dev/null -w '%{http_code} %{content_type}\n' 'http://<ip>:<port>/?code=<CODE>'   # 200 text/html
 curl -s -o /dev/null -w '%{http_code}\n' --path-as-is 'http://<ip>:<port>/../../etc/passwd'  # 404
 ```
+
+Fenstergröße für Sichtprüfungen am Mac: `--fenster=1024x768` (Innenmaß in Punkten, mindestens 960×540, CHAOS-213). Brett-HUD, Pause-Knopf und Randmarker füllen dort das ganze Fenster; Lobby, Minispiel und Finale bleiben auf 16:9 eingepasst.
 
 Ohne Handys: `node apps/apple-host/scripts/live-bots.mjs 'http://<ip>:<port>/?code=<CODE>'` spielt zwei Bot-Controller über echtes WebSocket (mit `--autostart` läuft die Partie von selbst; `--sekunden <n>`, Standard 600; `--spieler <1–4>`; `--bunt`: abwechslungsreiche Entscheidungen wie Items, Trophäe kaufen, Schild und mal zu spät reagieren, damit eine Partie möglichst alle Brett-Ereignisse zeigt; `--trennen <s>`: Ben schließt nach s Sekunden die Verbindung und kommt 4 s später mit seinem Token zurück; `--funkstille <s>`: Ben verstummt wie ein Handy ohne WLAN, die App trennt ihn nach 15 s, nach 20 s verbindet er sich neu, CHAOS-145). Den tvOS-Simulator erreicht man über `http://[::1]:<port>/?code=<CODE>`; mit `--bild` entstehen dabei die Minispiel-Bilder (CHAOS-144). Unsichtbarer Mac-Host (CHAOS-203): App mit `--autostart --stumm --minimiert` starten, Bots eine ganze Partie spielen lassen (`--sekunden 1500`) und im Log `minigame-result-ack … angenommen` gegen „nicht mehr gebraucht“ zählen; `HOST-MESSUNG` zeigt dabei `angezeigt` 0 und `bilder` um 600 je 10 s.
 

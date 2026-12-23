@@ -713,6 +713,21 @@ Automatisch geprüft: Einstellungen je Phase und Feder (Unit-Tests `apps/host/sr
 | KA7 | Mac-App: KA1–KA3 | Wie auf der Apple TV | | |
 | KA8 | Ruben: Urteil | Nähe richtig? Tempo ruhig genug? Überblick oft genug? Fehlt ein Hinweis, wo die anderen stehen (→ CHAOS-210)? | | Kommentar an CHAOS-194 |
 
+## 36a. Randmarker für Figuren außerhalb des Bilds (für CHAOS-210)
+
+**Stand:** 2026-11-20 · **Aufgabe:** CHAOS-210 · **Experiment:** [EXP-050](experiments.md)
+
+Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden (Unit-Tests `apps/host/src/board/edgeMarkers.test.ts`, `apps/apple-host/test/boardDirection.test.ts`), Marker im PC-Host über dem HUD und oberhalb der Spielerleiste (Playwright, SwiftShader), eine Bot-Partie im tvOS-Simulator (1080p) mit `--ereignisbild`. **Nicht** automatisch prüfbar: ob die Marker vom Sofa aus lesbar sind und helfen oder stören. Seit CHAOS-213 folgen die Marker am Mac dem Seitenverhältnis des Fensters (Unit-Test für 4:3, 16:9 und 21:9).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RM1 | PC am Fernseher: Partie mit 3–4 Spielern, zwei Runden | Steht eine andere Figur außerhalb des Bilds, zeigt ein Tropfen in ihrer Farbe mit Symbol am Bildrand zu ihr; nicht für die Figur am Zug | | Foto |
+| RM2 | Rundenbeginn, Minispiel, Überblick | Keine Marker | | |
+| RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
+| RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
+| RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
+| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
+
 ## 37. Brett-Auswahl in der Lobby (für CHAOS-197)
 
 **Stand:** 2026-11-20 · **Aufgabe:** CHAOS-197 · **Entscheidung:** ADR-015 Nachtrag 6
