@@ -18,7 +18,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | toaster-timing | 200 | 5 % | 10 % | 9,2 | 8 % | 75 % | 0,00 (Dauerdrücken (Toast sofort raus)) | 0,3 |
 | nussregen-netz | 200 | 1 % | 21 % | 4,9 | 18 % | 57 % | 0,00 (Dauerdrücken (immer weit schwingen)) | 0,6 |
 | matschmaler | 200 | 10 % | 14 % | 17,0 | 20 % | 45 % | 0,83 (Dauerdrücken (Bauchplatscher, sobald bereit)) | 11,6 |
-| rasensprenger-rodeo | 200 | 2 % | 2 % | 3,6 | 8 % | 52 % | 1,06 (Dauerdrücken (A ist ohne Wirkung)) | 4,9 |
+| rasensprenger-rodeo | 200 | 2 % | 2 % | 3,6 | 7 % | 56 % | 0,99 (Dauerdrücken (A ist ohne Wirkung)) | 12,3 |
 | schnapp-den-kaese | 200 | 6 % | 15 % | 5,9 | 11 % | 44 % | 0,76 (Greift beim Zucken) | 0,4 |
 | eiswuerfel-sumo | 200 | 3 % | 23 % | 2,1 | 8 % | 28 % | 1,06 (Dauerrempler) | 37,7 |
 | bienenstock-honig | 200 | 2 % | 13 % | 5,7 | 7 % | 51 % | 0,92 (Dauerdrücken (nur zapfen)) | 0,6 |
@@ -58,7 +58,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | toaster-timing | Dauerdrücken (Toast sofort raus) | 0,00 |
 | nussregen-netz | Dauerdrücken (immer weit schwingen) | 0,00 |
 | matschmaler | Dauerdrücken (Bauchplatscher, sobald bereit) | 0,83 |
-| rasensprenger-rodeo | Dauerdrücken (A ist ohne Wirkung) | 1,06 |
+| rasensprenger-rodeo | Dauerdrücken (A ist ohne Wirkung) | 0,99 |
 | rasensprenger-rodeo | Stillsteher | 0,00 |
 | rasensprenger-rodeo | Randläufer (im Kreis am Rand) | 0,01 |
 | schnapp-den-kaese | Dauerdrücken (greift sofort) | 0,22 |

@@ -284,6 +284,19 @@ describe('Kamera-Vorlagen', () => {
     expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
   });
 
+  it('zoom ändert nur den Abstand, targetY nur die Blickhöhe', () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'kamera');
+    const layout = arenaLayout({ form: 'rund', radius: 5 });
+    const { camera: plain } = createCamera(stage, 'seite', layout);
+    const { radius, beta } = plain;
+    const { camera } = createCamera(stage, 'seite', layout, { zoom: 0.5, targetY: 3 });
+    expect(camera.radius).toBeCloseTo(radius / 2);
+    expect(camera.beta).toBeCloseTo(beta);
+    expect(camera.target.y).toBe(3);
+    expect(camera.target.x).toBe(plain.target.x);
+  });
+
   it('Draufsicht steiler als Schräg, Schräg steiler als Seite; Verfolger springt im Testmodus', () => {
     const ctx = context();
     const stage = new MinigameStage(ctx, 'kamera');

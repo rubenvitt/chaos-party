@@ -4,15 +4,14 @@
  * Kescherhöhe ankommt; nur x zählt, z ist die feste Reihe der Figur.
  */
 import {
-  EventTally,
-  MatchClock,
-  Scoreboard,
+  MatchRules,
   Spawner,
   arcPosition,
-  buildHighlights,
-  tallyFacts,
+  setLaneStick,
+  stepLane,
   warningProgress,
   type HighlightRule,
+  type LaneWalker,
   type SpawnTiming,
 } from '@chaos-party/minigame-kit';
 import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
@@ -49,12 +48,9 @@ const ROWS = [-0.75, -0.25, 0.25, 0.75];
 /** `x` = Landepunkt auf Kescherhöhe, `from` = werfendes Eichhörnchen. */
 export type Nut = SpawnTiming & { id: number; x: number; from: number; rotten: boolean };
 
-export interface Catcher {
+export interface Catcher extends LaneWalker {
   readonly slot: Slot;
   readonly z: number;
-  x: number;
-  facing: 1 | -1;
-  stickX: number;
   swingUntil: number;
   /** Bis dahin weder laufen noch normal fangen (umfasst den Schwung). */
   lameUntil: number;
@@ -64,6 +60,7 @@ export interface Catcher {
 export type NussEvent =
   | { type: 'spawn' | 'miss'; nut: Nut }
   | { type: 'catch'; nut: Nut; slot: Slot; points: number }
+  | { type: 'swing' }
   | { type: 'finale' };
 
 const HIGHLIGHTS: readonly HighlightRule[] = [
@@ -97,31 +94,20 @@ export function inSwingZone(catcher: Catcher, nut: Nut, now: number): boolean {
   return low && ahead >= -0.3 && ahead <= NUSS_RULES.swingReach;
 }
 
-export class NussLogic {
-  readonly clock: MatchClock;
-  readonly board: Scoreboard;
-  readonly tally = new EventTally<'fang' | 'faul' | 'weit'>();
+export class NussLogic extends MatchRules<'fang' | 'faul' | 'weit'> {
+  protected readonly highlightRules = HIGHLIGHTS;
   readonly catchers: Catcher[];
   readonly nuts: Nut[] = [];
   private readonly spawner = new Spawner(SPAWNS);
   private nextId = 1;
 
-  constructor(
-    slots: readonly Slot[],
-    private readonly rng: MinigameRng,
-    timeLimitMs: number,
-  ) {
-    this.clock = new MatchClock(timeLimitMs, NUSS_RULES.finaleS);
-    this.board = new Scoreboard(slots);
+  constructor(slots: readonly Slot[], rng: MinigameRng, timeLimitMs: number) {
+    super(slots, rng, timeLimitMs, NUSS_RULES.finaleS);
     const idle = { stickX: 0, swingUntil: 0, lameUntil: 0, stinkUntil: 0 };
     this.catchers = slots.map((slot, index): Catcher => {
       const x = ((index + 0.5) / slots.length - 0.5) * 9;
       return { slot, x, z: ROWS[index] ?? 0, facing: x < 0 ? 1 : -1, ...idle };
     });
-  }
-
-  get finished(): boolean {
-    return this.clock.expired;
   }
 
   catcher(slot: Slot): Catcher | undefined {
@@ -135,7 +121,7 @@ export class NussLogic {
 
   setStick(slot: Slot, x: number): void {
     const catcher = this.catcher(slot);
-    if (catcher) catcher.stickX = Number.isFinite(x) ? Math.max(-1, Math.min(1, x)) : 0;
+    if (catcher) setLaneStick(catcher, x);
   }
 
   /** A: Weit-Schwung, nur wenn nicht lahm. */
@@ -170,10 +156,7 @@ export class NussLogic {
       events.push({ type: 'spawn', nut });
     }
     for (const catcher of this.catchers) {
-      if (now < catcher.lameUntil) continue;
-      const x = catcher.x + catcher.stickX * this.speed(catcher) * dt;
-      catcher.x = Math.max(-NUSS_RULES.halfX, Math.min(NUSS_RULES.halfX, x));
-      if (Math.abs(catcher.stickX) > 0.15) catcher.facing = catcher.stickX > 0 ? 1 : -1;
+      if (now >= catcher.lameUntil) stepLane(catcher, dt, this.speed(catcher), NUSS_RULES.halfX);
     }
     for (const catcher of this.catchers.filter((candidate) => now < candidate.swingUntil)) {
       for (const nut of this.nuts.filter((candidate) => inSwingZone(catcher, candidate, now))) {
@@ -208,9 +191,5 @@ export class NussLogic {
     }
     this.board.add(slot, points);
     return { type: 'catch', nut, slot, points };
-  }
-
-  highlights(names: ReadonlyMap<Slot, string>): string[] {
-    return buildHighlights(HIGHLIGHTS, tallyFacts(this.board.slots, names, this.tally));
   }
 }

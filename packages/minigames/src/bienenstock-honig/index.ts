@@ -15,8 +15,8 @@ import {
   buildParts,
   buildProp,
   createCamera,
-  fallbackParts,
   mix,
+  placeProp,
   type MinigameStage,
   type PropOptions,
   type PropPart,
@@ -29,7 +29,7 @@ import { HoneyLogic, type HoneyEvent } from './logic.ts';
 
 const ARENA = arenaLayout({ form: 'rund', radius: 4.2 });
 const HONEY = '#f5a623';
-const HIVE = { calm: '#e8b04a', angry: '#e0603a', band: '#b9772a' } as const;
+const HIVE = { calm: '#e8b04a', angry: '#e0603a' } as const;
 /** Topf und Glas zeigen ihre Füllung in Stufen bis zu diesen Mengen (Gramm). */
 const POT_FULL = 70;
 const JAR_FULL = 220;
@@ -41,24 +41,8 @@ const SCALE = { hive: 2, pot: 1.9, bee: 0.75, attacker: 1.5 } as const;
 const POT_TOP = 0.44;
 
 const glow = { emissive: 0.15 };
-/**
- * Grundkörper je Teil. Katalog-Requisiten (`bienenstock`, `honigtopf`, `biene`) nur als Rückfall
- * ohne Modell, in Modell-Maßen (Boden y = 0, vorn = +Z); der Rest ist immer Grundkörper.
- */
+/** Eigene Grundkörper neben den Katalog-Requisiten. */
 const PARTS = {
-  bienenstock: [
-    ['cyl', [1.04, 1.04, 0.3], HIVE.calm, [0, 0.15, 0], { finish: 'matt' }],
-    ['cyl', [0.9, 0.9, 0.25], HIVE.band, [0, 0.425, 0], { finish: 'matt' }],
-    ['cyl', [0.66, 0.66, 0.25], HIVE.calm, [0, 0.675, 0], { finish: 'matt' }],
-    ['cyl', [0.3, 0.3, 0.2], HIVE.band, [0, 0.9, 0], { finish: 'matt' }],
-    ['box', [0.25, 0.15, 0.05], '#2b2118', [0, 0.15, 0.52]],
-  ],
-  honigtopf: [
-    ['cyl', [0.42, 0.42, 0.32], '#dff4ff', [0, 0.16, 0], { alpha: 0.35, finish: 'glanz' }],
-    ['cyl', [0.456, 0.456, 0.15], 'slot', [0, 0.205, 0], { finish: 'lack' }],
-    ['cyl', [0.42, 0.42, 0.07], '#c4673a', [0, 0.405, 0], { finish: 'matt' }],
-    ['box', [0.06, 0.08, 0.06], '#6b3415', [0, 0.44, 0.17]],
-  ],
   /** Honighaube auf dem Topfdeckel (Topf-Maße, wächst nach oben). */
   honig: [['ball', [0.32, 0.6, 0.32], HONEY, [0, 0, 0], glow]],
   vorratsglas: [
@@ -68,34 +52,15 @@ const PARTS = {
   vorrat: [['cyl', [0.66, 0.66, 1.15], HONEY, [0, 0.575, 0], glow]],
   /** Stockwut am Boden um den Stock (färbt sich, auch wenn das Modell es nicht kann). */
   hof: [['cyl', [2.6, 2.6, 0.04], HIVE.calm, [0, 0.02, 0], { finish: 'matt' }]],
-  biene: [
-    ['ball', [0.28, 0.3, 0.48], '#ffd43b', [0, 0.19, 0]],
-    ['box', [0.29, 0.31, 0.08], '#2b2118', [0, 0.19, 0]],
-    ['box', [0.2, 0.02, 0.12], '#ffffff', [-0.14, 0.33, -0.03], { alpha: 0.7 }],
-    ['box', [0.2, 0.02, 0.12], '#ffffff', [0.14, 0.33, -0.03], { alpha: 0.7 }],
-  ],
 } as const satisfies Record<string, readonly PropPart[]>;
 
 /** Eigener Grundkörper-Teil aus `PARTS` als Rollen-Knoten (Rolle = Name). */
 const part = (stage: MinigameStage, role: keyof typeof PARTS, key: number, at: PropOptions = {}) =>
   buildProp(stage, role, PARTS[role], key, at);
 
-/** Requisit aus dem Katalog mit Rückfall aus `PARTS` (Rolle = Requisit). */
-const prop = (stage: MinigameStage, id: keyof typeof PARTS, key: number, slotColor?: string) =>
-  stage.prop(id, {
-    role: id,
-    key,
-    ...(slotColor ? { akzent: slotColor } : {}),
-    fallback: fallbackParts(stage, id, PARTS[id], key, slotColor),
-  }).root;
-
 /** Biene (Requisit `biene`), Ursprung am Bauch, vorn = +Z. */
-function bee(stage: MinigameStage, key: number, size: number): TransformNode {
-  const root = prop(stage, 'biene', key);
-  root.scaling.setAll(size);
-  root.setEnabled(false);
-  return root;
-}
+const bee = (stage: MinigameStage, key: number, scale: number) =>
+  placeProp(stage, 'biene', { role: 'biene', key, scale, hidden: true }).root;
 
 /** Biene auf einer Kreisbahn um (x, z), Blick in Flugrichtung (`dir` = Drehsinn ±1). */
 function circle(
@@ -137,10 +102,9 @@ class BienenstockHonig extends KitMinigame<HoneyLogic, HoneyEvent> {
   protected async build(stage: MinigameStage, _logic: HoneyLogic, ctx: Sdk.MinigameContext) {
     createCamera(stage, 'schraeg', ARENA);
     await buildArena(stage, ARENA, { ort: 'garten' });
-    const hive = (this.hive = prop(stage, 'bienenstock', 0));
     // Flugloch (vorn = +Z im Modell) zur Kamera.
-    hive.rotation.y = Math.PI;
-    hive.scaling.setAll(SCALE.hive);
+    const hive = { role: 'bienenstock', key: 0, turn: Math.PI, scale: SCALE.hive };
+    this.hive = placeProp(stage, 'bienenstock', hive).root;
     const yard = stage.node('hof');
     buildParts(stage, yard, PARTS.hof, 'hof', 0);
     this.yard = yard.getChildMeshes<Mesh>()[0] ?? null;
@@ -156,7 +120,7 @@ class BienenstockHonig extends KitMinigame<HoneyLogic, HoneyEvent> {
     return logic.tap(slot);
   }
 
-  protected scores(logic: HoneyLogic) {
+  protected override scores(logic: HoneyLogic) {
     return logic.bank.scores();
   }
 
@@ -240,10 +204,8 @@ class BienenstockHonig extends KitMinigame<HoneyLogic, HoneyEvent> {
     const [dx, dz] = [Math.cos(angle), Math.sin(angle)];
     const pot = { x: dx * 2.1, z: dz * 2.1 };
     const jar = { x: dx * 3.3 + Math.sign(dx) * 1.0, z: dz * 3.3 };
-    const honeyPot = prop(stage, 'honigtopf', slot, player.color);
-    honeyPot.position.set(pot.x, 0, pot.z);
-    honeyPot.rotation.y = Math.PI;
-    honeyPot.scaling.setAll(SCALE.pot);
+    const potLook = { turn: Math.PI, scale: SCALE.pot, slotColor: player.color };
+    placeProp(stage, 'honigtopf', { role: 'honigtopf', key: slot, ...pot, ...potLook });
     // Honighaube auf dem Deckel (Grundkörper, wächst mit dem Topf-Honig; das Glas des Modells
     // ist selbst honigfarben, eine Füllung darin wäre nicht zu lesen).
     const honey = part(stage, 'honig', slot, { ...pot, y: POT_TOP * SCALE.pot, scale: SCALE.pot });

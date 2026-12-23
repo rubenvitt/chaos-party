@@ -5,25 +5,15 @@
  * Landepunkt viel Fremdes liegt. Schlechtes Urteil nimmt eine zufällige statt der besten Stelle.
  */
 import {
-  BotSenses,
   aheadOf,
-  kitBotDriver,
+  KitBot,
+  kitBotAdapter,
   noisyStick,
-  profileForStrength,
   shapeContains,
   type BotAction,
-  type BotMatchAdapter,
-  type BotProfile,
-  type MinigameBot,
   type Point,
 } from '@chaos-party/minigame-kit';
-import type {
-  MinigameBotDriver,
-  MinigameBotOptions,
-  MinigameRng,
-  Slot,
-} from '@chaos-party/minigame-sdk';
-import { MATSCH_RULES, MatschLogic, cellsWithin, type Mudder } from './logic.ts';
+import { FIELDS, MATSCH_RULES, MatschLogic, type Mudder } from './logic.ts';
 
 const THINK_STEPS = 9;
 /** Wie weit ein Bauchplatscher rutscht. */
@@ -35,19 +25,9 @@ for (let x = 1 - cols / 2; x < cols / 2; x += 2) {
   for (let z = 1 - rows / 2; z < rows / 2; z += 2) SPOTS.push({ x, z });
 }
 
-export class MatschBot implements MinigameBot<MatschLogic> {
-  private readonly senses: BotSenses;
+export class MatschBot extends KitBot<MatschLogic> {
   private target: Point | null = null;
   private keepUntil = 0;
-  decisions = 0;
-
-  constructor(
-    readonly slot: Slot,
-    readonly profile: BotProfile,
-    private readonly rng: MinigameRng,
-  ) {
-    this.senses = new BotSenses(profile, rng);
-  }
 
   act(game: MatschLogic): BotAction | null {
     const me = game.mudder(this.slot);
@@ -61,7 +41,7 @@ export class MatschBot implements MinigameBot<MatschLogic> {
       );
     /** Fremde oder freie Felder um `point`, ohne die im Regen. */
     const gain = (point: Point, radius: number) =>
-      cellsWithin(point.x, point.z, radius).filter((index) => game.cells[index] !== this.slot)
+      FIELDS.within(point.x, point.z, radius).filter((index) => game.cells[index] !== this.slot)
         .length;
     const dist = (spot: Point) => Math.hypot(spot.x - me.x, spot.z - me.z);
     /** Wo andere stehen, wird gleich übermalt: Stellen nahe fremder Figuren zählen weniger. */
@@ -118,28 +98,9 @@ export class MatschBot implements MinigameBot<MatschLogic> {
 }
 
 /** Matschmaler für `runBotMatch` und die Fairness-Prüfung (`kitHarness`). */
-export const MATSCH_BOT_ADAPTER: BotMatchAdapter<MatschLogic> = {
-  create: (slots, rng, durationMs) => new MatschLogic(slots, rng, durationMs),
-  bot: (slot, profile, rng) => new MatschBot(slot, profile, rng),
+export const MATSCH_BOT_ADAPTER = kitBotAdapter(MatschLogic, MatschBot, {
   apply: (game, slot, action) => {
     if (action.stick) game.setStick(slot, action.stick.x, action.stick.y);
     if (action.press?.includes('a')) game.splat(slot);
   },
-  step: (game, dt) => void game.step(dt),
-  finished: (game) => game.finished,
-  scores: (game) => game.board.entries().map((entry) => entry.score),
-  elapsedMs: (game) => game.clock.time * 1000,
-};
-
-/** Laufzeit-Bot für einen KI-Platz (`Minigame.createBot`). */
-export function createMatschBot(
-  options: MinigameBotOptions,
-  observe: () => MatschLogic | null,
-): MinigameBotDriver {
-  const bot = new MatschBot(
-    options.slot,
-    profileForStrength(options.strength, options.style),
-    options.rng,
-  );
-  return kitBotDriver(bot, observe);
-}
+});

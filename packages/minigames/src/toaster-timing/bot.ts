@@ -65,5 +65,4 @@ export const TOASTER_BOT_ADAPTER = kitBotAdapter(ToasterLogic, ToasterBot, {
   apply: (game, slot, action) => {
     if (action.press?.includes('a')) game.pop(slot);
   },
-  scores: (game) => game.board.entries().map((entry) => entry.score),
 });

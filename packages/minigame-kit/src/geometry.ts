@@ -107,3 +107,24 @@ export function nearestWithin<T extends Point>(
   }
   return best;
 }
+
+/** Punkt im Abstand `radius` von der Mitte in Richtung `angle` (Radiant, (cos, sin) in x/z). */
+export function polar(angle: number, radius: number): { x: number; z: number } {
+  return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius };
+}
+
+/** Schiebt `point` aus runden Hindernissen heraus: mindestens `gap` von jeder Mitte entfernt. */
+export function pushOutOf(
+  point: { x: number; z: number },
+  obstacles: readonly Point[],
+  gap: number,
+): void {
+  for (const obstacle of obstacles) {
+    const dx = point.x - obstacle.x;
+    const dz = point.z - obstacle.z;
+    const d = Math.hypot(dx, dz);
+    if (d >= gap || d <= 1e-6) continue;
+    point.x = obstacle.x + (dx / d) * gap;
+    point.z = obstacle.z + (dz / d) * gap;
+  }
+}

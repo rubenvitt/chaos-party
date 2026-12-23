@@ -111,3 +111,51 @@ export class HazardField<K extends string = string> {
     this.hazards.length = 0;
   }
 }
+
+/**
+ * Drehende Gefahr (aus Rasensprenger-Rodeo herausgelöst, CHAOS-245): ein Strahl ab (x, z) in
+ * Richtung `angle` (Radiant, Richtung (cos, sin) in x/z). Drehen und Schalten macht das Spiel.
+ */
+export interface Beam {
+  readonly x: number;
+  readonly z: number;
+  readonly angle: number;
+  /** Länge und halbe Breite. */
+  readonly reach: number;
+  readonly halfWidth: number;
+}
+
+/** Liegt `point` im Strahl? `margin` macht ihn breiter und länger (Körperradius). */
+export function beamContains(beam: Beam, point: Point, margin = 0): boolean {
+  const dx = point.x - beam.x;
+  const dz = point.z - beam.z;
+  const cos = Math.cos(beam.angle);
+  const sin = Math.sin(beam.angle);
+  const along = dx * cos + dz * sin;
+  return (
+    along > 0 &&
+    along <= beam.reach + margin &&
+    Math.abs(dz * cos - dx * sin) <= beam.halfWidth + margin
+  );
+}
+
+/**
+ * Sekunden, bis der mit `spin` (rad/s, Vorzeichen = Drehsinn) drehende Strahl `point` erreicht;
+ * 0 = trifft schon, `Infinity` = zu weit weg. `margin` wie bei `beamContains`, `reachMargin` nur
+ * für die Länge (Vorsicht am Strahl-Ende).
+ */
+export function timeToSweep(
+  beam: Beam & { readonly spin: number },
+  point: Point,
+  margin = 0,
+  reachMargin = margin,
+): number {
+  const d = Math.hypot(point.x - beam.x, point.z - beam.z);
+  if (d > beam.reach + reachMargin) return Infinity;
+  const width = Math.atan2(beam.halfWidth + margin, d);
+  const turn = Math.PI * 2;
+  const toward = Math.atan2(point.z - beam.z, point.x - beam.x) - beam.angle;
+  const ahead = (((toward * Math.sign(beam.spin || 1)) % turn) + turn) % turn;
+  if (ahead < width || turn - ahead < width) return 0;
+  return beam.spin === 0 ? Infinity : (ahead - width) / Math.abs(beam.spin);
+}

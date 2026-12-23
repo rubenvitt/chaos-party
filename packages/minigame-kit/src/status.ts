@@ -69,3 +69,25 @@ export class StunTracker {
     return this.counts.get(slot) ?? 0;
   }
 }
+
+/** Herzen einer Figur und bis wann sie nach einem Treffer geschützt ist (CHAOS-245). */
+export interface HeartState {
+  hearts: number;
+  safeUntil: number;
+}
+
+/**
+ * Treffer: ein Herz weg und `graceS` Schonzeit. Liefert `false`, wenn die Figur noch geschützt
+ * oder schon raus ist (dann ändert sich nichts).
+ */
+export function loseHeart(state: HeartState, now: number, graceS: number): boolean {
+  if (state.hearts <= 0 || now < state.safeUntil) return false;
+  state.hearts--;
+  state.safeUntil = now + graceS;
+  return true;
+}
+
+/** Herzen für den Zustand im HUD („♥♥“). */
+export function heartsText(state: HeartState): string {
+  return '♥'.repeat(Math.max(0, state.hearts));
+}

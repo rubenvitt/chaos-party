@@ -9,17 +9,11 @@
  */
 import {
   BOT_PROFILES,
-  type BotAction,
   type BotMatchAdapter,
   type BotProfile,
-  type MinigameBot,
+  type KitIntruder,
 } from '@chaos-party/minigame-kit';
-import {
-  createMinigameRng,
-  type MinigameInfo,
-  type MinigameRng,
-  type Slot,
-} from '@chaos-party/minigame-sdk';
+import { createMinigameRng, type MinigameInfo } from '@chaos-party/minigame-sdk';
 import {
   LeadCounter,
   type FairnessHarness,
@@ -35,36 +29,6 @@ export const KIT_SKILL_PROFILES: Readonly<Record<FairnessSkill, BotProfile>> = {
   normal: BOT_PROFILES.normal,
   neuling: BOT_PROFILES.neuling,
 };
-
-/** Abweichende Strategie: baut aus dem normalen Bot des Spiels einen Störer. */
-export interface KitIntruder<G> {
-  readonly id: string;
-  readonly label: string;
-  bot(slot: Slot, rng: MinigameRng, normal: MinigameBot<G>): MinigameBot<G>;
-}
-
-/**
- * Dauerdrücken (Pflicht-Eindringling, `FairnessHarness.intruders[0]`): spielt wie der normale
- * Bot und drückt zusätzlich in jedem Schritt die genannten Knöpfe.
- */
-export function dauerDruecker<G>(
-  buttons: readonly ('a' | 'b')[] = ['a'],
-  label = 'Dauerdrücken',
-): KitIntruder<G> {
-  return {
-    id: 'dauer',
-    label,
-    bot: (slot, _rng, normal) => ({
-      slot,
-      profile: normal.profile,
-      act(game: G): BotAction {
-        const action = normal.act(game);
-        const press = [...new Set([...(action?.press ?? []), ...buttons])];
-        return { ...(action ?? {}), press };
-      },
-    }),
-  };
-}
 
 export interface KitHarnessOptions<G> {
   readonly info: MinigameInfo;

@@ -4,14 +4,7 @@
  * zahlt eine Tür nur aus, wenn genau eine Person davorsteht; volle Türen gehen leer aus, wer
  * nicht gewählt hat, auch. Öffentlich sind nur „hat gewählt“ und die aufgedeckten Runden.
  */
-import {
-  EventTally,
-  MatchClock,
-  Scoreboard,
-  buildHighlights,
-  tallyFacts,
-  type HighlightRule,
-} from '@chaos-party/minigame-kit';
+import { MatchRules, SecretPicks, type HighlightRule } from '@chaos-party/minigame-kit';
 import type { MinigameRng, MinigameSecret, Slot } from '@chaos-party/minigame-sdk';
 
 export const DOOR_RULES = {
@@ -74,30 +67,19 @@ const HIGHLIGHTS: readonly HighlightRule[] = [
   { kind: 'last', stat: 'alone', text: (name) => `${name} öffnet die letzte Tür allein.` },
 ];
 
-export class DoorLogic {
-  readonly clock: MatchClock;
-  readonly board: Scoreboard;
-  readonly tally = new EventTally<'alone' | 'crowd' | 'late'>();
+export class DoorLogic extends MatchRules<'alone' | 'crowd' | 'late'> {
+  protected readonly highlightRules = HIGHLIGHTS;
   readonly history: RoundRecord[] = [];
   /** Laufende Runde (−1 = Vorlauf), ihre Türwerte und ob gewählt werden darf. */
   round = -1;
   values: number[] = [0, 0, 0];
   open = false;
   /** Geheim: Wahl der laufenden Runde. Ansicht und Bots lesen nur `hasChosen`. */
-  readonly #choices = new Map<Slot, Door>();
-  readonly #aim = new Map<Slot, Door | null>();
+  readonly #picks: SecretPicks<Door>;
 
-  constructor(
-    readonly slots: readonly Slot[],
-    private readonly rng: MinigameRng,
-    timeLimitMs: number,
-  ) {
-    this.clock = new MatchClock(timeLimitMs);
-    this.board = new Scoreboard(slots);
-  }
-
-  get finished(): boolean {
-    return this.clock.expired;
+  constructor(slots: readonly Slot[], rng: MinigameRng, timeLimitMs: number) {
+    super(slots, rng, timeLimitMs);
+    this.#picks = new SecretPicks(slots);
   }
 
   get final(): boolean {
@@ -116,20 +98,17 @@ export class DoorLogic {
   }
 
   hasChosen(slot: Slot): boolean {
-    return this.#choices.has(slot);
+    return this.#picks.has(slot);
   }
 
   /** Stick: merkt die Richtung (nicht sichtbar). */
   aim(slot: Slot, x: number, y: number): void {
-    this.#aim.set(slot, doorOf(x, y));
+    this.#picks.aim(slot, doorOf(x, y));
   }
 
   /** A: Tür der aktuellen Stick-Richtung festlegen (einmal je Runde; ohne Richtung nichts). */
   choose(slot: Slot): DoorEvent | null {
-    const door = this.#aim.get(slot) ?? null;
-    if (!this.open || this.finished || door === null || this.#choices.has(slot)) return null;
-    if (!this.slots.includes(slot)) return null;
-    this.#choices.set(slot, door);
+    if (!this.open || this.finished || !this.#picks.pick(slot)) return null;
     return { type: 'chosen', slot };
   }
 
@@ -143,7 +122,6 @@ export class DoorLogic {
       this.round = next;
       this.values = this.drawValues();
       this.open = true;
-      this.#choices.clear();
       events.push({ type: 'round', index: next });
     }
     if (this.open && now >= DoorLogic.startOf(this.round) + DOOR_RULES.chooseS) {
@@ -164,11 +142,9 @@ export class DoorLogic {
   }
 
   private reveal(): RoundRecord {
-    const choices = new Map<Slot, Door | null>();
+    const choices = this.#picks.reveal();
     const crowd = [0, 0, 0];
-    for (const slot of this.slots) {
-      const door = this.#choices.get(slot) ?? null;
-      choices.set(slot, door);
+    for (const [slot, door] of choices) {
       if (door === null) this.tally.count(slot, 'late');
       else crowd[door] = (crowd[door] ?? 0) + 1;
     }
@@ -183,7 +159,6 @@ export class DoorLogic {
     }
     const record = { values: [...this.values], choices, crowd, payouts };
     this.history.push(record);
-    this.#choices.clear();
     return record;
   }
 
@@ -199,24 +174,20 @@ export class DoorLogic {
       icon: door.icon,
       label: `${String(this.values[index] ?? 0)} Münzen`,
     }));
-    const idOf = (door: Door | null | undefined) =>
-      door === null || door === undefined ? null : DOOR_OPTIONS[door].id;
+    const idOf = (door: Door | null) => (door === null ? null : DOOR_OPTIONS[door].id);
     const prefix = `Runde ${String(this.round + 1)}/${String(DOOR_RULES.rounds)}`;
     if (this.open) {
-      const pick = idOf(this.#choices.get(slot));
+      const own = this.#picks.ofSlot(slot);
+      const pick = idOf(own.pick);
       return {
         prompt: pick ? `${prefix}: gewählt` : `${prefix}: deine Tür?`,
         options,
-        aim: pick ? null : idOf(this.#aim.get(slot)),
+        aim: pick ? null : idOf(own.aim),
         pick,
         locked: false,
       };
     }
-    const pick = idOf(this.history.at(-1)?.choices.get(slot));
+    const pick = idOf(this.history.at(-1)?.choices.get(slot) ?? null);
     return { prompt: `${prefix}: aufgedeckt`, options, aim: null, pick, locked: true };
-  }
-
-  highlights(names: ReadonlyMap<Slot, string>): string[] {
-    return buildHighlights(HIGHLIGHTS, tallyFacts(this.slots, names, this.tally));
   }
 }

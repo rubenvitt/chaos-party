@@ -8,17 +8,22 @@ import {
   createWalker,
   grabNearest,
   isDashing,
+  isLaneMoving,
   isMoving,
   isStunned,
   letGo,
   resolveBumps,
+  setLaneStick,
   setWalkerStick,
+  slideWalker,
   steeringDeltaV,
+  stepLane,
   stepWalker,
   stunWalker,
   tryDash,
   walkerFigureState,
   type Carryable,
+  type LaneWalker,
 } from './movement.ts';
 
 const RULES = { speed: 5, dashFactor: 2, dashS: 0.2, dashCooldownS: 1 };
@@ -163,5 +168,69 @@ describe('Physik-Lenkung', () => {
     const limited = clampHorizontalSpeed({ x: 6, y: -3, z: 8 }, 5);
     expect(limited).toEqual({ x: 3, y: -3, z: 4 });
     expect(clampHorizontalSpeed({ x: 1, y: 2, z: 0 }, 5)).toEqual({ x: 1, y: 2, z: 0 });
+  });
+});
+
+describe('slideWalker (rutschiges Laufen)', () => {
+  const slider = () => ({ ...createWalker(0, 0), vx: 0, vz: 0 });
+  const slip = { responsiveness: 1.4, maxAcceleration: 6 };
+
+  it('griffig läuft sie genau wie stepWalker und steht sofort', () => {
+    const slide = slider();
+    const walk = walker(1, 0, 0);
+    setWalkerStick(slide, 0.6, 0.8);
+    setWalkerStick(walk, 0.6, 0.8);
+    for (let n = 0; n < 30; n++) {
+      slideWalker(slide, STEP, { speed: 5 }, ARENA);
+      stepWalker(walk, STEP, 0, RULES, ARENA);
+    }
+    expect(slide.x).toBeCloseTo(walk.x);
+    expect(slide.z).toBeCloseTo(walk.z);
+    expect(slide.heading).toBeCloseTo(walk.heading);
+    setWalkerStick(slide, 0, 0);
+    const { x } = slide;
+    slideWalker(slide, STEP, { speed: 5 }, ARENA);
+    expect(slide.x).toBe(x);
+  });
+
+  it('rutschig kommt sie langsam in Fahrt und gleitet nach', () => {
+    const slide = slider();
+    setWalkerStick(slide, 1, 0);
+    for (let n = 0; n < 30; n++) slideWalker(slide, STEP, { speed: 5, slip }, ARENA);
+    expect(slide.vx).toBeGreaterThan(0.5);
+    expect(slide.vx).toBeLessThan(5);
+    setWalkerStick(slide, 0, 0);
+    const { x } = slide;
+    for (let n = 0; n < 10; n++) slideWalker(slide, STEP, { speed: 5, slip }, ARENA);
+    expect(slide.x).toBeGreaterThan(x + 0.1);
+  });
+
+  it('bleibt in der Arena und vor Hindernissen', () => {
+    const slide = slider();
+    setWalkerStick(slide, 1, 0);
+    const rules = { speed: 5, obstacles: [{ x: 2, z: 0.01 }], obstacleGap: 1 };
+    for (let n = 0; n < 60; n++) {
+      slideWalker(slide, STEP, rules, ARENA);
+      expect(Math.hypot(slide.x - 2, slide.z - 0.01)).toBeGreaterThanOrEqual(1 - 1e-9);
+    }
+    for (let n = 0; n < 300; n++) slideWalker(slide, STEP, { speed: 5 }, ARENA);
+    expect(Math.hypot(slide.x, slide.z)).toBeLessThanOrEqual(6 + 1e-9);
+  });
+});
+
+describe('Laufen auf einer Linie', () => {
+  it('läuft bis zur Kante, blickt in Laufrichtung und behält sie im Stand', () => {
+    const lane: LaneWalker = { x: 0, facing: 1, stickX: 0 };
+    setLaneStick(lane, -5);
+    expect(lane.stickX).toBe(-1);
+    expect(isLaneMoving(lane)).toBe(true);
+    stepLane(lane, 0.5, 4, 3);
+    expect(lane).toMatchObject({ x: -2, facing: -1 });
+    stepLane(lane, 1, 4, 3);
+    expect(lane.x).toBe(-3);
+    setLaneStick(lane, Number.NaN);
+    stepLane(lane, 1, 4, 3);
+    expect(lane).toEqual({ x: -3, facing: -1, stickX: 0 });
+    expect(isLaneMoving(lane)).toBe(false);
   });
 });
