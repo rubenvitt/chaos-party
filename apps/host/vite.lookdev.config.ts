@@ -13,6 +13,6 @@ export default defineConfig({
     target: 'es2022',
     chunkSizeWarningLimit: 4000,
     // Ein einziges Skript statt hunderter Shader-Chunks (Artefakte begrenzen die Dateizahl).
-    rolldownOptions: { input: 'src/lookdev/lookdev.html', output: { inlineDynamicImports: true } },
+    rolldownOptions: { input: 'src/lookdev/lookdev.html', output: { codeSplitting: false } },
   },
 });
