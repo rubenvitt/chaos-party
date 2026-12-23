@@ -8,7 +8,9 @@
  * laufenden Minispiels aus `coins-changed` (Grund `minigame`), denn `BoardView` enthält sie
  * nicht.
  *
- * `eventSeq` wird wie in der Regie beachtet: Doppeltes zählt nicht doppelt.
+ * `eventSeq` wird wie in der Regie beachtet: Doppeltes zählt nicht doppelt. Jede Partie zählt
+ * wieder ab 0; deshalb setzt die Lobby den Feed zurück ({@link BoardFeed.reset}). Ohne das galten
+ * nach „Nochmal spielen“ alle Stände als veraltet und die Minispiel-Bühne blieb weg (CHAOS-184).
  */
 import type { BoardMessage, BoardView, SlotNumber } from '@chaos-party/protocol';
 
@@ -28,6 +30,8 @@ export interface BoardFeedSnapshot {
 
 export interface BoardFeed {
   receive(message: BoardMessage): void;
+  /** Keine Partie mehr (Lobby): Stand vergessen, die nächste Partie beginnt bei `eventSeq` 0. */
+  reset(): void;
   getSnapshot(): BoardFeedSnapshot;
   subscribe(listener: () => void): () => void;
 }
@@ -64,6 +68,12 @@ export function createBoardFeed(now: () => number = () => performance.now()): Bo
         }
       }
       snapshot = { view, receivedAt: now(), rewards };
+      for (const listener of [...listeners]) listener();
+    },
+    reset() {
+      nextSeq = null;
+      if (snapshot === EMPTY) return;
+      snapshot = EMPTY;
       for (const listener of [...listeners]) listener();
     },
     getSnapshot() {

@@ -144,6 +144,11 @@ export interface BoardDirector {
   advance(ms: number): void;
   /** Spielt alles Ausstehende ohne Animation ab (z. B. wenn die Szene neu startet). */
   settle(): void;
+  /**
+   * Zurück in der Lobby: Die nächste Partie zählt `eventSeq` wieder ab 0, ihre erste Nachricht
+   * springt auf den Stand. Nötig nach einer Übungsrunde, die ohne Endstand endet (CHAOS-184).
+   */
+  restart(): void;
   getFrame(): BoardFrame;
   getHud(): HudSnapshot;
   subscribe(listener: () => void): () => void;
@@ -676,6 +681,9 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     settle() {
       flush();
       refreshHud();
+    },
+    restart() {
+      nextSeq = null;
     },
     getFrame,
     getHud() {
