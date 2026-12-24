@@ -44,7 +44,7 @@ import { SlotFigure } from './figures.ts';
 import { KitMinigame } from './minigame.ts';
 import { SLOT_COLOR, STATE_COLOR, type PropPart } from './parts.ts';
 import { PROP_PARTS, type PropPartsId } from './propParts.ts';
-import { buildProp, fallbackParts, placeProp } from './props.ts';
+import { buildProp, fallbackParts, mergedPool, placeProp } from './props.ts';
 import { MinigameStage } from './stage.ts';
 
 const cleanups: (() => void)[] = [];
@@ -432,6 +432,24 @@ describe('Requisiten-Bausteine aus der Pilotwelle (CHAOS-245)', () => {
     expect(min.y).toBeGreaterThanOrEqual(-0.02);
     expect(min.y).toBeLessThan(0.2);
     expect(max.y - min.y).toBeGreaterThan(0.02);
+    stage.dispose();
+    expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+
+  it('vereint einfarbige Teile zu einem Mesh je Stück', async () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const pair: readonly PropPart[] = [-1, 1].map((x): PropPart => ['box', [1], '#ff0000', [x]]);
+    const pool = await mergedPool(stage, 'paar', pair, 2);
+    const node = pool.acquire(7);
+    node.position.set(5, 0, 0);
+    expect(node.isEnabled()).toBe(true);
+    expect(visualOf(node)?.role).toBe('paar');
+    expect(node.getChildMeshes()).toHaveLength(1);
+    const { min, max } = node.getHierarchyBoundingVectors();
+    expect([min.x, max.x]).toEqual([3.5, 6.5]);
+    const mixed: readonly PropPart[] = [...pair, ['box', [1], '#00ff00']];
+    await expect(mergedPool(stage, 'bunt', mixed, 1)).rejects.toThrow(TypeError);
     stage.dispose();
     expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
   });

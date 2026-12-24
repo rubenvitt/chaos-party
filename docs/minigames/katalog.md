@@ -32,6 +32,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 9 „Rennen & Parcours“** (CHAOS-102, 2026-12-24): MG-081 … MG-090 und die Nachschub-Skizze MG-210 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 9 einen Endstatus. Der M3-Kandidat Aufzieh-Takt ist in MG-090 aufgegangen. Geschärfte Regeln und Zahlen: EXP-060.
 
+**Welle 10 „Gedächtnis & Muster“** (CHAOS-103, 2026-12-24): MG-091 … MG-100 und die Nachschub-Skizze MG-211 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 10 einen Endstatus. Geschärfte Regeln und Zahlen: EXP-061.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -183,17 +185,17 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-091 | Hütchen-Huhn | Hy | SA | Ein Huhn versteckt ein Ei unter Töpfen und mischt. | Mehrere Eier, eines davon faul. |
-| MG-092 | Spuren im Schnee | Hy | SA | Tierspuren kurz ansehen, dann den Weg nachlaufen. | Neuschnee verdeckt die Spuren nach und nach. |
-| MG-093 | Einkaufsliste | Hy | SA | Liste kurz zeigen, dann durch den Laden laufen und einsammeln. | Andere können Falsches in deinen Korb werfen. |
-| MG-094 | Vogel-Melodie | Hy | S | Ein Vogel singt vier Töne (vier Stick-Richtungen) vor, nachspielen. | Jede Runde ein Ton mehr; falsche Töne locken die Katze. |
-| MG-095 | Wer fehlt? | Hy | SA | Eine Tiergruppe kurz sehen, dann fehlt eines: auswählen. | Tiere setzen sich zwischendurch Hüte auf. |
-| MG-096 | Seerosen-Paare | Hy | SA | Alle decken gleichzeitig Seerosen auf und suchen Paare. | Ein Frosch springt herum und vertauscht zwei Rosen. |
-| MG-097 | Schattenraten | Hy | SA | Ein Schatten an der Wand: welche Figur ist es? | Der Schatten verzerrt sich, je länger man wartet – früh raten gibt mehr. |
-| MG-098 | Rezept-Reihenfolge | Hy | SA | Zutaten-Reihenfolge merken, in den Topf werfen. | Falsche Reihenfolge = der Topf kocht über und spritzt Nachbarn an. |
-| MG-099 | Farbraupe | Ar | SA | Die Raupe zeigt eine Farbfolge, Blätter in der Reihenfolge fressen. | Die Blätter verfärben sich langsam. |
-| MG-100 | Leuchtturm-Blinken | Hy | AB | Der Leuchtturm blinkt eine Folge aus kurzen und langen Signalen, ihr gebt das **nächste** Zeichen (A kurz, B lang). | Fortsetzen statt Nachspielen: Die Folge hat eine Regel, die man erkennen muss. Nebel verschluckt einzelne Signale. *(Geschärft 2026-11-21: Nachspielen war schon MG-031.)* |
-| MG-211 | Murmelbahn-Merken | Ph | AB | Eine Murmelbahn mit Weichen wird kurz gezeigt, dann abgedeckt. A/B stellen jede Weiche links oder rechts, damit deine Murmel in dein Glas rollt. | Alle Murmeln laufen gleichzeitig. Fremde Murmeln stoßen deine in andere Rinnen. |
+| MG-091 | Hütchen-Huhn | Hy | S | Ein Huhn versteckt ein Ei unter Töpfen und mischt. | Mehrere Eier, eines davon faul. Am selben Topf teilt man die Beute. · **Rotation** (`huetchen-huhn`, CHAOS-103, EXP-061) |
+| MG-092 | Spuren im Schnee | Hy | S | Tierspuren kurz ansehen, dann den Weg nachlaufen. | Neuschnee verdeckt die Spuren nach und nach. Ein fehlerfreies Stück lässt es bei den anderen schneien. · **Rotation** (`spuren-im-schnee`, CHAOS-103, EXP-061) |
+| MG-093 | Einkaufsliste | Hy | SAB | Liste kurz zeigen, dann durch den Laden laufen und einsammeln. | Mit B landet dein letztes Teil im Korb daneben. Fehlerfrei bezahlen gibt Bonus. · **Rotation** (`einkaufsliste`, CHAOS-103, EXP-061) |
+| MG-094 | Vogel-Melodie | Hy | S | Ein Vogel singt vier Töne (vier Stick-Richtungen) vor, nachspielen. | Jede Runde wird das Lied länger. Ein Kuckuck ruft falsche Töne dazwischen, die schlechteste Stimme rupft die Katze. · **Rotation** (`vogel-melodie`, CHAOS-103, EXP-061) |
+| MG-095 | Wer fehlt? | Hy | SA | Eine Tiergruppe kurz sehen, dann fehlt eines: auswählen. | Die übrigen Tiere tauschen Plätze und setzen Hüte auf. Schnell bringt mehr, falsche Antworten beschenken die Kenner. · **Rotation** (`wer-fehlt`, CHAOS-103, EXP-061) |
+| MG-096 | Seerosen-Paare | Hy | S | Alle decken gleichzeitig Seerosen auf und suchen Paare. | Ein Frosch springt herum und vertauscht zwei Rosen. Auch was andere aufdecken, zählt als Paar. · **Rotation** (`seerosen-paare`, CHAOS-103, EXP-061) |
+| MG-097 | Schattenraten | Hy | S | Ein Schatten an der Wand: welche Figur ist es? | Man leuchtet auf das richtige Ding, je länger, desto mehr. Der Schatten verzerrt sich, Dinge tauschen die Plätze, geteiltes Licht bringt weniger. · **Rotation** (`schattenraten`, CHAOS-103, EXP-061) |
+| MG-098 | Rezept-Reihenfolge | Hy | A | Zutaten-Reihenfolge merken, in den Topf werfen. | Falsche Reihenfolge = der Topf kocht über und spritzt Nachbarn an. Die Zutaten kreisen auf einem Drehteller. · **Rotation** (`rezept-reihenfolge`, CHAOS-103, EXP-061) |
+| MG-099 | Farbraupe | Ar | SA | Die Raupe zeigt eine Farbfolge, Blätter in der Reihenfolge fressen. | Die Blätter verfärben sich langsam. Mit A knabbert man auch anderen das Ende ab. · **Rotation** (`farbraupe`, CHAOS-103, EXP-061) |
+| MG-100 | Leuchtturm-Blinken | Hy | AB | Der Leuchtturm blinkt eine Folge aus kurzen und langen Signalen, ihr gebt das **nächste** Zeichen (A kurz, B lang). | Fortsetzen statt Nachspielen: Die Folge hat eine Regel, die man erkennen muss. Jeder wagt so viele Zeichen, wie er sich traut. Fehler machen Nebel, der Signale verschluckt. *(Geschärft 2026-11-21: Nachspielen war schon MG-031.)* · **Rotation** (`leuchtturm-blinken`, CHAOS-103, EXP-061) |
+| MG-211 | Murmelbahn-Merken | Ph | AB | Eine Murmelbahn mit Weichen wird kurz gezeigt, dann abgedeckt. A/B stellen jede Weiche links oder rechts, damit deine Murmel in dein Glas rollt. | Alle Murmeln laufen gleichzeitig. Fremde Murmeln stoßen deine in andere Rinnen. · **Rotation** (`murmelbahn-merken`, CHAOS-103, EXP-061) |
 
 ## 11. Zocken & Push-your-luck (FFA)
 

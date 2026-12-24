@@ -199,6 +199,26 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ['krebsgang', () => import('./krebsgang/index.ts').then((m) => m.krebsgang)],
   ['aufzieh-wettlauf', () => import('./aufzieh-wettlauf/index.ts').then((m) => m.aufziehWettlauf)],
   ['fasslaeufer', () => import('./fasslaeufer/index.ts').then((m) => m.fasslaeufer)],
+  ['huetchen-huhn', () => import('./huetchen-huhn/index.ts').then((m) => m.huetchenHuhn)],
+  ['spuren-im-schnee', () => import('./spuren-im-schnee/index.ts').then((m) => m.spurenImSchnee)],
+  [
+    'murmelbahn-merken',
+    () => import('./murmelbahn-merken/index.ts').then((m) => m.murmelbahnMerken),
+  ],
+  ['seerosen-paare', () => import('./seerosen-paare/index.ts').then((m) => m.seerosenPaare)],
+  [
+    'rezept-reihenfolge',
+    () => import('./rezept-reihenfolge/index.ts').then((m) => m.rezeptReihenfolge),
+  ],
+  ['farbraupe', () => import('./farbraupe/index.ts').then((m) => m.farbraupe)],
+  [
+    'leuchtturm-blinken',
+    () => import('./leuchtturm-blinken/index.ts').then((m) => m.leuchtturmBlinken),
+  ],
+  ['vogel-melodie', () => import('./vogel-melodie/index.ts').then((m) => m.vogelMelodie)],
+  ['wer-fehlt', () => import('./wer-fehlt/index.ts').then((m) => m.werFehlt)],
+  ['schattenraten', () => import('./schattenraten/index.ts').then((m) => m.schattenraten)],
+  ['einkaufsliste', () => import('./einkaufsliste/index.ts').then((m) => m.einkaufsliste)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

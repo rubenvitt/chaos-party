@@ -3,6 +3,7 @@
  * `placeProp` stellt ein Katalog-Requisit (`stage.prop`, CHAOS-237) mit seinen Grundkörpern aus
  * `PROP_PARTS` als Rückfall auf. Was ein Requisit tut, steuert das Spiel.
  */
+import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { buildParts, type PropPart } from './parts.ts';
 import { NodePool } from './pool.ts';
@@ -105,6 +106,38 @@ export async function propPool(
   warm: number,
 ): Promise<NodePool<TransformNode>> {
   const pool = new NodePool(() => buildProp(stage, role, parts, stage.count));
+  await pool.warm(stage, warm);
+  return pool;
+}
+
+/**
+ * Wie `propPool` für einfarbige Requisiten, die oft im Bild sind (Tatzen, Tritte): Jedes Stück ist
+ * ein einziges Mesh statt eines je Teil, das spart Zeichenaufrufe. Alle Teile brauchen dasselbe
+ * Material (`TypeError` sonst); einzeln bewegen oder färben lassen sie sich nicht mehr.
+ */
+export async function mergedPool(
+  stage: MinigameStage,
+  role: string,
+  parts: readonly PropPart[],
+  warm: number,
+): Promise<NodePool<TransformNode>> {
+  const pool = new NodePool(() => {
+    const key = stage.count;
+    const node = buildProp(stage, role, parts, key);
+    const meshes = node.getChildMeshes<Mesh>(true);
+    const material = meshes[0]?.material ?? null;
+    if (meshes.some((mesh) => mesh.material !== material)) {
+      throw new TypeError(`${role}: Teile mit verschiedenem Material lassen sich nicht vereinen`);
+    }
+    const merged = Mesh.MergeMeshes(meshes, true, true);
+    if (merged) {
+      stage.track(merged);
+      merged.name = stage.name(role, key);
+      merged.material = material;
+      merged.parent = node;
+    }
+    return node;
+  });
   await pool.warm(stage, warm);
   return pool;
 }

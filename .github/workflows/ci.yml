@@ -434,16 +434,17 @@ jobs:
         env:
           # Ohne JIT wie auf tvOS; JSC im Harness läuft auf macOS ohnehin faktisch ohne (EXP-024).
           JSC_useJIT: 'false'
-        # Die Rotation hat mehr Spiele als eine Partie Runden: sieben Teile (je höchstens 15
+        # Die Rotation hat mehr Spiele als eine Partie Runden: acht Teile (je höchstens 15
         # Spiele) bauen zusammen alle auf.
         run: |
-          apps/apple-host/harness/run.sh full teil=1/7
-          apps/apple-host/harness/run.sh full teil=2/7
-          apps/apple-host/harness/run.sh full teil=3/7
-          apps/apple-host/harness/run.sh full teil=4/7
-          apps/apple-host/harness/run.sh full teil=5/7
-          apps/apple-host/harness/run.sh full teil=6/7
-          apps/apple-host/harness/run.sh full teil=7/7
+          apps/apple-host/harness/run.sh full teil=1/8
+          apps/apple-host/harness/run.sh full teil=2/8
+          apps/apple-host/harness/run.sh full teil=3/8
+          apps/apple-host/harness/run.sh full teil=4/8
+          apps/apple-host/harness/run.sh full teil=5/8
+          apps/apple-host/harness/run.sh full teil=6/8
+          apps/apple-host/harness/run.sh full teil=7/8
+          apps/apple-host/harness/run.sh full teil=8/8
 
       # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
       # Ende des Countdowns fertig sein (Aufbau-Budget wächst mit der Tick-Dauer).
@@ -451,13 +452,14 @@ jobs:
         env:
           JSC_useJIT: 'false'
         run: |
-          apps/apple-host/harness/run.sh full teil=1/7 hz=10
-          apps/apple-host/harness/run.sh full teil=2/7 hz=10
-          apps/apple-host/harness/run.sh full teil=3/7 hz=10
-          apps/apple-host/harness/run.sh full teil=4/7 hz=10
-          apps/apple-host/harness/run.sh full teil=5/7 hz=10
-          apps/apple-host/harness/run.sh full teil=6/7 hz=10
-          apps/apple-host/harness/run.sh full teil=7/7 hz=10
+          apps/apple-host/harness/run.sh full teil=1/8 hz=10
+          apps/apple-host/harness/run.sh full teil=2/8 hz=10
+          apps/apple-host/harness/run.sh full teil=3/8 hz=10
+          apps/apple-host/harness/run.sh full teil=4/8 hz=10
+          apps/apple-host/harness/run.sh full teil=5/8 hz=10
+          apps/apple-host/harness/run.sh full teil=6/8 hz=10
+          apps/apple-host/harness/run.sh full teil=7/8 hz=10
+          apps/apple-host/harness/run.sh full teil=8/8 hz=10
 
       # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in
       # die Lobby. Der zweite Lauf lädt die Stimmen-Datei des ersten wie nach einem App-Neustart.

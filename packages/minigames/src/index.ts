@@ -109,6 +109,17 @@ import { wasserrutsche } from './wasserrutsche/index.ts';
 import { gartenparcours } from './gartenparcours/index.ts';
 import { krebsgang } from './krebsgang/index.ts';
 import { aufziehWettlauf } from './aufzieh-wettlauf/index.ts';
+import { huetchenHuhn } from './huetchen-huhn/index.ts';
+import { spurenImSchnee } from './spuren-im-schnee/index.ts';
+import { murmelbahnMerken } from './murmelbahn-merken/index.ts';
+import { seerosenPaare } from './seerosen-paare/index.ts';
+import { rezeptReihenfolge } from './rezept-reihenfolge/index.ts';
+import { farbraupe } from './farbraupe/index.ts';
+import { leuchtturmBlinken } from './leuchtturm-blinken/index.ts';
+import { vogelMelodie } from './vogel-melodie/index.ts';
+import { werFehlt } from './wer-fehlt/index.ts';
+import { schattenraten } from './schattenraten/index.ts';
+import { einkaufsliste } from './einkaufsliste/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -216,6 +227,17 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   krebsgang,
   aufziehWettlauf,
   fasslaeufer,
+  huetchenHuhn,
+  spurenImSchnee,
+  murmelbahnMerken,
+  seerosenPaare,
+  rezeptReihenfolge,
+  farbraupe,
+  leuchtturmBlinken,
+  vogelMelodie,
+  werFehlt,
+  schattenraten,
+  einkaufsliste,
   pumpDuell,
   pumpSolo,
   pumpRiese,

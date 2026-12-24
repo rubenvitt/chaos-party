@@ -68,6 +68,17 @@ import { MAULWURF_BEET_INFO } from './maulwurf-beet/info.ts';
 import { WASSERPISTOLEN_DUELL_INFO } from './wasserpistolen-duell/info.ts';
 import { AMPEL_RASER_INFO } from './ampel-raser/info.ts';
 import { FASSLAEUFER_INFO } from './fasslaeufer/info.ts';
+import { HUETCHEN_HUHN_INFO } from './huetchen-huhn/info.ts';
+import { SPUREN_IM_SCHNEE_INFO } from './spuren-im-schnee/info.ts';
+import { MURMELBAHN_MERKEN_INFO } from './murmelbahn-merken/info.ts';
+import { SEEROSEN_PAARE_INFO } from './seerosen-paare/info.ts';
+import { REZEPT_REIHENFOLGE_INFO } from './rezept-reihenfolge/info.ts';
+import { FARBRAUPE_INFO } from './farbraupe/info.ts';
+import { LEUCHTTURM_BLINKEN_INFO } from './leuchtturm-blinken/info.ts';
+import { VOGEL_MELODIE_INFO } from './vogel-melodie/info.ts';
+import { WER_FEHLT_INFO } from './wer-fehlt/info.ts';
+import { SCHATTENRATEN_INFO } from './schattenraten/info.ts';
+import { EINKAUFSLISTE_INFO } from './einkaufsliste/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -228,6 +239,17 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   KREBSGANG_INFO,
   AUFZIEH_WETTLAUF_INFO,
   FASSLAEUFER_INFO,
+  HUETCHEN_HUHN_INFO,
+  SPUREN_IM_SCHNEE_INFO,
+  MURMELBAHN_MERKEN_INFO,
+  SEEROSEN_PAARE_INFO,
+  REZEPT_REIHENFOLGE_INFO,
+  FARBRAUPE_INFO,
+  LEUCHTTURM_BLINKEN_INFO,
+  VOGEL_MELODIE_INFO,
+  WER_FEHLT_INFO,
+  SCHATTENRATEN_INFO,
+  EINKAUFSLISTE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -346,6 +368,17 @@ export const ROTATION: readonly string[] = [
   KREBSGANG_INFO.id,
   AUFZIEH_WETTLAUF_INFO.id,
   FASSLAEUFER_INFO.id,
+  HUETCHEN_HUHN_INFO.id,
+  SPUREN_IM_SCHNEE_INFO.id,
+  MURMELBAHN_MERKEN_INFO.id,
+  SEEROSEN_PAARE_INFO.id,
+  REZEPT_REIHENFOLGE_INFO.id,
+  FARBRAUPE_INFO.id,
+  LEUCHTTURM_BLINKEN_INFO.id,
+  VOGEL_MELODIE_INFO.id,
+  WER_FEHLT_INFO.id,
+  SCHATTENRATEN_INFO.id,
+  EINKAUFSLISTE_INFO.id,
 ];
 
 /**

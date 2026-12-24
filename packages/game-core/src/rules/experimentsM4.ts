@@ -141,6 +141,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'krebsgang', playMs: 60_000, scoring: 'higher' },
   { id: 'aufzieh-wettlauf', playMs: 60_000, scoring: 'higher' },
   { id: 'fasslaeufer', playMs: 60_000, scoring: 'higher' },
+  { id: 'huetchen-huhn', playMs: 46_200, scoring: 'higher' },
+  { id: 'spuren-im-schnee', playMs: 55_000, scoring: 'higher' },
+  { id: 'murmelbahn-merken', playMs: 48_000, scoring: 'higher' },
+  { id: 'seerosen-paare', playMs: 60_000, scoring: 'higher' },
+  { id: 'rezept-reihenfolge', playMs: 60_000, scoring: 'higher' },
+  { id: 'farbraupe', playMs: 60_000, scoring: 'higher' },
+  { id: 'leuchtturm-blinken', playMs: 57_250, scoring: 'higher' },
+  { id: 'vogel-melodie', playMs: 52_900, scoring: 'higher' },
+  { id: 'wer-fehlt', playMs: 56_600, scoring: 'higher' },
+  { id: 'schattenraten', playMs: 48_900, scoring: 'higher' },
+  { id: 'einkaufsliste', playMs: 60_000, scoring: 'higher' },
 ];
 
 /**

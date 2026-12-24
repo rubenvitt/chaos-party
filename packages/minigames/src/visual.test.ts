@@ -631,6 +631,17 @@ const EXPECTED: Record<string, readonly string[]> = {
   krebsgang: ['krebs', 'sandburg', 'strandstein', 'welle', 'wellenwarnung'],
   'aufzieh-wettlauf': ['blechtier', 'aufziehschluessel', 'federanzeige', 'rampe', 'ziellinie'],
   fasslaeufer: ['tonne', 'sprungring', 'tempoanzeige', 'bachwelle', 'zielbogen'],
+  'huetchen-huhn': ['huhn', 'topf', 'goldei', 'faules-ei', 'leine'],
+  'spuren-im-schnee': ['spur', 'schneedecke', 'zielfahne'],
+  'murmelbahn-merken': ['murmel', 'murmelbahn', 'glas'],
+  'seerosen-paare': ['seerose', 'frosch'],
+  'rezept-reihenfolge': ['zutat', 'suppentopf', 'rezeptzettel', 'drehteller'],
+  farbraupe: ['blatt', 'raupenglied', 'raupenkopf', 'riesenglied'],
+  'leuchtturm-blinken': ['leuchtturm', 'gummiboot', 'signaltafel'],
+  'vogel-melodie': ['vogel', 'katze', 'ton'],
+  'wer-fehlt': ['tier', 'vorhang'],
+  schattenraten: ['schatten', 'taschenlampe', 'dachbodending'],
+  einkaufsliste: ['regal', 'kasse', 'zettel', 'einkaufskorb'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

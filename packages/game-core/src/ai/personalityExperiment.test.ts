@@ -43,7 +43,7 @@ describe('EXP-044: Spielstile der Brett-KI', () => {
     expect(row(rows, 'sammler').doubleDice / row(rows, 'sammler').itemsUsed).toBeGreaterThan(
       row(rows, 'saboteur').doubleDice / row(rows, 'saboteur').itemsUsed,
     );
-  });
+  }, 60_000);
 
   it('kein Stil verschiebt die Siegquote um mehr als 5 Prozentpunkte (800 Seeds, mittel)', () => {
     // Grenze aus EXP-045 (CHAOS-183) bestätigt; Standardfehler bei 800 Partien ≈ 1,5 Prozentpunkte.

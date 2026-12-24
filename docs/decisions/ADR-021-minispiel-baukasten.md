@@ -499,3 +499,42 @@ Ein geteiltes Bild mit vier Kameras ist verworfen: Es viertelt die Fläche am Fe
 | Fassläufer | 480 |
 
 Ø 525, Ziel ≤ 500. Deutlich darüber liegen Bach-Hüpfen, Kletterbaum, Ameisenstraße, Klopapier-Abhang, Gartenparcours, Aufzieh-Wettlauf: Sie haben neben dem Rennen eine zweite Regel (Schildkröten, Nüsse, Bau, Papier, Rechen, Hügel) mit eigenen Requisiten und einem Bot, der sie versteht.
+
+## Nachtrag 14 (2026-12-24, CHAOS-103): Bausteine aus Welle 10
+
+**Anlass.** Die Familie „Gedächtnis & Muster“ braucht Runden aus Zeigen, Fragen und Auflösen und Bots, die glaubhaft vergessen.
+
+| Baustein (`recall.ts`) | Was er übernimmt |
+| --- | --- |
+| `RecallRounds` | Ablauf je Runde: zeigen, fragen, auflösen. `hurry` kürzt ab, sobald alle geantwortet haben |
+| `drawSequence` | Folge aus Zeichen, dasselbe höchstens so oft hintereinander wie erlaubt |
+| `drawSome` | Mehrere verschiedene Dinge in zufälliger Reihenfolge |
+| `recallChance` | Wie sicher ein Bot eines von mehreren gemerkten Dingen noch weiß |
+
+Dazu in `babylon/props.ts`: `mergedPool`, ein Vorrat wie `propPool`, aber mit einem einzigen Mesh je Stück. Gedacht für einfarbige Dinge, die oft im Bild sind (Spuren im Schnee: 302 statt 502 Zeichenaufrufe).
+
+**Antworten im gemeinsamen Fenster.** Alle antworten gleichzeitig, aufgelöst wird erst danach. „Wer zuerst drückt“ ist verworfen: Es bevorzugt die schnellere Leitung, und wer als Zweiter drückt, hat umsonst nachgedacht. „Der Reihe nach“ ist verworfen, weil dann drei Leute warten.
+
+**Was geheim ist, steht nicht in der Szene.** Zugedeckte Dinge sind keine unsichtbaren Netze, sondern gar nicht aktiv. Antworten zeigt der Bildschirm nur als Zahl oder Haken. Wer fehlt? nutzt dafür zusätzlich die private Auswahl am eigenen Controller (`getSecret`, ADR-012 Nachtrag 12).
+
+**Eigenes Tempo ohne `RecallRounds`.** Einkaufsliste, Seerosen-Paare, Spuren im Schnee, Farbraupe und Rezept-Reihenfolge fragen laufend ab; dort steuert das Spiel selbst, wann gezeigt wird.
+
+**Was kein Baustein wurde.** Was gezeigt wird, wie man antwortet und was eine Antwort zählt, schreibt jedes Spiel selbst (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Hütchen-Huhn | 580 |
+| Spuren im Schnee | 554 |
+| Einkaufsliste | 595 |
+| Vogel-Melodie | 579 |
+| Wer fehlt? | 641 |
+| Seerosen-Paare | 662 |
+| Schattenraten | 596 |
+| Rezept-Reihenfolge | 603 |
+| Farbraupe | 654 |
+| Leuchtturm-Blinken | 589 |
+| Murmelbahn-Merken | 565 |
+
+Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Dinge: Acht Tiere, acht Waren oder acht Umrisse brauchen je eine eigene Form, sonst gäbe es nichts zu merken.
