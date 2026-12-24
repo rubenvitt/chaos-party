@@ -20,6 +20,7 @@ import {
   noisyStick,
   reactionSample,
   runBotMatch,
+  stickTo,
   type BotAction,
   type BotMatchAdapter,
   type MinigameBot,
@@ -309,5 +310,36 @@ describe('Halten, Eindringlinge und KitBot (CHAOS-245)', () => {
     expect(adapter.scores(new WithBoard())).toEqual([4, 7]);
     const bare = kitBotAdapter(Bare, Idle<Bare>, { apply });
     expect(() => bare.scores(new Bare())).toThrow('scores');
+  });
+});
+
+describe('Lenken und Hinschauen (CHAOS-94)', () => {
+  const calm = { ...BOT_PROFILES.profi, aimNoise: 0 };
+
+  it('stickTo zeigt zum Ziel und bleibt nah dran stehen', () => {
+    const rng = createMinigameRng(1);
+    const stick = stickTo({ x: 0, z: 0 }, { x: 0, z: 3 }, calm, rng);
+    expect(stick.x).toBeCloseTo(0);
+    expect(stick.y).toBeCloseTo(1);
+    expect(stickTo({ x: 0, z: 0 }, { x: 0.1, z: 0 }, calm, rng)).toEqual({ x: 0, y: 0 });
+    expect(stickTo({ x: 0, z: 0 }, { x: 0.1, z: 0 }, calm, rng, 0).x).toBeCloseTo(1);
+  });
+
+  it('looks: der erste Schritt zählt, danach je träger, desto seltener', () => {
+    class LookBot extends KitBot<null> {
+      seen = 0;
+      act(): BotAction | null {
+        if (this.looks()) this.seen++;
+        return null;
+      }
+    }
+    const count = (profile: (typeof BOT_PROFILES)[keyof typeof BOT_PROFILES]) => {
+      const bot = new LookBot(1, profile, createMinigameRng(1));
+      bot.act();
+      expect(bot.seen).toBe(1);
+      for (let step = 1; step < 600; step++) bot.act();
+      return bot.seen;
+    };
+    expect(count(BOT_PROFILES.profi)).toBeGreaterThan(count(BOT_PROFILES.neuling) * 2);
   });
 });

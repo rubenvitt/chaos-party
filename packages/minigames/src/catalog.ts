@@ -28,6 +28,15 @@ import { SCHNAPP_DEN_KAESE_INFO } from './schnapp-den-kaese/info.ts';
 import { EISWUERFEL_SUMO_INFO } from './eiswuerfel-sumo/info.ts';
 import { BIENENSTOCK_HONIG_INFO } from './bienenstock-honig/info.ts';
 import { DREI_TUEREN_INFO } from './drei-tueren/info.ts';
+import { GLUEHWUERMCHEN_GLAS_INFO } from './gluehwuermchen-glas/info.ts';
+import { PILZPFLUECKER_INFO } from './pilzpfluecker/info.ts';
+import { KRUEMELKARUSSELL_INFO } from './kruemelkarussell/info.ts';
+import { MAGNET_MAEUSE_INFO } from './magnet-maeuse/info.ts';
+import { BEEREN_RALLY_INFO } from './beeren-rally/info.ts';
+import { SEIFENBLASEN_PLATZER_INFO } from './seifenblasen-platzer/info.ts';
+import { GOLDFISCH_TEICH_INFO } from './goldfisch-teich/info.ts';
+import { STERNSCHNUPPEN_INFO } from './sternschnuppen/info.ts';
+import { KIRSCHBAUM_RUETTELN_INFO } from './kirschbaum-ruetteln/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -51,6 +60,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   BIENENSTOCK_HONIG_INFO,
   // Spielbar, nicht in der Rotation: KI-Stärke schwer/leicht zu knapp (CHAOS-91).
   DREI_TUEREN_INFO,
+  // Familien-Welle 1 „Fangen & Sammeln“ (CHAOS-94).
+  GLUEHWUERMCHEN_GLAS_INFO,
+  PILZPFLUECKER_INFO,
+  KRUEMELKARUSSELL_INFO,
+  MAGNET_MAEUSE_INFO,
+  BEEREN_RALLY_INFO,
+  SEIFENBLASEN_PLATZER_INFO,
+  GOLDFISCH_TEICH_INFO,
+  STERNSCHNUPPEN_INFO,
+  KIRSCHBAUM_RUETTELN_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -78,6 +97,16 @@ export const ROTATION: readonly string[] = [
   BIENENSTOCK_HONIG_INFO.id,
   // CHAOS-243: nach Umbau der KI-Stärke (EXP-043)
   DREI_TUEREN_INFO.id,
+  // Familien-Welle 1 „Fangen & Sammeln“ (CHAOS-94)
+  GLUEHWUERMCHEN_GLAS_INFO.id,
+  PILZPFLUECKER_INFO.id,
+  KRUEMELKARUSSELL_INFO.id,
+  MAGNET_MAEUSE_INFO.id,
+  BEEREN_RALLY_INFO.id,
+  SEIFENBLASEN_PLATZER_INFO.id,
+  GOLDFISCH_TEICH_INFO.id,
+  STERNSCHNUPPEN_INFO.id,
+  KIRSCHBAUM_RUETTELN_INFO.id,
 ];
 
 /**

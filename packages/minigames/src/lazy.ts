@@ -34,6 +34,15 @@ import { SCHNAPP_DEN_KAESE_INFO } from './schnapp-den-kaese/info.ts';
 import { EISWUERFEL_SUMO_INFO } from './eiswuerfel-sumo/info.ts';
 import { BIENENSTOCK_HONIG_INFO } from './bienenstock-honig/info.ts';
 import { DREI_TUEREN_INFO } from './drei-tueren/info.ts';
+import { GLUEHWUERMCHEN_GLAS_INFO } from './gluehwuermchen-glas/info.ts';
+import { PILZPFLUECKER_INFO } from './pilzpfluecker/info.ts';
+import { KRUEMELKARUSSELL_INFO } from './kruemelkarussell/info.ts';
+import { MAGNET_MAEUSE_INFO } from './magnet-maeuse/info.ts';
+import { BEEREN_RALLY_INFO } from './beeren-rally/info.ts';
+import { SEIFENBLASEN_PLATZER_INFO } from './seifenblasen-platzer/info.ts';
+import { GOLDFISCH_TEICH_INFO } from './goldfisch-teich/info.ts';
+import { STERNSCHNUPPEN_INFO } from './sternschnuppen/info.ts';
+import { KIRSCHBAUM_RUETTELN_INFO } from './kirschbaum-ruetteln/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -85,6 +94,31 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
     () => import('./bienenstock-honig/index.ts').then((m) => m.bienenstockHonig),
   ],
   [DREI_TUEREN_INFO.id, () => import('./drei-tueren/index.ts').then((m) => m.dreiTueren)],
+  // Familien-Welle 1 (CHAOS-94).
+  [
+    GLUEHWUERMCHEN_GLAS_INFO.id,
+    () => import('./gluehwuermchen-glas/index.ts').then((m) => m.gluehwuermchenGlas),
+  ],
+  [PILZPFLUECKER_INFO.id, () => import('./pilzpfluecker/index.ts').then((m) => m.pilzpfluecker)],
+  [
+    KRUEMELKARUSSELL_INFO.id,
+    () => import('./kruemelkarussell/index.ts').then((m) => m.kruemelkarussell),
+  ],
+  [MAGNET_MAEUSE_INFO.id, () => import('./magnet-maeuse/index.ts').then((m) => m.magnetMaeuse)],
+  [BEEREN_RALLY_INFO.id, () => import('./beeren-rally/index.ts').then((m) => m.beerenRally)],
+  [
+    SEIFENBLASEN_PLATZER_INFO.id,
+    () => import('./seifenblasen-platzer/index.ts').then((m) => m.seifenblasenPlatzer),
+  ],
+  [
+    GOLDFISCH_TEICH_INFO.id,
+    () => import('./goldfisch-teich/index.ts').then((m) => m.goldfischTeich),
+  ],
+  [STERNSCHNUPPEN_INFO.id, () => import('./sternschnuppen/index.ts').then((m) => m.sternschnuppen)],
+  [
+    KIRSCHBAUM_RUETTELN_INFO.id,
+    () => import('./kirschbaum-ruetteln/index.ts').then((m) => m.kirschbaumRuetteln),
+  ],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   [PUMP_SOLO_INFO.id, () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

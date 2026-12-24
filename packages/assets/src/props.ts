@@ -127,6 +127,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'bienenstock-honig': ['zocken', 'kulisse-garten'], // MG-101
   'drei-tueren': ['bluff', 'kulisse-garten'], // MG-111
   matschmaler: ['revier', 'kulisse-garten'], // MG-121
+  'gluehwuermchen-glas': ['kulisse-wald'], // MG-002
+  pilzpfluecker: ['kulisse-wald'], // MG-003
+  kruemelkarussell: ['kulisse-kueche'], // MG-004
+  'magnet-maeuse': ['kulisse-spielzimmer'], // MG-005
+  'beeren-rally': ['fangen', 'kulisse-garten'], // MG-006
+  'seifenblasen-platzer': ['kulisse-bad'], // MG-007
+  'goldfisch-teich': ['kulisse-teich'], // MG-009
+  sternschnuppen: ['kulisse-dachboden'], // MG-010
+  'kirschbaum-ruetteln': ['kulisse-garten'], // MG-201
 };
 
 /**

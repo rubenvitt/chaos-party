@@ -22,6 +22,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schnapp-den-kaese | 200 | 6 % | 15 % | 5,9 | 11 % | 44 % | 0,76 (Greift beim Zucken) | 0,4 |
 | eiswuerfel-sumo | 200 | 3 % | 20 % | 2,0 | 5 % | 39 % | 0,55 (Dauerrempler) | 37,7 |
 | bienenstock-honig | 200 | 2 % | 13 % | 5,7 | 7 % | 51 % | 0,92 (Dauerdrücken (nur zapfen)) | 0,6 |
+| gluehwuermchen-glas | 200 | 5 % | 15 % | 4,1 | 4 % | 93 % | 0,37 (Dauerdrücken (Deckel)) | 10,6 |
+| pilzpfluecker | 200 | 4 % | 22 % | 3,9 | 4 % | 58 % | 1,30 (Hastig (pflückt sofort)) | 4,6 |
+| kruemelkarussell | 200 | 4 % | 15 % | 4,5 | 12 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 8,8 |
+| magnet-maeuse | 200 | 7 % | 25 % | 13,4 | 10 % | 56 % | 0,59 (Dauerdrücken (Umpolen)) | 17,6 |
+| beeren-rally | 200 | 0 % | 11 % | 7,5 | 4 % | 49 % | 0,00 (Dauerdrücken (Werfen und Leeren)) | 4,2 |
+| seifenblasen-platzer | 200 | 9 % | 12 % | 6,6 | 6 % | 68 % | 0,91 (Spielverderber) | 2,7 |
+| goldfisch-teich | 200 | 4 % | 19 % | 3,7 | 18 % | 45 % | 0,92 (Gierig (ab 1)) | 4,4 |
+| sternschnuppen | 200 | 7 % | 15 % | 4,1 | 3 % | 86 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 5,3 |
+| kirschbaum-ruetteln | 200 | 10 % | 14 % | 3,7 | 5 % | 42 % | 0,30 (Schnorrer (rüttelt nie)) | 22,5 |
 
 ## Ergebnis je Spiel
 
@@ -37,6 +46,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **schnapp-den-kaese:** besteht
 - **eiswuerfel-sumo:** besteht
 - **bienenstock-honig:** besteht
+- **gluehwuermchen-glas:** besteht
+- **pilzpfluecker:** besteht
+- **kruemelkarussell:** besteht
+- **magnet-maeuse:** besteht
+- **beeren-rally:** besteht
+- **seifenblasen-platzer:** besteht
+- **goldfisch-teich:** besteht
+- **sternschnuppen:** besteht
+- **kirschbaum-ruetteln:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -68,6 +86,25 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | bienenstock-honig | Dauerdrücken (nur zapfen) | 0,92 |
 | bienenstock-honig | Gierhals (sichert spät) | 0,00 |
 | bienenstock-honig | Angsthase (sichert jeden Zapfer) | 0,01 |
+| gluehwuermchen-glas | Dauerdrücken (Deckel) | 0,37 |
+| gluehwuermchen-glas | Hamster (trägt ab 2 heim) | 0,11 |
+| pilzpfluecker | Dauerdrücken (Pflücken) | 0,00 |
+| pilzpfluecker | Hastig (pflückt sofort) | 1,30 |
+| kruemelkarussell | Dauerdrücken (ohne Wirkung) | 0,92 |
+| kruemelkarussell | Mittelsteher | 0,06 |
+| magnet-maeuse | Dauerdrücken (Umpolen) | 0,59 |
+| magnet-maeuse | Mäusejäger | 0,08 |
+| beeren-rally | Dauerdrücken (Werfen und Leeren) | 0,00 |
+| beeren-rally | Sprinter (2 Beeren) | 0,00 |
+| seifenblasen-platzer | Dauerdrücken (Pieksen) | 0,45 |
+| seifenblasen-platzer | Spielverderber | 0,91 |
+| goldfisch-teich | Dauerdrücken (Ducken und Schnappen) | 0,00 |
+| goldfisch-teich | Gierig (ab 1) | 0,92 |
+| goldfisch-teich | Geduldig (ab 4) | 0,77 |
+| sternschnuppen | Dauerdrücken (ohne Wirkung) | 0,92 |
+| sternschnuppen | Schattenläufer | 0,00 |
+| kirschbaum-ruetteln | Dauerdrücken (Rütteln und Strecken) | 0,00 |
+| kirschbaum-ruetteln | Schnorrer (rüttelt nie) | 0,30 |
 
 ## Vielfalts-Steckbriefe
 
@@ -75,7 +112,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sockenregen | fangen | meiste | rund | schraeg | SA | FFA | hektisch | bad | pudding-gerangel | 3 / 7 |
 | pudding-gerangel | rempeln | meiste | insel | schraeg | SA | FFA | wechselnd | garten | sockenregen | 3 / 7 |
-| wackelturm | stapeln | meiste | frei | schraeg | SAB | FFA | ruhig | garten | sockenregen | 4 / 7 |
+| wackelturm | stapeln | meiste | frei | schraeg | SAB | FFA | ruhig | garten | pilzpfluecker | 3 / 7 |
 | kuckucks-klatsche | reagieren | meiste | buehne | fest | A | FFA | wechselnd | spielzimmer | schnapp-den-kaese | 3 / 7 |
 | kruemel-kehraus | rempeln | meiste | eckig | draufsicht | SA | FFA | hektisch | kueche | sockenregen | 3 / 7 |
 | toaster-timing | timen | genau | eigenbereiche | fest | A | FFA | ruhig | kueche | kuckucks-klatsche | 4 / 7 |
@@ -85,3 +122,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schnapp-den-kaese | reagieren | meiste | eigenbereiche | schraeg | A | FFA | hektisch | kueche | sockenregen | 3 / 7 |
 | eiswuerfel-sumo | rempeln | letzter | insel | fest | SA | FFA | hektisch | kueche | pudding-gerangel | 3 / 7 |
 | bienenstock-honig | zocken | meiste | rund | schraeg | AB | FFA | wechselnd | garten | sockenregen | 3 / 7 |
+| drei-tueren | waehlen | meiste | buehne | fest | SA | FFA | ruhig | garten | kuckucks-klatsche | 3 / 7 |
+| gluehwuermchen-glas | liefern | meiste | rund | verfolger | SA | FFA | ruhig | wald | sockenregen | 3 / 7 |
+| pilzpfluecker | sammeln | meiste | frei | draufsicht | SA | FFA | ruhig | wald | wackelturm | 3 / 7 |
+| kruemelkarussell | sammeln | meiste | insel | schraeg | S | FFA | hektisch | kueche | sockenregen | 3 / 7 |
+| magnet-maeuse | fahren | meiste | eckig | verfolger | SA | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
+| beeren-rally | rennen | zuerst | strecke | schraeg | SAB | FFA | wechselnd | garten | pudding-gerangel | 4 / 7 |
+| seifenblasen-platzer | zielen | meiste | buehne | seite | SA | FFA | hektisch | bad | sockenregen | 3 / 7 |
+| goldfisch-teich | verstecken | meiste | rund | draufsicht | A | FFA | ruhig | teich | gluehwuermchen-glas | 3 / 7 |
+| sternschnuppen | fangen | meiste | frei | draufsicht | S | FFA | hektisch | dachboden | sockenregen | 3 / 7 |
+| kirschbaum-ruetteln | balancieren | meiste | bahnen | fest | AB | FFA | wechselnd | garten | kuckucks-klatsche | 3 / 7 |
