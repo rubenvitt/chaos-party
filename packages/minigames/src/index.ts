@@ -79,6 +79,16 @@ import { zaehneputzWette } from './zaehneputz-wette/index.ts';
 import { heissluftKorridor } from './heissluft-korridor/index.ts';
 import { wasserbomben } from './wasserbomben/index.ts';
 import { kreiselKampf } from './kreisel-kampf/index.ts';
+import { dosenRoboter } from './dosen-roboter/index.ts';
+import { schneeballFort } from './schneeball-fort/index.ts';
+import { giesskannenGarten } from './giesskannen-garten/index.ts';
+import { frisbeeHund } from './frisbee-hund/index.ts';
+import { kaktusDarts } from './kaktus-darts/index.ts';
+import { tomatenTorwand } from './tomaten-torwand/index.ts';
+import { angelAuswurf } from './angel-auswurf/index.ts';
+import { papierfliegerPost } from './papierflieger-post/index.ts';
+import { kirschkernSpucken } from './kirschkern-spucken/index.ts';
+import { wuerstchenkanone } from './wuerstchenkanone/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -154,6 +164,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   heissluftKorridor,
   wasserbomben,
   kreiselKampf,
+  dosenRoboter,
+  schneeballFort,
+  giesskannenGarten,
+  frisbeeHund,
+  kaktusDarts,
+  tomatenTorwand,
+  angelAuswurf,
+  papierfliegerPost,
+  kirschkernSpucken,
+  wuerstchenkanone,
   pumpDuell,
   pumpSolo,
   pumpRiese,

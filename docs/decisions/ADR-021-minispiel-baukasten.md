@@ -388,3 +388,38 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Kreisel-Kampf | 535 |
 
 Ø 467, Ziel ≤ 500. Darüber liegen Kreisel-Kampf (Aufziehen und Kampf sind zwei Phasen) und Wasserbomben-Füllen (Flugbahn, Entenbecken).
+
+## Nachtrag 11 (2026-12-24, CHAOS-100): Bausteine aus Welle 7
+
+**Anlass.** Vier Zielkreuze zugleich müssen am Fernseher lesbar bleiben, und mehrere Spiele der Familie „Zielen & Werfen“ brauchen Flugbahnen und Wind.
+
+| Baustein | Was er übernimmt |
+| --- | --- |
+| `createAim`, `setAimStick`, `stepAim` (`aim.ts`) | Zielpunkt, den der Stick in einem Rechteck schiebt |
+| `Flights`, `flightShare`, `throwArc` (`aim.ts`) | Würfe mit fester Flugzeit, Anteil des Wegs und Wurfbogen für die Ansicht |
+| `steerAim` (`aim.ts`) | Bot-Daumen, der den Punkt zum Ziel führt und davor bremst |
+| `buildCrosshair`, `buildSlotPlate` (`babylon/crosshair.ts`) | Zielkreuz mit Ring, Punkt und Symbolschild des Platzes; Schild auch einzeln für Blumen, Hunde und Pfeile |
+| `WindView` (`babylon/wind.ts`) | Windsäcke und Windstriche, deren Richtung und Länge den Wind zeigen |
+
+**Lesbarkeit.** Jedes Schild sitzt an einer eigenen Ecke seines Kreuzes (Platz 1 links oben, 2 rechts oben, 3 rechts unten, 4 links unten). Stehen alle vier Kreuze auf einem Fleck, liegen die Ringe übereinander, die vier Schilder bleiben frei. Ein Test in `babylon.test.ts` rechnet die Abstände nach, gesehen haben wir es am Bild in 1920×1080. Ein dunkler Rand trennt Ring und Schild von jedem Hintergrund. Am PC-Host werfen die Rollen `zielkreuz` und `slotschild` keinen Schatten (`stageLook.ts`), sonst sähe er wie ein zweites Ziel aus.
+
+**Was kein Baustein wurde.** Wurfkraft, Lenken im Flug und Pendelpfeil sind in jedem Spiel die Idee selbst (README §5.5).
+
+**Swift-Harness.** 78 Spiele brauchen sechs Teile (höchstens 15 je Teil); der nächste Schritt kommt ab 91 Spielen. Der Job „Native Apps“ lief mit fünf Teilen schon 44 von 45 erlaubten Minuten. Der Harness läuft darum jetzt als eigener Job „Apple-Host – Bot-Partien“ daneben; „Alle Checks grün“ wartet auf beide.
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Dosen-Roboter | 524 |
+| Schneeball-Fort | 567 |
+| Gießkannen-Garten | 560 |
+| Frisbee-Hund | 627 |
+| Kaktus-Darts | 572 |
+| Tomaten-Torwand | 573 |
+| Angel-Auswurf | 640 |
+| Papierflieger-Post | 536 |
+| Kirschkern-Spucken | 567 |
+| Würstchenkanone | 545 |
+
+Ø 571, Ziel ≤ 500. Alle zehn liegen darüber: Jedes Spiel hat neben dem Zielen eine zweite Regel mit eigener Flugbahn, eigenen Requisiten und einem Bot, der vorhalten muss. Das ist der Preis dafür, dass die Spiele nicht demselben Muster folgen; bei der nächsten Familie gilt das Ziel wieder.

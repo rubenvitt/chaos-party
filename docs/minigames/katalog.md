@@ -26,6 +26,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 6 „Pumpen, Kurbeln, Dosieren“** (CHAOS-99, 2026-12-24): MG-051 … MG-060 sind alle in der Rotation, keine Skizze verworfen. In keinem Spiel ist Hämmern oder schnelles Kurbeln die beste Taktik. Geschärfte Regeln und Zahlen: EXP-056.
 
+**Welle 7 „Zielen & Werfen“** (CHAOS-100, 2026-12-24): MG-061 … MG-070 sind alle in der Rotation, keine Skizze verworfen. Vier Zielkreuze auf einem Fleck bleiben am Fernseher lesbar, weil jedes Schild in eine eigene Ecke zeigt. Geschärfte Regeln und Zahlen: EXP-057.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -128,16 +130,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-061 | Dosen-Roboter | Ar | SA | Wurfbude: Zielkreuz mit dem Stick, A wirft. | Die Dosen sind kleine Roboter und weichen aus. |
-| MG-062 | Schneeball-Fort | Hy | SAB | B formt Schneebälle, A wirft. | Länger formen = größer, aber langsamer und leichter auszuweichen. |
-| MG-063 | Gießkannen-Garten | Ar | SA | Eigene Blumen mit dem Wasserbogen gießen. | Wer fremde Blumen gießt, lässt dort Unkraut wachsen. |
-| MG-064 | Frisbee-Hund | Hy | SA | Frisbee werfen, der Hund bringt Punkte, wenn er es fängt. | Der Hund fängt nur Kurvenwürfe; andere werfen Würstchen als Ablenkung. |
-| MG-065 | Kaktus-Darts | Ar | SA | Stacheln auf eine drehende Scheibe werfen. | Steckende Stacheln blockieren Felder für alle. |
-| MG-066 | Tomaten-Torwand | Ar | SA | Tomaten durch Löcher einer Torwand werfen. | Die Löcher öffnen und schließen sich wie Münder. |
-| MG-067 | Angel-Auswurf | Hy | SA | Angel auswerfen (Kraft halten), Fisch anbeißen lassen. | Große Fische ziehen dich ins Wasser, wenn du nicht dagegen hämmerst. |
-| MG-068 | Papierflieger-Post | Ar | SA | Papierflieger in Briefkästen werfen. | Der Wind dreht, die Briefkästen fahren auf einem Wagen. |
-| MG-069 | Kirschkern-Spucken | Ar | A | Weitspucken: Anlauf und Winkel per Timing. | Wind und Spatzen, die Kerne aus der Luft schnappen. |
-| MG-070 | Würstchenkanone | Ph | SA | Mit der Würstchenkanone einen Turm umschießen. | Gelandete Würstchen bleiben als Hindernis liegen. |
+| MG-061 | Dosen-Roboter | Ar | SA | Wurfbude: Zielkreuz mit dem Stick, A wirft. | Wer zu lange zielt, verscheucht den Roboter vom Kreuz weg. Oben lohnt es sich am meisten, zwei Bälle in der Hand. · **Rotation** (`dosen-roboter`, CHAOS-100, EXP-057) |
+| MG-062 | Schneeball-Fort | Hy | SAB | B formt Schneebälle, A wirft. | Kleine Bälle prallen an der Mauer ab, Riesenbälle brechen durch, fliegen aber langsam. Beim Formen steht man still. · **Rotation** (`schneeball-fort`, CHAOS-100, EXP-057) |
+| MG-063 | Gießkannen-Garten | Ar | SA | Eigene Blumen mit dem Wasserbogen gießen. | Drei Blumensorten: Große brauchen länger und lohnen sich mehr. Fremdes Wasser zieht Unkraut, die Kanne wird leer. · **Rotation** (`giesskannen-garten`, CHAOS-100, EXP-057) |
+| MG-064 | Frisbee-Hund | Hy | SA | Frisbee werfen, der Hund bringt Punkte, wenn er es fängt. | Die Scheibe wird im Flug gelenkt, der Hund springt nur nach Kurven. Ein Würstchen im Flug lockt fremde Hunde. · **Rotation** (`frisbee-hund`, CHAOS-100, EXP-057) |
+| MG-065 | Kaktus-Darts | Ar | A | Stacheln auf eine drehende Scheibe werfen. | Besetzte Felder sind für alle gesperrt und piksen. Zwei von drei Feldern einer Farbe bringen ihre Punkte. · **Rotation** (`kaktus-darts`, CHAOS-100, EXP-057) |
+| MG-066 | Tomaten-Torwand | Ar | SA | Tomaten durch Löcher einer Torwand werfen. | Vor dem Aufgehen zucken die Lippen: Wer dann wirft, trifft. Finten gehen nur halb auf, goldene Münder zählen mehr. · **Rotation** (`tomaten-torwand`, CHAOS-100, EXP-057) |
+| MG-067 | Angel-Auswurf | Hy | SA | Angel auswerfen (Kraft halten), Fisch anbeißen lassen. | Kraft halten wählt die Tiefe, im Drill hält der Stick dagegen. Dicke Fische ziehen einen ins Wasser. · **Rotation** (`angel-auswurf`, CHAOS-100, EXP-057) |
+| MG-068 | Papierflieger-Post | Ar | SA | Papierflieger in Briefkästen werfen. | Der Zug fährt weiter, der Wind trägt den Flieger: Vorhalten ist alles. Volle Kästen sind kurz zu. · **Rotation** (`papierflieger-post`, CHAOS-100, EXP-057) |
+| MG-069 | Kirschkern-Spucken | Ar | A | Weitspucken: Anlauf und Winkel per Timing. | Backen aufblasen, ohne dass sie platzen, dann den Pfeil stoppen. Wind und Spatzen kosten Weite. · **Rotation** (`kirschkern-spucken`, CHAOS-100, EXP-057) |
+| MG-070 | Würstchenkanone | Ph | SA | Mit der Würstchenkanone einen Turm umschießen. | Unten getroffen kippt der Turm früher. Gelandete Würstchen versperren flache Schüsse, zu weite landen beim Nachbarn. · **Rotation** (`wuerstchenkanone`, CHAOS-100, EXP-057) |
 | MG-207 | Kartoffel-Katapult | Ph | AB | Ein Löffelkatapult wippt von selbst hin und her. B halten spannt, A löst aus. | Jede Kartoffel ist anders schwer, und das merkt man erst beim Wurf: Schwere fliegen kürzer, rollen aber weiter. |
 | MG-208 | Bumerang-Picknick | Hy | A | A wirft den Bumerang, A fängt ihn wieder. | Auf dem Rückweg reißt er Würstchen vom fremden Grill mit. Wer nicht fängt, schickt ihn samt Beute zur Nachbarin. |
 

@@ -6,6 +6,7 @@
 export * from './arena.ts';
 export * from './badges.ts';
 export * from './camera.ts';
+export * from './crosshair.ts';
 export * from './figures.ts';
 export * from './pawn.ts';
 export * from './pool.ts';
@@ -14,3 +15,4 @@ export * from './minigame.ts';
 export * from './parts.ts';
 export * from './propParts.ts';
 export * from './props.ts';
+export * from './wind.ts';
