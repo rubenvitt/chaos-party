@@ -24,6 +24,7 @@ import {
   type BotAction,
   type BotMatchAdapter,
   type MinigameBot,
+  spotsAround,
 } from './bots.ts';
 
 /**
@@ -341,5 +342,19 @@ describe('Lenken und Hinschauen (CHAOS-94)', () => {
       return bot.seen;
     };
     expect(count(BOT_PROFILES.profi)).toBeGreaterThan(count(BOT_PROFILES.neuling) * 2);
+  });
+});
+
+describe('Ausweichpunkte (CHAOS-95)', () => {
+  it('liefert den eigenen Platz zuerst und nur Punkte in der Arena', () => {
+    const bounds = { kind: 'rect', halfX: 2, halfZ: 2 } as const;
+    const free = spotsAround({ x: 0, z: 0 }, 1, bounds, 8);
+    expect(free).toHaveLength(9);
+    expect(free[0]).toEqual({ x: 0, z: 0 });
+    for (const { x, z } of free.slice(1)) expect(Math.hypot(x, z)).toBeCloseTo(1);
+    const corner = spotsAround({ x: 1.9, z: 1.9 }, 1, bounds, 8);
+    expect(corner.length).toBeLessThan(free.length);
+    for (const { x, z } of corner)
+      expect(Math.max(Math.abs(x), Math.abs(z))).toBeLessThanOrEqual(2);
   });
 });

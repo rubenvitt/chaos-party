@@ -136,6 +136,14 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'goldfisch-teich': ['kulisse-teich'], // MG-009
   sternschnuppen: ['kulisse-dachboden'], // MG-010
   'kirschbaum-ruetteln': ['kulisse-garten'], // MG-201
+  'kegelkugel-allee': ['kulisse-garten'], // MG-012
+  'pendel-parade': ['kulisse-teich'], // MG-013
+  'igel-kreuzung': ['kulisse-wald'], // MG-014
+  'pfannkuchen-wende': ['kulisse-kueche'], // MG-015
+  'boden-ist-brei': ['kulisse-kueche'], // MG-016
+  gewitterwolke: ['kulisse-garten'], // MG-017
+  'saugroboter-sog': ['kulisse-spielzimmer'], // MG-018
+  tortenschleuder: ['kulisse-spielzimmer'], // MG-020
 };
 
 /**

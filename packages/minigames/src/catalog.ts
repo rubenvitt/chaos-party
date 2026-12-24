@@ -37,6 +37,15 @@ import { SEIFENBLASEN_PLATZER_INFO } from './seifenblasen-platzer/info.ts';
 import { GOLDFISCH_TEICH_INFO } from './goldfisch-teich/info.ts';
 import { STERNSCHNUPPEN_INFO } from './sternschnuppen/info.ts';
 import { KIRSCHBAUM_RUETTELN_INFO } from './kirschbaum-ruetteln/info.ts';
+import { KEGELKUGEL_ALLEE_INFO } from './kegelkugel-allee/info.ts';
+import { PENDEL_PARADE_INFO } from './pendel-parade/info.ts';
+import { IGEL_KREUZUNG_INFO } from './igel-kreuzung/info.ts';
+import { PFANNKUCHEN_WENDE_INFO } from './pfannkuchen-wende/info.ts';
+import { BODEN_IST_BREI_INFO } from './boden-ist-brei/info.ts';
+import { GEWITTERWOLKE_INFO } from './gewitterwolke/info.ts';
+import { SAUGROBOTER_SOG_INFO } from './saugroboter-sog/info.ts';
+import { EISZAPFEN_TAUWETTER_INFO } from './eiszapfen-tauwetter/info.ts';
+import { TORTENSCHLEUDER_INFO } from './tortenschleuder/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -70,6 +79,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   GOLDFISCH_TEICH_INFO,
   STERNSCHNUPPEN_INFO,
   KIRSCHBAUM_RUETTELN_INFO,
+  // Familien-Welle 2 „Ausweichen & Überleben“ (CHAOS-95).
+  KEGELKUGEL_ALLEE_INFO,
+  PENDEL_PARADE_INFO,
+  IGEL_KREUZUNG_INFO,
+  PFANNKUCHEN_WENDE_INFO,
+  BODEN_IST_BREI_INFO,
+  GEWITTERWOLKE_INFO,
+  SAUGROBOTER_SOG_INFO,
+  EISZAPFEN_TAUWETTER_INFO,
+  TORTENSCHLEUDER_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -107,6 +126,16 @@ export const ROTATION: readonly string[] = [
   GOLDFISCH_TEICH_INFO.id,
   STERNSCHNUPPEN_INFO.id,
   KIRSCHBAUM_RUETTELN_INFO.id,
+  // Familien-Welle 2 „Ausweichen & Überleben“ (CHAOS-95)
+  KEGELKUGEL_ALLEE_INFO.id,
+  PENDEL_PARADE_INFO.id,
+  IGEL_KREUZUNG_INFO.id,
+  PFANNKUCHEN_WENDE_INFO.id,
+  BODEN_IST_BREI_INFO.id,
+  GEWITTERWOLKE_INFO.id,
+  SAUGROBOTER_SOG_INFO.id,
+  EISZAPFEN_TAUWETTER_INFO.id,
+  TORTENSCHLEUDER_INFO.id,
 ];
 
 /**

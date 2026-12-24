@@ -1,7 +1,7 @@
 #!/bin/sh
 # Baut den Swift-Harness (main.swift + app/RenderState.swift) und spielt eine Bot-Partie im JSContext.
 #   apps/apple-host/harness/run.sh          bis zum ersten angenommenen Minispiel
-#   apps/apple-host/harness/run.sh full teil=1/2     ganze Partie mit der halben Rotation; mit teil=2/2 zusammen alle Minispiele
+#   apps/apple-host/harness/run.sh full teil=1/3     ganze Partie mit einem Drittel der Rotation; mit teil=2/3 und teil=3/3 zusammen alle Minispiele
 #   apps/apple-host/harness/run.sh uebung stimmen=<datei> [vorher=N]   Übungsrunde aus der Galerie, Stimmen in <datei> (CHAOS-220)
 # Vorher `pnpm --filter @chaos-party/apple-host build` (dist/chaos-host.js, dist/HavokPhysics.wasm). Nur macOS.
 set -eu

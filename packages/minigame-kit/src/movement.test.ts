@@ -6,8 +6,11 @@ import {
   clampHorizontalSpeed,
   clampStick,
   createWalker,
+  NO_HOP,
   grabNearest,
+  hopHeight,
   isDashing,
+  isHopping,
   isLaneMoving,
   isMoving,
   isStunned,
@@ -21,6 +24,7 @@ import {
   stepWalker,
   stunWalker,
   tryDash,
+  tryHop,
   walkerFigureState,
   type Carryable,
   type LaneWalker,
@@ -232,5 +236,27 @@ describe('Laufen auf einer Linie', () => {
     stepLane(lane, 1, 4, 3);
     expect(lane).toEqual({ x: -3, facing: -1, stickX: 0 });
     expect(isLaneMoving(lane)).toBe(false);
+  });
+});
+
+describe('Springen (CHAOS-95)', () => {
+  it('hebt ab, landet nach der Flugzeit und springt erst nach der Pause wieder', () => {
+    const hop = { ...NO_HOP };
+    const rules = { airS: 0.6, restS: 0.3 };
+    expect(tryHop(hop, 1, rules)).toBe(true);
+    expect(isHopping(hop, 1.5)).toBe(true);
+    expect(isHopping(hop, 1.61)).toBe(false);
+    expect(tryHop(hop, 1.8, rules)).toBe(false);
+    expect(tryHop(hop, 1.91, rules)).toBe(true);
+    expect(NO_HOP.hopUntil).toBe(0);
+  });
+
+  it('ist in der Mitte des Sprungs am höchsten und am Boden bei 0', () => {
+    const hop = { ...NO_HOP };
+    tryHop(hop, 2, { airS: 1, restS: 0 });
+    expect(hopHeight(hop, 2, 1.5)).toBe(0);
+    expect(hopHeight(hop, 2.5, 1.5)).toBeCloseTo(1.5);
+    expect(hopHeight(hop, 2.25, 1.5)).toBeLessThan(1.5);
+    expect(hopHeight(hop, 3, 1.5)).toBe(0);
   });
 });

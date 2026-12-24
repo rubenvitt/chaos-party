@@ -53,6 +53,24 @@ import { STERN_BOT_ADAPTER, STERN_INTRUDERS } from '../sternschnuppen/bot.ts';
 import { STERNSCHNUPPEN_INFO } from '../sternschnuppen/info.ts';
 import { KIRSCH_BOT_ADAPTER, KIRSCH_INTRUDERS } from '../kirschbaum-ruetteln/bot.ts';
 import { KIRSCHBAUM_RUETTELN_INFO } from '../kirschbaum-ruetteln/info.ts';
+import { KEGEL_BOT_ADAPTER, KEGEL_INTRUDERS } from '../kegelkugel-allee/bot.ts';
+import { KEGELKUGEL_ALLEE_INFO } from '../kegelkugel-allee/info.ts';
+import { PENDEL_BOT_ADAPTER, PENDEL_INTRUDERS } from '../pendel-parade/bot.ts';
+import { PENDEL_PARADE_INFO } from '../pendel-parade/info.ts';
+import { IGEL_BOT_ADAPTER, IGEL_INTRUDERS } from '../igel-kreuzung/bot.ts';
+import { IGEL_KREUZUNG_INFO } from '../igel-kreuzung/info.ts';
+import { PFANNE_BOT_ADAPTER, PFANNE_INTRUDERS } from '../pfannkuchen-wende/bot.ts';
+import { PFANNKUCHEN_WENDE_INFO } from '../pfannkuchen-wende/info.ts';
+import { BREI_BOT_ADAPTER, BREI_INTRUDERS } from '../boden-ist-brei/bot.ts';
+import { BODEN_IST_BREI_INFO } from '../boden-ist-brei/info.ts';
+import { WOLKE_BOT_ADAPTER, WOLKE_INTRUDERS } from '../gewitterwolke/bot.ts';
+import { GEWITTERWOLKE_INFO } from '../gewitterwolke/info.ts';
+import { SAUG_BOT_ADAPTER, SAUG_INTRUDERS } from '../saugroboter-sog/bot.ts';
+import { SAUGROBOTER_SOG_INFO } from '../saugroboter-sog/info.ts';
+import { HOEHLE_BOT_ADAPTER, HOEHLE_INTRUDERS } from '../eiszapfen-tauwetter/bot.ts';
+import { EISZAPFEN_TAUWETTER_INFO } from '../eiszapfen-tauwetter/info.ts';
+import { TORTEN_BOT_ADAPTER, TORTEN_INTRUDERS } from '../tortenschleuder/bot.ts';
+import { TORTENSCHLEUDER_INFO } from '../tortenschleuder/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -378,5 +396,50 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
       ...KIRSCH_INTRUDERS,
     ],
     ciSeeds: 30,
+  }),
+  [KEGELKUGEL_ALLEE_INFO.id]: kitHarness({
+    info: KEGELKUGEL_ALLEE_INFO,
+    adapter: KEGEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Hüpfen)'), ...KEGEL_INTRUDERS],
+  }),
+  [PENDEL_PARADE_INFO.id]: kitHarness({
+    info: PENDEL_PARADE_INFO,
+    adapter: PENDEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...PENDEL_INTRUDERS],
+  }),
+  [IGEL_KREUZUNG_INFO.id]: kitHarness({
+    info: IGEL_KREUZUNG_INFO,
+    adapter: IGEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Einrollen)'), ...IGEL_INTRUDERS],
+  }),
+  [PFANNKUCHEN_WENDE_INFO.id]: kitHarness({
+    info: PFANNKUCHEN_WENDE_INFO,
+    adapter: PFANNE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Springen)'), ...PFANNE_INTRUDERS],
+  }),
+  [BODEN_IST_BREI_INFO.id]: kitHarness({
+    info: BODEN_IST_BREI_INFO,
+    adapter: BREI_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Satz)'), ...BREI_INTRUDERS],
+  }),
+  [GEWITTERWOLKE_INFO.id]: kitHarness({
+    info: GEWITTERWOLKE_INFO,
+    adapter: WOLKE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Blitz)'), ...WOLKE_INTRUDERS],
+  }),
+  [SAUGROBOTER_SOG_INFO.id]: kitHarness({
+    info: SAUGROBOTER_SOG_INFO,
+    adapter: SAUG_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...SAUG_INTRUDERS],
+  }),
+  [EISZAPFEN_TAUWETTER_INFO.id]: kitHarness({
+    info: EISZAPFEN_TAUWETTER_INFO,
+    adapter: HOEHLE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...HOEHLE_INTRUDERS],
+  }),
+  [TORTENSCHLEUDER_INFO.id]: kitHarness({
+    info: TORTENSCHLEUDER_INFO,
+    adapter: TORTEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Deckel tippen)'), ...TORTEN_INTRUDERS],
   }),
 };

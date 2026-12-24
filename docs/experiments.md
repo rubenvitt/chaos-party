@@ -3357,3 +3357,43 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Was das nicht beweist:** Bildrate auf echten Grafikkarten (hier nur Software-Rendering) und ob es den Spielern gefällt.
 
 **Entscheidung:** B behalten. **Offen für Playtest:** Gerätecheckliste §54.
+
+## EXP-052: Familien-Welle 2 „Ausweichen & Überleben“ – neun Minispiele (2026-12-24, CHAOS-95)
+
+**Hypothese / gewünschtes Spielerlebnis:** „Weich aus“ trägt neun verschiedene Spiele, wenn jedes eine eigene Bewegung verlangt (springen, überqueren, einrollen, mitkippen, Platz teilen, anführen oder nicht, anlaufen, Lücken finden, abwehren) und das Risiko etwas einbringt. Reines Davonlaufen soll nirgends die beste Strategie sein (Rubens Auflage, README §5.5).
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Alle neun geben Punkte für Mut, nicht nur fürs Überleben; ausscheiden kann man nur in Kegelkugel-Allee, Der Boden ist Brei und Eiszapfen-Tauwetter.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 40 Seeds), Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht`; Seeds wie in der Vorlage. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-012 Kegelkugel-Allee | 1 % | 21 % | 3,7 | 15 % | 42 % | 0,97 (Dauerdrücken (Hüpfen)) | 0,72 / 0,80 | 487 |
+| MG-013 Pendel-Parade | 9 % | 22 % | 2,4 | 7 % | 74 % | 1,12 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,74 | 472 |
+| MG-014 Igel-Kreuzung | 7 % | 22 % | 5,2 | 14 % | 65 % | 0,04 (Dauerdrücken (Einrollen)) | 0,97 / 0,82 | 531 |
+| MG-015 Pfannkuchen-Wende | 11 % | 9 % | 3,9 | 4 % | 83 % | 0,03 (Dauerdrücken (Springen)) | 0,97 / 0,80 | 529 |
+| MG-016 Der Boden ist Brei | 4 % | 4 % | 3,2 | 3 % | 59 % | 0,22 (Drängler (vollstes Kissen)) | 1,00 / 0,95 | 608 |
+| MG-017 Gewitterwolke | 10 % | 17 % | 6,4 | 8 % | 77 % | 0,99 (Dauerdrücken (Blitz)) | 0,96 / 0,94 | 583 |
+| MG-018 Saugroboter-Sog | 5 % | 24 % | 4,6 | 10 % | 67 % | 1,02 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,89 | 603 |
+| MG-019 Eiszapfen-Tauwetter | 13 % | 10 % | 1,5 | 17 % | 35 % | 1,18 (Dauerdrücken (ohne Wirkung)) | 0,74 / 0,68 | 593 |
+| MG-020 Tortenschleuder | 3 % | 25 % | 7,0 | 7 % | 83 % | 0,08 (Einigler (Deckel immer oben)) | 0,97 / 0,79 | 625 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Verworfene Fassungen:**
+- **Der Boden ist Brei:** Punkte nur fürs Überleben: 0,4 Führungswechsel je Partie, nichts passierte. Gewählt: Zuckerwürfel bei Ebbe, die vom sicheren Kissen weglocken (3,2 Wechsel).
+- **Pendel-Parade, Bot:** „mittel“ gewann gegen „leicht“ nur die Hälfte der Partien. Gewählt: schwache Bots schätzen den Takt schlechter und passen öfter nicht auf.
+
+**Abweichungen von der Skizze:** Igel-Kreuzung bekam Äpfel als Ziel, sonst wäre Danebenstehen am sichersten. In Gewitterwolke sammelt man Sonnenstrahlen, damit es überhaupt eine Führung gibt. Pfannkuchen-Wende und Saugroboter-Sog haben die Kategorie Physik, rechnen Rutschen und Sog aber selbst (`physics: false`), damit der Ablauf je Seed gleich bleibt.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die neun Spiele verschieden an? Merkt man in Igel-Kreuzung schnell, dass Einrollen auch Angriff ist? Ist die Finte in Pfannkuchen-Wende lustig oder gemein? Nervt die Wolke die Führung zu sehr? Ist das Zielen in Tortenschleuder verständlich?
+
+**Grenze der Messung:** Bei Pfannkuchen-Wende und Tortenschleuder gewinnt der Profi gut vier von fünf Partien; für geübte gegen neue Mitspielende kann das deutlich sein.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 95–190 ms gegen 120 ms bei Sockenregen im selben Lauf. Am langsamsten sind Tortenschleuder (190 ms) und Eiszapfen-Tauwetter (175 ms). Igel-Kreuzung hatte 510 Draw Calls; größere, dafür weniger Stacheln und weniger Laub brachten 383. Eiszapfen-Tauwetter sank mit einer durchgehenden Eisplatte von 378 auf 321. Die übrigen liegen bei 205–330. Bildrate auf echter GPU: offen (Gerätecheckliste §55).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 31 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §55).

@@ -1058,3 +1058,19 @@ Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Gerät
 - [ ] Mac/Apple TV (CHAOS-255): Meer mit Brandung um Brett und Minispiel-Insel, Wellen ohne Sprung, Figuren in Minispielen werfen weiter Schatten.
 - [ ] Mac/Apple TV (CHAOS-255): In der Lobby steht jede Figur genau über ihrem Schild (auch am MacBook mit 16:10); alle Knöpfe der Schilder sind mit der Fernbedienung erreichbar.
 - [ ] Apple TV (CHAOS-255): `HOST-MESSUNG` in Lobby, Brett und einem Minispiel um 16,7 ms je Bild.
+
+## 55. Welle 2 „Ausweichen & Überleben“: neun neue Minispiele (für CHAOS-95)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-95 · **Experiment:** EXP-052
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, Apple-Darstellungs-Vertrag je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: Spaß und Tempo mit Menschen, echte iPhones/iPads, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| AU1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Kegelkugel-Allee, Pendel-Parade, Igel-Kreuzung, Pfannkuchen-Wende, Der Boden ist Brei, Gewitterwolke, Saugroboter-Sog, Eiszapfen-Tauwetter, Tortenschleuder) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| AU2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Kegelkugel-Allee, Eiszapfen-Tauwetter und Der Boden ist Brei | | Notiz |
+| AU3 | Pfannkuchen-Wende und Kegelkugel-Allee am iPhone | Der Sprung kommt ohne spürbare Verzögerung; der Ring in der Pfanne passt zum Absprung | | Video |
+| AU4 | Tortenschleuder am iPhone | A halten und gleichzeitig mit dem Stick zielen klappt; langes Halten öffnet kein Kontextmenü | | Video |
+| AU5 | iPad-Zone: Tortenschleuder, Igel-Kreuzung | Knöpfe und Sticks in beiden Zonen gleichzeitig bedienbar | | Video |
+| AU6 | Mac-App mit `--autostart --minispiele=kegelkugel-allee,pendel-parade,igel-kreuzung,pfannkuchen-wende,boden-ist-brei,gewitterwolke,saugroboter-sog,eiszapfen-tauwetter,tortenschleuder --bild=/tmp/au`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/au-mg-*-play.png` |
+| AU7 | Eiszapfen-Tauwetter und Pendel-Parade am Fernseher | Schatten und blinkende Pendel sind aus 3 m rechtzeitig zu sehen | | Foto |

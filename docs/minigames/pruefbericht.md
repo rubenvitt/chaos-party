@@ -10,27 +10,37 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 
 | Spiel | Seeds | Gleichstand P1 (≤ 25 %) | Abstand 1–2 (≤ 45 %) | Führungswechsel (≥ 1,0) | Siege Neuling (2 %–25 %) | Siege Profi (≥ 25 %) | Eindringling max. (≤ 1,50) | Rechenzeit s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| sockenregen | 200 | 12 % | 17 % | 2,9 | 6 % | 72 % | 0,35 (Dauerdrücken (Hechtsprung)) | 1,1 |
-| pudding-gerangel | 200 | 12 % | 8 % | 6,9 | 7 % | 34 % | 0,35 (Dauerrempler) | 30,1 |
-| wackelturm | 200 | 9 % | 14 % | 6,2 | 10 % | 44 % | 1,54 (gierig (7–10 Törtchen)) | 2,0 |
-| kuckucks-klatsche | 200 | 10 % | 15 % | 3,8 | 8 % | 53 % | 1,12 (Raffzahn (klaut alles)) | 0,3 |
-| kruemel-kehraus | 200 | 21 % | 19 % | 2,2 | 7 % | 37 % | 0,98 (Dauerrempler) | 93,4 |
-| toaster-timing | 200 | 5 % | 10 % | 9,2 | 8 % | 75 % | 0,00 (Dauerdrücken (Toast sofort raus)) | 0,3 |
-| nussregen-netz | 200 | 1 % | 21 % | 4,9 | 18 % | 57 % | 0,00 (Dauerdrücken (immer weit schwingen)) | 0,6 |
-| matschmaler | 200 | 10 % | 14 % | 17,0 | 20 % | 45 % | 0,83 (Dauerdrücken (Bauchplatscher, sobald bereit)) | 11,6 |
-| rasensprenger-rodeo | 200 | 2 % | 2 % | 3,6 | 7 % | 56 % | 0,99 (Dauerdrücken (A ist ohne Wirkung)) | 12,3 |
-| schnapp-den-kaese | 200 | 6 % | 15 % | 5,9 | 11 % | 44 % | 0,76 (Greift beim Zucken) | 0,4 |
-| eiswuerfel-sumo | 200 | 3 % | 20 % | 2,0 | 5 % | 39 % | 0,55 (Dauerrempler) | 37,7 |
-| bienenstock-honig | 200 | 2 % | 13 % | 5,7 | 7 % | 51 % | 0,92 (Dauerdrücken (nur zapfen)) | 0,6 |
-| gluehwuermchen-glas | 200 | 5 % | 15 % | 4,1 | 4 % | 93 % | 0,37 (Dauerdrücken (Deckel)) | 10,6 |
-| pilzpfluecker | 200 | 4 % | 22 % | 3,9 | 4 % | 58 % | 1,30 (Hastig (pflückt sofort)) | 4,6 |
-| kruemelkarussell | 200 | 4 % | 15 % | 4,5 | 12 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 8,8 |
-| magnet-maeuse | 200 | 7 % | 25 % | 13,4 | 10 % | 56 % | 0,59 (Dauerdrücken (Umpolen)) | 17,6 |
-| beeren-rally | 200 | 0 % | 11 % | 7,5 | 4 % | 49 % | 0,00 (Dauerdrücken (Werfen und Leeren)) | 4,2 |
-| seifenblasen-platzer | 200 | 9 % | 12 % | 6,6 | 6 % | 68 % | 0,91 (Spielverderber) | 2,7 |
-| goldfisch-teich | 200 | 4 % | 19 % | 3,7 | 18 % | 45 % | 0,92 (Gierig (ab 1)) | 4,4 |
-| sternschnuppen | 200 | 7 % | 15 % | 4,1 | 3 % | 86 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 5,3 |
-| kirschbaum-ruetteln | 200 | 10 % | 14 % | 3,7 | 5 % | 42 % | 0,30 (Schnorrer (rüttelt nie)) | 22,5 |
+| sockenregen | 200 | 12 % | 17 % | 2,9 | 6 % | 72 % | 0,35 (Dauerdrücken (Hechtsprung)) | 1,9 |
+| pudding-gerangel | 200 | 12 % | 8 % | 6,9 | 7 % | 34 % | 0,35 (Dauerrempler) | 52,6 |
+| wackelturm | 200 | 9 % | 14 % | 6,2 | 10 % | 44 % | 1,54 (gierig (7–10 Törtchen)) | 3,1 |
+| kuckucks-klatsche | 200 | 10 % | 15 % | 3,8 | 8 % | 53 % | 1,12 (Raffzahn (klaut alles)) | 0,4 |
+| kruemel-kehraus | 200 | 21 % | 19 % | 2,2 | 7 % | 37 % | 0,98 (Dauerrempler) | 108,5 |
+| toaster-timing | 200 | 5 % | 10 % | 9,2 | 8 % | 75 % | 0,00 (Dauerdrücken (Toast sofort raus)) | 0,4 |
+| nussregen-netz | 200 | 1 % | 21 % | 4,9 | 18 % | 57 % | 0,00 (Dauerdrücken (immer weit schwingen)) | 1,0 |
+| matschmaler | 200 | 10 % | 14 % | 17,0 | 20 % | 45 % | 0,83 (Dauerdrücken (Bauchplatscher, sobald bereit)) | 28,8 |
+| rasensprenger-rodeo | 200 | 2 % | 2 % | 3,6 | 7 % | 56 % | 0,99 (Dauerdrücken (A ist ohne Wirkung)) | 8,2 |
+| schnapp-den-kaese | 200 | 6 % | 15 % | 5,9 | 11 % | 44 % | 0,76 (Greift beim Zucken) | 0,6 |
+| eiswuerfel-sumo | 200 | 3 % | 20 % | 2,0 | 5 % | 39 % | 0,55 (Dauerrempler) | 37,4 |
+| bienenstock-honig | 200 | 2 % | 13 % | 5,7 | 7 % | 51 % | 0,92 (Dauerdrücken (nur zapfen)) | 1,1 |
+| drei-tueren | 200 | 3 % | 40 % | 1,1 | 21 % | 35 % | 1,15 (Stur (immer dieselbe Tür)) | 0,6 |
+| gluehwuermchen-glas | 200 | 5 % | 15 % | 4,1 | 4 % | 93 % | 0,37 (Dauerdrücken (Deckel)) | 6,4 |
+| pilzpfluecker | 200 | 4 % | 22 % | 3,9 | 4 % | 58 % | 1,30 (Hastig (pflückt sofort)) | 2,9 |
+| kruemelkarussell | 200 | 4 % | 15 % | 4,5 | 12 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 3,4 |
+| magnet-maeuse | 200 | 7 % | 25 % | 13,4 | 10 % | 56 % | 0,59 (Dauerdrücken (Umpolen)) | 13,3 |
+| beeren-rally | 200 | 0 % | 11 % | 7,5 | 4 % | 49 % | 0,00 (Dauerdrücken (Werfen und Leeren)) | 2,5 |
+| seifenblasen-platzer | 200 | 9 % | 12 % | 6,6 | 6 % | 68 % | 0,91 (Spielverderber) | 1,3 |
+| goldfisch-teich | 200 | 4 % | 19 % | 3,7 | 18 % | 45 % | 0,92 (Gierig (ab 1)) | 2,6 |
+| sternschnuppen | 200 | 7 % | 15 % | 4,1 | 3 % | 86 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 3,7 |
+| kirschbaum-ruetteln | 200 | 10 % | 14 % | 3,7 | 5 % | 42 % | 0,30 (Schnorrer (rüttelt nie)) | 11,4 |
+| kegelkugel-allee | 200 | 1 % | 21 % | 3,7 | 15 % | 42 % | 0,97 (Dauerdrücken (Hüpfen)) | 3,5 |
+| pendel-parade | 200 | 9 % | 22 % | 2,4 | 7 % | 74 % | 1,12 (Dauerdrücken (ohne Wirkung)) | 2,9 |
+| igel-kreuzung | 200 | 7 % | 22 % | 5,2 | 14 % | 65 % | 0,04 (Dauerdrücken (Einrollen)) | 10,5 |
+| pfannkuchen-wende | 200 | 11 % | 9 % | 3,9 | 4 % | 83 % | 0,03 (Dauerdrücken (Springen)) | 2,5 |
+| boden-ist-brei | 200 | 4 % | 4 % | 3,2 | 3 % | 59 % | 0,22 (Drängler (vollstes Kissen)) | 5,7 |
+| gewitterwolke | 200 | 10 % | 17 % | 6,4 | 8 % | 77 % | 0,99 (Dauerdrücken (Blitz)) | 5,7 |
+| saugroboter-sog | 200 | 5 % | 24 % | 4,6 | 10 % | 67 % | 1,02 (Dauerdrücken (ohne Wirkung)) | 6,6 |
+| eiszapfen-tauwetter | 200 | 13 % | 10 % | 1,5 | 17 % | 35 % | 1,18 (Dauerdrücken (ohne Wirkung)) | 17,4 |
+| tortenschleuder | 200 | 3 % | 25 % | 7,0 | 7 % | 83 % | 0,08 (Einigler (Deckel immer oben)) | 1,6 |
 
 ## Ergebnis je Spiel
 
@@ -46,6 +56,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **schnapp-den-kaese:** besteht
 - **eiswuerfel-sumo:** besteht
 - **bienenstock-honig:** besteht
+- **drei-tueren:** besteht
 - **gluehwuermchen-glas:** besteht
 - **pilzpfluecker:** besteht
 - **kruemelkarussell:** besteht
@@ -55,6 +66,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **goldfisch-teich:** besteht
 - **sternschnuppen:** besteht
 - **kirschbaum-ruetteln:** besteht
+- **kegelkugel-allee:** besteht
+- **pendel-parade:** besteht
+- **igel-kreuzung:** besteht
+- **pfannkuchen-wende:** besteht
+- **boden-ist-brei:** besteht
+- **gewitterwolke:** besteht
+- **saugroboter-sog:** besteht
+- **eiszapfen-tauwetter:** besteht
+- **tortenschleuder:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -86,6 +106,10 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | bienenstock-honig | Dauerdrücken (nur zapfen) | 0,92 |
 | bienenstock-honig | Gierhals (sichert spät) | 0,00 |
 | bienenstock-honig | Angsthase (sichert jeden Zapfer) | 0,01 |
+| drei-tueren | Dauerdrücken (A sofort) | 1,01 |
+| drei-tueren | Zufall (würfelt die Tür) | 1,09 |
+| drei-tueren | Gierhals (immer höchste Tür) | 0,66 |
+| drei-tueren | Stur (immer dieselbe Tür) | 1,15 |
 | gluehwuermchen-glas | Dauerdrücken (Deckel) | 0,37 |
 | gluehwuermchen-glas | Hamster (trägt ab 2 heim) | 0,11 |
 | pilzpfluecker | Dauerdrücken (Pflücken) | 0,00 |
@@ -105,6 +129,24 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | sternschnuppen | Schattenläufer | 0,00 |
 | kirschbaum-ruetteln | Dauerdrücken (Rütteln und Strecken) | 0,00 |
 | kirschbaum-ruetteln | Schnorrer (rüttelt nie) | 0,30 |
+| kegelkugel-allee | Dauerdrücken (Hüpfen) | 0,97 |
+| kegelkugel-allee | Hüpfer (läuft nie) | 0,26 |
+| pendel-parade | Dauerdrücken (ohne Wirkung) | 1,12 |
+| pendel-parade | Blindläufer (wartet nie) | 0,15 |
+| igel-kreuzung | Dauerdrücken (Einrollen) | 0,04 |
+| igel-kreuzung | Fußgänger (rollt nie) | 0,00 |
+| pfannkuchen-wende | Dauerdrücken (Springen) | 0,03 |
+| pfannkuchen-wende | Steher (läuft nie) | 0,00 |
+| boden-ist-brei | Dauerdrücken (Satz) | 0,00 |
+| boden-ist-brei | Drängler (vollstes Kissen) | 0,22 |
+| gewitterwolke | Dauerdrücken (Blitz) | 0,99 |
+| gewitterwolke | Blitzjäger (läuft der Wolke nach) | 0,00 |
+| saugroboter-sog | Dauerdrücken (ohne Wirkung) | 1,02 |
+| saugroboter-sog | Klette (immer dicht am Roboter) | 0,00 |
+| eiszapfen-tauwetter | Dauerdrücken (ohne Wirkung) | 1,18 |
+| eiszapfen-tauwetter | Stillsteher | 0,01 |
+| tortenschleuder | Dauerdrücken (Deckel tippen) | 0,06 |
+| tortenschleuder | Einigler (Deckel immer oben) | 0,08 |
 
 ## Vielfalts-Steckbriefe
 
@@ -118,7 +160,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | toaster-timing | timen | genau | eigenbereiche | fest | A | FFA | ruhig | kueche | kuckucks-klatsche | 4 / 7 |
 | nussregen-netz | fangen | meiste | frei | seite | SA | FFA | wechselnd | garten | sockenregen | 3 / 7 |
 | matschmaler | malen | mehrheit | frei | schraeg | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
-| rasensprenger-rodeo | ausweichen | ueberleben | rund | draufsicht | S | FFA | wechselnd | garten | bienenstock-honig | 4 / 7 |
+| rasensprenger-rodeo | ausweichen | ueberleben | rund | draufsicht | S | FFA | wechselnd | garten | igel-kreuzung | 3 / 7 |
 | schnapp-den-kaese | reagieren | meiste | eigenbereiche | schraeg | A | FFA | hektisch | kueche | sockenregen | 3 / 7 |
 | eiswuerfel-sumo | rempeln | letzter | insel | fest | SA | FFA | hektisch | kueche | pudding-gerangel | 3 / 7 |
 | bienenstock-honig | zocken | meiste | rund | schraeg | AB | FFA | wechselnd | garten | sockenregen | 3 / 7 |
@@ -127,8 +169,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | pilzpfluecker | sammeln | meiste | frei | draufsicht | SA | FFA | ruhig | wald | wackelturm | 3 / 7 |
 | kruemelkarussell | sammeln | meiste | insel | schraeg | S | FFA | hektisch | kueche | sockenregen | 3 / 7 |
 | magnet-maeuse | fahren | meiste | eckig | verfolger | SA | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
-| beeren-rally | rennen | zuerst | strecke | schraeg | SAB | FFA | wechselnd | garten | pudding-gerangel | 4 / 7 |
+| beeren-rally | rennen | zuerst | strecke | schraeg | SAB | FFA | wechselnd | garten | boden-ist-brei | 3 / 7 |
 | seifenblasen-platzer | zielen | meiste | buehne | seite | SA | FFA | hektisch | bad | sockenregen | 3 / 7 |
 | goldfisch-teich | verstecken | meiste | rund | draufsicht | A | FFA | ruhig | teich | gluehwuermchen-glas | 3 / 7 |
 | sternschnuppen | fangen | meiste | frei | draufsicht | S | FFA | hektisch | dachboden | sockenregen | 3 / 7 |
 | kirschbaum-ruetteln | balancieren | meiste | bahnen | fest | AB | FFA | wechselnd | garten | kuckucks-klatsche | 3 / 7 |
+| kegelkugel-allee | ausweichen | ueberleben | bahnen | fest | SA | FFA | hektisch | garten | eiswuerfel-sumo | 3 / 7 |
+| pendel-parade | timen | meiste | strecke | fest | S | FFA | wechselnd | teich | kuckucks-klatsche | 3 / 7 |
+| igel-kreuzung | ausweichen | meiste | bahnen | draufsicht | SA | FFA | wechselnd | wald | pudding-gerangel | 3 / 7 |
+| pfannkuchen-wende | timen | genau | rund | schraeg | SA | FFA | wechselnd | kueche | sockenregen | 3 / 7 |
+| boden-ist-brei | rennen | ueberleben | frei | schraeg | SA | FFA | wechselnd | kueche | pudding-gerangel | 3 / 7 |
+| gewitterwolke | ausweichen | meiste | frei | verfolger | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| saugroboter-sog | balancieren | meiste | eckig | schraeg | S | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
+| eiszapfen-tauwetter | ausweichen | ueberleben | frei | schraeg | S | FFA | hektisch | bad | matschmaler | 3 / 7 |
+| tortenschleuder | werfen | meiste | eigenbereiche | fest | SA | FFA | hektisch | spielzimmer | sockenregen | 3 / 7 |

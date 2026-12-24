@@ -231,3 +231,31 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Kirschbaum-Rütteln | 519 |
 
 Ø 515, Ziel ≤ 500. Die Überschreitungen liegen bei höchstens 10 % und stecken im Spiel selbst: Magnet-Mäuse (Maus mit Magnet, Schrauben auf zwei Kreisbahnen, Magnetkraft), Pilzpflücker (drei Wuchsstufen, Lunte, Wolke), Beeren-Rally (Busch, Korb, Matsch), Kirschbaum-Rütteln (Hang, Wurzeln, kippende Schüssel), Sternschnuppen (Hüpfbahnen) und Goldfisch-Teich (Schwarmverhalten). Kein Teil davon kommt in zwei Spielen vor, darum wandert nichts davon in den Baukasten.
+
+## Nachtrag 6 (2026-12-24, CHAOS-95): Bausteine aus Welle 2
+
+**Anlass.** In der Familie „Ausweichen & Überleben“ springen mehrere Figuren, fast jeder Bot sucht einen sicheren Fleck, und viele Szenen zeigen eine wechselnde Zahl gleicher Dinge.
+
+| Baustein | Ort | Was er übernimmt |
+| --- | --- | --- |
+| `HopState`, `NO_HOP`, `tryHop`, `isHopping`, `hopHeight` | `movement.ts` | Sprung auf der Spielzeit-Achse: Absprung mit Pause nach der Landung, Höhe als Parabel |
+| `spotsAround` | `bots.ts` | Mögliche Ausweichziele ringsum (eigener Platz zuerst); wie sicher ein Ziel ist, bewertet das Spiel |
+| `propPool` | `babylon/props.ts` | Vorrat gleicher, aus Teilen gebauter Dinge (Kugeln, Zapfen, Torten), schon beim Aufbau angelegt |
+
+**Alle neun ohne Havok.** Rutschen, Kippen und Sog sind einfache Kräfte in der Ebene; Begründung wie in Nachtrag 5.
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Kegelkugel-Allee | 487 |
+| Pendel-Parade | 472 |
+| Igel-Kreuzung | 531 |
+| Pfannkuchen-Wende | 529 |
+| Der Boden ist Brei | 608 |
+| Gewitterwolke | 583 |
+| Saugroboter-Sog | 603 |
+| Eiszapfen-Tauwetter | 593 |
+| Tortenschleuder | 625 |
+
+Ø 559, Ziel ≤ 500. Überschreitungen stecken im Spiel selbst: Tortenschleuder (Roboter, Deckel mit Dellen, Flugbahnen mit Abprallern), Der Boden ist Brei (Flut, sinkende Kissen), Saugroboter-Sog (Sog und Auspusten), Eiszapfen-Tauwetter (Raster mit Hindernissen) und Gewitterwolke (Wolke und Blitzkette).

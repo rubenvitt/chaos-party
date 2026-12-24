@@ -33,6 +33,15 @@ import { seifenblasenPlatzer } from './seifenblasen-platzer/index.ts';
 import { goldfischTeich } from './goldfisch-teich/index.ts';
 import { sternschnuppen } from './sternschnuppen/index.ts';
 import { kirschbaumRuetteln } from './kirschbaum-ruetteln/index.ts';
+import { kegelkugelAllee } from './kegelkugel-allee/index.ts';
+import { pendelParade } from './pendel-parade/index.ts';
+import { igelKreuzung } from './igel-kreuzung/index.ts';
+import { pfannkuchenWende } from './pfannkuchen-wende/index.ts';
+import { bodenIstBrei } from './boden-ist-brei/index.ts';
+import { gewitterwolke } from './gewitterwolke/index.ts';
+import { saugroboterSog } from './saugroboter-sog/index.ts';
+import { eiszapfenTauwetter } from './eiszapfen-tauwetter/index.ts';
+import { tortenschleuder } from './tortenschleuder/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -62,6 +71,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   goldfischTeich,
   sternschnuppen,
   kirschbaumRuetteln,
+  kegelkugelAllee,
+  pendelParade,
+  igelKreuzung,
+  pfannkuchenWende,
+  bodenIstBrei,
+  gewitterwolke,
+  saugroboterSog,
+  eiszapfenTauwetter,
+  tortenschleuder,
   pumpDuell,
   pumpSolo,
   pumpRiese,

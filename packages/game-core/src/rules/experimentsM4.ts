@@ -60,6 +60,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'goldfisch-teich', playMs: 35_000, scoring: 'higher' },
   { id: 'sternschnuppen', playMs: 30_000, scoring: 'higher' },
   { id: 'kirschbaum-ruetteln', playMs: 35_000, scoring: 'higher' },
+  // Familien-Welle 2 (CHAOS-95)
+  { id: 'kegelkugel-allee', playMs: 30_000, scoring: 'higher' },
+  { id: 'pendel-parade', playMs: 35_000, scoring: 'higher' },
+  { id: 'igel-kreuzung', playMs: 35_000, scoring: 'higher' },
+  { id: 'pfannkuchen-wende', playMs: 35_000, scoring: 'higher' },
+  { id: 'boden-ist-brei', playMs: 40_000, scoring: 'higher' },
+  { id: 'gewitterwolke', playMs: 35_000, scoring: 'higher' },
+  { id: 'saugroboter-sog', playMs: 35_000, scoring: 'higher' },
+  { id: 'eiszapfen-tauwetter', playMs: 35_000, scoring: 'higher' },
+  { id: 'tortenschleuder', playMs: 35_000, scoring: 'higher' },
 ];
 
 /**
