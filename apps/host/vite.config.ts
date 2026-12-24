@@ -53,11 +53,13 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              // Steckbriefe (`<spiel>/info.ts`) nutzen Start (Katalog) und Spiel-Chunks gemeinsam.
-              // Ohne Gruppe legt Rolldown je Steckbrief eine eigene Mini-Datei in den Start –
-              // bei ~200 Spielen 200 Anfragen. So bleibt es ein Katalog-Chunk (CHAOS-86).
+              // Steckbriefe (`<spiel>/info.ts`) nutzen Galerie (Katalog) und Spiel-Chunks
+              // gemeinsam. Ohne Gruppe legt Rolldown je Steckbrief eine eigene Mini-Datei an –
+              // bei ~200 Spielen 200 Anfragen für die Galerie. So bleibt es ein Katalog-Chunk
+              // (CHAOS-86). `lazy.ts` gehört nicht dazu: Es liegt im Start und zöge sonst alle
+              // Texte mit (CHAOS-258).
               name: 'minispiel-katalog',
-              test: /packages[\\/]minigames[\\/]src[\\/](?:catalog|lazy|[^\\/]+[\\/]info)\.ts$/,
+              test: /packages[\\/]minigames[\\/]src[\\/](?:catalog|steckbriefe|[^\\/]+[\\/]info)\.ts$/,
             },
           ],
         },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { REMOVAL_MIN_VOTES } from '@chaos-party/minigames/gallery';
-import { galleryCountSummary, galleryRows, votesText } from './gallery.ts';
+import { galleryRows, votesText } from './gallery.ts';
 
 describe('Minispiel-Galerie am PC (CHAOS-87)', () => {
   it('zeigt alle Minispiele mit Status, Kategorie, Bedienung und Stimmen', () => {
@@ -60,11 +60,6 @@ describe('Minispiel-Galerie am PC (CHAOS-87)', () => {
     expect(open.find((row) => row.id === 'sockenregen')?.suggestRemoval).toBe(true);
     const blocked = galleryRows(down, [{ ...game, blocked: true }]);
     expect(blocked.find((row) => row.id === 'sockenregen')?.suggestRemoval).toBe(false);
-  });
-
-  it('zählt die Spiele für den Lobby-Knopf ohne Rotation vom Server', () => {
-    expect(galleryCountSummary().short).toMatch(/^\d+ Spiele$/);
-    expect(galleryCountSummary([]).short).toBe('0 Spiele');
   });
 
   it('beschreibt die Zahl der Stimmen', () => {

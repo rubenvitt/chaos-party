@@ -297,3 +297,9 @@ export function minigameSummary(settings: LobbySettings): MinigameSummary | null
   }
   return { short: short.join(' · '), long: long.join(', ') };
 }
+
+/** Knopf „Minispiele“ ohne Rotation vom Server: nur die Zahl der startbaren Spiele. */
+export function minigameCountSummary(count: number): MinigameSummary {
+  const text = count === 1 ? '1 Spiel' : `${String(count)} Spiele`;
+  return { short: text, long: text };
+}
