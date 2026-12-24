@@ -14,6 +14,9 @@
  *   Flug gezeigt; beim Platztausch fliegen beide Figuren (zwei `moved` mit je einem Feld)
  *   gleichzeitig über Kreuz.
  * - Gleichzeitige Popups über derselben Stelle stapeln sich (`FramePopup.stack`, CHAOS-189).
+ * - Würfel (CHAOS-263): Er schwebt neben der Figur, die würfeln darf, folgt dem Schütteln am
+ *   Controller (`shake`) und fliegt mit `dice-rolled`. Zahl und Meldung erscheinen erst, wenn
+ *   er liegt (`DICE_LAND_MS`).
  * - Zeit vergeht nur über `advance(ms)` – die Szene ruft das je Frame auf (Testmodus: 1/60 s).
  *
  * Framework-frei: Die Szene liest `getFrame()` je Frame, der React-HUD abonniert
@@ -28,6 +31,8 @@ import type {
   SlotNumber,
 } from '@chaos-party/protocol';
 import { hopAt, planEvent, POPUP_MS, type MoveStyle, type PopupSpec } from './animation.ts';
+import { createDiceMotion, DICE_LAND_MS, type FrameDie, type HoverTarget } from './dice.ts';
+import { hudDuel, sameHudDuel, type DuelResolvedEvent, type HudDuel } from './duel.ts';
 import { eventNotice, eventText, isIceSlide, type EventText, type NoticeText } from './texts.ts';
 
 export interface FrameHop {
@@ -93,6 +98,8 @@ export interface BoardFrame {
    * `CUE_MS`). Leer nach einem Sprung oder `settle()`.
    */
   readonly cues: readonly FrameCue[];
+  /** Schwebende, fliegende oder liegende Würfel (CHAOS-263); meist leer. */
+  readonly dice: readonly FrameDie[];
 }
 
 export interface HudMessage extends EventText {
@@ -124,6 +131,8 @@ export interface HudSnapshot {
   /** Ganze Restsekunden der laufenden automatischen Phase (z. B. Minispiel) oder `null`. */
   readonly phaseSeconds: number | null;
   readonly minigame: MinigameSummary | null;
+  /** Münzklau-Duell (CHAOS-262) oder `null`. */
+  readonly duel: HudDuel | null;
   readonly animating: boolean;
 }
 
@@ -149,6 +158,8 @@ export interface BoardDirector {
    * springt auf den Stand. Nötig nach einer Übungsrunde, die ohne Endstand endet (CHAOS-184).
    */
   restart(): void;
+  /** Schüttel-Kraft 0…1 vom Controller (CHAOS-263), nur Anzeige. */
+  shake(slot: SlotNumber, power: number): void;
   getFrame(): BoardFrame;
   getHud(): HudSnapshot;
   subscribe(listener: () => void): () => void;
@@ -157,6 +168,8 @@ export interface BoardDirector {
    * Übersprungene Ereignisse (Sprung, `settle`) werden nicht gemeldet. Liefert die Abmeldung.
    */
   onEvent(listener: (event: BoardEvent) => void): () => void;
+  /** Meldet jeden Schlag des geschüttelten Würfels mit seiner Kraft (Klang, CHAOS-263). */
+  onRattle(listener: (power: number) => void): () => void;
   /** Feld je Slot, wie gerade gezeigt (Testhaken). */
   getPawnSpaces(): Partial<Record<SlotNumber, string>>;
   readonly animating: boolean;
@@ -288,6 +301,8 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
   /** Zuletzt gestartetes Ereignis (Rutschpartie und Seilbahn erkennen, CHAOS-198/226). */
   let lastStarted: BoardEvent | null = null;
   let minigame: MinigameSummary | null = null;
+  /** Ausgang des Münzklau-Duells, bis der neue Stand übernommen ist (CHAOS-262). */
+  let duelResolved: DuelResolvedEvent | null = null;
   let nextId = 1;
   let received = 0;
   let eventsProcessed = 0;
@@ -302,11 +317,18 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     promptSeconds: null,
     phaseSeconds: null,
     minigame: null,
+    duel: null,
     animating: false,
   };
   let hudVersion = -1;
   const listeners = new Set<() => void>();
   const eventListeners = new Set<(event: BoardEvent) => void>();
+  const rattleListeners = new Set<(power: number) => void>();
+  const dice = createDiceMotion((power) => {
+    for (const listener of [...rattleListeners]) listener(power);
+  });
+  /** Doppelwürfel gespielt: Der nächste Wurf hat zwei Würfel. */
+  let diceCount = 1;
 
   const stepMsOf = () => latest?.stepMs ?? committed?.view.stepMs ?? 0;
 
@@ -315,6 +337,7 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     pawnSpaces.clear();
     for (const player of view.players) pawnSpaces.set(player.slot, player.spaceId);
     coinOverride.clear();
+    duelResolved = null;
     // Minispiel-Zusammenfassung gilt bis zum Ende der Minispiel-Phasen.
     if (!view.gamePhase.startsWith('minigame')) minigame = null;
     version++;
@@ -330,7 +353,9 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       previous,
     );
     if (text) {
-      messages.push({ ...text, id: nextId++, createdAt: now });
+      // Die gewürfelte Zahl verrät der Ticker erst, wenn der Würfel liegt.
+      const delay = event.type === 'dice-rolled' ? DICE_LAND_MS : 0;
+      messages.push({ ...text, id: nextId++, createdAt: now + delay });
       if (messages.length > MAX_MESSAGES) messages = messages.slice(-MAX_MESSAGES);
       version++;
     }
@@ -384,7 +409,8 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
         ? { kind: 'event', slot: event.slot, spaceId: null, text: 'Rutsch!', tone: 'neutral' }
         : plan.popup;
     if (popup) {
-      popups.push({ ...popup, id: nextId++, stack: freeStack(popup), startedAt: now });
+      const startedAt = event.type === 'dice-rolled' ? now + DICE_LAND_MS : now;
+      popups.push({ ...popup, id: nextId++, stack: freeStack(popup), startedAt });
     }
 
     switch (event.type) {
@@ -403,6 +429,20 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       case 'minigame-results':
         minigame = { ranking: event.ranking, rewards: minigame?.rewards ?? {} };
         version++;
+        break;
+      case 'duel-resolved':
+        duelResolved = event;
+        version++;
+        break;
+      case 'turn-started':
+        diceCount = 1;
+        break;
+      case 'item-used':
+        if (event.item === 'double-dice') diceCount = 2;
+        break;
+      case 'dice-rolled':
+        dice.roll(event.slot, pawnSpaces.get(event.slot) ?? '', event.faces);
+        diceCount = 1;
         break;
       default:
         break;
@@ -488,7 +528,12 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     }
     queue = [];
     cues = [];
+    dice.clear();
     lastStarted = null;
+    if (messages.some((m) => m.createdAt > now)) {
+      messages = messages.map((m) => ({ ...m, createdAt: Math.min(m.createdAt, now) }));
+      version++;
+    }
     if (lastCommit) commit(lastCommit.view, lastCommit.receivedAt);
     if (popups.length > 0) {
       popups = [];
@@ -511,6 +556,20 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       notice = null;
       version++;
     }
+  }
+
+  /** Wer gerade würfeln darf, sobald alles davor gespielt ist. */
+  function rollTarget(): HoverTarget | null {
+    const view = committed?.view;
+    if (running || queue.length > 0 || view?.prompt?.kind !== 'roll') return null;
+    const { slot } = view.prompt;
+    const player = view.players.find((p) => p.slot === slot);
+    if (!player) return null;
+    return {
+      slot,
+      spaceId: pawnSpaces.get(slot) ?? player.spaceId,
+      ai: player.kind === 'ai' && !view.paused,
+    };
   }
 
   function secondsLeft(
@@ -536,10 +595,18 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       ? secondsLeft(committed.view.remainingMs, committed.receivedAt, committed.view.paused)
       : null;
     const animating = isAnimating();
+    const duel = committed
+      ? hudDuel(
+          committed.view.duel,
+          committed.view.paused ? 0 : now - committed.receivedAt,
+          duelResolved,
+        )
+      : null;
     if (
       hudVersion === version &&
       hud.promptSeconds === promptSeconds &&
       hud.phaseSeconds === phaseSeconds &&
+      sameHudDuel(hud.duel, duel) &&
       hud.animating === animating
     ) {
       return;
@@ -557,11 +624,14 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     }
     hud = {
       view,
-      messages: messages.map((m) => ({ id: m.id, text: m.text, slot: m.slot, tone: m.tone })),
+      messages: messages
+        .filter((m) => m.createdAt <= now)
+        .map((m) => ({ id: m.id, text: m.text, slot: m.slot, tone: m.tone })),
       notice: notice && { id: notice.id, title: notice.title, detail: notice.detail },
       promptSeconds,
       phaseSeconds,
       minigame,
+      duel,
       animating,
     };
     hudVersion = version;
@@ -606,15 +676,18 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
         character: player.character,
       };
     });
-    const frames: FramePopup[] = popups.map(({ startedAt, ...spec }) => ({
-      ...spec,
-      progress: Math.min(1, Math.max(0, (now - startedAt) / POPUP_MS)),
-    }));
+    const frames: FramePopup[] = popups
+      .filter((p) => p.startedAt <= now)
+      .map(({ startedAt, ...spec }) => ({
+        ...spec,
+        progress: Math.min(1, Math.max(0, (now - startedAt) / POPUP_MS)),
+      }));
     return {
       view,
       pawns,
       popups: frames,
       cues: cues.map(({ startedAt, ...cue }) => ({ ...cue, elapsedMs: playedMs - startedAt })),
+      dice: dice.frame(),
     };
   }
 
@@ -647,13 +720,17 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     },
     advance(ms) {
       if (!(ms > 0)) return;
+      if (messages.some((m) => m.createdAt > now && m.createdAt <= now + ms)) version++;
       now += ms;
       const backlog = backlogMs();
       if (backlog > jumpMs) {
         flush();
         jumps++;
       } else {
-        pump(backlog > catchUpMs ? ms * CATCH_UP_SPEED : ms);
+        const played = backlog > catchUpMs ? ms * CATCH_UP_SPEED : ms;
+        // Vor `pump`: Ein Wurf, der in diesem Schritt beginnt, startet bei 0.
+        dice.advance(played, rollTarget(), diceCount);
+        pump(played);
       }
       expire();
       refreshHud();
@@ -664,6 +741,9 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     },
     restart() {
       nextSeq = null;
+    },
+    shake(slot, power) {
+      dice.shake(slot, power);
     },
     getFrame,
     getHud() {
@@ -679,6 +759,12 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       eventListeners.add(listener);
       return () => {
         eventListeners.delete(listener);
+      };
+    },
+    onRattle(listener) {
+      rattleListeners.add(listener);
+      return () => {
+        rattleListeners.delete(listener);
       };
     },
     getPawnSpaces() {

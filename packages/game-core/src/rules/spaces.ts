@@ -7,6 +7,7 @@ import type { BoardEventKind, LotPrize } from '../types.ts';
 import { changeCoins, wanderTrophy } from './economy.ts';
 import { activePlayer, schedule, spaceOf, type Ctx } from './internal.ts';
 import { gainRandomItem, triggerTrap } from './items.ts';
+import { turnOutcomeTitle } from './labels.ts';
 import { gustForward, slideOnIce, swapPlaces } from './movement.ts';
 
 /** Die festen Brett-Ereignisse, gleich wahrscheinlich. */
@@ -121,6 +122,7 @@ export function drawLot(ctx: Ctx): void {
  */
 export function enterSpaceEvent(ctx: Ctx, t: number): void {
   const { rules } = ctx;
+  const before = ctx.events.length;
   const slid = slideOnIce(ctx, activePlayer(ctx).slot);
   triggerTrap(ctx);
   const player = activePlayer(ctx);
@@ -145,5 +147,6 @@ export function enterSpaceEvent(ctx: Ctx, t: number): void {
     case 'trophy':
       break;
   }
+  ctx.d.internal.turnOutcome = turnOutcomeTitle(ctx.events.slice(before), player.slot);
   schedule(ctx, 'space-event', t, rules.pacing.spaceEventMs + slid * rules.pacing.stepMs);
 }

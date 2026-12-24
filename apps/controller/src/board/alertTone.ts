@@ -19,6 +19,7 @@
 import type { SlotNumber } from '@chaos-party/protocol';
 import type { SlotContext } from '../state/reducer.ts';
 import { ownPrompt } from './prompt.ts';
+import type { TurnCue } from './turnSignals.ts';
 
 /**
  * Prompt-ID, die einen Hinweiston auslöst, oder `null`: nur ein offener Reaktions-Prompt,
@@ -55,15 +56,42 @@ export interface AlertTone {
    * `true`, wenn er gespielt wurde.
    */
   play(promptId: number): boolean;
+  /** Spielt ein Signal zum eigenen Zug (CHAOS-261). `true`, wenn es gespielt wurde. */
+  cue(cue: TurnCue): boolean;
 }
 
 /** Zwei kurze, steigende Töne („ding-ding“): A5 → E6, je 90 ms, Dreieckswelle. */
-export const ALERT_NOTES: readonly { readonly hz: number; readonly at: number }[] = [
+export const ALERT_NOTES: readonly Note[] = [
   { hz: 880, at: 0 },
   { hz: 1318.5, at: 0.11 },
 ];
+
+/**
+ * Töne zum eigenen Zug (CHAOS-261): bewusst weicher und tiefer als der Angriff, damit beide
+ * auseinanderzuhalten sind. Zugbeginn = Dreiklang nach oben, Tipp angekommen = kurzer Klick.
+ */
+export const CUE_NOTES: Readonly<Record<TurnCue, readonly Note[]>> = {
+  turn: [
+    { hz: 523.25, at: 0 },
+    { hz: 659.25, at: 0.12 },
+    { hz: 783.99, at: 0.24, seconds: 0.26 },
+  ],
+  decide: [{ hz: 659.25, at: 0, seconds: 0.12 }],
+  nudge: [
+    { hz: 659.25, at: 0, seconds: 0.12 },
+    { hz: 659.25, at: 0.18, seconds: 0.12 },
+  ],
+  sent: [{ hz: 987.77, at: 0, seconds: 0.05 }],
+};
 const NOTE_S = 0.09;
 const PEAK_GAIN = 0.28;
+
+interface Note {
+  readonly hz: number;
+  readonly at: number;
+  /** Dauer in s, Standard `NOTE_S`. */
+  readonly seconds?: number;
+}
 
 export function createAlertTone(deps: AlertToneDeps): AlertTone {
   let context: ToneContext | null = null;
@@ -77,6 +105,31 @@ export function createAlertTone(deps: AlertToneDeps): AlertTone {
     source.buffer = buffer;
     source.connect(ctx.destination);
     source.start(0);
+  }
+
+  function playNotes(notes: readonly Note[]): boolean {
+    if (context?.state !== 'running' || deps.hidden?.() === true) return false;
+    try {
+      const start = context.currentTime + 0.01;
+      for (const note of notes) {
+        const osc = context.createOscillator();
+        const gain = context.createGain();
+        const t0 = start + note.at;
+        const seconds = note.seconds ?? NOTE_S;
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(note.hz, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(PEAK_GAIN, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + seconds);
+        osc.connect(gain);
+        gain.connect(context.destination);
+        osc.start(t0);
+        osc.stop(t0 + seconds + 0.02);
+      }
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   return {
@@ -98,27 +151,10 @@ export function createAlertTone(deps: AlertToneDeps): AlertTone {
     play(promptId) {
       if (promptId === lastPromptId) return false;
       lastPromptId = promptId;
-      if (context?.state !== 'running' || deps.hidden?.() === true) return false;
-      try {
-        const start = context.currentTime + 0.01;
-        for (const note of ALERT_NOTES) {
-          const osc = context.createOscillator();
-          const gain = context.createGain();
-          const t0 = start + note.at;
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(note.hz, t0);
-          gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.exponentialRampToValueAtTime(PEAK_GAIN, t0 + 0.012);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + NOTE_S);
-          osc.connect(gain);
-          gain.connect(context.destination);
-          osc.start(t0);
-          osc.stop(t0 + NOTE_S + 0.02);
-        }
-        return true;
-      } catch {
-        return false;
-      }
+      return playNotes(ALERT_NOTES);
+    },
+    cue(cue) {
+      return playNotes(CUE_NOTES[cue]);
     },
   };
 }

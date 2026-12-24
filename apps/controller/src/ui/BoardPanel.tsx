@@ -11,6 +11,7 @@ import {
 import { describeWaiting } from '../board/status.ts';
 import type { SlotIntent } from '../net/client.ts';
 import type { PendingChoice, SlotContext } from '../state/reducer.ts';
+import { RollButton } from './RollButton.tsx';
 import { ChoiceFace, CountdownBar, ReactionBuzz, StatusBar, WaitingCard } from './board.tsx';
 import { slotColorVars } from './color.ts';
 
@@ -108,6 +109,25 @@ function PromptPanel({ slot, prompt, context, pending, send }: PromptPanelProps)
     );
   };
 
+  /** Würfelknopf zum Schütteln (CHAOS-263), sobald der Server `shake` anbietet. */
+  const mainButton = (choice: ChoiceView) =>
+    view.kind === 'roll' && choice.id === 'roll' && context.actions.includes('shake') ? (
+      <RollButton
+        key={choice.id}
+        choice={choice}
+        locked={locked}
+        chosen={locked && pending?.option === choice.id}
+        onShake={(power) => {
+          send({ type: 'shake', slot, power });
+        }}
+        onThrow={() => {
+          choose(choice.id);
+        }}
+      />
+    ) : (
+      button(choice, 'main')
+    );
+
   return (
     <div
       className="prompt-panel"
@@ -122,7 +142,7 @@ function PromptPanel({ slot, prompt, context, pending, send }: PromptPanelProps)
       </h2>
       <CountdownBar prompt={prompt} big={reaction} />
       <div className="choice-main" data-count={view.main.length}>
-        {view.main.map((choice) => button(choice, 'main'))}
+        {view.main.map(mainButton)}
       </div>
       {view.extra.length > 0 && (
         <div className="choice-extra" data-count={view.extra.length}>

@@ -460,6 +460,8 @@ export class Harness {
         return ids.find((id) => id.startsWith('slot:')) ?? 'cancel';
       case 'trophy':
         return 'buy';
+      case 'continue':
+        return 'continue';
       case 'reaction':
         if (this.policy.reaction === 'shield' && ids.includes('shield')) return 'shield';
         return 'brace';

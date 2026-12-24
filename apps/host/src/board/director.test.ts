@@ -13,6 +13,7 @@ import {
   SWAP_FLIGHT_MS,
 } from './animation.ts';
 import { DEMO_VIEW } from './demo.ts';
+import { DICE_LAND_MS } from './dice.ts';
 import { createBoardDirector, CUE_MS, MESSAGE_MS, NOTICE_MS, toQueueItems } from './director.ts';
 
 const STEP = DEMO_VIEW.stepMs;
@@ -34,6 +35,71 @@ function started() {
   director.receive(msg(DEMO_VIEW, [], 0));
   return director;
 }
+
+describe('Würfel (CHAOS-263)', () => {
+  const rollView = (patch: Partial<BoardView> = {}): BoardView => ({
+    ...DEMO_VIEW,
+    gamePhase: 'roll',
+    activeSlot: 1,
+    prompt: {
+      id: 5,
+      slot: 1,
+      kind: 'roll',
+      title: 'Würfeln!',
+      options: [{ id: 'roll', label: 'Würfeln' }],
+      remainingMs: null,
+    },
+    ...patch,
+  });
+
+  it('schwebt neben der Figur am Zug, klappert beim Schütteln und fliegt beim Wurf', () => {
+    const director = createBoardDirector();
+    const knocks: number[] = [];
+    const stop = director.onRattle((power) => knocks.push(power));
+    director.receive(msg(rollView(), [], 0));
+    director.advance(16);
+    director.advance(300);
+    expect(director.getFrame().dice).toMatchObject([{ id: 0, spaceId: 's07', scale: 1 }]);
+    for (let i = 0; i < 20; i++) {
+      director.shake(1, 1);
+      director.advance(50);
+    }
+    expect(knocks.length).toBeGreaterThan(2);
+    stop();
+    director.receive(
+      msg(
+        rollView({ gamePhase: 'move', prompt: null }),
+        [{ type: 'dice-rolled', slot: 1, faces: [4], total: 4 }],
+        0,
+      ),
+    );
+    director.advance(DICE_LAND_MS);
+    expect(director.getFrame().dice).toHaveLength(1);
+    expect(director.getFrame().popups[0]).toMatchObject({ kind: 'dice', text: '4' });
+    director.advance(3000);
+    expect(director.getFrame().dice).toEqual([]);
+  });
+
+  it('zeigt nach dem Doppelwürfel zwei Würfel, im nächsten Zug wieder einen', () => {
+    const director = createBoardDirector();
+    director.receive(msg(rollView(), [], 0));
+    director.receive(msg(rollView(), [{ type: 'item-used', slot: 1, item: 'double-dice' }], 0));
+    director.advance(900);
+    director.advance(16);
+    expect(director.getFrame().dice).toHaveLength(2);
+    director.receive(msg(rollView(), [{ type: 'turn-started', slot: 1, round: 3 }], 1));
+    director.advance(16);
+    expect(director.getFrame().dice).toHaveLength(1);
+  });
+
+  it('ein Sprung verrät die Zahl sofort und räumt den Würfel weg', () => {
+    const director = started();
+    director.receive(msg(DEMO_VIEW, [{ type: 'dice-rolled', slot: 1, faces: [3], total: 3 }], 0));
+    director.settle();
+    expect(director.getHud().messages.map((m) => m.text)).toEqual(['Blau würfelt 3!']);
+    expect(director.getFrame().dice).toEqual([]);
+  });
+});
 
 describe('Rutschpartie auf Eis (CHAOS-198)', () => {
   it('zeigt „Rutsch!“ und eine Meldung, wenn die Figur nach dem Lauf vom Eis weiterrutscht', () => {
@@ -304,6 +370,12 @@ describe('createBoardDirector', () => {
     director.receive(
       msg(DEMO_VIEW, [{ type: 'dice-rolled', slot: 1, faces: [2, 5], total: 7 }], 0),
     );
+    // Solange der Würfel fliegt, verrät nichts die Zahl (CHAOS-263).
+    director.advance(DICE_LAND_MS - 10);
+    expect(director.getFrame().popups).toEqual([]);
+    expect(director.getHud().messages).toEqual([]);
+    expect(director.getFrame().dice).toHaveLength(2);
+    director.advance(10);
     expect(director.getHud().messages.map((m) => m.text)).toEqual(['Blau würfelt 2 + 5 = 7!']);
     expect(director.getFrame().popups[0]).toMatchObject({ kind: 'dice', text: '7', progress: 0 });
     director.advance(POPUP_MS / 2);
@@ -347,22 +419,23 @@ describe('createBoardDirector', () => {
 
   it('gibt eine Ebene frei, sobald ihr Popup abgelaufen ist (CHAOS-189)', () => {
     const director = started();
-    const dice = (total: number): BoardEvent => ({
-      type: 'dice-rolled',
+    const coins = (delta: number): BoardEvent => ({
+      type: 'coins-changed',
       slot: 1,
-      faces: [1, total - 1],
-      total,
+      delta,
+      balance: 20,
+      reason: 'space',
     });
-    director.receive(msg(DEMO_VIEW, [dice(3), dice(4)], 0));
-    director.advance(900);
+    director.receive(msg(DEMO_VIEW, [coins(3), coins(4)], 0));
+    director.advance(700);
     expect(director.getFrame().popups.map((p) => p.stack)).toEqual([0, 1]);
     // Das erste Popup ist weg, das zweite steht noch auf Ebene 1: das nächste nimmt Ebene 0.
-    director.advance(900);
-    expect(POPUP_MS).toBeLessThan(1800);
-    director.receive(msg(DEMO_VIEW, [dice(5)], 2));
+    director.advance(700);
+    expect(POPUP_MS).toBeLessThanOrEqual(1400);
+    director.receive(msg(DEMO_VIEW, [coins(5)], 2));
     expect(director.getFrame().popups.map((p) => [p.text, p.stack])).toEqual([
-      ['4', 1],
-      ['5', 0],
+      ['+4', 1],
+      ['+5', 0],
     ]);
   });
 

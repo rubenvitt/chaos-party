@@ -1,0 +1,40 @@
+{
+  "v": 4,
+  "type": "context",
+  "slot": 1,
+  "phase": "board",
+  "layout": "joystick-buttons",
+  "actions": [
+    "button-a",
+    "button-b"
+  ],
+  "board": {
+    "gamePhase": "reaction-window",
+    "round": 2,
+    "rounds": 5,
+    "coins": 12,
+    "trophies": 1,
+    "items": [
+      "double-dice",
+      "shield"
+    ],
+    "activeSlot": 2,
+    "paused": false,
+    "character": "cactus",
+    "minigameWins": 1,
+    "duel": {
+      "role": "target",
+      "opponent": {
+        "slot": 2,
+        "name": "Orange"
+      },
+      "presses": 11,
+      "opponentPresses": 14,
+      "stake": 6,
+      "amount": 4,
+      "startsInMs": 0,
+      "remainingMs": 1800,
+      "playMs": 4000
+    }
+  }
+}

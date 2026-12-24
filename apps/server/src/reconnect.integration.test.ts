@@ -34,6 +34,7 @@ const DEFAULT_OPTION: Record<Exclude<PromptKind, 'path'>, string> = {
   target: 'cancel',
   trophy: 'skip',
   reaction: 'none',
+  continue: 'continue',
 };
 
 function idle(h: Harness, ms: number): void {
@@ -113,7 +114,7 @@ function promptScenario(
     reconnectSlot(h, slot);
     expect(context(h, slot)).toMatchObject({
       layout: 'board',
-      actions: ['choose'],
+      actions: kind === 'roll' ? ['choose', 'shake'] : ['choose'],
       prompt: { id: prompt.id, kind },
     });
     if (kind === 'reaction') {

@@ -75,9 +75,11 @@ struct Action: OpenStringEnum {
     static let rate: Self = "rate"
     /// Tap an option of the own secret choice (CHAOS-244), offered while it is open.
     static let pick: Self = "pick"
+    /// Shake the die before throwing it (CHAOS-263), offered while the own roll decision is open.
+    static let shake: Self = "shake"
     static let known: [Self] = [
         .ready, .move, .buttonA, .buttonB, .gesture, .reaction, .choose, .pickCharacter, .rate,
-        .pick,
+        .pick, .shake,
     ]
 }
 
@@ -145,7 +147,9 @@ struct PromptKind: OpenStringEnum {
     init(rawValue: String) { self.rawValue = rawValue }
     static let roll: Self = "roll", target: Self = "target", path: Self = "path"
     static let trophy: Self = "trophy", reaction: Self = "reaction"
-    static let known: [Self] = [.roll, .target, .path, .trophy, .reaction]
+    /// End of the own turn, one button „Weiter“ (v4 addendum CHAOS-261).
+    static let continueTurn: Self = "continue"
+    static let known: [Self] = [.roll, .target, .path, .trophy, .reaction, .continueTurn]
 }
 
 /// `CHARACTER_IDS` (`characters.ts`), fixed order: slot n defaults to the n-th.
@@ -288,6 +292,34 @@ struct ControllerBoardInfo: Codable, Equatable, Sendable {
     var tailwind: Int?
     /// Name and seat kind of `activeSlot` (v4 addendum CHAOS-239); `nil` with older servers.
     var activeSeat: ActiveSeat?
+    /// Dice total of the running turn (v4 addendum CHAOS-261); `nil` before the roll or with older servers.
+    var rolled: Int?
+    /// Mash duel for stolen coins, only for thief and victim (v4 addendum CHAOS-262); `nil` = none.
+    var duel: ControllerDuelInfo?
+}
+
+/// `ControllerDuelInfoSchema` (v4 addendum CHAOS-262): the duel from the own point of view.
+struct ControllerDuelInfo: Codable, Equatable, Sendable {
+    /// `attacker` steals, `target` defends; unknown values decode as-is.
+    var role: String
+    var opponent: DuelOpponent
+    var presses: Int
+    var opponentPresses: Int
+    /// At most this many coins are at stake.
+    var stake: Int
+    /// Coins that change hands with the current presses, or did.
+    var amount: Int
+    /// Until tapping starts (0 = running) and until it ends (0 = over), in ms when sent.
+    var startsInMs: Int
+    var remainingMs: Int
+    var playMs: Int
+    /// `mash` or `shield` once decided; `nil` = still running.
+    var result: String?
+}
+
+struct DuelOpponent: Codable, Equatable, Sendable {
+    var slot: Int
+    var name: String
 }
 
 /// `ControllerBoardInfo.activeSeat` (CHAOS-239): who is on turn, for „Schraubi (KI) ist dran“.
@@ -567,6 +599,8 @@ enum SlotIntent: Equatable, Sendable {
     case rate(slot: Int, minigameId: String, round: Int, vote: Vote)
     /// Tap an option of the own secret choice (CHAOS-244): `option` from `minigame.secret.options`.
     case pick(slot: Int, option: String)
+    /// Shake the die (CHAOS-263): `power` 0…1, display only.
+    case shake(slot: Int, power: Double)
     /// Lobby, lead only (CHAOS-179): set/change an AI seat (`strength` from `AI_STRENGTHS`) or
     /// remove it (`nil`, wire `null`). No UI yet (CHAOS-182).
     case aiSeat(slot: Int, seat: Int, strength: String?)
@@ -576,7 +610,7 @@ enum SlotIntent: Equatable, Sendable {
         case .ready(let slot), .move(let slot, _, _), .press(let slot, _),
             .release(let slot, _), .gesture(let slot, _), .reaction(let slot, _),
             .choose(let slot, _, _), .pickCharacter(let slot, _), .rate(let slot, _, _, _),
-            .aiSeat(let slot, _, _), .pick(let slot, _):
+            .aiSeat(let slot, _, _), .pick(let slot, _), .shake(let slot, _):
             slot
         }
     }
@@ -594,6 +628,7 @@ enum SlotIntent: Equatable, Sendable {
         case .rate: "rate"
         case .aiSeat: "ai-seat"
         case .pick: "pick"
+        case .shake: "shake"
         }
     }
 }
@@ -634,7 +669,7 @@ extension ControllerMessage: Codable {
     private enum Key: String, CodingKey {
         case v, type, joinCode, seats, names, sessionToken, t, slot, seq
         case x, y, button, kind, windowId, promptId, option, character
-        case minigameId, round, vote, seat, strength
+        case minigameId, round, vote, seat, strength, power
     }
 
     func encode(to encoder: Encoder) throws {
@@ -675,6 +710,8 @@ extension ControllerMessage: Codable {
                 try c.encode(vote, forKey: .vote)
             case .pick(_, let option):
                 try c.encode(option, forKey: .option)
+            case .shake(_, let power):
+                try c.encode(power, forKey: .power)
             case .aiSeat(_, let seat, let strength):
                 try c.encode(seat, forKey: .seat)
                 // `null` removes the AI seat: the key must be present (zod `nullable`, not optional).
@@ -738,6 +775,8 @@ extension ControllerMessage: Codable {
                 vote: try c.decode(Vote.self, forKey: .vote))
         case "pick":
             intent = .pick(slot: slot, option: try c.decode(String.self, forKey: .option))
+        case "shake":
+            intent = .shake(slot: slot, power: try c.decode(Double.self, forKey: .power))
         case "ai-seat":
             intent = .aiSeat(
                 slot: slot, seat: try c.decode(Int.self, forKey: .seat),

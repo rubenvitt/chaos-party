@@ -9,6 +9,7 @@
 import { KOOP_MAX_TIER, rankByScore, teamPlacements } from '@chaos-party/minigame-sdk';
 import { avalancheAt, isCableEdge, isIce } from '../board/hazards.ts';
 import { decideBoardPrompt, type BoardDecisionPolicy } from '../ai/board.ts';
+import { mashTimes } from '../ai/duel.ts';
 import { sampleDelay, sampleRange, type DelayModel, type MsRange } from '../ai/timing.ts';
 import { createRng } from '../rng.ts';
 import type {
@@ -68,6 +69,8 @@ export interface BotPolicy extends BoardDecisionPolicy {
    * 0,45 (das Spiel gleicht die Teamgröße aus, die Einzelperson trägt allein mehr Druck).
    */
   readonly soloWinChance?: number;
+  /** Drücker je Sekunde im Münzklau-Duell (CHAOS-262), je Slot; fehlt = 6. */
+  readonly mashRates?: Readonly<Partial<Record<Slot, number>>>;
 }
 
 export const DEFAULT_BOT_POLICY: BotPolicy = {
@@ -135,6 +138,9 @@ export interface SimulationPlayerResult {
   /** Summe aller Münzgewinne der Partie (`PlayerStats.coinsEarned`). */
   readonly coinsEarned: number;
 }
+
+/** Ein entschiedenes Münzklau-Duell (CHAOS-262). */
+export type SimulationDuel = Omit<Extract<GameEvent, { type: 'duel-resolved' }>, 'type'>;
 
 /** Ein Münzverlust durch Sabotage (Klau nach Reaktion oder ausgelöste Falle). */
 export interface SabotageLoss {
@@ -212,6 +218,8 @@ export interface SimulationResult {
   readonly reactions: Readonly<Record<'shield' | 'brace' | 'timeout', number>>;
   /** Reaktionen, die nach der Frist kamen (`stale-prompt`). */
   readonly lateReactions: number;
+  /** Münzklau-Duelle (CHAOS-262) in Reihenfolge; ohne die Regel leer. */
+  readonly duels: readonly SimulationDuel[];
   /** Je Reaktionsfenster: Zeit von der Öffnung bis zur Auflösung (ms, ohne Ergebnisanzeige). */
   readonly reactionWaitsMs: readonly number[];
   /** Münzverluste durch Sabotage, in Reihenfolge (Schild-Abwehr erzeugt keinen Eintrag). */
@@ -292,6 +300,7 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
   let coinsLostToTraps = 0;
   let lateReactions = 0;
   const reactionWaits: number[] = [];
+  const duels: SimulationDuel[] = [];
   let reactionOpenedAt = 0;
   const sabotageLosses: SabotageLoss[] = [];
   const coins = new Map<Slot, number>(slots.map((slot) => [slot, rules.economy.startCoins]));
@@ -403,6 +412,11 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
           round,
         });
         break;
+      case 'duel-resolved': {
+        const { attacker, target, stake, presses, by, amount } = event;
+        duels.push({ attacker, target, stake, presses, by, amount });
+        break;
+      }
       case 'reaction-opened':
         reactionOpenedAt = at;
         break;
@@ -509,6 +523,29 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
     );
   };
 
+  /** Münzklau-Duell (CHAOS-262): Schild wie im Reaktionsfenster, sonst drücken beide. */
+  const playDuel = (duel: NonNullable<GameState['duel']>): void => {
+    const target = state.players.find((p) => p.slot === duel.target);
+    if (target?.items.includes('shield') && bot.next() < policy.reactionChance) {
+      const at = state.now + sampleDelay(bot, policy.reactionDelayMs);
+      if (at < duel.endsAt) {
+        apply(step(state, { type: 'duel', slot: duel.target, action: 'shield', at }), at);
+        return;
+      }
+    }
+    const playMs = duel.endsAt - duel.startsAt;
+    const presses = [duel.attacker, duel.target]
+      .flatMap((slot) =>
+        mashTimes(bot, policy.mashRates?.[slot] ?? 6, playMs).map((t) => ({ slot, t })),
+      )
+      .sort((a, b) => a.t - b.t);
+    for (const { slot, t } of presses) {
+      const at = Math.max(state.now, duel.startsAt + t);
+      if (at < duel.endsAt) apply(step(state, { type: 'duel', slot, action: 'mash', at }), at);
+    }
+    apply(step(state, { type: 'tick', at: duel.endsAt }), duel.endsAt);
+  };
+
   apply(step(state, { type: 'start', at: 0 }), 0);
   for (let i = 0; state.phase !== 'game-results'; i++) {
     if (i > MAX_COMMANDS) throw new Error('Simulation endet nicht');
@@ -537,6 +574,10 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
     if (prompt === null && waiting) {
       const at = state.now + sampleRange(bot, policy.decisionMs);
       apply(step(state, { type: 'minigame-ready', slot: waiting.slot, at }), at);
+      continue;
+    }
+    if (prompt === null && state.duel && state.duel.result === undefined) {
+      playDuel(state.duel);
       continue;
     }
     if (prompt === null) {
@@ -648,6 +689,7 @@ export function simulateGame(options: SimulationOptions): SimulationResult {
     coinsLostToTraps,
     reactions,
     lateReactions,
+    duels,
     reactionWaitsMs: reactionWaits,
     sabotageLosses,
     itemsGained,

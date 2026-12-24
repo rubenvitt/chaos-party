@@ -63,6 +63,10 @@ struct PromptLayout: Equatable {
                 $0.id == "shield" || $0.id == "brace" ? choice($0, .reaction, $0.id) : choice($0, .reaction, nil, withSlot: true)
             }
             extra = []
+        case .continueTurn:
+            kind = "continue"
+            main = options.map { $0.id == "continue" ? choice($0, .roll, "arrow") : plain($0) }
+            extra = []
         default:
             kind = "other"
             main = options.map(plain)
@@ -88,7 +92,8 @@ struct BoardPanel: View {
             if let prompt = state.ownPrompt(slot) {
                 PromptPanel(
                     prompt: prompt, layout: PromptLayout(prompt.info), tint: tint,
-                    locked: state.isLocked(slot), chosen: state.choices[slot]?.option
+                    locked: state.isLocked(slot), chosen: state.choices[slot]?.option,
+                    shake: { session.shake(slot: slot, power: $0) }
                 ) { option in
                     session.choose(slot: slot, promptId: prompt.info.id, option: option)
                 }
@@ -173,6 +178,7 @@ private struct PromptPanel: View {
     let tint: Tint
     let locked: Bool
     let chosen: String?
+    let shake: (Double) -> Void
     let choose: (String) -> Void
 
     var body: some View {
@@ -182,10 +188,13 @@ private struct PromptPanel: View {
                 .font(.title.bold())
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            if prompt.deadline != nil { CountdownBar(prompt: prompt, big: reaction) }
+            if prompt.deadline != nil { CountdownBar(deadline: prompt.deadline, totalMs: prompt.totalMs, big: reaction) }
             VStack(spacing: 12) {
                 ForEach(layout.main, id: \.id) { choice in
-                    ChoiceButton(choice: choice, tint: tint, main: true, chosen: locked && chosen == choice.id, onTouchDown: reaction) {
+                    ChoiceButton(
+                        choice: choice, tint: tint, main: true, chosen: locked && chosen == choice.id, onTouchDown: reaction,
+                        shake: layout.kind == "roll" && choice.tone == .roll ? shake : nil
+                    ) {
                         choose(choice.id)
                     }
                     .frame(maxHeight: layout.main.count == 1 || reaction ? .infinity : 120)
@@ -216,8 +225,11 @@ private struct ChoiceButton: View {
     let chosen: Bool
     /// Reactions count from touch down (faster than a tap).
     let onTouchDown: Bool
+    /// Roll button only (CHAOS-263): hold and wiggle shakes the die, letting go throws it.
+    var shake: ((Double) -> Void)? = nil
     let action: () -> Void
     @Environment(\.isEnabled) private var enabled
+    @State private var held = false
 
     var body: some View {
         let target = choice.slot.map(Slots.style)
@@ -235,6 +247,11 @@ private struct ChoiceButton: View {
                     .minimumScaleFactor(0.6)
                 if let detail = choice.detail {
                     Text(detail).font(main ? .callout.weight(.semibold) : .caption.weight(.semibold)).opacity(0.85)
+                } else if shake != nil {
+                    Text(held ? "Loslassen zum Werfen!" : "Halten und wackeln!")
+                        .font(.title3.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                 }
             }
         }
@@ -251,7 +268,9 @@ private struct ChoiceButton: View {
         .opacity(enabled || chosen ? 1 : 0.55)
         .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
 
-        if onTouchDown {
+        if let shake {
+            face.modifier(RollShake(held: $held, radius: radius, onShake: shake, onThrow: action))
+        } else if onTouchDown {
             face
                 .onLongPressGesture(minimumDuration: 0) {} onPressingChanged: { pressing in
                     if pressing && enabled { action() }
@@ -310,15 +329,16 @@ private struct ChoiceButton: View {
 }
 
 /// Countdown bar, display only – the server decides the deadline (`CountdownBar`).
-private struct CountdownBar: View {
-    let prompt: ActivePrompt
+struct CountdownBar: View {
+    let deadline: ContinuousClock.Instant?
+    let totalMs: Int?
     let big: Bool
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
             let now = ContinuousClock.now
-            let fraction = prompt.fraction(at: now) ?? 0
-            let leftMs = prompt.deadline.map { max(0, ($0 - now) / .milliseconds(1)) } ?? 0
+            let fraction = countdownFraction(deadline: deadline, totalMs: totalMs, at: now) ?? 0
+            let leftMs = deadline.map { max(0, ($0 - now) / .milliseconds(1)) } ?? 0
             let seconds = Int((leftMs / 1000).rounded(.up))
             let urgent = fraction < 0.34
             HStack(spacing: 12) {
@@ -353,6 +373,26 @@ enum WaitingText {
         let name = seat?.name ?? players.first { $0.slot == slot }?.label ?? Slots.style(slot).label
         return seat?.kind == "ai" ? "\(name) (KI) ist dran" : "\(name) ist dran"
     }
+
+    /// Dice total while the own figure walks, otherwise `nil` (CHAOS-261).
+    static func rolled(_ board: ControllerBoardInfo?) -> Int? {
+        board?.gamePhase == .move ? board?.rolled : nil
+    }
+
+    /// Thrown, but the die still tumbles on the big screen (CHAOS-263).
+    static func rolling(_ board: ControllerBoardInfo?) -> Bool {
+        board?.gamePhase == .move && board?.rolled == nil
+    }
+
+    static func ownTurnHeadline(_ board: ControllerBoardInfo?) -> String {
+        if rolling(board) { return "Der Würfel rollt!" }
+        return rolled(board).map { "\($0) gewürfelt!" } ?? "Du bist dran!"
+    }
+
+    static func ownTurnLead(_ board: ControllerBoardInfo?) -> String {
+        if rolled(board) != nil { return "Deine Figur läuft. \(lookAtScreen)" }
+        return board?.gamePhase == .turnStart ? "Gleich darfst du würfeln!" : lookAtScreen
+    }
 }
 
 private struct WaitingCard: View {
@@ -385,7 +425,22 @@ private struct WaitingCard: View {
     @ViewBuilder private var mark: some View {
         switch kind {
         case .otherTurn(let slot): SlotSymbol(slot: slot, size: 120)
-        case .ownTurn: SlotSymbol(slot: ownSlot, size: 120)
+        case .ownTurn:
+            if let rolled = WaitingText.rolled(board) {
+                let style = Slots.style(ownSlot)
+                Text("\(rolled)")
+                    .font(.system(size: 88, weight: .heavy))
+                    .foregroundStyle(style.onColor)
+                    .padding(.horizontal, 24)
+                    .frame(minWidth: 136, minHeight: 136)
+                    .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(style.color))
+                    .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white, lineWidth: 5))
+                    .accessibilityHidden(true)
+            } else if WaitingText.rolling(board) {
+                GameIcon(name: "dice", size: 110)
+            } else {
+                SlotSymbol(slot: ownSlot, size: 120)
+            }
         case .minigame: GameIcon(name: "star", size: 84)
         case .results(let place):
             VStack(spacing: 6) {
@@ -400,7 +455,7 @@ private struct WaitingCard: View {
     private var headline: String {
         switch kind {
         case .otherTurn(let slot): WaitingText.otherTurn(slot: slot, board: board, players: players)
-        case .ownTurn: "Du bist dran!"
+        case .ownTurn: WaitingText.ownTurnHeadline(board)
         case .minigame: "Minispiel läuft …"
         case .results(let place): place == nil ? "Spiel vorbei!" : place == 1 ? "Du hast gewonnen!" : "Gut gespielt!"
         case .setup: "Gleich geht’s los …"
@@ -413,6 +468,7 @@ private struct WaitingCard: View {
         switch kind {
         case .results, .watch: nil
         case .tailwind: "Du liegst bei den Trophäen hinten – das hilft beim Aufholen."
+        case .ownTurn: WaitingText.ownTurnLead(board)
         default: lookAtScreen
         }
     }

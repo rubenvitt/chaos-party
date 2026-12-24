@@ -245,7 +245,7 @@ describe('Pause, Fortsetzen, Beenden (CHAOS-36)', () => {
     expect(h.errors.at(-1)).toEqual({ to: HOST, code: 'paused' });
     h.resume();
     expect(h.boards.at(-1)?.view.paused).toBe(false);
-    expect(context(h, slot).actions).toEqual(['choose']);
+    expect(context(h, slot).actions).toEqual(['choose', 'shake']);
     h.choose(h.controllerOf(slot).id, slot, prompt.id, 'roll');
     expect(h.events.some((e) => e.type === 'dice-rolled')).toBe(true);
     h.resume();

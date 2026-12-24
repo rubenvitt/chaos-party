@@ -23,7 +23,7 @@ extension ControllerState {
     static let samples: [String: ControllerState] = [
         "join": .joinSample, "connecting": .connectingSample, "lobby": .lobbySample,
         "lobbyReady": .lobbyReadySample, "boardWaiting": .boardWaitingSample,
-        "rollPrompt": .rollPromptSample, "targetPrompt": .targetPromptSample,
+        "rollPrompt": .rollPromptSample, "duel": .duelSample, "targetPrompt": .targetPromptSample,
         "minigameIntro": .minigameIntroSample, "minigameIntroRepeat": .minigameIntroRepeatSample,
         "minigameIntroReady": .minigameIntroReadySample, "minigameIntroWaiting": .minigameIntroWaitingSample,
         "minigamePlay": .minigamePlaySample, "minigameResults": .minigameResultsSample,
@@ -188,6 +188,7 @@ private struct SamplePreview: View {
 #Preview("lobby") { SamplePreview(.lobbySample) }
 #Preview("lobbyReady") { SamplePreview(.lobbyReadySample) }
 #Preview("boardWaiting") { SamplePreview(.boardWaitingSample) }
+#Preview("duel") { SamplePreview(.duelSample) }
 #Preview("rollPrompt") { SamplePreview(.rollPromptSample) }
 #Preview("targetPrompt") { SamplePreview(.targetPromptSample) }
 #Preview("minigameIntro") { SamplePreview(.minigameIntroSample) }

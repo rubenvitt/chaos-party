@@ -4,7 +4,7 @@
  * die Regie je Frame, React liest den HUD-Schnappschuss der Regie (`useSyncExternalStore`).
  */
 import { DEFAULT_BOARD, getBoard } from '@chaos-party/game-core';
-import { parseServerToHostMessage } from '@chaos-party/protocol';
+import { parseServerToHostMessage, type SlotNumber } from '@chaos-party/protocol';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
 import type { FinaleSpeed, GpuBackend } from '../config.ts';
@@ -13,7 +13,7 @@ import { markFirstFrame, markScene } from '../debug/sceneMarks.ts';
 import { Finale } from '../finale/Finale.tsx';
 import { soundEngine } from '../fx/audio.ts';
 import { createHostEngine } from '../scene/engineFactory.ts';
-import { boardEventSound } from '../fx/boardSounds.ts';
+import { boardEventSound, rattleSound } from '../fx/boardSounds.ts';
 import type { ConnectionStatus } from '../net/hostConnection.ts';
 import type { ChaosBoardTestHook, ChaosTestHook } from '../testHook.ts';
 import { BoardHud } from './BoardHud.tsx';
@@ -112,6 +112,16 @@ export function BoardStage({
     [director],
   );
 
+  // Klappern beim Schütteln des Würfels (CHAOS-263).
+  useEffect(
+    () =>
+      director.onRattle((power) => {
+        const cue = rattleSound(power);
+        soundEngine().play(cue.name, cue.options);
+      }),
+    [director],
+  );
+
   useEffect(() => {
     if (board.id !== boardId) console.warn(`Unbekanntes Brett „${boardId}“ – zeige ${board.id}`);
   }, [board.id, boardId]);
@@ -184,6 +194,13 @@ export function BoardStage({
                   }
                 : null;
             },
+            getDice: () =>
+              director.getFrame().dice.map((die) => ({
+                id: die.id,
+                spaceId: die.spaceId,
+                height: die.offset.y,
+                scale: die.scale,
+              })),
             getHud: () => {
               const view = director.getHud().view;
               return {
@@ -199,6 +216,9 @@ export function BoardStage({
                     if (!parsed.ok || parsed.message.type !== 'board') return false;
                     director.receive(parsed.message);
                     return true;
+                  },
+                  shake: (slot: SlotNumber, power: number) => {
+                    director.shake(slot, power);
                   },
                   demoMessages: createDemoMessages(),
                 }

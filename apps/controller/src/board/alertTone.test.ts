@@ -117,6 +117,17 @@ describe('alertPromptId (wer den Ton bekommt)', () => {
 });
 
 describe('createAlertTone', () => {
+  it('Zugsignale (CHAOS-261): erst nach der Geste, dann jedes Mal', async () => {
+    const fake = fakeContext();
+    const tone = createAlertTone({ createContext: () => fake.asTone });
+    expect(tone.cue('turn')).toBe(false);
+    tone.unlock();
+    await Promise.resolve();
+    expect(tone.cue('turn')).toBe(true);
+    expect(tone.cue('sent')).toBe(true);
+    expect(fake.started).toEqual([523.25, 659.25, 783.99, 987.77]);
+  });
+
   it('ohne Nutzergeste: kein Kontext, kein Ton', () => {
     let created = 0;
     const tone = createAlertTone({
@@ -228,6 +239,7 @@ describe('installAlertUnlock', () => {
       },
       ready: false,
       play: () => false,
+      cue: () => false,
     };
     const target = new EventTarget();
     const remove = installAlertUnlock(tone, target);

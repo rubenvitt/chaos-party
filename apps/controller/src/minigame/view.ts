@@ -18,6 +18,7 @@ import type {
   MinigameSecretInfo,
   Vote,
 } from '@chaos-party/protocol';
+import { duelButtonLabels } from '../board/duel.ts';
 import type { SlotContext } from '../state/reducer.ts';
 
 export type MinigameStage = ControllerMinigameInfo['stage'];
@@ -234,12 +235,17 @@ export function describeCue(cue: MinigameCueInfo): CueView {
  * Minispiel einen Abschnitt (`minigame.cue`, CHAOS-231), gilt dessen Bedienung statt des
  * Steckbriefs: Schnellfeuer zeigt je Mikro-Spiel nur, was es braucht.
  */
-export function describePlay(context: Pick<SlotContext, 'actions' | 'minigame'>): PlayView {
+export function describePlay(
+  context: Pick<SlotContext, 'actions' | 'minigame' | 'board'>,
+): PlayView {
   const minigame = context.minigame?.stage === 'play' ? context.minigame : undefined;
   const controls = minigame?.cue?.controls ?? minigame?.controls;
   const stick = context.actions.includes('move') && controls?.joystick !== null;
   const buttons = (['a', 'b'] as const).flatMap((button): PlayButton[] => {
     if (!context.actions.includes(BUTTON_ACTION[button])) return [];
+    // Münzklau-Duell auf dem Brett (CHAOS-262): kein Steckbrief, eigene Beschriftung.
+    const duel = context.board?.duel;
+    if (duel) return [{ button, label: duelButtonLabels(duel)[button] }];
     if (controls === undefined) return [{ button, label: null }];
     const label = controls[button];
     return label === null ? [] : [{ button, label }];
@@ -258,7 +264,9 @@ export function describePlay(context: Pick<SlotContext, 'actions' | 'minigame'>)
 }
 
 /** Aktionen, die das Spiel-Layout tatsächlich zeigt (für die iPad-Geometrie). */
-export function offeredActions(context: Pick<SlotContext, 'actions' | 'minigame'>): Action[] {
+export function offeredActions(
+  context: Pick<SlotContext, 'actions' | 'minigame' | 'board'>,
+): Action[] {
   const view = describePlay(context);
   const shown = new Set<Action>(view.buttons.map((b) => BUTTON_ACTION[b.button]));
   if (view.stick) shown.add('move');

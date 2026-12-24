@@ -345,7 +345,7 @@ private struct StickPad: View {
 }
 
 /// A big, B smaller and offset (`'. b' / 'a .'`), one hold per button.
-private struct ButtonArea: View {
+struct ButtonArea: View {
     let buttons: [(button: Button, label: String?)]
     let tint: Tint
     let online: Bool

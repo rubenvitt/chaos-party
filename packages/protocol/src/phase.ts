@@ -39,6 +39,8 @@ const ALLOWED: Readonly<Record<Phase, ReadonlySet<ClientMessageType>>> = {
     'release',
     // v4-Nachtrag (CHAOS-244): Option der geheimen Wahl antippen (prüft die Session).
     'pick',
+    // v4-Nachtrag (CHAOS-263): Würfel schütteln (prüft die Session).
+    'shake',
     'heartbeat',
     'host-hello',
     'host-ready',
@@ -72,6 +74,7 @@ export const INPUT_INTENT_TYPES: readonly InputIntentType[] = [
   'gesture',
   'reaction',
   'pick',
+  'shake',
 ];
 
 const INPUT_INTENTS: ReadonlySet<string> = new Set(INPUT_INTENT_TYPES);

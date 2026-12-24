@@ -47,6 +47,7 @@ struct SlotView: View {
         .overlay {
             if let pulse = state.feedback[slot] { FeedbackFlash(kind: pulse.kind, color: tint.color).id(pulse.id) }
         }
+        .turnSignals(state: state, slot: slot, tint: tint)
         .sensoryFeedback(trigger: state.feedback[slot]) { _, pulse in haptic(pulse?.kind) }
     }
 
@@ -98,6 +99,10 @@ struct SlotView: View {
             }
         case .final:
             if let board = context?.board { FinalCard(board: board, tint: tint) }
+        case .duel:
+            if let context, let duel = context.board?.duel {
+                DuelPanel(session: session, slot: slot, context: context, duel: duel, tint: tint, landscape: landscape)
+            }
         case .board:
             if let context { BoardPanel(session: session, slot: slot, context: context, tint: tint, landscape: landscape) }
         }

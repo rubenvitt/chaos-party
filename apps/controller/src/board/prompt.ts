@@ -31,7 +31,7 @@ export interface ChoiceView {
 /** Aufbau der Bedienfläche für einen Prompt. */
 export interface PromptView {
   /** Bekannte Art oder `other` (einfache Knopfliste). */
-  readonly kind: 'roll' | 'target' | 'path' | 'trophy' | 'reaction' | 'other';
+  readonly kind: 'roll' | 'target' | 'path' | 'trophy' | 'reaction' | 'continue' | 'other';
   /** Große Knöpfe. */
   readonly main: readonly ChoiceView[];
   /** Kleine Knöpfe darunter (Items, Abbrechen). */
@@ -77,6 +77,7 @@ function itemView(option: PromptOptionInfo): ChoiceView | null {
  * - `trophy`: `buy` (Trophäe, Preis im Detail) und `skip` als zwei große Knöpfe.
  * - `target`: Spielerknöpfe in der Farbe von `option.slot`, `cancel` als Zusatzknopf.
  * - `reaction`: alle Optionen als große, auffällige Knöpfe (`shield`, `brace`).
+ * - `continue` (CHAOS-261): ein großer Knopf „Weiter“ am Zugende.
  * - Sonst: einfache Liste großer Knöpfe.
  */
 export function describePrompt(prompt: PromptShape): PromptView {
@@ -121,6 +122,12 @@ export function describePrompt(prompt: PromptShape): PromptView {
           if (o.id === 'brace') return view(o, 'reaction', 'brace');
           return view(o, 'reaction', null, true);
         }),
+        extra: [],
+      };
+    case 'continue':
+      return {
+        kind: 'continue',
+        main: options.map((o) => (o.id === 'continue' ? view(o, 'roll', 'arrow') : plain(o))),
         extra: [],
       };
     default:

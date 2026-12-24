@@ -48,6 +48,8 @@ export interface ChaosBoardTestHook {
     shotFocus: { x: number; z: number };
     shotDistance: number;
   } | null;
+  /** Gezeigte Würfel (CHAOS-263): Feld, Höhe über dem Feld und Größe; leer = keiner zu sehen. */
+  getDice(): { id: number; spaceId: string; height: number; scale: number }[];
   /** Kurzfassung des HUD: übernommene Phase, wer dran ist, sichtbare Meldungen. */
   getHud(): { gamePhase: GamePhaseName | null; activeSlot: PlayerSlot | null; messages: string[] };
   /**
@@ -55,6 +57,8 @@ export interface ChaosBoardTestHook {
    * käme sie vom Server (wird mit dem Protokoll-Parser geprüft; `false` = ungültig).
    */
   receive?(message: unknown): boolean;
+  /** Nur lokal: Der Controller von `slot` schüttelt den Würfel mit Kraft 0…1 (CHAOS-263). */
+  shake?(slot: PlayerSlot, power: number): void;
   /** Nur lokal: die Demo-Folge (`createDemoMessages`), Index 0 = Startstand. */
   demoMessages?: readonly unknown[];
 }

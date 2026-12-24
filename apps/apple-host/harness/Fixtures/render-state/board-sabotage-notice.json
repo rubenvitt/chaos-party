@@ -164,6 +164,7 @@
       "detail": "Klau: 6 Münzen · Falle: 5 Münzen"
     },
     "popups": [],
+    "dice": [],
     "ticker": [
       {
         "id": 4,
@@ -186,7 +187,7 @@
       "status": {
         "slot": 2,
         "kind": "roll",
-        "text": "Ben darf würfeln …",
+        "text": "Ben, du bist dran: würfeln!",
         "detail": null,
         "countdown": null
       },
@@ -217,7 +218,8 @@
           "active": true
         }
       ],
-      "tailwind": null
+      "tailwind": null,
+      "duel": null
     },
     "camera": {
       "pos": [

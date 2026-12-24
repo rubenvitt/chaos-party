@@ -97,6 +97,7 @@ export function useHostSession(url: string | null): HostSession {
         results.onView(board.view);
       },
       onInput: (intent) => {
+        if (intent.type === 'shake') director.shake(intent.slot, intent.power);
         hub.emit(intent);
       },
       onServerError: (error) => {

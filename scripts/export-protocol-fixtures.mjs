@@ -152,10 +152,37 @@ const serverToController = {
     actions: [],
     board: board({ activeSlot: 3, activeSeat: { name: 'Schraubi', kind: 'ai' } }),
   }),
-  'context-board-roll-prompt': context({
+  // CHAOS-263: geworfen, die Zahl liegt noch nicht.
+  'context-board-rolling': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({ gamePhase: 'move' }),
+  }),
+  'context-board-moving': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({ gamePhase: 'move', rolled: 5 }),
+  }),
+  'context-board-continue-prompt': context({
     phase: 'board',
     layout: 'board',
     actions: ['choose'],
+    prompt: {
+      id: 9,
+      slot: 1,
+      kind: 'continue',
+      title: '+3 Münzen',
+      options: [{ id: 'continue', label: 'Weiter' }],
+      remainingMs: 15_000,
+    },
+    board: board({ gamePhase: 'space-event', rolled: 5 }),
+  }),
+  'context-board-roll-prompt': context({
+    phase: 'board',
+    layout: 'board',
+    actions: ['choose', 'shake'],
     prompt: {
       id: 7,
       slot: 1,
@@ -236,6 +263,47 @@ const serverToController = {
       remainingMs: 3000,
     },
     board: board({ gamePhase: 'reaction-window', activeSlot: 2 }),
+  }),
+  // Münzklau-Duell (v4-Nachtrag CHAOS-262): Opfer mit Schild drückt, danach Ergebnis des Diebs.
+  'context-board-duel': context({
+    phase: 'board',
+    layout: 'joystick-buttons',
+    actions: ['button-a', 'button-b'],
+    board: board({
+      gamePhase: 'reaction-window',
+      activeSlot: 2,
+      duel: {
+        role: 'target',
+        opponent: { slot: 2, name: 'Orange' },
+        presses: 11,
+        opponentPresses: 14,
+        stake: 6,
+        amount: 4,
+        startsInMs: 0,
+        remainingMs: 1800,
+        playMs: 4000,
+      },
+    }),
+  }),
+  'context-board-duel-result': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({
+      gamePhase: 'reaction-window',
+      duel: {
+        role: 'attacker',
+        opponent: { slot: 3, name: 'Grün' },
+        presses: 21,
+        opponentPresses: 17,
+        stake: 6,
+        amount: 4,
+        startsInMs: 0,
+        remainingMs: 0,
+        playMs: 4000,
+        result: 'mash',
+      },
+    }),
   }),
   'context-board-paused': context({
     phase: 'board',
@@ -489,6 +557,8 @@ const controllerToServer = {
   'ai-seat-remove': createMessage('ai-seat', { slot: 1, seq: 12, seat: 3, strength: null }),
   // CHAOS-244: Option der geheimen Wahl antippen.
   pick: createMessage('pick', { slot: 1, seq: 14, option: 'links' }),
+  // CHAOS-263: Würfel schütteln, reine Anzeige am großen Bildschirm.
+  shake: createMessage('shake', { slot: 1, seq: 15, power: 0.62 }),
   // CHAOS-87: Daumen nach dem Minispiel (native App: CHAOS-219).
   rate: createMessage('rate', {
     slot: 1,
