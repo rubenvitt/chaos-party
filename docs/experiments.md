@@ -3108,7 +3108,7 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 
 **Offen für Playtest (CHAOS-185):** Merkt man den Stil am Tisch, oder bleibt „KI · Saboteur“ nur ein Etikett? Ist der Saboteur lustig oder nervig?
 
-## EXP-049: Eiswürfel-Sumo – warum „schwer“ nicht besser war als „mittel“ (2026-12-23, CHAOS-250)
+## EXP-051: Eiswürfel-Sumo – warum „schwer“ nicht besser war als „mittel“ (2026-12-23, CHAOS-250)
 
 **Ausgangslage:** Ein Bot auf „schwer“ kam gegen drei mittlere nur auf Ø Platz 2,75, ein mittlerer auf 2,54 (EXP-045).
 
@@ -3165,7 +3165,7 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 | Drei Türen | 2,71 (21 %) | 2,52 (25 %) | 2,25 (34 %) |
 | Schnellfeuer | 3,85 (0 %) | 2,46 (24 %) | 1,11 (91 %) |
 
-In Eiswürfel-Sumo ist „schwer“ nicht besser als „mittel“; das ist ein eigener Befund für eine Folgeaufgabe (behoben mit CHAOS-250, EXP-049). Überall sonst steigt die Platzierung mit der Stärke. Am stärksten wirkt Können in Schnellfeuer, weil dort fünf Mikro-Spiele zusammenzählen. Bis zu dieser Aufgabe stand die KI in Schnellfeuer still, weil dem Modul der Bot-Anschluss fehlte (gefunden und behoben mit CHAOS-184).
+In Eiswürfel-Sumo ist „schwer“ nicht besser als „mittel“; das ist ein eigener Befund für eine Folgeaufgabe (behoben mit CHAOS-250, EXP-051). Überall sonst steigt die Platzierung mit der Stärke. Am stärksten wirkt Können in Schnellfeuer, weil dort fünf Mikro-Spiele zusammenzählen. Bis zu dieser Aufgabe stand die KI in Schnellfeuer still, weil dem Modul der Bot-Anschluss fehlte (gefunden und behoben mit CHAOS-184).
 
 **Ergebnis 2: Partien vor der Anpassung** (1500 Seeds, noch ohne Schnellfeuer, Siegquote einer KI gegen drei schwache / typische / starke Menschen): leicht 19,7 / 5,7 / 1,9 %, mittel 42,9 / 23,1 / 8,5 %, schwer 52,5 / 40,3 / 22,6 %, dynamisch 33,2 / 18,7 / 10,1 %. Mittel und schwer trafen die Ziele, leicht lag am unteren Rand. Schuld war das Brett: „leicht“ ließ Trophäen liegen und lief an ihnen vorbei.
 

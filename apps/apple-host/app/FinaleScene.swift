@@ -89,6 +89,7 @@ final class PodiumScene {
         }
         shown = visible
         guard visible else { return }
+        backdropView?.update(dt: dt)
         cheerTimer += dt
         if cheerTimer >= Self.cheerEvery {
             cheerTimer = 0

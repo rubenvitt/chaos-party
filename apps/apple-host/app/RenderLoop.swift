@@ -117,6 +117,10 @@ final class RenderLoop: NSObject {
     private let onFrame: (Double) -> Void
     /// Abstand zweier tatsächlich angezeigter Bilder in ms (`MTLDrawable.presentedTime`).
     var onPresented: ((Double) -> Void)?
+    /// `true` = kein neues Bild an den Renderer geben (`Stage.warming`).
+    var hold: (() -> Bool)?
+    /// Kein Bild der Anzeige im Flug.
+    var isIdle: Bool { presenter?.isIdle(slots: settings.framesInFlight) ?? true }
     private var presenter: Presenter?
     private var slots: [(texture: MTLTexture, output: RealityRenderer.CameraOutput)] = []
     private var nextSlot = 0
@@ -169,6 +173,7 @@ final class RenderLoop: NSObject {
         let dt = lastFrame > 0 ? min(0.1, now - lastFrame) : RenderLoop.fallbackInterval
         onFrame(dt)
         lastFrame = now
+        guard hold?() != true else { return }
         // Bildschirm aus oder gesperrt (CHAOS-143): `--bild` rendert dann ein Bild ohne Anzeige und kopiert die interne Textur.
         guard let presenter, presenter.wantsCapture, !slots.isEmpty, renderer.activeCamera != nil, presenter.tryReserve() else { return }
         let slot = slots[nextSlot]
@@ -250,7 +255,7 @@ final class RenderLoop: NSObject {
         lastFrame = CACurrentMediaTime()
         lastLinkFrame = lastFrame
         onFrame(dt)
-        guard let presenter, !slots.isEmpty, renderer.activeCamera != nil else { return }
+        guard hold?() != true, let presenter, !slots.isEmpty, renderer.activeCamera != nil else { return }
         guard presenter.tryReserve() else { busyTicks += 1; return }
         let slot = slots[nextSlot]
         nextSlot = (nextSlot + 1) % slots.count
@@ -367,6 +372,14 @@ final class Presenter: @unchecked Sendable {
 
     func tryReserve() -> Bool { free.wait(timeout: .now()) == .success }
     func release() { free.signal() }
+
+    /// Alle Plätze frei, also kein Bild im Flug (Aufruf nur vom Hauptthread, wie `tryReserve`).
+    func isIdle(slots: Int) -> Bool {
+        var taken = 0
+        while taken < slots, tryReserve() { taken += 1 }
+        for _ in 0..<taken { release() }
+        return taken == slots
+    }
 
     func requestCapture(_ done: @escaping (MTLTexture) -> Void) {
         lock.lock(); defer { lock.unlock() }

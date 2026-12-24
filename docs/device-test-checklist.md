@@ -1055,6 +1055,9 @@ Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Gerät
 - [ ] Vom Sofa: Wege, Felder und Schilder sind auch in der letzten Runde (Nacht) gut zu lesen.
 - [ ] Lobby auf dem Fernseher: QR-Code lässt sich aus der Entfernung scannen, Figuren laufen mit dem Stick.
 - [ ] Mac/Apple TV: Wege, Bäume und Strand sind auf allen drei Brettern zu sehen, nichts flackert.
+- [ ] Mac/Apple TV (CHAOS-255): Meer mit Brandung um Brett und Minispiel-Insel, Wellen ohne Sprung, Figuren in Minispielen werfen weiter Schatten.
+- [ ] Mac/Apple TV (CHAOS-255): In der Lobby steht jede Figur genau über ihrem Schild (auch am MacBook mit 16:10); alle Knöpfe der Schilder sind mit der Fernbedienung erreichbar.
+- [ ] Apple TV (CHAOS-255): `HOST-MESSUNG` in Lobby, Brett und einem Minispiel um 16,7 ms je Bild.
 
 ## 55. Welle 2 „Ausweichen & Überleben“: neun neue Minispiele (für CHAOS-95)
 

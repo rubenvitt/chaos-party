@@ -50,6 +50,53 @@ vec3 c=mix(wiesenBasis,wiesenHell,smoothstep(0.45,0.85,large*0.7+mid*0.3));
 return mix(c,wiesenDunkel,0.75*smoothstep(0.5,0.9,(1.0-large)*0.65+mid*0.35));}
 `;
 
+const smoothstep = (a: number, b: number, v: number): number => {
+  const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Wertrauschen wie `cpNoise` im Shader (Bits dürfen abweichen, das Muster zählt). */
+function valueNoise(x: number, y: number): number {
+  const fract = (v: number): number => v - Math.floor(v);
+  const hash = (hx: number, hy: number): number => {
+    let px = fract(hx * 0.1031);
+    let py = fract(hy * 0.103);
+    const d = px * (py + 33.33) + py * (px + 33.33);
+    px += d;
+    py += d;
+    return fract((px + py) * px);
+  };
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = smoothstep(0, 1, x - ix);
+  const fy = smoothstep(0, 1, y - iy);
+  const low = hash(ix, iy) * (1 - fx) + hash(ix + 1, iy) * fx;
+  const high = hash(ix, iy + 1) * (1 - fx) + hash(ix + 1, iy + 1) * fx;
+  return low * (1 - fy) + high * fy;
+}
+
+/**
+ * Wiesenfarbe (linear) an einer Stelle, dieselbe Formel wie `cpMeadow` im Shader. Für den
+ * Brett-Export (CHAOS-255): RealityKit bekommt sie als Vertexfarbe des Bodens.
+ */
+export function meadowColorAt(x: number, z: number, colors: MeadowColors = MEADOW): Color3 {
+  const large = valueNoise(x * 0.16 + 7, z * 0.16 + 7);
+  const mid = valueNoise(x * 0.55 + 31, z * 0.55 + 31);
+  const lit = Color3.Lerp(
+    linear(colors.base),
+    linear(colors.light),
+    smoothstep(0.45, 0.85, large * 0.7 + mid * 0.3),
+  );
+  return Color3.Lerp(
+    lit,
+    linear(colors.dark),
+    0.75 * smoothstep(0.5, 0.9, (1 - large) * 0.65 + mid * 0.35),
+  );
+}
+
+/** Helligkeit der Halme an Wurzel und Spitze gegenüber der Wiese (Shader und Vertexfarben). */
+export const BLADE_SHADE = { root: 0.7, tip: 1.32 } as const;
+
 abstract class MeadowPlugin extends MaterialPluginBase {
   private readonly base: Color3;
   private readonly light: Color3;
@@ -120,12 +167,12 @@ surfaceAlbedo=cpMeadow(vPositionW.xz)*(0.72+0.4*cpGrain);`,
 }
 
 /** Halme: Bodenfarbe an der Wurzel, heller zur Spitze, Wind aus zwei wandernden Böen. */
-class GrassBladePlugin extends MeadowPlugin {
+export class GrassBladePlugin extends MeadowPlugin {
   constructor(
     material: PBRMaterial,
-    colors: MeadowColors,
+    readonly colors: MeadowColors,
     private readonly height: number,
-    private readonly shade: number,
+    readonly shade: number,
     private readonly clock: SurfaceClock,
   ) {
     super(material, 'Halme', 'CP_HALME', colors);
@@ -154,7 +201,7 @@ worldPos.x+=cpBeugung;worldPos.z+=cpBeugung*0.55;}`,
     return {
       CUSTOM_FRAGMENT_DEFINITIONS: `varying float vHalm;${NOISE}${MEADOW_COLOR}`,
       CUSTOM_FRAGMENT_BEFORE_LIGHTS: `
-surfaceAlbedo=cpMeadow(vPositionW.xz)*mix(0.7,1.32*wiesenWerte.z,vHalm);`,
+surfaceAlbedo=cpMeadow(vPositionW.xz)*mix(${BLADE_SHADE.root.toFixed(2)},${BLADE_SHADE.tip.toFixed(2)}*wiesenWerte.z,vHalm);`,
     };
   }
 }
