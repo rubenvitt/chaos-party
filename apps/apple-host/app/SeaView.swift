@@ -66,7 +66,9 @@ final class SeaView {
         self.mirror = mirror
         root.name = "meer"
         var water = PhysicallyBasedMaterial()
-        water.roughness = 0.3
+        // Kaum Glanz: Aus der flachen Kamera der Lobby spiegelte das Wasser sonst nur den hellen Himmel und wirkte grau.
+        water.roughness = 1.0
+        water.specular = 0.0
         if let gradient = Self.gradient(shape) {
             water.baseColor = .init(tint: .white, texture: .init(gradient))
         } else {

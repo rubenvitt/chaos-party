@@ -94,7 +94,19 @@ jobs:
             else
               tail -50 "$bilder/$name.log"
             fi
-            kill "$host" || true
+            if kill -0 "$host" 2>/dev/null; then
+              kill "$host" || true
+            else
+              code=0; wait "$host" || code=$?
+              echo "ABGESTÜRZT: $name endete von selbst mit Code $code"
+              sleep 15
+              bericht=$(ls -t "$HOME"/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1 || true)
+              [ -n "$bericht" ] && node apps/apple-host/scripts/absturzbericht.mjs "$bericht" || true
+            fi
+            echo "::group::Protokoll $name"
+            tail -60 "$bilder/$name.log"
+            tail -20 "$bilder/$name-bots.log" || true
+            echo "::endgroup::"
           }
           # Lobby mit drei Figuren und einem freien Platz (`--lobbybild` legt die Oberfläche darüber), dann eine Partie.
           lauf lobby 3 40 --bildtakt=8 --lobbybild="$bilder/lobby-oberflaeche.png"
