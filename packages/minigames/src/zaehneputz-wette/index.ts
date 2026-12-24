@@ -40,10 +40,9 @@ const GUMS: readonly PropPart[] = [
 ];
 const TOOTH: readonly PropPart[] = [
   ['box', [1.5, 0.42, 1.36], '#ffffff', [0, 0.32, 0], LACK],
-  ['ball', [0.78, 0.3, 0.7], '#ffffff', [-0.36, 0.5, 0.28], LACK],
-  ['ball', [0.78, 0.3, 0.7], '#ffffff', [0.36, 0.5, 0.28], LACK],
-  ['ball', [0.78, 0.3, 0.7], '#ffffff', [-0.36, 0.5, -0.28], LACK],
-  ['ball', [0.78, 0.3, 0.7], '#ffffff', [0.36, 0.5, -0.28], LACK],
+  // Zwei Höcker über die ganze Tiefe statt vier: Zwölf Zähne sollen wenig Draw Calls kosten.
+  ['ball', [0.78, 0.3, 1.3], '#ffffff', [-0.36, 0.5, 0], LACK],
+  ['ball', [0.78, 0.3, 1.3], '#ffffff', [0.36, 0.5, 0], LACK],
 ];
 const DIRT: readonly PropPart[] = [
   ['ball', [1.2, 0.26, 1], '#9a7b2f', [0, 0, 0], MATT],

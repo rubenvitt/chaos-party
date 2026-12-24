@@ -3585,7 +3585,7 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 | MG-054 Marshmallow-Feuer | 9 % | 7 % | 8,9 | 5 % | 93 % | 0,04 (Pustet stur im Takt) | 1,00 / 0,94 | 428 |
 | MG-055 Rübenziehen | 0 % | 4 % | 10,0 | 2 % | 84 % | 0,21 (Zieht sauber, hört nie auf) | 1,00 / 0,94 | 462 |
 | MG-056 Schaumschläger | 5 % | 7 % | 1,2 | 17 % | 35 % | 1,11 (Dauerdrücken (ohne Wirkung)) | 0,81 / 0,63 | 420 |
-| MG-057 Zähneputz-Wette | 6 % | 10 % | 9,0 | 4 % | 82 % | 1,00 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,88 | 494 |
+| MG-057 Zähneputz-Wette | 6 % | 10 % | 9,0 | 4 % | 82 % | 1,00 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,88 | 493 |
 | MG-058 Heißluft-Korridor | 2 % | 7 % | 3,7 | 5 % | 47 % | 0,00 (Dauerdrücken (Brenner stottert)) | 1,00 / 0,94 | 454 |
 | MG-059 Wasserbomben-Füllen | 1 % | 11 % | 10,4 | 11 % | 49 % | 0,47 (Wirft blind mit 90 %) | 1,00 / 0,81 | 515 |
 | MG-060 Kreisel-Kampf | 4 % | 23 % | 3,2 | 21 % | 49 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 0,69 / 0,56 | 535 |
@@ -3619,6 +3619,6 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt
 
 **Grenze der Messung:** Der Bot-Daumen kreist sauberer als ein Mensch. Ob Kurbeln mit echten Daumen in einer kleinen Zone klappt, zeigt erst das Gerät; im Browser ist es mit vier simulierten Fingern zugleich geprüft (`ipad-zonen.spec.ts`). Profi-Bots gewinnen Marshmallow-Feuer in 93 % der Partien. Die Verspätung ist simuliert.
 
-@@PERF@@
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 95–195 ms, am langsamsten Zähneputz-Wette. Fünf Spiele liefen neben anderen Tests, ihre Zeiten sind darum eher zu hoch. Draw Calls im Median 217–342, am meisten Zähneputz-Wette (vor dem Vereinfachen der Zähne 382). Bildrate auf echter GPU: offen (Gerätecheckliste §59).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 68 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §59).

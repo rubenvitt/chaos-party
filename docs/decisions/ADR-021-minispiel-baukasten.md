@@ -382,7 +382,7 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Marshmallow-Feuer | 428 |
 | Rübenziehen | 462 |
 | Schaumschläger | 420 |
-| Zähneputz-Wette | 494 |
+| Zähneputz-Wette | 493 |
 | Heißluft-Korridor | 454 |
 | Wasserbomben-Füllen | 515 |
 | Kreisel-Kampf | 535 |
