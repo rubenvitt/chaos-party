@@ -3688,6 +3688,57 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. In der Tomaten-Torwand g
 
 **Nebenbei:** Die Prüfung „mittlere KI gewinnt 20–35 % gegen drei typische Menschen“ (EXP-045) fiel mit der neuen Spielfolge auf 19,4 %. Mit 6 000 Partien liegt die Quote vorher bei 22,3 % und jetzt bei 22,2 %, es war Stichprobenrauschen. Diese eine Prüfung rechnet jetzt mit 2 400 statt 600 Partien, die Grenzen sind unverändert.
 
+---
+
+## EXP-058: Münzklau als Drück-Duell (2026-12-24, CHAOS-262)
+
+**Hypothese / gewünschtes Spielerlebnis:** Ein kurzer, lauter Moment für zwei: Der Dieb will die Münzen, das Opfer hält dagegen. Wer deutlich schneller drückt, gewinnt deutlich. Ein knappes Duell endet ungefähr mit halber Beute, damit ein einzelner Drücker nicht alles entscheidet. Die Partie wird kaum länger, und schnelle Finger allein gewinnen keine Partie.
+
+**Varianten:** Reaktionsfenster wie bisher; Duell mit 2 s Ansage und 4 s Drücken, `leadFactor` 1 / 1,5 / 2 / 3 (wie stark der relative Vorsprung die Beute verschiebt).
+
+**Objektive Messgrößen:** mittlere Beute je Tempo-Paarung und wie oft alles oder nichts wechselt; Duelle je Partie, Beute je Klau, Partiedauer, Siegquote eines Platzes mit 9 statt 6 Drückern je Sekunde.
+
+**Testumgebung:** `mashTimes` (Tempo ±12 %, 2000 Duelle je Zelle) und `simulateGame` mit `M4_RULES`, Wackelwald, Minispiel-Rotation, 10 Runden, Seeds 1–200 je Zeile, Linux-Container. Befehl: `EXPERIMENTS=stealduel pnpm exec vitest run packages/game-core/src/rules/experimentsStealDuel.test.ts --silent=false`.
+
+**Ergebnisse:**
+
+**EXP-058a: Beute bei Einsatz 5, 4 s Drücken (alles / nichts)**
+
+| Tempo Dieb : Opfer | Faktor 1,0 | Faktor 1,5 | Faktor 2,0 | Faktor 3,0 |
+| --- | --- | --- | --- | --- |
+| 6,0 : 6,0 | 2,4 (0 % / 0 %) | 2,4 (0 % / 0 %) | 2,4 (1 % / 1 %) | 2,4 (5 % / 6 %) |
+| 6,5 : 6,0 | 2,6 (0 % / 0 %) | 2,7 (0 % / 0 %) | 2,8 (2 % / 0 %) | 3,0 (12 % / 2 %) |
+| 7,5 : 6,0 | 3,0 (0 % / 0 %) | 3,3 (3 % / 0 %) | 3,5 (14 % / 0 %) | 3,9 (39 % / 0 %) |
+| 9,0 : 6,0 | 3,5 (0 % / 0 %) | 3,9 (19 % / 0 %) | 4,3 (46 % / 0 %) | 4,7 (76 % / 0 %) |
+| 6,0 : 7,5 | 1,9 (0 % / 0 %) | 1,7 (0 % / 3 %) | 1,4 (0 % / 15 %) | 1,0 (0 % / 38 %) |
+| 6,0 : 9,0 | 1,5 (0 % / 0 %) | 1,0 (0 % / 20 %) | 0,6 (0 % / 49 %) | 0,3 (0 % / 78 %) |
+| 6,0 : 0,0 | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) |
+
+**EXP-058b: Ganze Partien (10 Runden, Seeds 1–200 je Zeile)**
+
+| Variante | Sp. | Duelle je Partie | Beute je Klau | Dauer (min) | Sieg Platz 1 (alle 6/s) | Sieg Platz 1 (mit 9/s) |
+| --- | --- | --- | --- | --- | --- | --- |
+| ohne Duell | 2 | 0,00 | 3,37 | 11,13 | 54 % | – |
+| ohne Duell | 4 | 0,00 | 3,40 | 14,59 | 21 % | – |
+| Duell, Faktor 1,0 | 2 | 1,18 | 2,22 | 11,19 | 56 % | 55 % |
+| Duell, Faktor 1,0 | 4 | 2,10 | 2,31 | 14,67 | 23 % | 30 % |
+| Duell, Faktor 1,5 | 2 | 1,18 | 2,21 | 11,19 | 57 % | 56 % |
+| Duell, Faktor 1,5 | 4 | 2,12 | 2,34 | 14,67 | 25 % | 33 % |
+| Duell, Faktor 2,0 | 2 | 1,18 | 2,18 | 11,19 | 56 % | 57 % |
+| Duell, Faktor 2,0 | 4 | 2,11 | 2,32 | 14,67 | 24 % | 31 % |
+| Duell, Faktor 3,0 | 2 | 1,19 | 2,16 | 11,20 | 55 % | 58 % |
+| Duell, Faktor 3,0 | 4 | 2,13 | 2,37 | 14,68 | 26 % | 32 % |
+
+
+- Mit Faktor 2 bringt ein Viertel mehr Tempo 3,5 statt 2,4 von 5 Münzen, die Hälfte mehr 4,3. „Alles“ und „nichts“ kommen dann vor, sind bei Gleichstand aber selten (je 1 %). Faktor 1 macht das Drücken fast egal, Faktor 3 kippt schon bei kleinem Vorsprung.
+- Der Klau bringt im Mittel weniger (2,3 statt 3,4 Münzen), weil im Duell beide gleich schnell sind; das alte Fenster ließ den vollen Betrag durch, wenn niemand reagierte.
+- Etwa zwei Duelle je Partie zu viert, die Partie wird rund 5 s länger.
+- Ein deutlich schnellerer Platz gewinnt zu viert 31 % statt 24 %. Bei 200 Partien schwankt so ein Wert um etwa ±6 Prozentpunkte; die Unterschiede zwischen den Faktoren sind darum nicht belastbar, der kleine Vorteil insgesamt schon eher.
+
+**Entscheidung:** **Behalten**, Faktor 2 (`STEAL_DUEL_RULE`). Server und Apple-Host schalten das Duell ein, `MUENZKLAU_DUELL=aus` schaltet zurück.
+
+**Offen für Playtest:** Wie schnell tippen echte Daumen am Glas (die 6 je Sekunde sind angenommen)? Sind 4 s zu kurz, zu lang oder anstrengend? Fühlt sich der Dieb belohnt, wenn das Opfer gut dagegenhält? Reicht der Klau als Item noch? (Gerätecheckliste §62)
+
 ## EXP-059: Familien-Welle 8 „Balance & Stapeln“ – zehn Minispiele (2026-12-24, CHAOS-101)
 
 **Hypothese / gewünschtes Spielerlebnis:** Wackeln macht Spaß, wenn man kommen sieht, was gleich kippt, und noch etwas dagegen tun kann. Jedes Spiel fragt etwas anderes: wie weich, wie hoch, wann stehen bleiben, wann ist die Hand ruhig, wie viel ist zu viel, welcher Weg, welche Hand, welcher Fuß, wohin auf den Turm, wann gegenneigen.

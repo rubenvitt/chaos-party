@@ -29,6 +29,8 @@ export const BUY_OPTION = 'buy';
 export const SKIP_OPTION = 'skip';
 export const SHIELD_OPTION = 'shield';
 export const BRACE_OPTION = 'brace';
+/** Einzige Option des Prompts `continue` (CHAOS-261): Zug beenden. */
+export const CONTINUE_OPTION = 'continue';
 /** Standard des Reaktionsfensters: keine Reaktion (steht bewusst nicht in den Optionen). */
 export const NO_REACTION_OPTION = 'none';
 
@@ -215,6 +217,23 @@ export function openTrophyPrompt(ctx: Ctx, t: number): void {
       ],
       defaultOption: SKIP_OPTION,
       deadline: null,
+    },
+    t,
+  );
+}
+
+/** Zug beenden (CHAOS-261): Der Spieler am Zug liest das Ergebnis und tippt „Weiter“. */
+export function openContinuePrompt(ctx: Ctx, t: number, timeoutMs: number): void {
+  openPrompt(
+    ctx,
+    {
+      phase: 'space-event',
+      slot: activePlayer(ctx).slot,
+      kind: 'continue',
+      title: ctx.d.internal.turnOutcome ?? TEXT.turnDone,
+      options: [{ id: CONTINUE_OPTION, label: TEXT.continueOption }],
+      defaultOption: CONTINUE_OPTION,
+      deadline: t + timeoutMs,
     },
     t,
   );

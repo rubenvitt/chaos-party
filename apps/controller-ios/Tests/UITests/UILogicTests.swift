@@ -278,6 +278,77 @@ import Testing
         #expect(layout.kind == "other" && layout.main.map(\.tone) == [.plain])
     }
 
+    /// CHAOS-261: end of the own turn, dice total while walking, key of the own turn.
+    @Test func ownTurnSignals() throws {
+        let prompt = Prompt(
+            id: 2, slot: 1, kind: .continueTurn, title: "+3 Münzen",
+            options: [PromptOption(id: "continue", label: "Weiter")], remainingMs: 15_000)
+        let layout = PromptLayout(prompt)
+        #expect(layout.kind == "continue" && layout.main.map(\.tone) == [.roll] && layout.extra.isEmpty)
+
+        var context = try #require(ControllerState.lobbySample.contexts[1])
+        context.layout = .board
+        var board = ControllerBoardInfo(
+            gamePhase: .turnStart, round: 2, rounds: 5, coins: 10, trophies: 0, items: [], activeSlot: 1,
+            paused: false, character: .robot, minigameWins: 0)
+        #expect(WaitingText.ownTurnHeadline(board) == "Du bist dran!")
+        #expect(WaitingText.ownTurnLead(board) == "Gleich darfst du würfeln!")
+        context.board = board
+        #expect(TurnSignal.key(context, slot: 1) == "2:1")
+        #expect(TurnSignal.key(context, slot: 2) == nil)
+        board.gamePhase = .move
+        #expect(WaitingText.ownTurnHeadline(board) == "Der Würfel rollt!")
+        board.rolled = 5
+        #expect(WaitingText.ownTurnHeadline(board) == "5 gewürfelt!")
+        board.paused = true
+        context.board = board
+        #expect(TurnSignal.key(context, slot: 1) == nil)
+    }
+
+    /// CHAOS-263: same numbers as `input/shake.test.ts`.
+    @Test func shakeMeterFollowsHoldingAndWiggling() {
+        let t0 = ContinuousClock.now
+        func at(_ ms: Int) -> ContinuousClock.Instant { t0 + .milliseconds(ms) }
+        var still = ShakeMeter(startedAt: t0, at: .zero)
+        let tapped = still.power(now: at(100))
+        let held = still.power(now: at(5000))
+        #expect(tapped == 0)
+        #expect(abs(held - ShakeMeter.holdPower) < 1e-9)
+
+        var wild = ShakeMeter(startedAt: t0, at: .zero)
+        for step in 1...30 { wild.move(now: at(step * 50), to: CGPoint(x: step.isMultiple(of: 2) ? 0 : 140, y: 0)) }
+        let wiggled = wild.power(now: at(1500))
+        let calmed = wild.power(now: at(6000))
+        #expect(wiggled > 0.95)
+        #expect(abs(calmed - ShakeMeter.holdPower) < 0.01)
+
+        // The device itself: resting noise counts for nothing, real shaking charges.
+        var device = ShakeMeter(startedAt: t0, at: .zero)
+        for step in 1...20 { device.jolt(now: at(step * 80), g: 0.1) }
+        let resting = device.power(now: at(1600))
+        for step in 21...40 { device.jolt(now: at(step * 80), g: 1.2) }
+        let shaken = device.power(now: at(3200))
+        #expect(abs(resting - ShakeMeter.holdPower) < 1e-9)
+        #expect(shaken > 0.95)
+    }
+
+    @Test func shakeThrottleSendsChangesAndRepeats() {
+        let t0 = ContinuousClock.now
+        var throttle = ShakeThrottle()
+        func send(_ power: Double, _ ms: Int) -> Bool { throttle.shouldSend(power, now: t0 + .milliseconds(ms)) }
+        let sent = [send(0, 80), send(0.2, 160), send(0.21, 240), send(0.3, 320), send(0.3, 480), send(0.3, 560)]
+        #expect(sent == [false, true, false, true, false, true])
+    }
+
+    /// Only the roll decision offers `shake`.
+    @MainActor @Test func shakeIsSentOnlyWhenOffered() {
+        let session = FakeControllerSession(.rollPromptSample)
+        session.shake(slot: 1, power: 0.5)
+        session.state.contexts[1]?.actions = [.choose]
+        session.shake(slot: 1, power: 0.7)
+        #expect(session.sent == ["shake 1 0.5"])
+    }
+
     @Test func lobbyMarksTakenOwnerAndPendingPick() throws {
         let context = try #require(ControllerState.lobbySample.contexts[1])
         let fresh = try #require(LobbyModel(context: context, pending: nil))
@@ -330,6 +401,23 @@ import Testing
         #expect(WaitingText.otherTurn(slot: 3, board: board, players: players) == "Schraubi (KI) ist dran")
         board.activeSeat = ActiveSeat(name: "Ben", kind: "human")
         #expect(WaitingText.otherTurn(slot: 3, board: board, players: players) == "Ben ist dran")
+    }
+
+    @Test func duelTextsFollowRoleAndOutcome() throws {
+        #expect(ControllerState.duelSample.slotScreen(1) == .duel)
+        var duel = try #require(ControllerState.duelSample.contexts[1]?.board?.duel)
+        #expect(DuelModel(duel).title == "Halt fest!" && DuelModel(duel).lead == "In Gefahr: 4 von 6 Münzen")
+        #expect(DuelModel(duel).good == nil && abs(DuelModel(duel).share - 0.44) < 0.001)
+        #expect(DuelModel.label(.a, role: duel.role) == "Festhalten!" && DuelModel.label(.b, role: duel.role) == "Schild!")
+        duel.startsInMs = 1_500
+        #expect(DuelModel(duel).stage == .intro && DuelModel(duel).title == "Orange will klauen!")
+        duel.startsInMs = 0
+        duel.result = "mash"
+        #expect(DuelModel(duel).title == "4 Münzen weg!" && DuelModel(duel).lead == "2 Münzen hast du gerettet.")
+        duel.role = "attacker"
+        #expect(DuelModel(duel).title == "4 Münzen geklaut!" && DuelModel(duel).good == true)
+        duel.amount = 0
+        #expect(DuelModel(duel).title == "Nichts erwischt!" && DuelModel(duel).good == false)
     }
 
     @Test func readyLobbyShowsReadyHint() throws {

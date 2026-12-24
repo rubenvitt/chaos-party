@@ -157,6 +157,32 @@ describe('Bündel', () => {
     expect(missing.some((line) => line.startsWith('Schnellfeuer'))).toBe(false);
   });
 
+  it('schaltet das Münzklau-Duell mit HostEnv.stealDuel ab und meldet Unbekanntes (CHAOS-262)', async () => {
+    const { api } = loadBundle(code);
+    const logsOf = (stealDuel: string | undefined) => {
+      const logs: string[] = [];
+      api.create({
+        send: () => undefined,
+        close: () => undefined,
+        log: (line) => logs.push(line),
+        randomBytes: seededBytes(6),
+        havokWasm: wasm,
+        joinUrl: 'http://10.0.0.5:8787/?code=WXYZ',
+        joinCode: 'WXYZ',
+        ...(stealDuel === undefined ? {} : { stealDuel }),
+      });
+      return logs;
+    };
+    const off = logsOf('aus');
+    const unknown = logsOf('manchmal');
+    const missing = logsOf(undefined);
+    await settle();
+    expect(off).toContain('Münzklau-Duell aus');
+    expect(unknown).toContain('Münzklau-Duell=manchmal ignoriert (erlaubt: an, aus), Standard an');
+    expect(unknown).not.toContain('Münzklau-Duell aus');
+    expect(missing.some((line) => line.startsWith('Münzklau-Duell'))).toBe(false);
+  });
+
   it('übernimmt configure in der Lobby und meldet Ungültiges (CHAOS-166)', async () => {
     const { api } = loadBundle(code);
     const logs: string[] = [];

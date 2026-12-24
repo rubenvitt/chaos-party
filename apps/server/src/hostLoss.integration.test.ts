@@ -92,7 +92,7 @@ describe('Host-Verbindungsverlust (CHAOS-38)', () => {
     expect(h.session.snapshot().pausedBy).toBeNull();
     // Derselbe Prompt ist wieder wählbar.
     expect(h.contexts.get(open.slot)?.context).toMatchObject({
-      actions: ['choose'],
+      actions: ['choose', 'shake'],
       prompt: { id: open.prompt.id },
     });
     h.runToEnd();

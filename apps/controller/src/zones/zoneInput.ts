@@ -28,6 +28,7 @@ export function zoneChoicesInput(
     extra: view.extra.map((choice) => choice.id),
     instant: view.kind === 'reaction',
     locked: isLocked(prompt, pending),
+    ...(view.kind === 'roll' && context?.actions.includes('shake') && { shake: 'roll' }),
   };
 }
 
@@ -98,6 +99,7 @@ export function zoneControlsInput(
     ...(lobby !== undefined && { lobby }),
     ...(introReady !== 'timer' && { introReady }),
     ...(vote && { vote: true as const }),
+    ...(context.board?.duel && { duel: true as const }),
     ...(secret && {
       secret: { options: secret.options.map((option) => option.id), tappable: secret.tappable },
     }),

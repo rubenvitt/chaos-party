@@ -30,7 +30,7 @@ import type { Material } from '@babylonjs/core/Materials/material.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture.js';
 import { Color3 } from '@babylonjs/core/Maths/math.color.js';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder.js';
@@ -69,6 +69,7 @@ import {
   createCameraRig,
   forkShot,
 } from './camera.ts';
+import { DIE_SIZE, pipCenters, type FrameDie } from './dice.ts';
 import type { BoardFrame, FramePawn, FramePopup } from './director.ts';
 import { createEdgeMarkers, markersWanted, type EdgeMarker } from './edgeMarkers.ts';
 import {
@@ -911,6 +912,9 @@ export function createBoardScene(
     const p = pawn.position;
     activeRing.setEnabled(true);
     activeRing.position.set(p.x, SPACE_TOP + 0.04, p.z);
+    // Ring atmet, damit die Figur am Zug auffällt (CHAOS-261).
+    const pulse = 1.12 + 0.12 * Math.sin(simMs / 260);
+    activeRing.scaling.set(pulse, 1, pulse);
     activeArrow.setEnabled(true);
     activeArrow.position.set(
       p.x,
@@ -1043,6 +1047,88 @@ export function createBoardScene(
     }
   }
 
+  /** Ein Würfel (CHAOS-263): Körper mit runden Kanten und alle Augen in je einem Netz. */
+  function createDie(id: number): TransformNode {
+    const root = new TransformNode(`wuerfel-${String(id)}`, scene);
+    root.rotationQuaternion = Quaternion.Identity();
+    // Runde Kanten: drei flache Quader, zwölf Kantenrollen und acht Eckkugeln.
+    const r = DIE_SIZE * 0.14;
+    const inner = DIE_SIZE - 2 * r;
+    const parts: Mesh[] = [
+      CreateBox('w', { width: DIE_SIZE, height: inner, depth: inner }, scene),
+      CreateBox('w', { width: inner, height: DIE_SIZE, depth: inner }, scene),
+      CreateBox('w', { width: inner, height: inner, depth: DIE_SIZE }, scene),
+    ];
+    const h = inner / 2;
+    for (const a of [-h, h]) {
+      for (const b of [-h, h]) {
+        for (const axis of ['x', 'y', 'z'] as const) {
+          const edge = CreateCylinder(
+            'w',
+            { diameter: 2 * r, height: inner, tessellation: 16, cap: Mesh.NO_CAP },
+            scene,
+          );
+          if (axis === 'x') edge.rotation.z = Math.PI / 2;
+          if (axis === 'z') edge.rotation.x = Math.PI / 2;
+          edge.position.set(axis === 'x' ? 0 : a, axis === 'y' ? 0 : b, 0);
+          if (axis === 'x') edge.position.set(0, a, b);
+          if (axis === 'y') edge.position.set(a, 0, b);
+          parts.push(edge);
+        }
+        for (const c of [-h, h]) {
+          const corner = CreateSphere('w', { diameter: 2 * r, segments: 8 }, scene);
+          corner.position.set(a, b, c);
+          parts.push(corner);
+        }
+      }
+    }
+    const pips = pipCenters().map((p) => {
+      const pip = CreateSphere('a', { diameter: DIE_SIZE * 0.2, segments: 8 }, scene);
+      pip.position.set(p.x * DIE_SIZE, p.y * DIE_SIZE, p.z * DIE_SIZE);
+      // Flach auf der Seite, damit der Würfel nicht stachelig wirkt.
+      pip.scaling.set(
+        Math.abs(p.x) === 0.5 ? 0.15 : 1,
+        Math.abs(p.y) === 0.5 ? 0.15 : 1,
+        Math.abs(p.z) === 0.5 ? 0.15 : 1,
+      );
+      return pip;
+    });
+    const body = Mesh.MergeMeshes(parts, true);
+    const dots = Mesh.MergeMeshes(pips, true);
+    if (body) {
+      body.material = material('#fffaf0', 0.3);
+      addCaster(body);
+    }
+    if (dots) dots.material = material(INK, 0);
+    for (const mesh of [body, dots]) {
+      if (!mesh) continue;
+      mesh.name = `wuerfel-${String(id)}-${mesh === body ? 'koerper' : 'augen'}`;
+      mesh.parent = root;
+      mesh.isPickable = false;
+    }
+    return root;
+  }
+
+  const dice = new Map<number, TransformNode>();
+  function syncDice(list: readonly FrameDie[]): void {
+    for (const [id, node] of dice) {
+      if (!list.some((die) => die.id === id)) node.setEnabled(false);
+    }
+    for (const die of list) {
+      let node = dice.get(die.id);
+      if (!node) {
+        node = createDie(die.id);
+        dice.set(die.id, node);
+      }
+      const base = spacePos(die.spaceId);
+      node.setEnabled(die.scale > 0.01);
+      node.scaling.setAll(Math.max(0.01, die.scale));
+      node.position.set(base.x + die.offset.x, SPACE_TOP + die.offset.y, base.z + die.offset.z);
+      const q = die.rotation;
+      node.rotationQuaternion?.copyFromFloats(q.x, q.y, q.z, q.w);
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Frame
   // ---------------------------------------------------------------------------
@@ -1112,6 +1198,7 @@ export function createBoardScene(
     syncTraps(view?.traps ?? []);
     syncActive(view?.activeSlot ?? null);
     syncPopups(frame.popups);
+    syncDice(frame.dice);
     updateCamera(dtMs, frame);
     syncMood(view);
     lighting?.update(simMs / 1000);

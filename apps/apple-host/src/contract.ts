@@ -59,6 +59,12 @@ export interface HostEnv {
    */
   rapidFire?: string;
   /**
+   * Münzklau als Drück-Duell (CHAOS-262), wie `MUENZKLAU_DUELL` am PC-Server: `an` (Standard) oder
+   * `aus` (früheres Reaktionsfenster). Unbekannt = Standard mit Logzeile. Swift setzt ihn mit
+   * `--muenzklau-duell=<wert>` oder der Umgebungsvariable `MUENZKLAU_DUELL`.
+   */
+  stealDuel?: string;
+  /**
    * Nur Tests und Nachstellen (CHAOS-206): Jede Minispiel-Bühne ist frühestens so viele ms nach
    * Beginn ihres Aufbaus fertig, wie auf einem gedrosselten Gerät. Fehlt der Wert, baut sie so
    * schnell wie möglich.
@@ -373,6 +379,8 @@ export const HudPlayerSchema = z.strictObject({
   ai: z.string().optional(),
 });
 
+const DuelSideSchema = z.strictObject({ slot, name: z.string(), presses: z.number().int().min(0) });
+
 export const HudSchema = z.strictObject({
   /** Name des Bretts („Wackelwald“). */
   boardName: z.string(),
@@ -399,6 +407,21 @@ export const HudSchema = z.strictObject({
     .strictObject({
       lead: z.string(),
       rows: z.array(z.strictObject({ slot, name: z.string(), amount: z.string() })),
+    })
+    .nullable(),
+  /** Münzklau-Duell (CHAOS-262, `duel.ts` am PC-Host) oder `null`. */
+  duel: z
+    .strictObject({
+      stage: z.enum(['intro', 'mash', 'result']),
+      title: z.string(),
+      lead: z.string(),
+      /** Dieb (links) und Opfer (rechts) mit gezählten Drückern. */
+      attacker: DuelSideSchema,
+      target: DuelSideSchema,
+      /** Anteil des Diebs am Tauziehen 0…1. */
+      share: z.number().min(0).max(1),
+      /** Restsekunden der Ansage bzw. der Drückphase; `null` beim Ergebnis. */
+      seconds: z.number().int().nullable(),
     })
     .nullable(),
 });
@@ -501,6 +524,14 @@ export const EdgeMarkerSchema = z.strictObject({
   opacity: z.number().gt(0).max(1),
 });
 
+export const DieSchema = z.strictObject({
+  id: z.number().int().min(0),
+  spaceId: z.string(),
+  offset: vec3,
+  rot: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  scale: z.number().min(0).max(1),
+});
+
 export const BoardStateSchema = z.strictObject({
   /**
    * Gespieltes Brett (CHAOS-212): ID aus dem Brett-Register, schon aufgelöst (unbekannte ID →
@@ -521,6 +552,12 @@ export const BoardStateSchema = z.strictObject({
   notice: NoticeSchema.nullable(),
   /** Popups über Figuren und Feldern (Münzen, Würfel, Items …) aus der Brett-Regie (CHAOS-143). */
   popups: z.array(PopupSchema),
+  /**
+   * Würfel neben der Figur am Zug (CHAOS-263, `apps/host/src/board/dice.ts`): schwebt, folgt dem
+   * Schütteln, fliegt und liegt. `offset` = Mitte ab dem Feld-Anker, `rot` = Quaternion
+   * (x, y, z, w), beides Babylon-Koordinaten; `scale` blendet ein und aus.
+   */
+  dice: z.array(DieSchema),
   /** Ereignis-Ticker der Regie: höchstens 4, je 5 s, mit Ton und Spielerfarbe. */
   ticker: z.array(TickerEntrySchema),
   /** HUD-Daten aus dem gezeigten Stand der Regie. */

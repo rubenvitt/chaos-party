@@ -8,14 +8,19 @@ export {
   DEFAULT_TEAM_REWARDS,
   RAPID_FIRE_RULE,
   START_TEAM_REWARDS,
+  STEAL_DUEL_RULE,
   TAILWIND_RULE,
   ZERO_PACING,
   withRules,
   withRapidFire,
+  CALM_PACING,
+  withCalmPace,
+  withStealDuel,
   withTailwind,
   type RuleOverrides,
 } from './defaults.ts';
 export { rankPlayers } from './economy.ts';
+export { DUEL_BURST, DUEL_MAX_RATE, duelLoss } from './duel.ts';
 export { stealLoss, type ReactionResult } from './reaction.ts';
 export {
   BOARD_EVENT_KINDS,
@@ -31,6 +36,7 @@ export { ITEM_KINDS } from './items.ts';
 export {
   ACTIVE_ITEMS,
   BRACE_OPTION,
+  CONTINUE_OPTION,
   BUY_OPTION,
   CANCEL_OPTION,
   NO_REACTION_OPTION,
@@ -44,6 +50,7 @@ export {
   copyTeams,
   toPublicView,
   viewClock,
+  type PublicDuel,
   type PublicGameView,
   type PublicMinigame,
   type PublicPlayer,

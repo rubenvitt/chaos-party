@@ -31,7 +31,8 @@
       "choose",
       "pick-character",
       "rate",
-      "pick"
+      "pick",
+      "shake"
     ],
     "feedbackKinds": [
       "confirm",
@@ -88,7 +89,8 @@
       "target",
       "path",
       "trophy",
-      "reaction"
+      "reaction",
+      "continue"
     ],
     "characterIds": [
       "robot",

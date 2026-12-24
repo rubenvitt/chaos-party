@@ -39,6 +39,9 @@
  *    entfernen), entscheidet der Aufrufer aus dem dann aktuellen Kontext.
  * 11. Optionen der geheimen Wahl (CHAOS-244, `secret:<option>`) legen wie Knopf A schon beim
  *    Aufsetzen fest. Geschlossen oder schon gewählt sind sie `inert`.
+ * 12. Würfelknopf (CHAOS-263, Bedienelement mit `shake`): Aufsetzen, Bewegen und Loslassen melden
+ *    das Schütteln; gewählt wird beim Abheben auch dann, wenn der Finger beim Wackeln vom Knopf
+ *    gerutscht ist. Abbrechen wirft nicht.
  */
 import {
   isCharacterId,
@@ -76,6 +79,12 @@ export type ZoneEffect =
       readonly slot: SlotNumber;
       readonly promptId: number;
       readonly option: string;
+    }
+  | {
+      readonly type: 'shake';
+      readonly slot: SlotNumber;
+      readonly stage: 'press' | 'move' | 'release' | 'cancel';
+      readonly point: Point;
     }
   | { readonly type: 'pick'; readonly slot: SlotNumber; readonly character: CharacterId }
   | { readonly type: 'secret'; readonly slot: SlotNumber; readonly option: string }
@@ -123,6 +132,8 @@ interface Binding {
   readonly frame: ZoneFrame;
   /** Wahlknopf, der schon beim Aufsetzen gewählt hat (Abheben wählt nicht erneut). */
   readonly instant: boolean;
+  /** Würfelknopf, der geschüttelt wird. */
+  readonly shake: boolean;
 }
 
 export interface ZoneTracker {
@@ -180,6 +191,11 @@ export function createZoneTracker(initialZones: readonly ZoneGeometry[] = []): Z
     if (control === 'stick') return [{ type: 'stick', slot, stick: ZERO_STICK }];
     if (control === 'ready' && completed && stillOn(binding)) return [{ type: 'ready', slot }];
     const choice = parseChoiceControl(control);
+    if (binding.shake && choice !== null) {
+      const stage = completed ? 'release' : 'cancel';
+      const shake: ZoneEffect = { type: 'shake', slot, stage, point: binding.last };
+      return completed ? [shake, { type: 'choose', slot, ...choice }] : [shake];
+    }
     if (choice !== null && completed && !binding.instant && stillOn(binding)) {
       return [{ type: 'choose', slot, ...choice }];
     }
@@ -245,10 +261,12 @@ export function createZoneTracker(initialZones: readonly ZoneGeometry[] = []): Z
         last: point,
         frame: zone,
         instant,
+        shake: control !== null && hit?.shake === true,
       };
       bindings.set(id, binding);
       const button = buttonOf(control);
       if (button !== null) effects.push({ type: 'press', slot: zone.slot, button });
+      if (binding.shake) effects.push({ type: 'shake', slot: zone.slot, stage: 'press', point });
       const choice = instant ? parseChoiceControl(control) : null;
       if (choice !== null) effects.push({ type: 'choose', slot: zone.slot, ...choice });
       const option = parseSecretControl(control);
@@ -260,6 +278,9 @@ export function createZoneTracker(initialZones: readonly ZoneGeometry[] = []): Z
       const binding = bindings.get(id);
       if (!binding) return [];
       binding.last = point;
+      if (binding.shake && binding.control !== null) {
+        return [{ type: 'shake', slot: binding.slot, stage: 'move', point }];
+      }
       if (binding.control !== 'stick') return [];
       return [{ type: 'stick', slot: binding.slot, stick: stickFor(binding, point) }];
     },

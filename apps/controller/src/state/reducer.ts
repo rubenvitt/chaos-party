@@ -19,6 +19,7 @@ import type {
   SlotNumber,
 } from '@chaos-party/protocol';
 import { activatePrompt, type ActivePrompt } from '../board/countdown.ts';
+import { activateDuel, type DuelTimer } from '../board/duel.ts';
 import { errorSeverity, type UiErrorCode } from './errors.ts';
 
 export type ConnectionStatus = 'idle' | 'connecting' | 'open' | 'closed';
@@ -31,6 +32,8 @@ export interface SlotContext {
   readonly prompt?: ActivePrompt;
   /** Brettphase: eigener Stand und wer dran ist. */
   readonly board?: ControllerBoardInfo;
+  /** Fristen des Münzklau-Duells (`board.duel`, CHAOS-262) auf der eigenen Uhr. */
+  readonly duelTimer?: DuelTimer;
   /**
    * Minispiel (M3, CHAOS-33): Anleitung (`intro`), Bedienung (`play`) oder eigenes
    * Ergebnis (`results`). Fehlt beim Platzhalter-Minispiel und außerhalb von Minispielen.
@@ -276,6 +279,13 @@ function reduceServerMessage(
         actions: message.actions,
         ...(prompt !== undefined && { prompt }),
         ...(message.board !== undefined && { board: message.board }),
+        ...(message.board?.duel && {
+          duelTimer: activateDuel(
+            message.board.duel,
+            state.contexts[message.slot]?.duelTimer,
+            receivedAt,
+          ),
+        }),
         ...(message.minigame !== undefined && { minigame: message.minigame }),
         ...(message.lobby !== undefined && { lobby: message.lobby }),
       };

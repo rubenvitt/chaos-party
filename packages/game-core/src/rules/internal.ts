@@ -22,8 +22,10 @@ import type {
   RankingEntry,
   RuleSet,
   Slot,
+  StealDuelState,
   TrapState,
 } from '../types.ts';
+import type { DuelInternal } from './duel.ts';
 
 /** Ausgang des gerade animierten Bewegungsabschnitts. */
 export type MovePending = 'path' | 'trophy' | 'trap' | 'land';
@@ -59,6 +61,8 @@ export interface Internal {
   diceCount: number;
   move: MoveState | null;
   reaction: ReactionState | null;
+  /** CHAOS-262: Tempo-Grenzen des laufenden Münzklau-Duells; fehlt = keins offen. */
+  duel?: DuelInternal;
   /** Ursprüngliche Frist des offenen Prompts (ohne Verkürzung durch Disconnect). */
   promptBaseDeadline: number | null;
   /** Noch nicht gespielte Minispiele der aktuellen Mischung (M3). */
@@ -79,6 +83,8 @@ export interface Internal {
    * Fehlt in älteren Zuständen (= keine).
    */
   rapidFireRound?: number;
+  /** CHAOS-261: Was auf dem Feld passiert ist, Titel des Prompts `continue`. */
+  turnOutcome?: string;
   /** CHAOS-90: So viele Schnellfeuer-Runden liefen in dieser Partie (fehlt = 0). */
   rapidFireCount?: number;
 }
@@ -108,6 +114,7 @@ export interface Draft {
   pausedAt: number | null;
   endedEarly: boolean;
   minigame: MinigameState | null;
+  duel: StealDuelState | null;
   config: GameState['config'];
   internal: Internal;
 }
@@ -156,6 +163,7 @@ export function openDraft(state: GameState): Ctx {
     pausedAt: state.pausedAt,
     endedEarly: state.endedEarly,
     minigame: state.minigame,
+    duel: state.duel ?? null,
     config: state.config,
     internal: {
       ...internal,
@@ -164,6 +172,9 @@ export function openDraft(state: GameState): Ctx {
       minigamePlayed: [...internal.minigamePlayed],
       move: internal.move ? { ...internal.move } : null,
       reaction: internal.reaction ? { ...internal.reaction } : null,
+      ...(internal.duel
+        ? { duel: { attacker: { ...internal.duel.attacker }, target: { ...internal.duel.target } } }
+        : {}),
     },
   };
   return {
@@ -196,6 +207,7 @@ export function closeDraft(ctx: Ctx): GameState {
     pausedAt: d.pausedAt,
     endedEarly: d.endedEarly,
     minigame: d.minigame,
+    ...(d.duel ? { duel: d.duel } : {}),
     config: d.config,
     internal: internal as unknown as Readonly<Record<string, unknown>>,
   };
