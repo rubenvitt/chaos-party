@@ -38,6 +38,11 @@ enum SelfTest {
         hostLog("SELBSTTEST Klang-Dateien \(sounds.count)\(unreadable.isEmpty ? "" : ", nicht lesbar: \(unreadable.joined(separator: ", "))")")
         if sounds.isEmpty { finish(false, "keine Klang-Dateien in web-assets/sounds") }
         if !unreadable.isEmpty { finish(false, "Klang-Dateien nicht lesbar") }
+        // CHAOS-260: Musikstücke liegen im Bündel und lassen sich öffnen.
+        let (music, badMusic) = MusicPlayer.check()
+        hostLog("SELBSTTEST Musikstücke \(music)\(badMusic.isEmpty ? "" : ", nicht lesbar: \(badMusic.joined(separator: ", "))")")
+        if music == 0 { finish(false, "keine Musik in web-assets/music") }
+        if !badMusic.isEmpty { finish(false, "Musik nicht lesbar") }
         started = Date()
         runtime.start()
         let timer = Timer(timeInterval: 1.0 / 60, repeats: true) { _ in MainActor.assumeIsolated { step() } }

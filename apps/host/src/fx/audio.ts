@@ -13,6 +13,9 @@
  * - Gesamtlautstärke über einen Master-Pegel mit Kompressor (verhindert Übersteuern, wenn
  *   viele Klänge gleichzeitig kommen); höchstens `MAX_VOICES` Stimmen gleichzeitig.
  */
+import type { MusicCue } from './music.ts';
+import { createMusicPlayer, type MusicElement, type MusicPlayer } from './musicPlayer.ts';
+import { MUSIC_URLS } from './musicUrls.ts';
 import { SAMPLE_URLS } from './sampleUrls.ts';
 import { createSamplePicker, type SampleChoice } from './samples.ts';
 import { SOUNDS, shapeRecipe, type PlayOptions, type SoundName, type Voice } from './sounds.ts';
@@ -34,6 +37,10 @@ export interface SoundEngine {
   /** In einer Nutzer-Geste aufrufen; legt den `AudioContext` an bzw. weckt ihn. */
   unlock(): void;
   play(name: SoundName, options?: PlayOptions): void;
+  /** Hintergrundmusik (CHAOS-260); vor `unlock()` gemerkt. `null` = Stille. */
+  setMusic(cue: MusicCue | null): void;
+  /** Zuletzt gewünschtes Stück – für Tests und Debug. */
+  readonly music: MusicCue | null;
   /** Gesamtlautstärke 0…1. */
   setVolume(volume: number): void;
 }
@@ -47,6 +54,12 @@ export interface SoundEngineOptions {
   readonly sampleUrls?: Readonly<Record<string, string>>;
   /** Abruf der Dateien (Tests); Standard: `fetch`. */
   readonly fetchSample?: (url: string) => Promise<ArrayBuffer>;
+  /** Musik abspielen (`?music=0` schaltet nur sie ab); Standard: an. */
+  readonly musicEnabled?: boolean;
+  /** Dateiname → URL der Musikstücke; Standard: alle aus `packages/assets/music/`. */
+  readonly musicUrls?: Readonly<Record<string, string>>;
+  /** Fabrik für die Musik-Elemente (Tests); Standard: `new Audio()`. */
+  readonly createMusicElement?: () => MusicElement;
 }
 
 export function createSoundEngine(options: SoundEngineOptions): SoundEngine {
@@ -54,6 +67,9 @@ export function createSoundEngine(options: SoundEngineOptions): SoundEngine {
   let volume = clampVolume(options.volume ?? DEFAULT_VOLUME);
   let context: AudioContext | null = null;
   let master: GainNode | null = null;
+  let musicMaster: GainNode | null = null;
+  let musicPlayer: MusicPlayer | null = null;
+  let music: MusicCue | null = null;
   let noise: AudioBuffer | null = null;
   let voices = 0;
   let played = 0;
@@ -90,6 +106,17 @@ export function createSoundEngine(options: SoundEngineOptions): SoundEngine {
     const data = noise.getChannelData(0);
     for (let index = 0; index < data.length; index++) data[index] = Math.random() * 2 - 1;
     loadSamples(ctx);
+    if (options.musicEnabled ?? true) {
+      musicMaster = ctx.createGain();
+      musicMaster.gain.value = volume;
+      musicMaster.connect(ctx.destination);
+      musicPlayer = createMusicPlayer({
+        context: ctx,
+        output: musicMaster,
+        urls: options.musicUrls ?? MUSIC_URLS,
+        ...(options.createMusicElement ? { createElement: options.createMusicElement } : {}),
+      });
+    }
   }
 
   /** Alle Klang-Dateien laden; was fehlt oder nicht dekodiert, spielt weiter als Rezept. */
@@ -194,6 +221,7 @@ export function createSoundEngine(options: SoundEngineOptions): SoundEngine {
         if (!context) {
           context = createContext();
           setup(context);
+          if (music) musicPlayer?.set(music);
         }
         if (context.state === 'suspended') void context.resume();
       } catch (error) {
@@ -215,8 +243,19 @@ export function createSoundEngine(options: SoundEngineOptions): SoundEngine {
       if (voices + recipe.length > MAX_VOICES) return;
       for (const voice of recipe) playVoice(context, master, voice);
     },
+    get music() {
+      return music;
+    },
+    setMusic(cue) {
+      if (cue?.file === music?.file && cue?.gain === music?.gain) return;
+      music = cue;
+      musicPlayer?.set(cue);
+    },
     setVolume(next) {
       volume = clampVolume(next);
+      if (musicMaster && context) {
+        musicMaster.gain.setTargetAtTime(volume, context.currentTime, 0.05);
+      }
       if (master && context) master.gain.setTargetAtTime(volume, context.currentTime, 0.05);
     },
   };

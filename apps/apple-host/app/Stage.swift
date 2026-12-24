@@ -41,6 +41,8 @@ final class Stage {
     private let pauseSounds = BoardSounds()
     /// Klänge der Minispiele (CHAOS-190), auch ohne geladene Minispiel-Bühne.
     private let minigameSounds = MinigameSounds()
+    /// Hintergrundmusik (CHAOS-260).
+    private let music = MusicPlayer()
     /// Minispiel-Abschnitt gewechselt (`<runde>-<id>-<stage>`), für `--bild` (CHAOS-144).
     var onMinigameStage: ((String) -> Void)? {
         didSet { minigame?.onStage = onMinigameStage }
@@ -186,6 +188,7 @@ final class Stage {
             phase = s.phase
             onPhase?(phase)
         }
+        music.apply(s.music)
         pauseSounds.play(s.pause?.sounds ?? [])
         minigameSounds.apply(s.phase == "minigame" || s.phase == "paused" ? s.minigame : nil)
         // Finale (CHAOS-145): Das Podest entsteht schon in der Zählung (unsichtbar), zu sehen am Siegerbildschirm.

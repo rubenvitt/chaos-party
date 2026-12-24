@@ -10,6 +10,8 @@ import { z } from 'zod';
 export const ASSET_KINDS = [
   'model',
   'sound',
+  /** Hintergrundmusik (CHAOS-260). */
+  'music',
   'vfx',
   'texture',
   /** Umgebungslicht und Himmel als Radiance-HDR (CHAOS-62). */
@@ -41,6 +43,14 @@ export const ALLOWED_ASSET_LICENSES = [
   '0BSD',
 ] as const;
 
+/** Icons8-Abo (https://icons8.com/license): proprietär, nicht frei. Nur für Musik (CHAOS-260). */
+export const ICONS8_LICENSE = 'LicenseRef-Icons8';
+
+/** Lizenzen, die nur bei einer Asset-Art zusätzlich erlaubt sind. */
+export const KIND_LICENSES: Partial<Record<AssetKind, readonly string[]>> = {
+  music: [ICONS8_LICENSE],
+};
+
 /** Lizenzen, die eine Namensnennung verlangen (Feld `attribution` Pflicht). */
 export const ATTRIBUTION_REQUIRED: ReadonlySet<string> = new Set([
   'CC-BY-4.0',
@@ -50,10 +60,11 @@ export const ATTRIBUTION_REQUIRED: ReadonlySet<string> = new Set([
   'BSD-2-Clause',
   'BSD-3-Clause',
   'Apache-2.0',
+  ICONS8_LICENSE,
 ]);
 
 /** Ordner unter `packages/assets`, deren Dateien alle im Manifest stehen müssen. */
-export const ASSET_FILE_DIRS = ['models', 'sounds', 'textures'] as const;
+export const ASSET_FILE_DIRS = ['models', 'music', 'sounds', 'textures'] as const;
 
 const relativePath = z
   .string()
@@ -159,6 +170,7 @@ export const ManifestSchema = z
         texture: z.object({ maxBytes: z.number().int().positive() }).strict(),
         hdri: z.object({ maxBytes: z.number().int().positive() }).strict(),
         sound: z.object({ maxBytes: z.number().int().positive() }).strict(),
+        music: z.object({ maxBytes: z.number().int().positive() }).strict(),
         prop: PropBudgetSchema,
         minigame: MinigameBudgetSchema,
       })

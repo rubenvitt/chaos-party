@@ -105,6 +105,29 @@ describe('Chaos-Party-Server', () => {
     expect(res.headers.get('content-type')).toBe('audio/mpeg');
   });
 
+  it.each([
+    ['bytes=0-1', 206, 'bytes 0-1/3', [73, 68]],
+    ['bytes=1-', 206, 'bytes 1-2/3', [68, 51]],
+    ['bytes=-1', 206, 'bytes 2-2/3', [51]],
+    ['bytes=0-99', 206, 'bytes 0-2/3', [73, 68, 51]],
+    ['bytes=0-0,2-2', 200, null, [73, 68, 51]],
+    ['bytes=2-1', 200, null, [73, 68, 51]],
+  ])(
+    'liefert Byte-Bereiche für Musik in Safari: %s (CHAOS-260)',
+    async (Range, status, range, bytes) => {
+      const res = await fetch(`${baseUrl}/assets/coin-1-abc.mp3`, { headers: { Range } });
+      expect(res.status).toBe(status);
+      expect(res.headers.get('content-range')).toBe(range);
+      expect([...new Uint8Array(await res.arrayBuffer())]).toEqual(bytes);
+    },
+  );
+
+  it('lehnt einen Bereich hinter dem Dateiende mit 416 ab (CHAOS-260)', async () => {
+    const res = await fetch(`${baseUrl}/assets/coin-1-abc.mp3`, { headers: { Range: 'bytes=3-' } });
+    expect(res.status).toBe(416);
+    expect(res.headers.get('content-range')).toBe('bytes */3');
+  });
+
   it('fällt bei App-Routen auf index.html zurück', async () => {
     const res = await fetch(`${baseUrl}/join/ABCD`);
     expect(res.status).toBe(200);

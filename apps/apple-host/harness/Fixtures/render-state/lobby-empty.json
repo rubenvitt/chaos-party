@@ -70,6 +70,10 @@
   },
   "board": null,
   "minigame": null,
+  "music": {
+    "file": "lobby-1.mp3",
+    "gain": 0.5
+  },
   "final": null,
   "pause": {
     "paused": false,

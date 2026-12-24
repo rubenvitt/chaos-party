@@ -31,6 +31,7 @@ import { createPerfMonitor, type PerfMonitor } from './debug/perfMonitor.ts';
 import { environmentSample } from './debug/renderProbe.ts';
 import { scenePerfReport } from './debug/summary.ts';
 import { soundEngine } from './fx/audio.ts';
+import { musicFor } from './fx/music.ts';
 import { Hud, type PhysicsStatus } from './Hud.tsx';
 import { createKeyboardInputSource } from './input/keyboardInputSource.ts';
 import { createWebSocketInputSource } from './input/webSocketInputSource.ts';
@@ -120,6 +121,12 @@ export function App({ config }: AppProps) {
     markScene('minispiel', 'angefragt', receivedAt);
   }, [minigameKey, receivedAt]);
   const minigameShown = boardMode && minigameId !== undefined && latest.view !== null;
+
+  // Hintergrundmusik zur Spielphase (CHAOS-260); lokale Vorschauen bleiben ohne Musik.
+  const musicView = boardMode ? latest.view : null;
+  useEffect(() => {
+    if (!local) soundEngine().setMusic(musicFor(musicView, minigameShown));
+  }, [local, musicView, minigameShown]);
 
   const [physics, setPhysics] = useState<PhysicsStatus>('loading');
   const [sceneReady, setSceneReady] = useState(false);

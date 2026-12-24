@@ -28,6 +28,8 @@ async function sandbox(): Promise<string> {
   });
   // Klang-Dateien (CHAOS-223), CC0 aus `import:sounds`.
   await cp(join(packageDir, 'sounds'), join(dir, 'packages/assets/sounds'), { recursive: true });
+  // Musik (CHAOS-260), Icons8-Lizenz, aus `import:music`.
+  await cp(join(packageDir, 'music'), join(dir, 'packages/assets/music'), { recursive: true });
   // Figuren (CHAOS-58) und Porträts (CHAOS-61) entstehen in Blender.
   await mkdir(join(dir, 'packages/assets/blender'), { recursive: true });
   await writeFile(join(dir, 'packages/assets/blender/build-all.sh'), '# Generator\n');
@@ -113,6 +115,31 @@ describe('Asset-Prüfung', () => {
   it('Sandbox mit unveränderten Dateien ist grün', async () => {
     const result = await run(await fileManifest());
     expect(result.errors).toEqual([]);
+  });
+
+  it('Icons8-Lizenz nur bei Musik und nur mit Namensnennung', async () => {
+    const manifest = await fileManifest();
+    const music = manifest.assets.find((a) => a.kind === 'music');
+    const sound = manifest.assets.find((a) => a.kind === 'sound');
+    if (!music || !sound) throw new Error('Musik oder Klang fehlt im Manifest');
+    expect(music.license).toBe('LicenseRef-Icons8');
+    delete music.attribution;
+    sound.license = 'LicenseRef-Icons8';
+    const errors = (await run(manifest)).errors.join('\n');
+    expect(errors).toContain(`„${music.id}“: Lizenz LicenseRef-Icons8 verlangt eine Attribution`);
+    expect(errors).toContain(
+      `„${sound.id}“: Lizenz „LicenseRef-Icons8“ nicht auf der Positivliste`,
+    );
+  });
+
+  it('Musik hat ein eigenes Budget', async () => {
+    const manifest = await fileManifest();
+    const music = manifest.assets.find((a) => a.kind === 'music');
+    if (!music) throw new Error('Musik fehlt im Manifest');
+    music.budgetBytes = manifest.budgets.music.maxBytes + 1;
+    expect((await run(manifest)).errors.join('\n')).toContain(
+      `„${music.id}“: budgetBytes 2560.0 KiB über dem Budget der Art 2560.0 KiB`,
+    );
   });
 
   it('fehlende Datei', async () => {

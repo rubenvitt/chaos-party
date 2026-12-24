@@ -1054,8 +1054,18 @@ export const GalleryStateSchema = z.strictObject({
   rows: z.array(GalleryRowSchema),
 });
 
+/**
+ * Hintergrundmusik (CHAOS-260, `apps/host/src/fx/music.ts`): Datei unter `web-assets/music/` und
+ * Lautstärke 0…1. Swift blendet über, wenn die Datei wechselt; `null` = Stille.
+ */
+export const MusicCueSchema = z.strictObject({
+  file: z.string(),
+  gain: z.number().min(0).max(1),
+});
+
 export const RenderStateSchema = z.strictObject({
   phase: z.enum(CONTRACT_PHASES),
+  music: MusicCueSchema.nullable(),
   lobby: z.strictObject({
     joinUrl: z.string(),
     joinCode: z.string(),

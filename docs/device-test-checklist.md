@@ -1207,6 +1207,20 @@ Automatisch geprüft (Linux): Kraft und Takt, Weiterleitung am Server, Würfelbe
 | WU6 | Doppelwürfel einsetzen, dann würfeln | Zwei Würfel schweben, fliegen und liegen nebeneinander | | Foto |
 | WU7 | Mac-App und Apple TV: eine Runde mit KI | Die KI schüttelt kurz und wirft; die obere Seite passt zur Zahl, der Würfel verdeckt keine Figur | | Foto |
 
+## 64. Musik und neue Klänge (für CHAOS-260)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-260
+
+Automatisch geprüft: Wahl je Phase und Runde, Überblenden, Dateien vorhanden, Lautheit der Dateien. **Nicht** geprüft: Niemand hat die Stücke bisher im Spiel gehört. Sie sind nach Titel und Kategorie ausgesucht.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| MU1 | Ganze Partie am Fernseher (Apple TV) mit Ton | Lobby, Brett, Minispiele und Finale haben eigene Musik, Wechsel ohne Knacken, nichts nervt nach zehn Runden | | Notiz je Stück |
+| MU2 | Dabei auf die Klänge achten | Klänge bleiben über der Musik gut hörbar, besonders „Du bist dran“ | | Notiz |
+| MU3 | Pause, dann weiter; Anleitung vor einem Minispiel | Musik wird leiser und danach wieder normal | | Notiz |
+| MU4 | Ein Stück bis zum Ende laufen lassen (Lobby, 107 s) | Beim Wiederholen gibt es eine kurze Senke (1,5 s Ausblendung), sie stört nicht | | Notiz |
+| MU5 | PC-Host mit `?music=0`, Mac-App mit `--ohne-musik` | Keine Musik, Klänge laufen | | Notiz |
+
 ## 65. Welle 8 „Balance & Stapeln“: zehn neue Minispiele (für CHAOS-101)
 
 **Stand:** 2026-12-24 · **Aufgabe:** CHAOS-101 · **Experiment:** EXP-059

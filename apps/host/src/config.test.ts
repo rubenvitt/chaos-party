@@ -58,6 +58,7 @@ describe('parseHostConfig', () => {
       repeat: false,
       ready: null,
       mute: false,
+      music: true,
       volume: 70,
       finale: null,
       gpu: 'webgl',
