@@ -426,7 +426,8 @@ function fuzz(seed: number): { h: Harness; stats: FuzzStats } {
       // Eigene Pause nach ein paar Sekunden fortsetzen (eine Auto-Pause endet mit `host()`).
       if (manualPauseTicks > 0) manualPauseTicks--;
       else x.resume();
-    } else if (view && view.gamePhase !== 'game-results' && rng.int(0, 399) === 0) {
+    } else if (view && view.gamePhase !== 'game-results' && rng.int(0, 199) === 0) {
+      // Etwa alle 200 Ticks: oft genug, dass jeder Seed wirklich pausiert (40 Seeds geprüft).
       stats.pauses++;
       manualPauseTicks = rng.int(1, 80);
       x.pause();

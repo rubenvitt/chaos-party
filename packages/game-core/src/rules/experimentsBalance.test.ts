@@ -49,7 +49,10 @@ describe('EXP-019: Varianten wirken', () => {
   });
 
   it('Schild gegen Fallen fängt Fallen ab, ohne sie als Sabotage zu zählen', () => {
-    const results = runVariant(variant(TRAP_VARIANTS, 'B'), 4, seeds);
+    // Ein Schild fängt nur etwa jede sechste Falle ab, und jede Falle ist selten: Mit 20 Seeds hing
+    // das Ergebnis an der Größe des Minispiel-Katalogs, 100 Seeds liefern rund ein Dutzend Fälle.
+    const many = { ...seeds, seeds: seedRange(100) };
+    const results = runVariant(variant(TRAP_VARIANTS, 'B'), 4, many);
     const blocked = results.reduce((s, r) => s + r.trapsBlocked, 0);
     expect(blocked).toBeGreaterThan(0);
     for (const r of results) {
@@ -57,7 +60,7 @@ describe('EXP-019: Varianten wirken', () => {
     }
     // Stand: nie abgefangen.
     expect(
-      runVariant(variant(TRAP_VARIANTS, 'A'), 4, seeds).every((r) => r.trapsBlocked === 0),
+      runVariant(variant(TRAP_VARIANTS, 'A'), 4, many).every((r) => r.trapsBlocked === 0),
     ).toBe(true);
   });
 });
