@@ -11,8 +11,8 @@ export const HALLO_BAUKASTEN_INFO: MinigameInfo = {
   tagline: 'Fangt am Teich die Glühwürmchen, bevor sie wegfliegen!',
   instructions: [
     'Stell dich in den Lichtkreis, dann landet dein Glühwürmchen.',
-    'In der Abenddämmerung kommen sie schneller.',
-    'A = Hechten.',
+    'Wenn es dämmert, kommen sie schneller.',
+    'Ist der Weg zu weit, hechte mit A hinterher.',
   ],
   controls: { joystick: 'Laufen', a: 'Hechten', b: null },
   durationMs: 20_000,

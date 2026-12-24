@@ -11,9 +11,9 @@ export const NUSSREGEN_NETZ_INFO: MinigameInfo = {
   title: 'Nussregen-Netz',
   tagline: 'Die Eichhörnchen werfen Nüsse. Fang sie mit dem Kescher!',
   instructions: [
-    'Halt den Kescher unter fallende Nüsse. Mitte zählt am meisten.',
-    'Faule Nüsse (grün, ohne Hut) stinken: Abzug, du wirst langsam.',
-    'A schwingt den Kescher weit – danach bist du 1 s lahm.',
+    'Halt den Kescher unter die Nüsse, am besten genau mittig.',
+    'Mit A schwingst du ihn richtig weit, bist danach aber kurz lahm.',
+    'Lass grüne Nüsse ohne Hut fallen. Die sind faul und stinken!',
   ],
   controls: { joystick: 'Laufen', a: 'Weit schwingen', b: null },
   durationMs: 25_000,

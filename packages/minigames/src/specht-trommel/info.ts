@@ -11,9 +11,9 @@ export const SPECHT_TROMMEL_INFO: MinigameInfo = {
   title: 'Specht-Trommel',
   tagline: 'Der Specht klopft vor. Und ihr hoffentlich genauso nach.',
   instructions: [
-    'Hör zu, dann klopfst du im selben Takt: A einmal, B doppelt.',
-    'Genau 2, knapp 1, fehlerlos 3 dazu. Goldene Phrase: alles ×4.',
-    'Falsch geklopft? Splitter! Dann musst du kurz aussetzen.',
+    'Hör gut zu und klopf es nach. A klopft einmal, B gleich doppelt.',
+    'Ohne Fehler gibt es extra, und goldene Runden zählen vierfach.',
+    'Vertust du dich, fliegen Splitter und du musst kurz aussetzen.',
   ],
   controls: { joystick: null, a: 'Einmal', b: 'Doppelt' },
   durationMs: 42_000,

@@ -11,9 +11,9 @@ export const GLOCKENSPIEL_KETTE_INFO: MinigameInfo = {
   title: 'Glockenspiel-Kette',
   tagline: 'Eine Melodie, viele Hände. Wer reißt die Kette ab?',
   instructions: [
-    'Das Licht hüpft von Glocke zu Glocke. Auf deiner Farbe: A!',
-    'Genau 3 Punkte, knapp 2. Je länger die Kette, desto mehr.',
-    'Falsch geläutet: 1 Punkt weg, und die Kette reißt für alle.',
+    'Ein Licht hüpft über die Glocken. Drück A, wenn es bei dir ist.',
+    'Ihr haltet die Kette gemeinsam. Je länger, desto mehr für alle.',
+    'Wer falsch läutet, verliert einen Punkt und die Kette reißt.',
   ],
   controls: { joystick: null, a: 'Läuten', b: null },
   durationMs: 42_000,

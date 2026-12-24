@@ -10,9 +10,9 @@ export const EISZAPFEN_TAUWETTER_INFO: MinigameInfo = {
   title: 'Eiszapfen-Tauwetter',
   tagline: 'Die Höhle wird immer enger!',
   instructions: [
-    'Weg von den Schatten: Dort schlägt gleich ein Zapfen ein.',
-    'Zapfen bleiben stecken und versperren den Weg.',
-    'Kristalle bringen 20 Punkte. Ohne Herzen bist du raus.',
+    'Siehst du einen Schatten, lauf weg. Da kracht gleich ein Zapfen!',
+    'Die Zapfen bleiben stecken und versperren dir den Weg.',
+    'Sammle Kristalle. Aber ohne Herzen ist die Höhle für dich zu.',
   ],
   controls: { joystick: 'Laufen', a: null, b: null },
   durationMs: 35_000,

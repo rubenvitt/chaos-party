@@ -11,9 +11,9 @@ export const MATSCHMALER_INFO: MinigameInfo = {
   title: 'Matschmaler',
   tagline: 'Färb die Wiese mit Matsch in deiner Farbe!',
   instructions: [
-    'Lauf über die Wiese: Jedes Feld unter dir wird deins.',
-    'A = Bauchplatscher: großer Fleck, danach kurz benommen.',
-    'Blauer Streifen = Regen: wäscht Felder weg, du rutschst aus.',
+    'Lauf über die Wiese. Wo du warst, gehört sie dir.',
+    'Mit A platschst du auf den Bauch. Riesenfleck, kurz Sternchen!',
+    'Meide die blauen Streifen, da wäscht der Regen gleich alles weg.',
   ],
   controls: { joystick: 'Laufen', a: 'Bauchplatscher', b: null },
   durationMs: 25_000,

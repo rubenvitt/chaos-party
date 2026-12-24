@@ -11,9 +11,9 @@ export const TOASTER_TIMING_INFO: MinigameInfo = {
   title: 'Toaster-Timing',
   tagline: 'Goldbraun oder Kohle? Lass den Toast rechtzeitig raus!',
   instructions: [
-    'A lässt deinen Toast hochspringen: goldbraun gibt 10 Punkte.',
-    'Zu früh ist er blass, zu spät verkohlt er (0 Punkte).',
-    'Jeder Toast röstet anders schnell. Schau genau hin!',
+    'Lass deinen Toast mit A hochspringen, wenn er goldbraun ist.',
+    'Zu früh ist er noch blass, zu spät hast du nur noch Kohle.',
+    'Jeder Toast wird anders schnell braun. Schau genau hin!',
   ],
   controls: { joystick: null, a: 'Toast raus', b: null },
   durationMs: 25_000,

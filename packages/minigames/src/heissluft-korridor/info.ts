@@ -10,9 +10,9 @@ export const HEISSLUFT_KORRIDOR_INFO: MinigameInfo = {
   title: 'Heißluft-Korridor',
   tagline: 'Hoch, runter, Vogel! Bitte im Korridor bleiben.',
   instructions: [
-    'A halten: Der Ballon steigt. Loslassen: Er sinkt langsam.',
-    'Bleib im hellen Band. In der goldenen Mitte zählt es doppelt.',
-    'Pfeile kündigen Böen an. Vogel getroffen? 9 Punkte weg!',
+    'Halt A, dann steigt dein Ballon. Lass los und er sinkt langsam.',
+    'Bleib im hellen Band. Genau in der Mitte zählt es doppelt!',
+    'Pfeile warnen dich vor Böen. Und flieg bloß keinen Vogel an!',
   ],
   controls: { joystick: null, a: 'Brenner', b: null },
   durationMs: 40_000,

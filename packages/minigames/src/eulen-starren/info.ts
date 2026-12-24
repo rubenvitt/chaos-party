@@ -11,9 +11,9 @@ export const EULEN_STARREN_INFO: MinigameInfo = {
   title: 'Eulen-Starren',
   tagline: 'Wer zuletzt blinzelt, blinzelt am besten!',
   instructions: [
-    'Augen offen, wenn die Glühbirne aufblitzt: Punkte!',
-    'Je länger du schon starrst, desto mehr. Zu lange? Tränen!',
-    'A blinzelt und macht frisch. Bunte Lichter sind nur Ablenkung.',
+    'Hab die Augen offen, wenn die Glühbirne aufblitzt. Das zählt!',
+    'Je länger du starrst, desto mehr gibt es. Bis die Tränen kommen.',
+    'Mit A blinzelst du kurz. Auf bunte Lichter fällst du nicht rein!',
   ],
   controls: { joystick: null, a: 'Blinzeln', b: null },
   durationMs: 40_000,

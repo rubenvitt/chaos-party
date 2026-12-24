@@ -10,9 +10,9 @@ export const RUEBENZIEHEN_INFO: MinigameInfo = {
   title: 'Rübenziehen',
   tagline: 'Hau ruck! Und dann sofort loslassen.',
   instructions: [
-    'Zieh mit A und B im Wechsel. Ohne Pause wirst du stärker.',
-    'Wackeln die Blätter, zieht die Rübe gleich zurück: Stopp!',
-    'Wer dann zieht, fällt um. Zuerst drei Rüben gewinnt.',
+    'Zieh mit A und B im Wechsel, dann wirst du immer stärker.',
+    'Wackeln die Blätter, hör sofort auf! Die Rübe zieht zurück.',
+    'Ziehst du trotzdem, liegst du da. Wer zuerst drei hat, gewinnt.',
   ],
   controls: { joystick: null, a: 'Ziehen links', b: 'Ziehen rechts' },
   durationMs: 40_000,

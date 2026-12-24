@@ -11,9 +11,9 @@ export const HUEPFBURG_HOPPLA_INFO: MinigameInfo = {
   title: 'Hüpfburg-Hoppla',
   tagline: 'Wer dich hochwirft, schenkt dir vielleicht Sterne.',
   instructions: [
-    'A = Plumps: Wirft alle daneben hoch und nach außen.',
-    'Sterne oben: 2 für den Flug, 1 für den Wurf. Rausfallen: −2.',
-    'Rauswurf 4. Zuerst 15 gewinnt. Daneben plumpsen macht platt!',
+    'Lass dich mit A fallen, dann fliegen alle neben dir hoch.',
+    'Wer hochfliegt, kann Sterne holen. Fürs Werfen gibt es auch was.',
+    'Schubs andere von der Burg! Wer zuerst 15 Punkte hat, gewinnt.',
   ],
   controls: { joystick: 'Hüpfen', a: 'Plumps', b: null },
   durationMs: 45_000,

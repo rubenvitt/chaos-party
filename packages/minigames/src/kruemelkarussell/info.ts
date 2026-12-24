@@ -10,9 +10,9 @@ export const KRUEMELKARUSSELL_INFO: MinigameInfo = {
   title: 'Krümelkarussell',
   tagline: 'Sammle Krümel, bevor sie runterrutschen!',
   instructions: [
-    'Lauf über Krümel, um sie einzusammeln. Kirschen zählen 4.',
-    'Die Drehung trägt alles nach außen, auch dich.',
-    'Wer über den Rand rutscht, verliert 3 Punkte und Zeit.',
+    'Lauf einfach über die Krümel. Kirschen sind besonders viel wert.',
+    'Die Torte dreht sich und schiebt alles nach außen, auch dich.',
+    'Rutschst du über den Rand, verlierst du Punkte und Zeit.',
   ],
   controls: { joystick: 'Laufen', a: null, b: null },
   durationMs: 30_000,
