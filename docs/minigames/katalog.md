@@ -18,6 +18,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 2 „Ausweichen & Überleben“** (CHAOS-95, 2026-12-24): MG-012 … MG-020 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-052.
 
+**Welle 3 „Rempeln & Runterschubsen“** (CHAOS-96, 2026-12-24): MG-021, MG-022 und MG-024 … MG-030 sind in der Rotation (MG-023 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-053.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -56,16 +58,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-021 | Wackelfloß | Ph | SA | Ein Floß treibt durch Stromschnellen. Runterfallen kostet Punkte. | Das Floß neigt sich dorthin, wo die meisten stehen; Baumstämme rammen von der Seite. |
-| MG-022 | Kissenburg | Ph | SA | Kissenschlacht auf einem Riesenbett. | A gedrückt halten lädt den Schwung. Federn verdecken nach jedem Treffer kurz die Sicht. |
+| MG-021 | Wackelfloß | Ph | SA | Ein Floß treibt durch Stromschnellen und neigt sich dorthin, wo die meisten stehen. Fische an Deck zählen 1, Baden kostet 2. | A hält einen fest: Wer so einen Baumstamm aushält, bekommt 1, kann aber nicht laufen. · **Rotation** (`wackelfloss`, CHAOS-96, EXP-053) |
+| MG-022 | Kissenburg | Ph | SA | Kissenschlacht in kurzen Runden auf einem Riesenbett; wer als Letzter im Bett ist, bekommt 4. | A halten lädt den Wurf, nur kräftige Würfe zählen. Jeder Treffer platzt in Federn und verdeckt kurz die Sicht. · **Rotation** (`kissenburg`, CHAOS-96, EXP-053) |
 | MG-023 ★ | Eiswürfel-Sumo | Ph | SA | Rempeln auf einem Eiswürfel in der Limo. | Der Würfel schmilzt und wird kleiner. Wer rempelt, rutscht selbst ein Stück nach. · **Rotation** (`eiswuerfel-sumo`, CHAOS-91, EXP-042) |
-| MG-024 | Hüpfburg-Hoppla | Ph | SA | Rangeln in der Hüpfburg. | Landet jemand neben dir, katapultiert es dich hoch. Gleichzeitige Landung = Doppelwurf. |
-| MG-025 | Pinguin-Kegeln | Ph | S | Auf dem Bauch übers Eis rutschen und andere umstoßen. | Schwung nur durch Anlauf; Banden prallen ab wie beim Billard. |
-| MG-026 | Spieluhr-Tanzfläche | Ph | SA | Rempeln auf einer drehenden Spieluhr. | Stoppt die Musik, ruckt die Scheibe zurück und schleudert alle nach außen. |
-| MG-027 | Melonen-Rodeo | Ph | SA | Auf rollenden Melonen balancieren und rammen. | Nach drei Treffern platzt die Melone. Zu Fuß ist man langsamer, aber standfester. |
-| MG-028 | Wippen-Streit | Ph | SA | Eine Riesenwippe über dem Puddingsee. | Punkte gibt es am oberen Ende, doch dort rutscht man am leichtesten ab. |
-| MG-029 | Teppich-Zieher | Ph | SA | Alle stehen auf kleinen Teppichen. | A zieht an einem fremden Teppich. Wer zieht, steht selbst still und ist wehrlos. |
-| MG-030 | Badewannen-Wellen | Ph | SA | Gummienten auf eine Badewanne verteilt. | A macht einen Bauchklatscher mit Welle. Der Stöpsel wird gezogen: Strudel in der Mitte. |
+| MG-024 | Hüpfburg-Hoppla | Ph | SA | Alle hüpfen von allein, A plumpst und katapultiert alle daneben hoch. Zuerst 15 Punkte gewinnt. | Sterne hängen so hoch, dass man geworfen werden muss: 2 für den Flug, 1 für den Wurf. Gleichzeitiger Plumps = Doppelwurf, Plumps ins Leere macht platt. · **Rotation** (`huepfburg-hoppla`, CHAOS-96, EXP-053) |
+| MG-025 | Pinguin-Kegeln | Ph | S | Auf dem Bauch übers Eis rutschen, Kegel (1) und andere Pinguine (2) umstoßen. | Schwung nur durch Anlauf. Der goldene Kegel bringt 5, kurz nach einer Bande 10; die Bande bremst. · **Rotation** (`pinguin-kegeln`, CHAOS-96, EXP-053) |
+| MG-026 | Spieluhr-Tanzfläche | Ph | SA | Rempeln auf einer drehenden Spieluhr; Punkte bekommt, wer dem Rampenlicht am nächsten tanzt. | Stoppt die Musik, ruckt die Scheibe zurück und schleudert alle nach außen. · **Rotation** (`spieluhr-tanzflaeche`, CHAOS-96, EXP-053) |
+| MG-027 | Melonen-Rodeo | Ph | SA | Auf rollenden Melonen reiten und rammen: Jede Sekunde oben zählt 1, ein Riss 1, ein Platzer 3. | Nach drei Rissen platzt die Melone. Zu Fuß ist man langsamer, aber standfest, und tritt mit A Melonen ein. · **Rotation** (`melonen-rodeo`, CHAOS-96, EXP-053) |
+| MG-028 | Wippen-Streit | Ph | SA | Eine Riesenwippe über dem Puddingsee, von der Seite gesehen. Oben gibt es Punkte, ganz oben doppelt. | Das Gewicht der anderen bestimmt, welches Ende oben ist. Dort rutscht man am leichtesten ab, A schubst. · **Rotation** (`wippen-streit`, CHAOS-96, EXP-053) |
+| MG-029 | Teppich-Zieher | Ph | SA | Punkte gibt es nur auf einem Teppich, und es liegt immer einer zu wenig. | A zieht aus der Ferne einen Teppich weg (2). Wer zieht, steht still und wird von jedem Anrempler umgeworfen (2). · **Rotation** (`teppich-zieher`, CHAOS-96, EXP-053) |
+| MG-030 | Badewannen-Wellen | Ph | SA | Alle treiben in Schwimmringen, A macht einen Bauchklatscher, dessen Welle Gummienten färbt. | Je länger man wartet, desto größer die Welle. Dann wird der Stöpsel gezogen: Es zählt nur, was der Strudel übrig lässt. · **Rotation** (`badewannen-wellen`, CHAOS-96, EXP-053) |
 | MG-203 | Sitzsack-Schubsen | Ph | AB | Vier Sitzsäcke auf glattem Parkett. A plustert deinen Sack auf (groß, rempelt kräftig), B lässt Luft ab. | Die entweichende Luft schiebt dich in die Gegenrichtung: Ablassen ist zugleich die Lenkung. |
 
 ## 4. Timing & Rhythmus (FFA)

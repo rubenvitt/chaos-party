@@ -142,6 +142,7 @@ Muster für neue Spiele: `hallo-baukasten/bot.ts` (`createHalloBot` = `kitBotDri
 | Pilotwelle (CHAOS-91): Toaster-Timing, Nussregen-Netz, Matschmaler, Rasensprenger-Rodeo, Schnapp den Käse, Bienenstock-Honig, Drei Türen | `<id>/bot.ts` (Baukasten-Bot, Fairness über `checks/kitHarness.ts`) | `profileForStrength` |
 | Welle 1 (CHAOS-94): Glühwürmchen-Glas, Pilzpflücker, Krümelkarussell, Magnet-Mäuse, Beeren-Rally, Seifenblasen-Platzer, Goldfisch-Teich, Sternschnuppen, Kirschbaum-Rütteln | `<id>/bot.ts` (Baukasten-Bot, meist mit `stickTo` und `looks`) | `profileForStrength` |
 | Welle 2 (CHAOS-95): Kegelkugel-Allee, Pendel-Parade, Igel-Kreuzung, Pfannkuchen-Wende, Der Boden ist Brei, Gewitterwolke, Saugroboter-Sog, Eiszapfen-Tauwetter, Tortenschleuder | `<id>/bot.ts` (Baukasten-Bot, Ausweichziele oft mit `spotsAround`) | `profileForStrength` |
+| Welle 3 (CHAOS-96): Wackelfloß, Kissenburg, Hüpfburg-Hoppla, Pinguin-Kegeln, Spieluhr-Tanzfläche, Melonen-Rodeo, Wippen-Streit, Teppich-Zieher, Badewannen-Wellen | `<id>/bot.ts` (Baukasten-Bot, Rempeln und Rauswurf aus `shove.ts`) | `profileForStrength` |
 | Eiswürfel-Sumo (CHAOS-91) | `eiswuerfel-sumo/bot.ts` (Havok, Fairness über `checks/havokHarness.ts`, CHAOS-241) | `pawnSkillForStrength` |
 
 Stärke-Kennzahl (EXP-040, je zwei KI schwer gegen zwei leicht, Siegquote schwer): Sockenregen 0,97, Pudding-Gerangel 1,00, Wackelturm 0,79, Kuckucks-Klatsche 0,84, Krümel-Kehraus 1,00. Das sind Bot-gegen-Bot-Werte. Wie sich die Stärken gegen Menschen anfühlen, klären CHAOS-183 und Rubens Playtest (CHAOS-185).

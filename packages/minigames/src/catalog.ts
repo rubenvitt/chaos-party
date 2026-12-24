@@ -46,6 +46,15 @@ import { GEWITTERWOLKE_INFO } from './gewitterwolke/info.ts';
 import { SAUGROBOTER_SOG_INFO } from './saugroboter-sog/info.ts';
 import { EISZAPFEN_TAUWETTER_INFO } from './eiszapfen-tauwetter/info.ts';
 import { TORTENSCHLEUDER_INFO } from './tortenschleuder/info.ts';
+import { WACKELFLOSS_INFO } from './wackelfloss/info.ts';
+import { KISSENBURG_INFO } from './kissenburg/info.ts';
+import { HUEPFBURG_HOPPLA_INFO } from './huepfburg-hoppla/info.ts';
+import { PINGUIN_KEGELN_INFO } from './pinguin-kegeln/info.ts';
+import { SPIELUHR_TANZFLAECHE_INFO } from './spieluhr-tanzflaeche/info.ts';
+import { MELONEN_RODEO_INFO } from './melonen-rodeo/info.ts';
+import { WIPPEN_STREIT_INFO } from './wippen-streit/info.ts';
+import { TEPPICH_ZIEHER_INFO } from './teppich-zieher/info.ts';
+import { BADEWANNEN_WELLEN_INFO } from './badewannen-wellen/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -89,6 +98,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   SAUGROBOTER_SOG_INFO,
   EISZAPFEN_TAUWETTER_INFO,
   TORTENSCHLEUDER_INFO,
+  // Familien-Welle 3 „Rempeln & Runterschubsen“ (CHAOS-96).
+  WACKELFLOSS_INFO,
+  KISSENBURG_INFO,
+  HUEPFBURG_HOPPLA_INFO,
+  PINGUIN_KEGELN_INFO,
+  SPIELUHR_TANZFLAECHE_INFO,
+  MELONEN_RODEO_INFO,
+  WIPPEN_STREIT_INFO,
+  TEPPICH_ZIEHER_INFO,
+  BADEWANNEN_WELLEN_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -136,6 +155,16 @@ export const ROTATION: readonly string[] = [
   SAUGROBOTER_SOG_INFO.id,
   EISZAPFEN_TAUWETTER_INFO.id,
   TORTENSCHLEUDER_INFO.id,
+  // Familien-Welle 3 „Rempeln & Runterschubsen“ (CHAOS-96)
+  WACKELFLOSS_INFO.id,
+  KISSENBURG_INFO.id,
+  HUEPFBURG_HOPPLA_INFO.id,
+  PINGUIN_KEGELN_INFO.id,
+  SPIELUHR_TANZFLAECHE_INFO.id,
+  MELONEN_RODEO_INFO.id,
+  WIPPEN_STREIT_INFO.id,
+  TEPPICH_ZIEHER_INFO.id,
+  BADEWANNEN_WELLEN_INFO.id,
 ];
 
 /**

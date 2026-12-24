@@ -144,6 +144,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   gewitterwolke: ['kulisse-garten'], // MG-017
   'saugroboter-sog': ['kulisse-spielzimmer'], // MG-018
   tortenschleuder: ['kulisse-spielzimmer'], // MG-020
+  wackelfloss: ['kulisse-teich'], // MG-021
+  kissenburg: ['kulisse-spielzimmer'], // MG-022
+  'huepfburg-hoppla': ['kulisse-garten'], // MG-024
+  'pinguin-kegeln': ['kulisse-teich'], // MG-025
+  'spieluhr-tanzflaeche': ['kulisse-dachboden'], // MG-026
+  'melonen-rodeo': ['kulisse-garten'], // MG-027
+  'wippen-streit': ['kulisse-kueche'], // MG-028
+  'teppich-zieher': ['kulisse-dachboden'], // MG-029
+  'badewannen-wellen': ['kulisse-bad'], // MG-030
 };
 
 /**

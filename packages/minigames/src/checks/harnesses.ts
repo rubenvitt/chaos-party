@@ -71,6 +71,24 @@ import { HOEHLE_BOT_ADAPTER, HOEHLE_INTRUDERS } from '../eiszapfen-tauwetter/bot
 import { EISZAPFEN_TAUWETTER_INFO } from '../eiszapfen-tauwetter/info.ts';
 import { TORTEN_BOT_ADAPTER, TORTEN_INTRUDERS } from '../tortenschleuder/bot.ts';
 import { TORTENSCHLEUDER_INFO } from '../tortenschleuder/info.ts';
+import { FLOSS_BOT_ADAPTER, FLOSS_INTRUDERS } from '../wackelfloss/bot.ts';
+import { WACKELFLOSS_INFO } from '../wackelfloss/info.ts';
+import { KISSEN_BOT_ADAPTER, KISSEN_INTRUDERS } from '../kissenburg/bot.ts';
+import { KISSENBURG_INFO } from '../kissenburg/info.ts';
+import { BURG_BOT_ADAPTER, BURG_INTRUDERS } from '../huepfburg-hoppla/bot.ts';
+import { HUEPFBURG_HOPPLA_INFO } from '../huepfburg-hoppla/info.ts';
+import { PINGUIN_BOT_ADAPTER, PINGUIN_INTRUDERS } from '../pinguin-kegeln/bot.ts';
+import { PINGUIN_KEGELN_INFO } from '../pinguin-kegeln/info.ts';
+import { UHR_BOT_ADAPTER, UHR_INTRUDERS } from '../spieluhr-tanzflaeche/bot.ts';
+import { SPIELUHR_TANZFLAECHE_INFO } from '../spieluhr-tanzflaeche/info.ts';
+import { MELONEN_BOT_ADAPTER, MELONEN_INTRUDERS } from '../melonen-rodeo/bot.ts';
+import { MELONEN_RODEO_INFO } from '../melonen-rodeo/info.ts';
+import { WIPPE_BOT_ADAPTER, WIPPE_INTRUDERS } from '../wippen-streit/bot.ts';
+import { WIPPEN_STREIT_INFO } from '../wippen-streit/info.ts';
+import { TEPPICH_BOT_ADAPTER, TEPPICH_INTRUDERS } from '../teppich-zieher/bot.ts';
+import { TEPPICH_ZIEHER_INFO } from '../teppich-zieher/info.ts';
+import { WANNE_BOT_ADAPTER, WANNE_INTRUDERS } from '../badewannen-wellen/bot.ts';
+import { BADEWANNEN_WELLEN_INFO } from '../badewannen-wellen/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -441,5 +459,50 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: TORTENSCHLEUDER_INFO,
     adapter: TORTEN_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (Deckel tippen)'), ...TORTEN_INTRUDERS],
+  }),
+  [WACKELFLOSS_INFO.id]: kitHarness({
+    info: WACKELFLOSS_INFO,
+    adapter: FLOSS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Festkrallen antippen)'), ...FLOSS_INTRUDERS],
+  }),
+  [KISSENBURG_INFO.id]: kitHarness({
+    info: KISSENBURG_INFO,
+    adapter: KISSEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (schwache Würfe)'), ...KISSEN_INTRUDERS],
+  }),
+  [HUEPFBURG_HOPPLA_INFO.id]: kitHarness({
+    info: HUEPFBURG_HOPPLA_INFO,
+    adapter: BURG_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Plumps)'), ...BURG_INTRUDERS],
+  }),
+  [PINGUIN_KEGELN_INFO.id]: kitHarness({
+    info: PINGUIN_KEGELN_INFO,
+    adapter: PINGUIN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...PINGUIN_INTRUDERS],
+  }),
+  [SPIELUHR_TANZFLAECHE_INFO.id]: kitHarness({
+    info: SPIELUHR_TANZFLAECHE_INFO,
+    adapter: UHR_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Rempeln)'), ...UHR_INTRUDERS],
+  }),
+  [MELONEN_RODEO_INFO.id]: kitHarness({
+    info: MELONEN_RODEO_INFO,
+    adapter: MELONEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Schub)'), ...MELONEN_INTRUDERS],
+  }),
+  [WIPPEN_STREIT_INFO.id]: kitHarness({
+    info: WIPPEN_STREIT_INFO,
+    adapter: WIPPE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Schubsen)'), ...WIPPE_INTRUDERS],
+  }),
+  [TEPPICH_ZIEHER_INFO.id]: kitHarness({
+    info: TEPPICH_ZIEHER_INFO,
+    adapter: TEPPICH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Ziehen antippen)'), ...TEPPICH_INTRUDERS],
+  }),
+  [BADEWANNEN_WELLEN_INFO.id]: kitHarness({
+    info: BADEWANNEN_WELLEN_INFO,
+    adapter: WANNE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Bauchklatscher)'), ...WANNE_INTRUDERS],
   }),
 };

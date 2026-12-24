@@ -52,6 +52,15 @@ import { GEWITTERWOLKE_INFO } from './gewitterwolke/info.ts';
 import { SAUGROBOTER_SOG_INFO } from './saugroboter-sog/info.ts';
 import { EISZAPFEN_TAUWETTER_INFO } from './eiszapfen-tauwetter/info.ts';
 import { TORTENSCHLEUDER_INFO } from './tortenschleuder/info.ts';
+import { WACKELFLOSS_INFO } from './wackelfloss/info.ts';
+import { KISSENBURG_INFO } from './kissenburg/info.ts';
+import { HUEPFBURG_HOPPLA_INFO } from './huepfburg-hoppla/info.ts';
+import { PINGUIN_KEGELN_INFO } from './pinguin-kegeln/info.ts';
+import { SPIELUHR_TANZFLAECHE_INFO } from './spieluhr-tanzflaeche/info.ts';
+import { MELONEN_RODEO_INFO } from './melonen-rodeo/info.ts';
+import { WIPPEN_STREIT_INFO } from './wippen-streit/info.ts';
+import { TEPPICH_ZIEHER_INFO } from './teppich-zieher/info.ts';
+import { BADEWANNEN_WELLEN_INFO } from './badewannen-wellen/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -152,6 +161,25 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   [
     TORTENSCHLEUDER_INFO.id,
     () => import('./tortenschleuder/index.ts').then((m) => m.tortenschleuder),
+  ],
+  // Familien-Welle 3 (CHAOS-96).
+  [WACKELFLOSS_INFO.id, () => import('./wackelfloss/index.ts').then((m) => m.wackelfloss)],
+  [KISSENBURG_INFO.id, () => import('./kissenburg/index.ts').then((m) => m.kissenburg)],
+  [
+    HUEPFBURG_HOPPLA_INFO.id,
+    () => import('./huepfburg-hoppla/index.ts').then((m) => m.huepfburgHoppla),
+  ],
+  [PINGUIN_KEGELN_INFO.id, () => import('./pinguin-kegeln/index.ts').then((m) => m.pinguinKegeln)],
+  [
+    SPIELUHR_TANZFLAECHE_INFO.id,
+    () => import('./spieluhr-tanzflaeche/index.ts').then((m) => m.spieluhrTanzflaeche),
+  ],
+  [MELONEN_RODEO_INFO.id, () => import('./melonen-rodeo/index.ts').then((m) => m.melonenRodeo)],
+  [WIPPEN_STREIT_INFO.id, () => import('./wippen-streit/index.ts').then((m) => m.wippenStreit)],
+  [TEPPICH_ZIEHER_INFO.id, () => import('./teppich-zieher/index.ts').then((m) => m.teppichZieher)],
+  [
+    BADEWANNEN_WELLEN_INFO.id,
+    () => import('./badewannen-wellen/index.ts').then((m) => m.badewannenWellen),
   ],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],

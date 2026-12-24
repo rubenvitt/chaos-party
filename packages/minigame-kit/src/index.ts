@@ -18,6 +18,7 @@ export * from './raster.ts';
 export * from './rules.ts';
 export * from './scoreboard.ts';
 export * from './secret.ts';
+export * from './shove.ts';
 export * from './spawner.ts';
 export * from './status.ts';
 export * from './steckbrief.ts';
