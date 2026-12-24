@@ -209,3 +209,26 @@ Seit CHAOS-88 (GLB) und CHAOS-221 (USDZ) gibt es echte Requisiten je Familie. Di
 - **Laden:** alle 43 USDZ beim Start (`app/PropLibrary.swift`, 8–108 KiB je Stück, zusammen ≈ 2 MB); je Minispiel nur Klone. Der Browser-Host lädt dagegen nur die Sets des laufenden Spiels (`MINIGAME_PROP_SETS`, Laden bei Bedarf wie CHAOS-86).
 - **Darstellungs-Vertrag (Nachtrag 7) unverändert:** Die Grundkörper eines Requisits müssen weiter Geometrie liefern und, wenn sie sich bewegen, eine Rolle tragen. Neu prüft `test/stage.test.ts`, dass jedes Spiel nur Requisiten aus seinen Sets nennt und jedes `Body.prop` auf ein Requisit zeigt.
 - **Nicht geprüft:** Wie die Requisiten in RealityKit aussehen (Lage, Drehung, Farben) zeigt erst der Mac (Gerätecheckliste §52).
+
+## Nachtrag 9 (2026-12-23, CHAOS-252): Größenplan des JS-Kerns bis 200 Minispiele
+
+Der JS-Kern enthält alle Minispiele (ADR-004 Nachtrag 2). Mit Welle 1 war er 5675 von 5888 KiB groß, vor weiteren 19 Wellen.
+
+**Gemessen** (Stand mit Welle 1, 29 Minispiel-Ordner):
+
+| Teil | vorher | ohne Leerraum |
+|---|---|---|
+| Bündel gesamt | 5675 KiB | 3683 KiB |
+| Kern (Babylon, zod, Server, Regeln, Baukasten, Host-Logik) | ≈ 5160 KiB | 3312 KiB |
+| Minispiele zusammen | 511 KiB | 371 KiB |
+| ein Spiel aus dem Baukasten | 10–16 KiB | rund 10 KiB |
+
+Nicht die Spiele füllten das Budget, sondern Leerraum und Kern. Ein Versuchsbündel mit 200 Spielordnern (171 Kopien echter Baukasten-Spiele) ist 5535 KiB groß, also kleiner als das Bündel von heute. In Node ohne JIT lädt es in ≈ 157 statt ≈ 95 ms und belegt danach 10,8 statt 6,5 MB. Das ist nur eine Näherung an JavaScriptCore.
+
+In JavaScriptCore selbst (Swift-Harness und Selbsttest auf dem macOS-Runner der CI) lädt das Bündel ohne Leerraum nicht messbar schneller: 126–243 ms statt 134–229 ms vorher, die Streuung ist größer als der Unterschied. Der Gewinn ist Platz, nicht Startzeit.
+
+- **Entscheidung:** Weiter **ein** Bündel, aber ohne Leerraum (`minifyWhitespace` in `build.mjs`). Das Gesamtbudget bleibt bei 5888 KiB.
+- **Namen bleiben ungekürzt**, und `lineLimit` hält die Zeilen kurz: `JS-FEHLER`-Stacks vom Gerät nennen weiter die echte Funktion. Namen zu kürzen brächte ein weiteres Viertel (≈ 2,7 MiB) und bleibt als Reserve.
+- **Budget aufgeteilt** (`pnpm check:bundle`): Kern höchstens 3584 KiB, je Minispiel höchstens 16 KiB (sechs Spiele von vor dem Baukasten bzw. Schnellfeuer: 40 KiB), gesamt 5888 KiB = Kern + 200 × 11,5 KiB. So fällt ein zu schweres Spiel in seinem eigenen PR auf, nicht erst nach der zehnten Welle. Das Skript gibt dazu eine Prognose für 200 Spiele aus.
+- **Verworfen, Spiele einzeln nachladen:** Das brauchte einen neuen Weg im Vertrag mit Swift, viele Dateien in der Nutzlast und einen Ladezustand vor jedem Spiel. Es sparte nur den kleinen Spiele-Anteil; der Kern bliebe ganz.
+- **Neu bewerten,** wenn die Prognose über das Gesamtbudget steigt oder die App auf der Apple TV merklich langsamer startet (`Bündel geladen: … ms` im App-Log). Auf der echten Apple TV ist die neue Größe nicht gemessen.

@@ -3,7 +3,7 @@
 // dem App-Bundle (`prepare.sh`). Läuft im normalen `pnpm build`.
 //
 // `bundle({ write: false })` liefert den Code im Speicher (Bündel-Test in `test/`).
-import { copyFileSync, mkdirSync, statSync } from 'node:fs';
+import { copyFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,8 @@ import { build } from 'esbuild';
 const here = dirname(fileURLToPath(import.meta.url));
 export const DIST = join(here, 'dist');
 export const BUNDLE_FILE = join(DIST, 'chaos-host.js');
+/** Größe je Quelldatei (esbuild-Metafile) für `pnpm check:bundle`; `prepare.sh` kopiert sie nicht. */
+export const META_FILE = join(DIST, 'chaos-host.meta.json');
 export const WASM_FILE = join(DIST, 'HavokPhysics.wasm');
 /** Havok als ESM-Build: lädt synchron über `instantiateWasm` (siehe `src/main.ts`). */
 export const HAVOK_WASM_SOURCE = createRequire(import.meta.url).resolve(
@@ -37,9 +39,15 @@ export async function bundle({ write = true } = {}) {
     define: { 'import.meta.url': 'undefined' },
     legalComments: 'none',
     minifySyntax: true,
+    // Ohne Leerraum gut ein Drittel kleiner (CHAOS-252, ADR-019 Nachtrag). Namen bleiben, und kurze
+    // Zeilen halten `JS-FEHLER`-Stacks vom Gerät lesbar (Funktionsname, Zeile, Spalte).
+    minifyWhitespace: true,
+    lineLimit: 160,
     logLevel: 'warning',
+    metafile: true,
     write,
   });
+  if (write) writeFileSync(META_FILE, JSON.stringify(result.metafile));
   const file = result.outputFiles?.[0];
   return file ? file.text : '';
 }
