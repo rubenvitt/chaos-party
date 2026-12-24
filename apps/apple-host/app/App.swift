@@ -504,6 +504,8 @@ extension StageView {
                     MainActor.assumeIsolated { loop?.capture(to: "\(path)-\(String(format: "%03d", n)).png") }
                 }
             }
+            loop.hold = { [weak stage] in stage?.warming ?? false }
+            stage.displayIdle = { [weak loop] in loop?.isIdle ?? true }
             coordinator.loop = loop
             coordinator.stage = stage
             EventSnapshots.attach(stage: stage, loop: loop, runtime: runtime)

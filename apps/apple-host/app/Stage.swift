@@ -178,6 +178,7 @@ final class Stage {
     }
 
     func apply(_ s: RenderState) {
+        guard !warming else { return }
         let now = CACurrentMediaTime()
         let dt = lastApply > 0 ? min(0.1, now - lastApply) : 0
         lastApply = now
@@ -290,11 +291,18 @@ final class Stage {
     /// So viele Bilder rendert das Aufwärmen (je Hälfte bei Tag und bei Nacht).
     private static let warmUpFrames = 8
 
+    /// `true`, solange ein Aufwärmbild entsteht. Das erste dauert mehrere Sekunden (Shader), und der Render-Thread
+    /// hält die Puffer der Szene nur ungesichert: Blendete der Hauptthread sie derweil aus oder baute um, stürzte er in
+    /// `re::encodeDrawCalls` auf einem freigegebenen `MTLBuffer` ab (CHAOS-255). Darum ruhen `apply` und Anzeige so lange.
+    private(set) var warming = false
+    /// Kein Bild der Anzeige mehr im Flug (`RenderLoop.isIdle`).
+    var displayIdle: (() -> Bool)?
+
     /// Beim ersten Minispiel nach dem Start erschien die Geometrie im tvOS-Simulator bis 2,2 s nach dem Aufbau
     /// (CHAOS-144): Der erste `MeshResource`-Bau und die ersten Shader der Minispiel-Materialien fielen in die Anleitung.
     /// Darum einmal nach dem Laden: Minispiel-Bühne mit allen Varianten aufbauen (`MinigameScene.prepareWarmUp`) und
     /// ein paar Bilder unsichtbar in eine kleine Textur rendern, mit demselben Renderer, Format und Kantenglätten wie
-    /// die Anzeige. Die Anzeige zeigt währenddessen weiter das Brett.
+    /// die Anzeige. Die Anzeige behält währenddessen ihr letztes Bild.
     private func warmUp() async {
         guard let scene = minigame, let device = MTLCreateSystemDefaultDevice() else { return }
         let t0 = CACurrentMediaTime()
@@ -307,6 +315,11 @@ final class Stage {
             scene.finishWarmUp()
             return
         }
+        warming = true
+        defer { warming = false }
+        // Auch die ersten Bilder der Anzeige übersetzen Shader: erst ausblenden, wenn sie fertig sind.
+        let deadline = CACurrentMediaTime() + 10
+        while displayIdle?() == false, CACurrentMediaTime() < deadline { try? await Task.sleep(for: .milliseconds(5)) }
         var frames: [String] = []
         for frame in 0..<Self.warmUpFrames {
             scene.warmUpNight(frame >= Self.warmUpFrames / 2)
@@ -319,8 +332,8 @@ final class Stage {
                        frames.joined(separator: ", "), (CACurrentMediaTime() - t0) * 1000))
     }
 
-    /// Ein Bild der Minispiel-Szene in `output`; danach steht alles wieder wie vorher (im selben Durchlauf des
-    /// Hauptthreads, das nächste Bild der Anzeige sieht nichts davon).
+    /// Ein Bild der Minispiel-Szene in `output`; erst wenn es fertig ist, steht alles wieder wie vorher. Die Anzeige
+    /// rendert derweil nicht (`warming`) und sieht nichts davon.
     private func renderOffscreen(_ scene: MinigameScene, output: RealityRenderer.CameraOutput) async -> Bool {
         let saved = (camera: renderer.activeCamera, lighting: renderer.lighting, background: renderer.cameraSettings.colorBackground,
                      board: board?.root.isEnabled, lobby: lobby?.root.isEnabled, primitives: primitives.root.isEnabled, minigame: scene.root.isEnabled)
@@ -339,14 +352,14 @@ final class Stage {
                 hostLog("FEHLER Aufwärmen: \(error)")
                 continuation.resume(returning: false)
             }
-            board?.root.isEnabled = saved.board ?? false
-            lobby?.root.isEnabled = saved.lobby ?? false
-            primitives.root.isEnabled = saved.primitives
-            scene.root.isEnabled = saved.minigame
-            renderer.activeCamera = saved.camera
-            renderer.lighting = saved.lighting
-            renderer.cameraSettings.colorBackground = saved.background
         }
+        board?.root.isEnabled = saved.board ?? false
+        lobby?.root.isEnabled = saved.lobby ?? false
+        primitives.root.isEnabled = saved.primitives
+        scene.root.isEnabled = saved.minigame
+        renderer.activeCamera = saved.camera
+        renderer.lighting = saved.lighting
+        renderer.cameraSettings.colorBackground = saved.background
         return done
     }
 }

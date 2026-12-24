@@ -17,8 +17,8 @@ final class LobbyScene {
     private let backdrop: MinigameBackdrop
     private var seats: [Int: Seat] = [:]
     private var time: Double = 0
-    /// Einmal gebaute Figuren je Platz, Figur und Farbe. Sie werden nur ausgeblendet, nie freigegeben: Beim Aufwärmen
-    /// kann ein Bild mehrere Sekunden dauern, und der Render-Thread stürzte ab, wenn eine Figur darin schon weg war.
+    /// Einmal gebaute Figuren je Platz, Figur und Farbe. Beim Wechsel wird die alte nur ausgeblendet: So
+    /// verschwindet kein Puffer, den der Render-Thread noch zeichnet (vgl. `Stage.warming`), und es sind höchstens 16.
     private var figures: [String: Entity] = [:]
 
     private struct Seat {

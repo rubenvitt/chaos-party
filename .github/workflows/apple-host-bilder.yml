@@ -68,7 +68,7 @@ jobs:
 
       - name: Bot-Partie spielen und Bilder machen
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 15
         env:
           BRETT: ${{ inputs.brett || 'wackelwald' }}
         run: |
@@ -111,7 +111,7 @@ jobs:
           # Lobby mit drei Figuren und einem freien Platz (`--lobbybild` legt die Oberfläche darüber), dann eine Partie.
           lauf lobby 3 40 --bildtakt=8 --lobbybild="$bilder/lobby-oberflaeche.png"
           # Mehrere kurze Starts: Fehler beim Laden und Aufwärmen treten nicht jedes Mal auf.
-          for i in 1 2 3; do lauf "start-$i" 4 20; done
+          for i in 1 2 3 4 5 6; do lauf "start-$i" 4 16; done
           lauf partie 4 330 --autostart --runden=3 --bildtakt=15
 
       - name: Bilder verkleinern
