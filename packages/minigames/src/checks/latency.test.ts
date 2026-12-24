@@ -78,6 +78,28 @@ import { KRAN_BOT_ADAPTER } from '../spielzeugkran/bot.ts';
 import { SPIELZEUGKRAN_INFO } from '../spielzeugkran/info.ts';
 import { KATZEN_BOT_ADAPTER } from '../katzenbrett/bot.ts';
 import { KATZENBRETT_INFO } from '../katzenbrett/info.ts';
+import { SCHNECKEN_BOT_ADAPTER } from '../schneckenrennen/bot.ts';
+import { SCHNECKENRENNEN_INFO } from '../schneckenrennen/info.ts';
+import { BACH_BOT_ADAPTER } from '../bach-huepfen/bot.ts';
+import { BACH_HUEPFEN_INFO } from '../bach-huepfen/info.ts';
+import { ROLL_BOT_ADAPTER } from '../rolltreppen-chaos/bot.ts';
+import { ROLLTREPPEN_CHAOS_INFO } from '../rolltreppen-chaos/info.ts';
+import { KLETTER_BOT_ADAPTER } from '../kletterbaum/bot.ts';
+import { KLETTERBAUM_INFO } from '../kletterbaum/info.ts';
+import { AMEISEN_BOT_ADAPTER } from '../ameisenstrasse/bot.ts';
+import { AMEISENSTRASSE_INFO } from '../ameisenstrasse/info.ts';
+import { KLO_BOT_ADAPTER } from '../klopapier-abhang/bot.ts';
+import { KLOPAPIER_ABHANG_INFO } from '../klopapier-abhang/info.ts';
+import { RUTSCH_BOT_ADAPTER } from '../wasserrutsche/bot.ts';
+import { WASSERRUTSCHE_INFO } from '../wasserrutsche/info.ts';
+import { PARCOURS_BOT_ADAPTER } from '../gartenparcours/bot.ts';
+import { GARTENPARCOURS_INFO } from '../gartenparcours/info.ts';
+import { KREBS_BOT_ADAPTER } from '../krebsgang/bot.ts';
+import { KREBSGANG_INFO } from '../krebsgang/info.ts';
+import { FASS_BOT_ADAPTER } from '../fasslaeufer/bot.ts';
+import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
+import { AUFZIEH_BOT_ADAPTER } from '../aufzieh-wettlauf/bot.ts';
+import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { HEISSLUFT_BOT_ADAPTER } from '../heissluft-korridor/bot.ts';
 import { HEISSLUFT_KORRIDOR_INFO } from '../heissluft-korridor/info.ts';
 import { FOTO_BOT_ADAPTER } from '../tierfoto/bot.ts';
@@ -184,6 +206,18 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Stelzenlauf', () => slowSeatFactor(STELZENLAUF_INFO, STELZEN_BOT_ADAPTER)],
   ['Spielzeugkran', () => slowSeatFactor(SPIELZEUGKRAN_INFO, KRAN_BOT_ADAPTER)],
   ['Katzenbrett', () => slowSeatFactor(KATZENBRETT_INFO, KATZEN_BOT_ADAPTER)],
+  // Welle 9: Bei Rennen gewinnt sonst die schnellere Leitung.
+  ['Schneckenrennen', () => slowSeatFactor(SCHNECKENRENNEN_INFO, SCHNECKEN_BOT_ADAPTER)],
+  ['Bach-Hüpfen', () => slowSeatFactor(BACH_HUEPFEN_INFO, BACH_BOT_ADAPTER)],
+  ['Rolltreppen-Chaos', () => slowSeatFactor(ROLLTREPPEN_CHAOS_INFO, ROLL_BOT_ADAPTER)],
+  ['Kletterbaum', () => slowSeatFactor(KLETTERBAUM_INFO, KLETTER_BOT_ADAPTER)],
+  ['Ameisenstraße', () => slowSeatFactor(AMEISENSTRASSE_INFO, AMEISEN_BOT_ADAPTER)],
+  ['Klopapier-Abhang', () => slowSeatFactor(KLOPAPIER_ABHANG_INFO, KLO_BOT_ADAPTER)],
+  ['Wasserrutsche', () => slowSeatFactor(WASSERRUTSCHE_INFO, RUTSCH_BOT_ADAPTER)],
+  ['Gartenparcours', () => slowSeatFactor(GARTENPARCOURS_INFO, PARCOURS_BOT_ADAPTER)],
+  ['Krebsgang', () => slowSeatFactor(KREBSGANG_INFO, KREBS_BOT_ADAPTER)],
+  ['Aufzieh-Wettlauf', () => slowSeatFactor(AUFZIEH_WETTLAUF_INFO, AUFZIEH_BOT_ADAPTER)],
+  ['Fassläufer', () => slowSeatFactor(FASSLAEUFER_INFO, FASS_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

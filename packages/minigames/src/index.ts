@@ -99,6 +99,17 @@ import { jonglierRobo } from './jonglier-robo/index.ts';
 import { stelzenlauf } from './stelzenlauf/index.ts';
 import { spielzeugkran } from './spielzeugkran/index.ts';
 import { katzenbrett } from './katzenbrett/index.ts';
+import { schneckenrennen } from './schneckenrennen/index.ts';
+import { bachHuepfen } from './bach-huepfen/index.ts';
+import { rolltreppenChaos } from './rolltreppen-chaos/index.ts';
+import { kletterbaum } from './kletterbaum/index.ts';
+import { ameisenstrasse } from './ameisenstrasse/index.ts';
+import { klopapierAbhang } from './klopapier-abhang/index.ts';
+import { wasserrutsche } from './wasserrutsche/index.ts';
+import { gartenparcours } from './gartenparcours/index.ts';
+import { krebsgang } from './krebsgang/index.ts';
+import { aufziehWettlauf } from './aufzieh-wettlauf/index.ts';
+import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -194,6 +205,17 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   stelzenlauf,
   spielzeugkran,
   katzenbrett,
+  schneckenrennen,
+  bachHuepfen,
+  rolltreppenChaos,
+  kletterbaum,
+  ameisenstrasse,
+  klopapierAbhang,
+  wasserrutsche,
+  gartenparcours,
+  krebsgang,
+  aufziehWettlauf,
+  fasslaeufer,
   pumpDuell,
   pumpSolo,
   pumpRiese,

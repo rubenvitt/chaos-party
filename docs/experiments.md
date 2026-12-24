@@ -3800,3 +3800,70 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am meisten entscheidet d
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 114–164 ms, am langsamsten Jonglier-Robo. Draw Calls im Median 189–345, am meisten Steinmännchen und Neige-Labyrinth, unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §65).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 88 Spiele). Keine weitere Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §65).
+
+## EXP-060: Familien-Welle 9 „Rennen & Parcours“ – elf Minispiele (2026-12-24, CHAOS-102)
+
+**Hypothese / gewünschtes Spielerlebnis:** Ein Rennen ist spannend, wenn bis kurz vor Schluss alle gewinnen können und jeder sieht, wer vorn liegt. Jedes Rennen stellt eine andere Frage: wann verstecken, welcher Stein, welche Rolltreppe, wo ausruhen, mit welcher Ameise, auf wessen Papier, wie schnell in die Kurve, wann springen, welche Richtung, wie fest aufziehen, wie knapp absteigen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Je Spiel treten Bots an, die nur drücken, stur geradeaus laufen oder immer dieselbe Taktik spielen. Für die Kamera standen geteiltes Bild, mitfahrende Kamera und ein Platz ganz ohne Kamerafahrt zur Wahl (ADR-021 Nachtrag 13).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 100 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode, Bilder mitten aus Bot-Partien.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 88 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-081 Schneckenrennen | 0 % | 3 % | 10,2 | 9 % | 65 % | 1,14 (Dauerdrücken (kriecht stur)) | 0,99 / 0,81 | 484 |
+| MG-082 Bach-Hüpfen | 0 % | 7 % | 3,1 | 5 % | 79 % | 0,03 (Dauerdrücken (springt geradeaus)) | 1,00 / 0,92 | 568 |
+| MG-083 Rolltreppen-Chaos | 0 % | 11 % | 2,7 | 7 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 0,90 / 0,77 | 481 |
+| MG-084 Kletterbaum | 0 % | 9 % | 7,6 | 3 % | 68 % | 0,30 (Dauerdrücken (klammert sich fest)) | 0,99 / 0,89 | 582 |
+| MG-085 Ameisenstraße | 0 % | 9 % | 3,1 | 13 % | 43 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 0,88 / 0,86 | 528 |
+| MG-086 Klopapier-Abhang | 0 % | 1 % | 14,5 | 15 % | 36 % | 0,96 (Dauerdrücken (ohne Wirkung)) | 0,77 / 0,71 | 528 |
+| MG-087 Wasserrutsche | 0 % | 10 % | 4,1 | 14 % | 43 % | 1,02 (Dauerdrücken (ohne Wirkung)) | 0,79 / 0,75 | 502 |
+| MG-088 Gartenparcours | 0 % | 1 % | 11,0 | 7 % | 61 % | 0,78 (Rennt innen und springt pausenlos) | 0,96 / 0,85 | 554 |
+| MG-089 Krebsgang | 0 % | 2 % | 9,1 | 4 % | 75 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 0,99 / 0,95 | 509 |
+| MG-090 Aufzieh-Wettlauf | 0 % | 5 % | 11,2 | 12 % | 59 % | 0,21 (Zieht immer sehr fest auf) | 0,93 / 0,83 | 554 |
+| MG-210 Fassläufer | 0 % | 0 % | 16,5 | 14 % | 62 % | 0,11 (Bremst nie, springt beim ersten Grün) | 0,88 / 0,79 | 480 |
+
+Alle elf Spiele bestehen alle Schwellen ohne Ausnahme. Gleichstände gibt es nicht, weil nur der Erste die volle Strecke bekommt. Am meisten entscheidet das Können in Bach-Hüpfen und Krebsgang.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | Siegfaktor |
+| --- | --- |
+| Schneckenrennen | 0,80 |
+| Bach-Hüpfen | 0,56 |
+| Rolltreppen-Chaos | 0,56 |
+| Kletterbaum | 0,78 |
+| Ameisenstraße | 0,56 |
+| Klopapier-Abhang | 0,67 |
+| Wasserrutsche | 0,70 |
+| Gartenparcours | 0,62 |
+| Krebsgang | 0,84 |
+| Aufzieh-Wettlauf | 0,74 |
+| Fassläufer | 0,96 |
+
+`checks/latency.test.ts` hält mindestens 0,4 je Spiel fest.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Bach-Hüpfen:** Wer 100 ms später springt, verlor fast immer. Jetzt zählt ein Druck schon kurz vor der Landung.
+- **Krebsgang und Ameisenstraße:** Ein kurzer Halt an Burg und Fähnchen nimmt der schnelleren Leitung den Vorteil. Beim Krebsgang konnten Krebse zwischen Randstein und Wand hängen bleiben. Randsteine liegen jetzt dicht an der Wand, in 160 nachgespielten Läufen blieb danach keiner mehr stecken.
+- **Kletterbaum:** Wer zu weit zurückfiel, wurde hochgezogen und bekam die Meter geschenkt. Mitgezogen wird weiter, gezählt wird es nicht mehr.
+- **Gartenparcours:** Dauerhüpfen auf der Innenbahn war mit Siegfaktor 2,67 die beste Taktik. In der Luft geht es jetzt langsamer voran, und die Bots springen später ab.
+- **Klopapier-Abhang und Wasserrutsche:** Beide rollten von allein ins Ziel. Jetzt muss man sich erst abstoßen.
+- **Rolltreppen-Chaos:** Die Figuren verschwanden hinter den Treppen. Sie sind jetzt größer und laufen davor.
+- **Fassläufer:** Mit zwei Knöpfen (A bremst, B springt) war das Spiel dem Stelzenlauf und dem Aufzieh-Wettlauf zu ähnlich (Mindestabstand README §5.5). Jetzt genügt A: Der Schritt wird zum Sprung, sobald die nächste Tonne grün leuchtet.
+
+**Abweichungen von der Skizze:** Die Rolltreppen kündigen ihren Richtungswechsel an, ohne Vorwarnung wäre es reines Glück. Die Wasserrutsche belohnt Spritzwasser am Rand mit Schwung statt mit Abkürzungen. Beim Krebsgang verschont die Welle, wer sich eingräbt.
+
+**M3-Kandidat Aufzieh-Takt (CHAOS-79):** Mit MG-090 zusammengelegt. Der Wettlauf übernimmt Schlüssel und Feder, der Taktteil steckt schon im Raupen-Metronom (MG-036).
+
+**Subjektive Fragen an den Spieltest:** Bleibt es bis zum Ziel spannend? Findet man sich auf den mitfahrenden Bahnen zurecht? Ist seitwärts laufen lustig oder nur verwirrend? Fühlt sich das Abstürzen am Baum fair an?
+
+**Grenze der Messung:** Bots kennen Abstände und Tempo genau, Menschen schätzen sie. Die Verspätung ist simuliert.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 208 bis 368 Zeichenaufrufe (Median) bei 96 bis 174 ms je Bild. Bildrate auf echter GPU: offen (Gerätecheckliste §66).
+
+**Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 99 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §66).

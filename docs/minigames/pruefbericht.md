@@ -98,6 +98,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | stelzenlauf | 200 | 10 % | 5 % | 8,9 | 5 % | 77 % | 0,58 (Tippt stur im Takt abwechselnd) | 2,0 |
 | spielzeugkran | 200 | 3 % | 15 % | 8,1 | 12 % | 57 % | 0,00 (Dauerdrücken (lässt sofort los)) | 26,8 |
 | katzenbrett | 200 | 19 % | 4 % | 3,6 | 7 % | 26 % | 0,00 (Dauerdrücken (tippt nur kurz)) | 3,0 |
+| schneckenrennen | 200 | 0 % | 3 % | 10,2 | 9 % | 65 % | 1,14 (Dauerdrücken (kriecht stur)) | 4,0 |
+| bach-huepfen | 200 | 0 % | 7 % | 3,1 | 5 % | 79 % | 0,03 (Dauerdrücken (springt geradeaus)) | 12,0 |
+| rolltreppen-chaos | 200 | 0 % | 11 % | 2,7 | 7 % | 51 % | 0,92 (Dauerdrücken (ohne Wirkung)) | 3,6 |
+| kletterbaum | 200 | 0 % | 9 % | 7,6 | 3 % | 68 % | 0,30 (Dauerdrücken (klammert sich fest)) | 7,7 |
+| ameisenstrasse | 200 | 0 % | 9 % | 3,1 | 13 % | 43 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 24,3 |
+| klopapier-abhang | 200 | 0 % | 1 % | 14,5 | 15 % | 36 % | 0,96 (Dauerdrücken (ohne Wirkung)) | 17,8 |
+| wasserrutsche | 200 | 0 % | 10 % | 4,1 | 14 % | 43 % | 1,02 (Dauerdrücken (ohne Wirkung)) | 4,1 |
+| gartenparcours | 200 | 0 % | 1 % | 11,0 | 7 % | 61 % | 0,78 (Rennt innen und springt pausenlos) | 11,9 |
+| krebsgang | 200 | 0 % | 2 % | 9,1 | 4 % | 75 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 8,2 |
+| aufzieh-wettlauf | 200 | 0 % | 5 % | 11,2 | 12 % | 59 % | 0,21 (Zieht immer sehr fest auf) | 1,9 |
+| fasslaeufer | 200 | 0 % | 0 % | 16,5 | 14 % | 62 % | 0,11 (Bremst nie, springt beim ersten Grün) | 3,4 |
 
 ## Ergebnis je Spiel
 
@@ -189,6 +200,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **stelzenlauf:** besteht
 - **spielzeugkran:** besteht
 - **katzenbrett:** besteht
+- **schneckenrennen:** besteht
+- **bach-huepfen:** besteht
+- **rolltreppen-chaos:** besteht
+- **kletterbaum:** besteht
+- **ameisenstrasse:** besteht
+- **klopapier-abhang:** besteht
+- **wasserrutsche:** besteht
+- **gartenparcours:** besteht
+- **krebsgang:** besteht
+- **aufzieh-wettlauf:** besteht
+- **fasslaeufer:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -417,6 +439,37 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | katzenbrett | Dauerdrücken (tippt nur kurz) | 0,00 |
 | katzenbrett | Hält beide Knöpfe | 0,00 |
 | katzenbrett | Neigt stur hin und her | 0,00 |
+| schneckenrennen | Dauerdrücken (kriecht stur) | 1,14 |
+| schneckenrennen | Zieht sich nie ein | 0,00 |
+| schneckenrennen | Versteckt sich beim ersten Schatten | 0,00 |
+| bach-huepfen | Dauerdrücken (springt geradeaus) | 0,03 |
+| bach-huepfen | Springt sofort irgendwohin nach vorn | 0,00 |
+| rolltreppen-chaos | Dauerdrücken (ohne Wirkung) | 0,92 |
+| rolltreppen-chaos | Nimmt stur die nächste Treppe | 0,01 |
+| kletterbaum | Dauerdrücken (klammert sich fest) | 0,30 |
+| kletterbaum | Klettert ohne Pause | 0,01 |
+| kletterbaum | Rastet auf jedem Ast ganz | 0,06 |
+| ameisenstrasse | Dauerdrücken (ohne Wirkung) | 1,05 |
+| ameisenstrasse | Hält immer stur aufs Fähnchen | 0,80 |
+| ameisenstrasse | Steigt auf und nie wieder ab | 0,00 |
+| klopapier-abhang | Dauerdrücken (ohne Wirkung) | 0,96 |
+| klopapier-abhang | Lenkt nie | 0,04 |
+| klopapier-abhang | Fährt immer dem Vordermann nach | 0,66 |
+| wasserrutsche | Dauerdrücken (ohne Wirkung) | 1,02 |
+| wasserrutsche | Liegt immer flach und lenkt nie | 0,00 |
+| wasserrutsche | Bremst in jeder Kurve voll | 0,00 |
+| gartenparcours | Dauerdrücken (hüpft im Stand) | 0,00 |
+| gartenparcours | Rennt innen und springt pausenlos | 0,78 |
+| gartenparcours | Rennt innen und springt nie | 0,00 |
+| krebsgang | Dauerdrücken (ohne Wirkung) | 1,05 |
+| krebsgang | Läuft stur hin und her, gräbt nie | 0,96 |
+| krebsgang | Lenkt wie bei einer normalen Figur | 0,00 |
+| aufzieh-wettlauf | Dauerdrücken (zieht nur kurz auf) | 0,00 |
+| aufzieh-wettlauf | Zieht immer nur kurz auf | 0,00 |
+| aufzieh-wettlauf | Zieht immer sehr fest auf | 0,21 |
+| fasslaeufer | Dauerdrücken (ohne Wirkung) | 0,00 |
+| fasslaeufer | Tippt stur zweimal je Sekunde | 0,00 |
+| fasslaeufer | Bremst nie, springt beim ersten Grün | 0,11 |
 
 ## Vielfalts-Steckbriefe
 
@@ -510,3 +563,14 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | stelzenlauf | balancieren | zuerst | strecke | schraeg | AB | FFA | ruhig | garten | beeren-rally | 3 / 7 |
 | spielzeugkran | stapeln | ueberleben | buehne | seite | SA | FFA | wechselnd | spielzimmer | nussregen-netz | 3 / 7 |
 | katzenbrett | balancieren | ueberleben | bahnen | seite | AB | FFA | ruhig | teich | kirschbaum-ruetteln | 3 / 7 |
+| schneckenrennen | verstecken | zuerst | strecke | draufsicht | AB | FFA | wechselnd | garten | beeren-rally | 3 / 7 |
+| bach-huepfen | waehlen | zuerst | eckig | draufsicht | SA | FFA | wechselnd | teich | kruemel-kehraus | 3 / 7 |
+| rolltreppen-chaos | waehlen | zuerst | buehne | fest | S | FFA | hektisch | spielzimmer | drei-tueren | 3 / 7 |
+| kletterbaum | zocken | zuerst | frei | seite | SA | FFA | ruhig | wald | nussregen-netz | 3 / 7 |
+| ameisenstrasse | fahren | zuerst | rund | draufsicht | S | FFA | ruhig | garten | rasensprenger-rodeo | 3 / 7 |
+| klopapier-abhang | fahren | zuerst | frei | schraeg | S | FFA | wechselnd | bad | beeren-rally | 3 / 7 |
+| wasserrutsche | dosieren | zuerst | bahnen | verfolger | S | FFA | hektisch | bad | kanu-paddel | 3 / 7 |
+| gartenparcours | rennen | zuerst | rund | fest | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| krebsgang | rennen | zuerst | eckig | fest | S | FFA | wechselnd | teich | beeren-rally | 3 / 7 |
+| aufzieh-wettlauf | zocken | zuerst | bahnen | schraeg | AB | FFA | hektisch | spielzimmer | bienenstock-honig | 3 / 7 |
+| fasslaeufer | balancieren | zuerst | bahnen | fest | A | FFA | hektisch | teich | kirschbaum-ruetteln | 3 / 7 |

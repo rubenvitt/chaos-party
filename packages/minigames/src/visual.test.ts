@@ -620,6 +620,17 @@ const EXPECTED: Record<string, readonly string[]> = {
   stelzenlauf: ['untergrund', 'stelze', 'wackelanzeige', 'wackelkugel', 'zielbogen'],
   spielzeugkran: ['palette', 'laster', 'kranschiene', 'laufkatze', 'kranseil', 'kiste'],
   katzenbrett: ['katzenbrett', 'katze', 'fisch', 'blasen', 'schnurrherz'],
+  schneckenrennen: ['schneckenhaus', 'vogelschatten', 'vogel', 'salatblatt', 'ziellinie'],
+  'bach-huepfen': ['trittstein', 'schildkroete', 'zielmarke'],
+  'rolltreppen-chaos': ['stockwerk', 'rolltreppe', 'treppenpfeil', 'rutschstange'],
+  kletterbaum: ['baumrinde', 'ast', 'nusswarnung', 'nusshagel', 'kraftbalken', 'baumhaus'],
+  ameisenstrasse: ['ameise', 'ameisenweg', 'ameisenbau', 'faehnchen'],
+  'klopapier-abhang': ['klorolle', 'papierbahn', 'kiesel', 'stumpf', 'zielbogen'],
+  wasserrutsche: ['rinne', 'kurvenpfeil', 'spritzwasser', 'roehrenring', 'zielbogen'],
+  gartenparcours: ['gartenschlauch', 'hecke', 'beet', 'rechen'],
+  krebsgang: ['krebs', 'sandburg', 'strandstein', 'welle', 'wellenwarnung'],
+  'aufzieh-wettlauf': ['blechtier', 'aufziehschluessel', 'federanzeige', 'rampe', 'ziellinie'],
+  fasslaeufer: ['tonne', 'sprungring', 'tempoanzeige', 'bachwelle', 'zielbogen'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

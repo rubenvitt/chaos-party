@@ -130,6 +130,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'stelzenlauf', playMs: 50_000, scoring: 'higher' },
   { id: 'spielzeugkran', playMs: 55_000, scoring: 'higher' },
   { id: 'katzenbrett', playMs: 45_000, scoring: 'higher' },
+  { id: 'schneckenrennen', playMs: 55_000, scoring: 'higher' },
+  { id: 'bach-huepfen', playMs: 60_000, scoring: 'higher' },
+  { id: 'rolltreppen-chaos', playMs: 60_000, scoring: 'higher' },
+  { id: 'kletterbaum', playMs: 60_000, scoring: 'higher' },
+  { id: 'ameisenstrasse', playMs: 60_000, scoring: 'higher' },
+  { id: 'klopapier-abhang', playMs: 60_000, scoring: 'higher' },
+  { id: 'wasserrutsche', playMs: 60_000, scoring: 'higher' },
+  { id: 'gartenparcours', playMs: 60_000, scoring: 'higher' },
+  { id: 'krebsgang', playMs: 60_000, scoring: 'higher' },
+  { id: 'aufzieh-wettlauf', playMs: 60_000, scoring: 'higher' },
+  { id: 'fasslaeufer', playMs: 60_000, scoring: 'higher' },
 ];
 
 /**
