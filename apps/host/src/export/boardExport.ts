@@ -27,6 +27,7 @@ import { demoStartMessage } from '../board/demo.ts';
 import { createBoardDirector } from '../board/director.ts';
 import { TILE_TOP } from '../board/natureBoard.ts';
 import { CAROUSEL_NODE, WHEEL_NODE } from '../board/rides.ts';
+import { isSeaMesh } from '../nature/sea.ts';
 import { FIELD_ANCHOR_GROUP, fieldAnchors } from './anchors.ts';
 
 declare global {
@@ -127,8 +128,10 @@ async function run(): Promise<void> {
 
   console.log(`Export: ${String(instanced.length)} Instanz-Gruppen, schreibe GLB …`);
   const glb = await GLTF2Export.GLBAsync(scene, 'brett', {
+    // Meer, ferne Inseln und Wolken (CHAOS-253) gibt es nur im Browser-Host.
     // Kamera und Licht setzt Bevy selbst (sonst rendert eine zweite Kamera aus dem GLB mit).
-    shouldExportNode: (node) => !isFigure(node) && node.isEnabled() && !(node instanceof Camera),
+    shouldExportNode: (node) =>
+      !isFigure(node) && node.isEnabled() && !(node instanceof Camera) && !isSeaMesh(node.name),
     // Figuren-Animationen zeigen sonst auf ausgelassene Knoten (ungültiges glTF); die Kulisse
     // bewegt Babylon per Code, nicht per Animation.
     shouldExportAnimation: () => false,

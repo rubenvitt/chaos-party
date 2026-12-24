@@ -250,26 +250,92 @@ body,
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding: 88px 24px 24px;
-  background: rgb(27 21 48 / 35%);
+  grid-template-columns: 340px 1fr 440px;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  /* Die Mitte gehört der Szene mit den Figuren (CHAOS-253). */
+  pointer-events: none;
+}
+
+.lobby > * {
+  pointer-events: auto;
+}
+
+/* Fernseher und große Fenster: Karten wachsen mit, damit sie vom Sofa aus lesbar sind. */
+@media (min-width: 1700px) and (min-height: 940px) {
+  .lobby,
+  .host[data-phase='lobby'] .hud {
+    zoom: 1.35;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1300px) {
+  .lobby,
+  .host[data-phase='lobby'] .hud {
+    zoom: 1.8;
+  }
+}
+
+/* Großer Schriftzug in der freien Mitte zwischen den Karten. */
+.host[data-phase='lobby'] .hud-title {
+  position: absolute;
+  top: 26px;
+  left: 380px;
+  right: 480px;
+  text-align: center;
+}
+
+.host[data-phase='lobby'] .hud-title h1 {
+  font-size: 66px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #ffd23f;
+  -webkit-text-stroke-width: 10px;
+  text-shadow: 0 7px 0 #1b1530;
+  transform: rotate(-3deg);
+  transform-origin: center;
+}
+
+.host[data-phase='lobby'] .hud-title p {
+  margin: 14px 0 0;
+  font-size: 18px;
+}
+
+.host[data-phase='lobby'] .hud-connection {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(calc(-50% - 50px));
+}
+
+.host[data-phase='lobby'] .player-toasts {
+  top: 176px;
+  transform: translateX(calc(-50% - 50px));
+}
+
+.host[data-phase='lobby'] .player-toast {
+  font-size: 20px;
+  padding: 6px 18px 6px 10px;
 }
 
 .lobby-card {
-  display: grid;
-  grid-template-columns: auto minmax(420px, 500px);
-  gap: 32px;
-  max-height: 100%;
-  padding: 24px 28px;
+  box-sizing: border-box;
+  max-height: calc(100vh - 48px);
+  padding: 20px;
   border: 4px solid #1b1530;
   border-radius: 28px;
   background: #fffaf0;
-  box-shadow: 0 8px 0 #1b1530;
+  box-shadow:
+    0 7px 0 #1b1530,
+    0 22px 40px rgb(10 12 40 / 35%);
   overflow: auto;
 }
 
 .lobby-card--waiting {
   display: block;
+  grid-column: 1 / -1;
+  justify-self: center;
   max-width: 560px;
 }
 
@@ -351,9 +417,9 @@ body,
 
 .join-code {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-top: 12px;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
 }
 
 .join-code span {
@@ -365,16 +431,17 @@ body,
 }
 
 .join-code strong {
-  font-size: 44px;
+  font-size: 42px;
+  line-height: 1.1;
   font-weight: 900;
-  letter-spacing: 6px;
+  letter-spacing: 5px;
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 .join-url {
   margin: 4px 0 0;
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   word-break: break-all;
 }
@@ -395,6 +462,8 @@ body,
 }
 
 .lobby-side {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -407,7 +476,7 @@ body,
 
 .lobby-players {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -418,12 +487,12 @@ body,
 .lobby-player {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto auto;
   align-items: center;
-  column-gap: 12px;
+  column-gap: 10px;
   row-gap: 4px;
-  min-height: 92px;
+  min-height: 74px;
   padding: 8px 12px 8px 8px;
   border: 3px solid #1b1530;
   border-top: 8px solid var(--player-color);
@@ -433,8 +502,8 @@ body,
 }
 
 .lobby-player .character-portrait {
-  width: 68px;
-  height: 68px;
+  width: 54px;
+  height: 54px;
 }
 
 .lobby-player-figure {
@@ -483,7 +552,7 @@ body,
 .lobby-player-state {
   align-self: start;
   justify-self: start;
-  padding: 1px 10px;
+  padding: 1px 8px;
   border: 2px solid #1b1530;
   border-radius: 999px;
   background: #f3efff;
@@ -554,10 +623,11 @@ body,
 
 .lobby-rounds-option {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 4px 8px 6px;
+  padding: 4px 4px 6px;
   border: 3px solid #1b1530;
   border-radius: 14px;
   background: #fff;
@@ -582,7 +652,16 @@ body,
 .lobby-rounds-time {
   font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
   opacity: 0.7;
+}
+
+/* Vier Möglichkeiten (eigene Rundenzahl vom Server): Dauer umbrechen statt überlaufen. */
+.lobby-rounds-option:first-child:nth-last-child(n + 4) .lobby-rounds-time,
+.lobby-rounds-option:first-child:nth-last-child(n + 4) ~ .lobby-rounds-option .lobby-rounds-time {
+  font-size: 11px;
+  line-height: 1.1;
+  white-space: normal;
 }
 
 /* Brett-Auswahl (CHAOS-197): Wechselknopf neben der Rundenwahl, gleiche Optik, Name statt Zahl. */
@@ -677,12 +756,12 @@ body,
 }
 
 .lobby-toggle-label {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 900;
 }
 
 .lobby-toggle-detail {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   opacity: 0.7;
 }
@@ -779,6 +858,10 @@ body,
 }
 
 .join-help {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 44px;
   padding: 10px 14px;
   border: 3px solid #d55e00;
   border-radius: 14px;
@@ -938,24 +1021,10 @@ body,
 /* ------------------------------------------------------------------------- */
 
 /* Am Brett tagsüber dunkel auf hellem Himmel, ab der Dämmerung hell (unten). */
+/* Unterzeile wie in der Lobby hell mit dunklem Schein: lesbar auf Wiese, Schnee und bei Nacht. */
 .board-hud .hud-title p {
   font-size: 18px;
   font-weight: 800;
-  color: #1b1530;
-  opacity: 0.75;
-  text-shadow: none;
-  transition:
-    color 1.5s ease,
-    text-shadow 1.5s ease;
-}
-
-/* Dämmerung und Nacht (Lichtverlauf, CHAOS-63): helle Unterzeile mit dunklem Schein. */
-.board-hud[data-sky='dunkel'] .hud-title p {
-  color: #fffaf0;
-  opacity: 0.95;
-  text-shadow:
-    0 1px 2px rgb(10 12 30 / 80%),
-    0 0 10px rgb(10 12 30 / 60%);
 }
 
 /* Banner und Status oben mittig, Ticker rechts, Spielerleiste unten – das Brett bleibt frei. */
@@ -2444,12 +2513,17 @@ body,
 .lobby-ai-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
 }
 
 .lobby-ai-controls .ai-badge {
-  font-size: 15px;
+  font-size: 12px;
+}
+
+.lobby-ai-controls .lobby-ai-strength {
+  padding: 2px 6px;
+  font-size: 12px;
 }
 
 .lobby-ai-strength,

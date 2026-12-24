@@ -26,6 +26,7 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import type { NatureMaterials } from './materials.ts';
 import { fbm } from './noise.ts';
+import { animateGrass, paintMeadow, type MeadowColors, type SurfaceClock } from './shaders.ts';
 import type { Terrain } from './terrain.ts';
 
 // ---------------------------------------------------------------------------------------------
@@ -90,9 +91,39 @@ export function displace(mesh: Mesh, amount: number, frequency: number, seed: nu
   mesh.setVerticesData(VertexBuffer.NormalKind, fresh);
 }
 
+/**
+ * Normalen über alle Ecken am selben Ort mitteln. Die Ikosphäre legt je Dreieck eigene Ecken
+ * an; nach dem Verformen sähe Laub sonst facettiert aus wie Stein.
+ */
+function smoothNormals(mesh: Mesh): void {
+  const positions = mesh.getVerticesData(VertexBuffer.PositionKind);
+  const normals = mesh.getVerticesData(VertexBuffer.NormalKind);
+  if (!positions || !normals) return;
+  const sums = new Map<string, Vector3>();
+  const key = (i: number): string =>
+    [0, 1, 2].map((k) => Math.round((positions[i + k] ?? 0) * 1000)).join(',');
+  for (let i = 0; i < positions.length; i += 3) {
+    const sum = sums.get(key(i)) ?? Vector3.Zero();
+    sum.addInPlaceFromFloats(normals[i] ?? 0, normals[i + 1] ?? 0, normals[i + 2] ?? 0);
+    sums.set(key(i), sum);
+  }
+  for (const sum of sums.values()) sum.normalize();
+  const smooth: number[] = [];
+  for (let i = 0; i < positions.length; i += 3) {
+    const n = sums.get(key(i)) ?? Vector3.Up();
+    smooth.push(n.x, n.y, n.z);
+  }
+  mesh.setVerticesData(VertexBuffer.NormalKind, smooth);
+}
+
 // ---------------------------------------------------------------------------------------------
 // Insel
 // ---------------------------------------------------------------------------------------------
+
+/** Meeresspiegel unter der Grundhöhe der Wiese. */
+export const SEA_LEVEL = -1.38;
+/** Breite des Strands bis zur Wasserlinie. */
+export const BEACH_WIDTH = 1.9;
 
 /** Wiese (Höhenfeld im Inselumriss) und Erdkante bis unter die Insel. */
 export function buildIsland(
@@ -106,6 +137,8 @@ export function buildIsland(
     readonly ground?: Material;
     /** Tönung der Erdkante (Standard warmes Braun). */
     readonly cliffTint?: string;
+    /** Farbe des Strands (Standard heller Sand). */
+    readonly beach?: string;
   } = {},
 ): Mesh[] {
   const { shape } = terrain;
@@ -136,76 +169,102 @@ export function buildIsland(
   VertexData.ComputeNormals(positions, ground.getIndices() ?? [], normals);
   ground.setVerticesData(VertexBuffer.NormalKind, normals);
   const tiling = options.grassTiling ?? extent / 3.4;
-  ground.material = options.ground ?? mats.textured('leafy_grass', { u: tiling, tint: '#b8d48a' });
+  const meadow = mats.textured('leafy_grass', { u: tiling, tint: '#b8d48a', bump: 0.5 });
+  if (!options.ground && meadow instanceof PBRMaterial) paintMeadow(meadow);
+  ground.material = options.ground ?? meadow;
   ground.receiveShadows = true;
   ground.isPickable = false;
 
-  // Abhang: Ringe vom Grasrand nach unten, nach innen eingezogen.
-  const depths: [number, number][] = [
-    [0, 1],
-    [-0.5, 0.985],
-    [-1.3, 0.95],
-    [-2.3, 0.88],
-    [-3.2, 0.74],
-    [-3.9, 0.5],
-    [-4.2, 0.1],
-  ];
+  // Kante: kurze Erdstufe vom Grasrand nach unten, darunter läuft der Strand ins Meer.
   const steps = 200;
-  const paths = depths.map(([y, s], k) => {
+  const ring = (y: number, scale: number, out: number, wobble: number, seed: number): Vector3[] => {
     const path: Vector3[] = [];
     for (let i = 0; i <= steps; i++) {
       const a = (i / steps) * Math.PI * 2;
-      const wobble = k === 0 ? 0 : (fbm(Math.cos(a) * 2 + k, k * 0.7, Math.sin(a) * 2) - 0.5) * 0.9;
-      const r = terrain.rim(a) * s + wobble;
+      const n = (fbm(Math.cos(a) * 3 + seed, seed * 0.7, Math.sin(a) * 3) - 0.5) * 2 * wobble;
+      const r = terrain.rim(a) * scale + out + n;
       const x = shape.centerX + Math.cos(a) * r;
       const z = shape.centerZ + Math.sin(a) * r;
-      path.push(new Vector3(x, k === 0 ? terrain.height(x, z) - 0.02 : terrain.baseY + y, z));
+      path.push(new Vector3(x, y === 0 ? terrain.height(x, z) - 0.02 : terrain.baseY + y, z));
     }
     return path;
-  });
-  const cliff = CreateRibbon('abhang', { pathArray: paths, closePath: false }, scene);
+  };
+  const cliff = CreateRibbon(
+    'abhang',
+    {
+      pathArray: [
+        ring(0, 1, 0, 0, 0),
+        ring(-0.55, 1, 0.1, 0.06, 1),
+        ring(-0.85, 1, 0.06, 0.12, 2),
+        ring(-1.3, 1, 0.12, 0.2, 3),
+      ],
+      closePath: false,
+    },
+    scene,
+  );
   const circumference = 2 * Math.PI * Math.max(shape.halfX, shape.halfZ);
-  cliff.material = mats.textured('brown_mud_rocks_01', {
-    u: Math.round(circumference / 4),
-    v: 2,
-    tint: options.cliffTint ?? '#d9c2a8',
+  // Helle Erde, damit die Kante auch im eigenen Schatten nicht als schwarze Linie erscheint.
+  cliff.material = mats.plain(options.cliffTint ?? '#b98a58', {
+    roughness: 0.95,
+    bumpFrom: 'brown_mud_rocks_01',
+    bumpScale: Math.round(circumference / 4),
+    glow: 0.12,
   });
   cliff.receiveShadows = true;
   cliff.isPickable = false;
+  const beach = CreateRibbon(
+    'strand',
+    {
+      pathArray: [
+        ring(-0.98, 1, -0.4, 0.1, 5),
+        ring(-1.06, 1, 0.8, 0.25, 6),
+        ring(SEA_LEVEL + 0.03, 1, BEACH_WIDTH, 0.3, 7),
+        ring(SEA_LEVEL - 0.9, 1, BEACH_WIDTH + 2.6, 0.2, 8),
+      ],
+      closePath: false,
+    },
+    scene,
+  );
+  beach.material = mats.plain(options.beach ?? '#f2dcaa', { roughness: 0.95 });
+  beach.receiveShadows = true;
+  beach.isPickable = false;
+  beach.freezeWorldMatrix();
   ground.freezeWorldMatrix();
   cliff.freezeWorldMatrix();
-  return [ground, cliff];
+  return [ground, cliff, beach];
 }
 
 // ---------------------------------------------------------------------------------------------
 // Gras
 // ---------------------------------------------------------------------------------------------
 
+/** Höhe eines Halms vor der Skalierung je Instanz. */
+const BLADE_HEIGHT = 0.25;
+
 function grassBlade(scene: Scene, tipHex: string, name: string): Mesh {
-  const segments = 4;
-  const height = 0.27;
-  const width = 0.042;
+  const segments = 3;
+  const width = 0.075;
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
+  const normals: number[] = [];
   const base = Color3.FromHexString('#355d22').toLinearSpace();
   const tip = Color3.FromHexString(tipHex).toLinearSpace();
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
-    const w = width * (1 - t * 0.92);
-    const bend = t * t * 0.09;
-    positions.push(-w / 2, t * height, bend, w / 2, t * height, bend);
+    const w = width * (1 - Math.pow(t, 1.6) * 0.95);
+    const bend = t * t * 0.1;
+    positions.push(-w / 2, t * BLADE_HEIGHT, bend, w / 2, t * BLADE_HEIGHT, bend);
     const c = Color3.Lerp(base, tip, Math.pow(t, 0.8));
     colors.push(c.r, c.g, c.b, 1, c.r, c.g, c.b, 1);
+    // Normalen zeigen nach oben: Halme bekommen dasselbe Licht wie der Boden, die Wiese wirkt
+    // als weiche Fläche statt als Rauschen aus hellen und dunklen Strichen.
+    normals.push(0, 1, 0, 0, 1, 0);
     if (i < segments) {
       const k = i * 2;
       indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
     }
   }
-  const normals: number[] = [];
-  VertexData.ComputeNormals(positions, indices, normals);
-  // Normalen leicht nach oben kippen: Halme wirken im Licht weicher.
-  for (let i = 0; i < normals.length; i += 3) normals[i + 1] = (normals[i + 1] ?? 0) + 0.6;
   const data = new VertexData();
   data.positions = positions;
   data.indices = indices;
@@ -213,14 +272,14 @@ function grassBlade(scene: Scene, tipHex: string, name: string): Mesh {
   data.colors = colors;
   const blade = new Mesh(name, scene);
   data.applyToMesh(blade);
-  const mat = new PBRMaterial(`${name}-mat`, scene);
+  const mat = new PBRMaterial(`${name}-mat`, scene, true);
   mat.albedoColor = Color3.White();
-  mat.roughness = 0.75;
+  mat.roughness = 0.9;
   mat.metallic = 0;
+  mat.specularIntensity = 0.25;
   mat.backFaceCulling = false;
-  mat.twoSidedLighting = true;
-  mat.subSurface.isTranslucencyEnabled = true;
-  mat.subSurface.translucencyIntensity = 0.5;
+  // Beide Seiten gleich beleuchten (Normale bleibt oben).
+  mat.twoSidedLighting = false;
   blade.material = mat;
   blade.receiveShadows = true;
   blade.isPickable = false;
@@ -243,6 +302,10 @@ export interface GrassOptions {
   readonly rnd: () => number;
   /** Größe der Halme (Brett aus der Ferne: etwas größer). */
   readonly scale?: number;
+  /** Uhr der Szene: Halme wiegen sich im Wind. */
+  readonly clock: SurfaceClock;
+  /** Farben der Wiese (Standard {@link MEADOW}); Schnee am Frostgipfel. */
+  readonly colors?: MeadowColors;
 }
 
 /**
@@ -259,6 +322,15 @@ export function scatterGrass(scene: Scene, terrain: Terrain, options: GrassOptio
     Color3.Lerp(tip, Color3.FromHexString('#d8c46a'), 0.4).toHexString(),
   ];
   const blades = tips.map((hex, i) => grassBlade(scene, hex, `gras-${String(i)}`));
+  blades.forEach((blade, i) => {
+    if (!(blade.material instanceof PBRMaterial)) return;
+    animateGrass(blade.material, {
+      height: BLADE_HEIGHT,
+      shade: [1, 0.88, 1.12][i] ?? 1,
+      clock: options.clock,
+      ...(options.colors ? { colors: options.colors } : {}),
+    });
+  });
   const matrices: number[][] = tips.map(() => []);
   const scale = options.scale ?? 1;
   const m = new Matrix();
@@ -316,9 +388,99 @@ export function scatterGrass(scene: Scene, terrain: Terrain, options: GrassOptio
 // Bäume, Felsen, Pilze, Blumen
 // ---------------------------------------------------------------------------------------------
 
-const LEAF_TONES = ['#5f8f3c', '#6e9c42', '#557f36', '#7aa64a'] as const;
+const LEAF_TONES = ['#6fae3f', '#86bd48', '#5a9c3c', '#a3c64e'] as const;
+const NEEDLE_TONES = ['#3f8a55', '#4b9a5c', '#357a55'] as const;
 
-/** Laubbaum: Rindenstamm mit zwei Ästen, weiche Krone aus Blättermassen. Zwei Meshes. */
+/**
+ * Laub schattieren: Vertexfarben von dunkel (unten, innen) nach hell (oben, zur Sonne). Trägt
+ * die Form der Krone auch bei weichem Licht und kostet keinen Durchgang. `low`/`high` sind die
+ * Höhen im Baum, zwischen denen der Verlauf läuft.
+ */
+function shadeFoliage(mesh: Mesh, low: number, high: number): void {
+  mesh.computeWorldMatrix(true);
+  const world = mesh.getWorldMatrix();
+  const positions = mesh.getVerticesData(VertexBuffer.PositionKind);
+  const normals = mesh.getVerticesData(VertexBuffer.NormalKind);
+  if (!positions || !normals) return;
+  const colors: number[] = [];
+  const p = new Vector3();
+  const n = new Vector3();
+  for (let i = 0; i < positions.length; i += 3) {
+    Vector3.TransformCoordinatesFromFloatsToRef(
+      positions[i] ?? 0,
+      positions[i + 1] ?? 0,
+      positions[i + 2] ?? 0,
+      world,
+      p,
+    );
+    Vector3.TransformNormalFromFloatsToRef(
+      normals[i] ?? 0,
+      normals[i + 1] ?? 0,
+      normals[i + 2] ?? 0,
+      world,
+      n,
+    );
+    const height = Math.min(1, Math.max(0, (p.y - low) / (high - low)));
+    const up = n.y / (n.length() || 1);
+    const light = 0.34 + 0.42 * height + 0.24 * (up * 0.5 + 0.5);
+    // Schatten kühler, Licht wärmer.
+    colors.push(light * (0.86 + 0.14 * height), light, light * (1.06 - 0.22 * height), 1);
+  }
+  mesh.setVerticesData(VertexBuffer.ColorKind, colors);
+}
+
+/** Einzelne Blätter auf einer Kronenkugel: lösen die glatte Silhouette auf. */
+function leafTufts(
+  scene: Scene,
+  center: Vector3,
+  radius: number,
+  flatten: number,
+  count: number,
+  rnd: () => number,
+): Mesh {
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const indices: number[] = [];
+  for (let i = 0; i < count; i++) {
+    // Gleichmäßig verteilt (goldener Winkel), leicht gestreut; unten weniger.
+    const y = 1 - ((i + 0.5) / count) * 1.55;
+    const flat = Math.sqrt(Math.max(0, 1 - y * y));
+    const a = i * 2.399963 + rnd() * 0.5;
+    const n = new Vector3(Math.cos(a) * flat, y, Math.sin(a) * flat);
+    const size = radius * (0.26 + rnd() * 0.14);
+    const side = Vector3.Cross(n, new Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5)).normalize();
+    const along = Vector3.Cross(side, n).normalize();
+    // Blatt steht schräg von der Kugel ab.
+    const tipDir = n.scale(0.55).add(along.scale(0.85)).normalize();
+    const root = n.scale(radius * 0.99);
+    const mid = root.add(tipDir.scale(size * 0.55));
+    const tip = root.add(tipDir.scale(size * 1.25));
+    const corners = [
+      root,
+      mid.add(side.scale(size * 0.42)),
+      tip,
+      mid.subtract(side.scale(size * 0.42)),
+    ];
+    const first = positions.length / 3;
+    for (const c of corners) {
+      positions.push(center.x + c.x, center.y + c.y * flatten, center.z + c.z);
+      normals.push(n.x, n.y, n.z);
+    }
+    // Beide Seiten zeichnen (das Material blendet Rückseiten aus).
+    indices.push(first, first + 1, first + 2, first, first + 2, first + 3);
+    indices.push(first, first + 2, first + 1, first, first + 3, first + 2);
+  }
+  const data = new VertexData();
+  data.positions = positions;
+  data.normals = normals;
+  data.indices = indices;
+  data.uvs = new Array<number>((positions.length / 3) * 2).fill(0);
+  const mesh = new Mesh('laub', scene);
+  data.applyToMesh(mesh);
+  return mesh;
+}
+
+/** Laubbaum: Rindenstamm mit zwei Ästen, bauschige Krone mit Blättern. Zwei Meshes. */
 export function tree(
   scene: Scene,
   mats: NatureMaterials,
@@ -330,12 +492,11 @@ export function tree(
   const root = new TransformNode(name, scene);
   root.position = at.clone();
   root.scaling.setAll(scale);
-  root.rotation.y = rnd() * Math.PI * 2;
   const batch = new StaticBatch(name);
-  const bark = mats.textured('bark_brown_02', { u: 2, v: 3, tint: '#c8b8a8' });
+  const bark = mats.textured('bark_brown_02', { u: 2, v: 3, tint: '#e6d2bc' });
   const trunk = CreateCylinder(
     'stamm',
-    { diameterTop: 0.26, diameterBottom: 0.5, height: 2.4, tessellation: 12, subdivisions: 5 },
+    { diameterTop: 0.28, diameterBottom: 0.56, height: 2.4, tessellation: 12, subdivisions: 5 },
     scene,
   );
   trunk.position.y = 1.15;
@@ -355,32 +516,38 @@ export function tree(
     batch.add(branch, bark);
   }
   const tone = LEAF_TONES[Math.floor(rnd() * LEAF_TONES.length)] ?? LEAF_TONES[0];
-  const leaves = mats.plain(tone, {
-    roughness: 0.85,
-    translucency: 0.55,
-    bumpFrom: 'leafy_grass',
-    bumpScale: 3,
-  });
-  const blobs = 6 + Math.floor(rnd() * 3);
+  const leaves = mats.plain(tone, { roughness: 0.9 });
+  const turn = rnd() * Math.PI * 2;
+  const crown: { readonly at: Vector3; readonly r: number }[] = [
+    { at: new Vector3(0, 3.25, 0), r: 1.12 },
+    { at: new Vector3((rnd() - 0.5) * 0.4, 4.0, (rnd() - 0.5) * 0.4), r: 0.82 },
+  ];
+  const blobs = 6;
   for (let i = 0; i < blobs; i++) {
-    const a = (i / blobs) * Math.PI * 2 + rnd() * 0.6;
-    const ring = i === 0 ? 0 : 0.75 + rnd() * 0.35;
-    const r = i === 0 ? 1.15 : 0.7 + rnd() * 0.35;
-    const blob = CreateIcoSphere('krone', { radius: r, subdivisions: 8, flat: false }, scene);
-    displace(blob, 0.13, 0.85, rnd() * 50);
-    blob.position.set(
-      Math.cos(a) * ring,
-      2.7 + (i === 0 ? 0.35 : rnd() * 0.6 - 0.1),
-      Math.sin(a) * ring,
-    );
-    blob.scaling.y = 0.85;
+    const a = turn + (i / blobs) * Math.PI * 2 + rnd() * 0.5;
+    const out = 0.88 + rnd() * 0.25;
+    crown.push({
+      at: new Vector3(Math.cos(a) * out, 2.65 + rnd() * 0.55, Math.sin(a) * out),
+      r: 0.72 + rnd() * 0.22,
+    });
+  }
+  for (const puff of crown) {
+    const blob = CreateIcoSphere('krone', { radius: puff.r, subdivisions: 4, flat: false }, scene);
+    displace(blob, 0.12, 1.3, rnd() * 50);
+    smoothNormals(blob);
+    blob.position.copyFrom(puff.at);
+    blob.scaling.y = 0.88;
+    shadeFoliage(blob, 2.0, 4.6);
     batch.add(blob, leaves);
+    const tufts = leafTufts(scene, puff.at, puff.r, 0.88, Math.round(110 * puff.r), rnd);
+    shadeFoliage(tufts, 1.8, 4.4);
+    batch.add(tufts, leaves);
   }
   batch.flush(root);
   return root;
 }
 
-/** Tanne aus gestapelten, unruhigen Kegeln. Zwei Meshes. */
+/** Tanne aus gestuften, gezackten Kegeln. Zwei Meshes. */
 export function pine(
   scene: Scene,
   mats: NatureMaterials,
@@ -396,35 +563,60 @@ export function pine(
   const batch = new StaticBatch(name);
   const trunk = CreateCylinder(
     'stamm',
-    { diameterTop: 0.12, diameterBottom: 0.3, height: 1.2, tessellation: 10 },
+    { diameterTop: 0.14, diameterBottom: 0.34, height: 1.2, tessellation: 10 },
     scene,
   );
   trunk.position.y = 0.6;
-  batch.add(trunk, mats.textured('bark_brown_02', { u: 1, v: 2, tint: '#a89484' }));
-  const needles = mats.plain('#3f6a3a', {
-    roughness: 0.9,
-    translucency: 0.3,
-    bumpFrom: 'leafy_grass',
-    bumpScale: 4,
-  });
+  batch.add(trunk, mats.textured('bark_brown_02', { u: 1, v: 2, tint: '#d8c2aa' }));
+  const tone = NEEDLE_TONES[Math.floor(rnd() * NEEDLE_TONES.length)] ?? NEEDLE_TONES[0];
+  const needles = mats.plain(tone, { roughness: 0.9 });
   const layers: [number, number, number][] = [
-    [0.7, 1.9, 1.3],
-    [1.4, 1.55, 1.15],
-    [2.05, 1.15, 1.0],
-    [2.6, 0.75, 0.85],
+    [0.55, 2.15, 1.25],
+    [1.15, 1.8, 1.15],
+    [1.75, 1.42, 1.05],
+    [2.3, 1.02, 0.95],
+    [2.8, 0.64, 0.9],
   ];
   for (const [y, d, h] of layers) {
-    const cone = CreateCylinder(
-      'nadeln',
-      { diameterTop: 0, diameterBottom: d, height: h, tessellation: 20, subdivisions: 4 },
-      scene,
-    );
-    displace(cone, 0.08, 3, rnd() * 20);
-    cone.position.y = y + h / 2;
+    const cone = pineTier(scene, d / 2, h, 11, rnd);
+    cone.position.y = y;
+    shadeFoliage(cone, 0.2, 3.7);
     batch.add(cone, needles);
   }
   batch.flush(root);
   return root;
+}
+
+/** Eine Etage der Tanne: Kegel mit gezacktem, leicht hochgezogenem Saum. */
+export function pineTier(
+  scene: Scene,
+  radius: number,
+  height: number,
+  points: number,
+  rnd: () => number,
+): Mesh {
+  const steps = points * 2;
+  const turn = rnd() * Math.PI;
+  const rim: Vector3[] = [];
+  const middle: Vector3[] = [];
+  const inner: Vector3[] = [];
+  const top: Vector3[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const a = turn + ((i % steps) / steps) * Math.PI * 2;
+    const spike = i % 2 === 0;
+    const r = radius * (spike ? 1 : 0.76);
+    const y = spike ? -0.04 : height * 0.1;
+    const dir = new Vector3(Math.cos(a), 0, Math.sin(a));
+    rim.push(new Vector3(dir.x * r, y, dir.z * r));
+    middle.push(new Vector3(dir.x * radius * 0.5, height * 0.42, dir.z * radius * 0.5));
+    inner.push(new Vector3(dir.x * radius * 0.3, height * 0.12, dir.z * radius * 0.3));
+    top.push(new Vector3(dir.x * 0.012, height, dir.z * 0.012));
+  }
+  return CreateRibbon(
+    'nadeln',
+    { pathArray: [top, middle, rim, inner], sideOrientation: Mesh.DOUBLESIDE },
+    scene,
+  );
 }
 
 /** Moosfels (organisch verformt), flach liegend. Für `StaticBatch`. */
@@ -443,7 +635,10 @@ export function rock(
   r.position.y += size * 0.2 * flatten;
   r.scaling.set(1 + rnd() * 0.3, (0.55 + rnd() * 0.2) * flatten, 1 + rnd() * 0.2);
   r.rotation.y = rnd() * 3;
-  return batch.add(r, mats.textured('mossy_rock', { u: 1, tint: '#d8d6cc' }));
+  return batch.add(
+    r,
+    mats.plain('#a8a89c', { roughness: 0.9, bumpFrom: 'mossy_rock', bumpScale: 1 }),
+  );
 }
 
 /** Fliegenpilz-Gruppe (Pilzpfad). Für `StaticBatch`. */
@@ -488,7 +683,7 @@ export function flowers(
   spots: readonly Vector3[],
   rnd: () => number,
 ): Mesh[] {
-  const colors = ['#f2d24b', '#f4f1ea', '#d96fa0', '#8f7fe0'] as const;
+  const colors = ['#ffd84a', '#ffffff', '#ff86b4', '#a48cf5'] as const;
   const stem = CreateCylinder(
     'blume-stiel',
     { diameterTop: 0.015, diameterBottom: 0.025, height: 0.32, tessellation: 5 },
@@ -497,7 +692,7 @@ export function flowers(
   stem.material = mats.plain('#4f7d2c', { roughness: 0.8 });
   stem.isPickable = false;
   const heads = colors.map((hex, i) => {
-    const head = CreateSphere(`blume-${String(i)}`, { diameter: 0.11, segments: 6 }, scene);
+    const head = CreateSphere(`blume-${String(i)}`, { diameter: 0.16, segments: 6 }, scene);
     head.scaling.y = 0.45;
     head.bakeCurrentTransformIntoVertices();
     head.material = mats.plain(hex, { roughness: 0.55, translucency: 0.4 });

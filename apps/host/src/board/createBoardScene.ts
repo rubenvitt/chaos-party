@@ -205,7 +205,7 @@ export function createBoardScene(
   const camera = new FreeCamera('kamera', Vector3.Zero(), scene);
   camera.fov = CAMERA_FOV;
   camera.minZ = 0.5;
-  camera.maxZ = 200;
+  camera.maxZ = 500;
   camera.inputs.clear();
   // Kamera-Regie (CHAOS-194): gemeinsame Einstellungen und Feder aus `camera.ts`.
   const cameraRig = createCameraRig();
@@ -299,6 +299,8 @@ export function createBoardScene(
       viewDistance: BASE_DISTANCE,
       lanterns: builtWorld.lanterns,
       terrain: builtWorld.terrain,
+      clock: builtWorld.clock,
+      sea: builtWorld.sea,
       grass: builtWorld.grass,
     });
     if (isDisposed()) throw new Error('Brett-Szene wurde beim Laden des Himmels entsorgt');

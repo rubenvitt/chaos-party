@@ -3338,3 +3338,22 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Entscheidung:** Variante C. Antippen kommt dazu, Stick und A bleiben, weil sie am geteilten iPad unauffälliger sind und den Blick am Fernseher lassen. Ausgelöst wird beim Aufsetzen des Fingers.
 
 **Offen für Spieltest (Gerätecheckliste §51, GW4–GW6):** Welchen Weg nehmen Menschen von selbst? Gibt es Fehltipps? Stört das Mitlesen am iPad?
+
+## EXP-049: Grafik-Aufwertung – Insel im Meer statt Insel im Dunst (2026-12-23, CHAOS-253)
+
+**Hypothese / gewünschtes Spielerlebnis:** Das Spiel wirkt auf den ersten Blick wie ein fertiges Party-Spiel. Der Weg über das Brett ist vom Sofa aus sofort zu erkennen, die Figuren stehen im Mittelpunkt.
+
+**Ausgangslage (Bildvergleich, Grafikstufe `hoch`):** Gras bräunlich und unruhig, Inseln vor leerer Dunstfläche, Nächte fast schwarz, Felder nur durch Pfeile verbunden, Lobby-Karte verdeckt die 3D-Szene.
+
+**Varianten:**
+
+- A: Stand vorher (ACES, Dunstscheibe, Texturwiese).
+- B: Meer, Strand, gemalte Wiese, Wege, neue Bäume, neutrale Farbabstimmung (Khronos PBR Neutral), Lobby mit Figuren in der Mitte.
+
+**Testumgebung:** Production-Build, Chromium mit Software-Rendering, 1280×720, Bilder je Brett, Stimmung und Minispiel; Bildvergleich in `docs/screenshots/chaos-253-*.jpg`.
+
+**Ergebnis:** B ist in allen geprüften Szenen klarer: Slot-Farben und Feldtypen heben sich ab, Wege sind durchgehend, Nächte lesbar. Beim Vergleich fiel auf, dass Minispiele und Lobby in A gar keine Schatten hatten (Dunstscheibe als Schattenwerfer); behoben.
+
+**Was das nicht beweist:** Bildrate auf echten Grafikkarten (hier nur Software-Rendering) und ob es den Spielern gefällt.
+
+**Entscheidung:** B behalten. **Offen für Playtest:** Gerätecheckliste §54.

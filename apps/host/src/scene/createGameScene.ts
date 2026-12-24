@@ -33,11 +33,19 @@ import { PhysicsAggregate } from '@babylonjs/core/Physics/v2/physicsAggregate.js
 import '@babylonjs/core/Physics/v2/physicsEngineComponent.js';
 import { HavokPlugin } from '@babylonjs/core/Physics/v2/Plugins/havokPlugin.js';
 import { Scene } from '@babylonjs/core/scene.js';
+import { PLAYER_SLOTS as SLOT_STYLES } from '@chaos-party/protocol';
+import {
+  loadCharacters,
+  type CharacterLibrary,
+  type HostCharacterHandle,
+} from '../characters/index.ts';
+import { cardCharacter } from '../lobby/lobbyState.ts';
 import { observeFrames, resourceStats } from '../debug/renderProbe.ts';
 import type { NatureLook } from '../nature/lighting.ts';
 import { createAdaptiveQuality, qualityLabel } from '../nature/quality.ts';
 import { applyRenderScale, sceneLookSettings } from '../nature/settings.ts';
 import { createStageLook } from '../nature/stageLook.ts';
+import { buildParty } from './party.ts';
 import { loadHavok } from './havok.ts';
 import {
   approachAngle,
@@ -46,7 +54,7 @@ import {
   steeringDeltaV,
   yawForDirection,
 } from './movement.ts';
-import { computeSpawnPoints } from './spawn.ts';
+import { computeSpawnPoints, type SpawnPoint } from './spawn.ts';
 import type {
   GameScene,
   GameSceneOptions,
@@ -80,13 +88,27 @@ function ignoreError(): void {
   // absichtlich leer
 }
 
+/** Die rechte Karte der Lobby ist breiter: Kamera schaut etwas nach rechts, die Reihe steht mittig. */
+const LOBBY_CENTER_X = 0.55;
+
+/** Startreihe der Lobby: nebeneinander in der freien Bildmitte, leicht im Bogen. */
+const LINE_UP: Readonly<Record<PlayerSlot, SpawnPoint>> = {
+  1: { x: -1.65, z: -1.4 },
+  2: { x: -0.55, z: -2 },
+  3: { x: 0.55, z: -1.4 },
+  4: { x: 1.65, z: -2 },
+};
+
 /** Spielfigur samt Physikkörper und Eingabezustand. */
 interface Character {
   player: ScenePlayer;
   root: Mesh;
   face: TransformNode;
   antenna: Mesh;
+  stalk: Mesh;
   aggregate: PhysicsAggregate;
+  /** Gewählte Figur (CHAOS-253); `null`, solange nur die einfache Kapsel da ist. */
+  figure: HostCharacterHandle | null;
   material: PBRMaterial;
   /** Augen und Pupillen (eigene Materialien je Figur). */
   faceMaterials: PBRMaterial[];
@@ -132,11 +154,15 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
   const adaptive = createAdaptiveQuality(settings.quality, settings.automatic);
   let lighting: NatureLook | null = null;
 
-  const spawnPoints = computeSpawnPoints(options.seed, {
-    halfWidth: ARENA.width / 2 - 2,
-    halfDepth: ARENA.depth / 2 - 1.8,
-    minDistance: 2.6,
-  });
+  const lobbyView = options.view === 'lobby';
+  const spawnPoints = lobbyView
+    ? LINE_UP
+    : computeSpawnPoints(options.seed, {
+        halfWidth: ARENA.width / 2 - 2,
+        halfDepth: ARENA.depth / 2 - 1.8,
+        minDistance: 2.6,
+      });
+  let library: CharacterLibrary | null = null;
 
   const characters = new Map<PlayerSlot, Character>();
   let desiredPlayers: readonly ScenePlayer[] = [];
@@ -149,6 +175,11 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
   const camera = new FreeCamera('kamera', new Vector3(0, 13.5, -13.5), scene);
   camera.setTarget(new Vector3(0, 0, -0.6));
   camera.fov = 0.78;
+  if (lobbyView) {
+    camera.position.set(LOBBY_CENTER_X, 3.5, -12.2);
+    camera.setTarget(new Vector3(LOBBY_CENTER_X, 1.75, 0));
+    camera.fov = 0.66;
+  }
   camera.inputs.clear(); // feste Kamera, keine Maus-/Tastatursteuerung
 
   const onResize = (): void => {
@@ -181,6 +212,14 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
   const ready = (async () => {
     await physicsReadyPromise;
     buildArena();
+    // Ohne Figuren (Laden gescheitert) spielt die Arena mit den einfachen Kapseln weiter.
+    library = await loadCharacters(scene, { keepPbr: true }).catch((error: unknown) => {
+      if (!isDisposed()) console.warn('Figuren der Lobby konnten nicht geladen werden', error);
+      return null;
+    });
+    if (isDisposed()) {
+      throw new Error('Szene wurde während des Aufbaus entsorgt');
+    }
     scene.onBeforePhysicsObservable.add(beforePhysicsStep);
     syncPlayers();
     lighting = await look.finish(camera);
@@ -228,6 +267,8 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
       halfZ: depth / 2 + wallThickness + 0.4,
     });
 
+    if (lobbyView) buildParty(scene, mats);
+
     // Boden: dicke Platte nur für die Physik, sichtbar ist die Wiese.
     const floor = CreateBox('boden', { width, height: 0.5, depth }, scene);
     floor.position.y = -0.25;
@@ -259,6 +300,8 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
         { mass: 0, friction: 0.1, restitution: 0.8 },
         scene,
       );
+      // In der Lobby läge der vordere Stamm quer im Bild (die Kamera blickt flach darüber).
+      if (lobbyView && name === 'bande-sued') continue;
       const length = Math.max(w, d);
       const log = CreateCylinder(
         `${name}-stamm`,
@@ -389,7 +432,9 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
       root,
       face,
       antenna,
+      stalk,
       aggregate,
+      figure: null,
       material: mat,
       faceMaterials: [white, black],
       marker,
@@ -399,8 +444,49 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
       lastDashAt: Number.NEGATIVE_INFINITY,
       facingYaw: 0,
     };
+    applyFigure(character);
     applyAppearance(character);
     return character;
+  }
+
+  /** Echte Figur in die Kapsel setzen bzw. wechseln; die Kapsel bleibt nur Physikkörper. */
+  function applyFigure(character: Character): void {
+    if (!library) return;
+    const { player, root } = character;
+    const wanted = cardCharacter(
+      { slot: player.slot, character: player.character ?? null },
+      desiredPlayers.map((p) => ({ slot: p.slot, character: p.character ?? null })),
+    ).character;
+    if (character.figure?.id === wanted) return;
+    const changed = character.figure !== null;
+    removeFigure(character);
+    const figure = library.create(scene, {
+      slot: player.slot,
+      name: player.label,
+      color: player.color,
+      symbol: SLOT_STYLES[player.slot].symbol,
+      character: wanted,
+    });
+    figure.root.parent = root;
+    figure.root.position.y = -CHARACTER.height / 2;
+    look.addCaster(figure.shadowCaster);
+    character.figure = figure;
+    root.isVisible = false;
+    for (const mesh of [character.antenna, ...character.face.getChildMeshes()]) {
+      mesh.isVisible = false;
+      look.removeCaster(mesh);
+    }
+    character.stalk.isVisible = false;
+    look.removeCaster(character.stalk);
+    look.removeCaster(root);
+    if (changed) figure.play('jump');
+  }
+
+  function removeFigure(character: Character): void {
+    if (!character.figure) return;
+    look.removeCaster(character.figure.shadowCaster);
+    character.figure.dispose();
+    character.figure = null;
   }
 
   function applyAppearance(character: Character): void {
@@ -421,6 +507,7 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
   }
 
   function disposeCharacter(character: Character): void {
+    removeFigure(character);
     for (const mesh of [character.root, ...character.root.getChildMeshes()]) {
       look.removeCaster(mesh);
     }
@@ -443,7 +530,10 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
     for (const player of wanted.values()) {
       const existing = characters.get(player.slot);
       if (existing) {
+        const cheer = player.ready === true && existing.player.ready !== true;
         existing.player = player;
+        applyFigure(existing);
+        if (cheer) existing.figure?.play('cheer');
         if (!player.connected) {
           existing.stick = { x: 0, y: 0 };
           existing.dashQueued = false;
@@ -497,6 +587,13 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
         character.facingYaw = approachAngle(character.facingYaw, target, MOVEMENT.turnSpeed * STEP);
       }
       character.face.rotation.y = character.facingYaw;
+      const { figure } = character;
+      if (figure) {
+        // Figuren blicken nach +Z, das Gesicht der Kapsel nach −Z.
+        figure.root.rotation.y = character.facingYaw + Math.PI;
+        if (moving) figure.play('run');
+        else if (figure.animation === 'run') figure.play('idle');
+      }
       const wobble = Math.sin(simTime * 6 + character.player.slot) * 0.05;
       character.antenna.position.x = wobble + (moving ? -stick.x * 0.08 : 0);
     }
@@ -561,6 +658,7 @@ export function createGameScene(canvas: HTMLCanvasElement, options: GameSceneOpt
       disposed = true;
       window.removeEventListener('resize', onResize);
       engine.stopRenderLoop();
+      library?.dispose();
       scene.dispose();
       engine.dispose();
     },

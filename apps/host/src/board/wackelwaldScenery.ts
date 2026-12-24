@@ -14,11 +14,14 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import type { BoardDefinition, BoardSpace } from '@chaos-party/game-core';
 import { mushroom, rock, type StaticBatch } from '../nature/geometry.ts';
 import type { NatureMaterials } from '../nature/materials.ts';
+import { waterMaterial, type SurfaceClock, type WaterColors } from '../nature/shaders.ts';
 import type { FlatSpot, Hollow, Terrain } from '../nature/terrain.ts';
 import type { Point2 } from './layout.ts';
 
 /** Wasserspiegel des Bachs (knapp unter der Wiese). */
 export const STREAM_WATER_Y = -0.07;
+/** Klares, flaches Wasser. */
+const STREAM_COLORS: WaterColors = { shallow: '#74d6cc', deep: '#3aa3b5', foam: '#ffffff' };
 /** Halbe Breite des Wassers. */
 const STREAM_HALF_WIDTH = 0.52;
 /** Freiraum zwischen Bachmitte und Feldmitte (Scheibe 0,75 + Ufer). */
@@ -215,6 +218,7 @@ export function buildStream(
   mats: NatureMaterials,
   terrain: Terrain,
   stream: readonly Point2[],
+  clock: SurfaceClock,
   rnd: () => number,
   batch: StaticBatch,
 ): Mesh | null {
@@ -237,7 +241,7 @@ export function buildStream(
     right.push(new Vector3(p.x - nx, STREAM_WATER_Y, p.z - nz));
   }
   const water = CreateRibbon('bach', { pathArray: [left, right], sideOrientation: 2 }, scene);
-  water.material = mats.plain('#3b6e6a', { roughness: 0.05, alpha: 0.9, clearCoat: 1 });
+  water.material = waterMaterial(scene, 'bach', clock, { colors: STREAM_COLORS });
   water.receiveShadows = true;
   water.isPickable = false;
   // Steine abwechselnd an beiden Ufern.

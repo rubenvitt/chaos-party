@@ -1046,3 +1046,12 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | FS6 | Mac-App mit `--autostart --minispiele=gluehwuermchen-glas,pilzpfluecker,kruemelkarussell,magnet-maeuse,beeren-rally,seifenblasen-platzer,goldfisch-teich,sternschnuppen,kirschbaum-ruetteln --bild=/tmp/fs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), durchsichtige Teile (Glas, Blasen, Leuchthof) sind sichtbar, kein Ruckeln | | `/tmp/fs-mg-*-play.png` |
 | FS7 | Glühwürmchen-Glas am Fernseher | Würmchen und Motten auf der dunklen Wiese aus 3 m gut zu sehen | | Foto |
 | FS8 | Kirschbaum-Rütteln und Magnet-Mäuse mit `?debug=1` am Ziel-PC, Grafikstufe `niedrig` | Bildrate wie in Sockenregen (die beiden haben die meisten Draw Calls der Welle) | | Foto der Messanzeige |
+
+## 54. Grafik-Aufwertung: PC und Apple-Host (für CHAOS-253)
+
+Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Geräten:
+
+- [ ] PC, `?debug=1`: Brett (Wackelwald, Rummelplatz, Frostgipfel), Lobby und zwei Minispiele laufen flüssig (Ziel 60 Bilder je Sekunde bei 1080p). Sonst stellt die Automatik eine Stufe herunter; notieren, welche.
+- [ ] Vom Sofa: Wege, Felder und Schilder sind auch in der letzten Runde (Nacht) gut zu lesen.
+- [ ] Lobby auf dem Fernseher: QR-Code lässt sich aus der Entfernung scannen, Figuren laufen mit dem Stick.
+- [ ] Mac/Apple TV: Wege, Bäume und Strand sind auf allen drei Brettern zu sehen, nichts flackert.

@@ -2,6 +2,7 @@
  * Öffentliche Typen der Host-Szene. Bewusst ohne Babylon-Importe, damit
  * Netzwerk-, UI- und Testcode die Szene ansprechen können, ohne die Engine zu laden.
  */
+import type { CharacterId } from '@chaos-party/protocol';
 import type { FrameSample, ResourceSample } from '../debug/perfTypes.ts';
 
 /** Spielerplatz 1–4 (siehe VISION: 2–4 Personen). */
@@ -37,6 +38,10 @@ export interface ScenePlayer {
   readonly label: string;
   /** Getrennte Spieler bleiben stehen und werden halbtransparent gezeigt. */
   readonly connected: boolean;
+  /** Gewählte Figur; `null`/fehlt = noch offen (die Szene zeigt den Vorschlag der Lobby). */
+  readonly character?: CharacterId | null;
+  /** Bereit gemeldet: Die Figur jubelt einmal, sobald es umspringt (CHAOS-253). */
+  readonly ready?: boolean;
 }
 
 export interface PlayerPosition {
@@ -54,6 +59,11 @@ export interface GameSceneOptions {
    * nur `stepFrames` treibt die Simulation. Für E2E- und Screenshot-Tests.
    */
   readonly testMode?: boolean;
+  /**
+   * `lobby` (CHAOS-253): Figuren in einer Reihe, tiefe Kamera mit Blick aufs Meer, Platz links
+   * und rechts für die Karten der Lobby. Standard `arena`: Blick von oben auf die Schubs-Arena.
+   */
+  readonly view?: 'arena' | 'lobby';
 }
 
 /** Grafik-Infos für die Debug-Anzeige (CHAOS-45): was der Browser über die GPU verrät. */

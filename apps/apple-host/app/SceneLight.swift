@@ -8,7 +8,7 @@ import RealityKit
 ///
 /// Abgleich mit dem Browser-Host (`applyState`, Bildpaare in CHAOS-193):
 /// - Sonne: Babylon-Intensität × 1600 lx (CHAOS-112/119), die Belichtung (`exposure`) als Faktor bezogen auf
-///   Mittag (1,3). RealityKits Tonemapping hat keine Belichtung (erst ab tvOS 27, die App läuft ab 26).
+///   Mittag (0,95). RealityKits Tonemapping hat keine Belichtung (erst ab tvOS 27, die App läuft ab 26).
 /// - Himmelslicht: oben HDRI-Ersatz (`hdriSky`, Gewicht `hdriWeight` × `sky`) plus Bodenlicht-Himmel, unten der Boden des
 ///   Bodenlichts (`environmentImage`); je Stimmung einmal gebaut, gewechselt zur Hälfte der Überblendung wie das HDRI.
 /// - Sonnenrichtung: Azimut fest wie `DEFAULT_SUN` (schräg von vorn links), Höhe aus der Stimmung.
@@ -30,7 +30,7 @@ final class SceneLight {
     private var environmentScale: Float = 1
 
     /// Belichtung der Abgleiche (Mittag).
-    static let referenceExposure: Float = 1.3
+    static let referenceExposure: Float = 0.95
     /// Babylon-Intensität → Lux (CHAOS-112/119).
     static let luxPerUnit: Float = 1600
     /// Abgleich des Himmelslichts am Brett und auf der Minispiel-Bühne (am Babylon-Bild, CHAOS-193).
@@ -217,10 +217,10 @@ extension RenderState.Light {
     /// Nacht wie `LIGHT_MOODS.nacht` in `apps/host/src/lighting/moods.ts` – für Szenen ohne Stimmung aus dem Kern:
     /// Siegerpodest (`SCENE_MOODS.finale`) und das Aufwärmen. Eigene Umgebungs-ID, damit sie nicht die echte Nacht ersetzt.
     static let fixedNight = RenderState.Light(
-        mood: "nacht", keyIntensity: 0.8, keyTint: "#7f9cff", keyElevation: 0.6, skyIntensity: 0.5, fillIntensity: 0.22,
-        fillSky: "#2c3a70", fillGround: "#12170f",
-        environment: .init(mood: "nacht-fest", sky: "#2c3a70", ground: "#12170f", skyIntensity: 0.5, fillIntensity: 0.22),
-        haze: "#1e2742", exposure: 1.9, lampsOn: 1, lanternColor: "#ff9c4a", lanternIntensity: 14, lanternRange: 7, grassTip: "#7f9c5e")
+        mood: "nacht", keyIntensity: 1.3, keyTint: "#7f9cff", keyElevation: 0.6, skyIntensity: 0.4, fillIntensity: 0.6,
+        fillSky: "#5f7fe0", fillGround: "#27365c",
+        environment: .init(mood: "nacht-fest", sky: "#5f7fe0", ground: "#27365c", skyIntensity: 0.4, fillIntensity: 0.6),
+        haze: "#26356b", exposure: 1.1, lampsOn: 1, lanternColor: "#ff9c4a", lanternIntensity: 14, lanternRange: 7, grassTip: "#7f9c5e")
 }
 
 /// `#rrggbb` → [r, g, b] (0…1, sRGB).

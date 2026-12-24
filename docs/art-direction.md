@@ -54,7 +54,7 @@ nie aus Ekel oder Gewalt.
 
 - **Natur-Look (CHAOS-62, ADR-014):** PBR-Materialien, HDRI-Himmel als Umgebungslicht, Sonne
   aus dem HDRI abgeleitet und schräg von vorn links gedreht (kein Gegenlicht), Halbkugellicht
-  als Bodenlicht, PCSS-Schatten, Dunst, ACES-Farbabstimmung, Bloom, SSAO, leichte
+  als Bodenlicht, PCSS-Schatten, Dunst, neutrale Farbabstimmung (Khronos PBR Neutral, CHAOS-253), Bloom, SSAO, leichte
   Tiefenunschärfe. Alles aus einer `LightMood` (`lighting/moods.ts`).
 - Figuren behalten ihre glTF-PBR-Materialien (`loadCharacters(scene, { keepPbr: true })`);
   die Umwandlung in `StandardMaterial` gibt es nur noch für die M1-Arena und die Lobby-Vitrine.
@@ -192,6 +192,28 @@ HUD hell. Lobby und Siegerehrung haben feste Stimmungen (`SCENE_MOODS`: Goldene 
 Nacht, CHAOS-77). Ohne bekannte Runde (Vorschau, lokaler Minispiel-Ablauf)
 gilt die Brett-Stimmung (Goldene Stunde). Fest zum Ansehen: `?stimmung=<id>` (Morgen, Mittag,
 Wolken, Abend, Dämmerung, Nacht). Bilder: `docs/screenshots/chaos63-lichtverlauf.jpg`.
+
+### Meer, Wiese und Wege (CHAOS-253)
+
+Jede Szene mit Gelände (Bretter, Minispiele, Lobby, Podest) ist eine Insel in einem Meer:
+
+- **Wasser** (`nature/shaders.ts`, `nature/sea.ts`): PBR-Material mit eigenem Shader-Zusatz.
+  Farbe und Brandung folgen dem Abstand zur Küste (gleiche Formel wie der Inselrand). Teich und
+  Bach nutzen dasselbe Material ohne Brandung. Ferne Inseln, Wolken und ein Dunstband am Horizont
+  sind Grundkörper.
+- **Wiese und Halme** rechnen ihre Farbe aus derselben Funktion der Weltposition; die Halme wiegen
+  sich im Vertex-Shader im Wind. Grundfarben: `MEADOW`.
+- **Wege** verbinden die Felder als Bänder (Sand, Bohlenton, festgetretener Schnee). Sie sind
+  Geometrie, damit sie auch im USDZ des Apple-Hosts stehen.
+- **Bäume** haben Kronen mit Blattbüscheln und einem Verlauf von kühl-dunkel (unten) nach
+  warm-hell (oben) in den Vertexfarben.
+- **Schattenwerfer:** Meer, Himmel und Dunst dürfen nie in die Schattenliste (`isSeaMesh`,
+  `isSkyMesh`). Sonst zieht Babylon die Schattenkarte bis zum Horizont auf und alle Schatten
+  verschwinden. Genau das war in Minispielen und Lobby vorher der Fall.
+- **Abzeichen** der Figuren sind unbeleuchtet: Slot-Farbe und Symbol sehen in Sonne, Schatten und
+  Nacht gleich aus.
+- **Nur im Browser-Host:** Meer, Wind und Wiesenflecken. Der USDZ-Export lässt das Meer weg; der
+  Apple-Host zeigt dort weiter seinen Himmel.
 
 ## Requisiten der Minispiele (CHAOS-88)
 
