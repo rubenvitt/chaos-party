@@ -2176,6 +2176,15 @@ button {
   height: clamp(130px, 38vmin, 200px);
 }
 
+/* Untereinander, aber versetzt: A links, B rechts, passend zu „Links“/„Rechts“ (CHAOS-97). */
+.play-minigame[data-stick='false'] .button-area[data-count='2'] .action-a {
+  margin-right: clamp(40px, 18vmin, 90px);
+}
+
+.play-minigame[data-stick='false'] .button-area[data-count='2'] .action-b {
+  margin-left: clamp(40px, 18vmin, 90px);
+}
+
 .play-minigame[data-stick='false'] .button-area[data-count='1'] .action-button {
   width: clamp(160px, 58vmin, 250px);
   height: clamp(160px, 58vmin, 250px);
@@ -2348,6 +2357,10 @@ button {
     flex-direction: row;
     gap: 48px;
     padding-top: 0;
+  }
+
+  .play-minigame[data-stick='false'] .button-area[data-count='2'] .action-button {
+    margin-inline: 0;
   }
 
   .play-minigame[data-stick='false'] .action-a,

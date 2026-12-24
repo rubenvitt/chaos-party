@@ -20,6 +20,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 3 „Rempeln & Runterschubsen“** (CHAOS-96, 2026-12-24): MG-021, MG-022 und MG-024 … MG-030 sind in der Rotation (MG-023 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-053.
 
+**Welle 4 „Timing & Rhythmus“** (CHAOS-97, 2026-12-24): MG-031, MG-032 und MG-034 … MG-040 sind in der Rotation (MG-033 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 4 einen Endstatus. Geschärfte Regeln, Zahlen und die Absicherung gegen langsame Leitungen: EXP-054.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -74,16 +76,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-031 | Specht-Trommel | Ar | AB | Ein Specht klopft einen Rhythmus vor, alle klopfen nach. | B ist ein Doppelschlag. Der Takt wird schneller; Fehler = Holzsplitter-Pause. |
-| MG-032 | Frosch-Chor | Ar | A | Im Takt der Seerosen quaken. | Wer genau trifft, bekommt ein Solo: Die nächste Phrase zählt doppelt. |
+| MG-031 | Specht-Trommel | Ar | AB | Der Specht klopft einen Rhythmus vor, alle klopfen ihn vier Schläge später nach. | B ist ein Doppelschlag. Fehler = kurze Splitter-Pause, fehlerlos 3 extra; jede dritte Phrase ist golden und zählt vierfach. · **Rotation** (`specht-trommel`, CHAOS-97, EXP-054) |
+| MG-032 | Frosch-Chor | Ar | A | Wellen laufen über den Teich; quaken, wenn die Welle die eigene Seerose erreicht. | Goldene Wellen werden gehalten. Wer hinten liegt und den Schlusston genau trifft, singt die nächste Phrase als Solo (×3). · **Rotation** (`frosch-chor`, CHAOS-97, EXP-054) |
 | MG-033 ★ | Toaster-Timing | Ar | A | Toast springt aus dem Toaster, im richtigen Moment schnappen. | Bräunung = Punkte: zu früh blass, zu spät verkohlt. Jeder Toaster hat ein anderes Tempo. · **Rotation** (`toaster-timing`, CHAOS-91, EXP-042) |
-| MG-034 | Schlangen-Seilspringen | Ar | A | Eine lange Schlange dient als Springseil. | Die Schlange wird schneller und zögert manchmal (Finte). |
-| MG-035 | Wäscheleine im Wind | Ar | A | Wäsche fliegt vorbei, im richtigen Moment anklammern. | Windböen machen einzelne Stücke schneller oder langsamer. |
-| MG-036 | Raupen-Metronom | Ar | AB | Eine Raupe frisst im Takt: A linkes Blatt, B rechtes. | Zum Schluss verschwinden die Bilder, nur noch der Ton zählt. |
-| MG-037 | Zwölf-Uhr-Stopp | Ar | A | Ein Zeiger dreht sich, genau bei zwölf stoppen. | Der Zeiger beschleunigt jede Runde. Punkte nach Genauigkeit. |
-| MG-038 | Glockenspiel-Kette | Ar | A | Licht wandert über die Glocken; schlag deine, wenn sie leuchtet. | Das Licht springt manchmal zurück oder überspringt eine Glocke. |
-| MG-039 | Kanu-Paddel | Hy | AB | Kanurennen: A links, B rechts paddeln. | Ein gleichmäßiger Wechsel ist schneller als Hämmern; Strudel verlangen Kurskorrektur. |
-| MG-040 | Eichhörnchen-Schanze | Ar | A | Skisprung: A am Schanzentisch abspringen. | Rückenwind verschiebt den perfekten Punkt. Zweites A bei der Landung gibt Haltungsbonus. |
+| MG-034 | Schlangen-Seilspringen | Ar | A | Eine lange Schlange dient als Springseil, im richtigen Moment springen. | Die Schlange wird schneller und zögert manchmal oben. Wer die Finte durchschaut, bekommt 3 extra. · **Rotation** (`schlangen-seilspringen`, CHAOS-97, EXP-054) |
+| MG-035 | Wäscheleine im Wind | Ar | A | Wäsche fährt an der Leine vorbei, im richtigen Moment anklammern: Socke 1, Hemd 2, Laken 8. | Windböen treiben die ganze Leine an oder bremsen sie. Ins Leere geklammert heißt kurz warten. · **Rotation** (`waescheleine`, CHAOS-97, EXP-054) |
+| MG-036 | Raupen-Metronom | Ar | AB | Eine Raupe klettert im Takt: A linkes Blatt, B rechtes. Zuerst oben gewinnt. | Tiefer Ton links, hoher Ton rechts; zum Schluss wird es Nacht, dann zählt nur noch das Ohr. Tautropfen lassen aufholen. · **Rotation** (`raupen-metronom`, CHAOS-97, EXP-054) |
+| MG-037 | Zwölf-Uhr-Stopp | Ar | A | Der eigene Zeiger dreht drei Runden, genau auf der Zwölf stoppen. | Jede Runde ist schneller und mehr wert (4, 7, 10). Wer zu lange wartet, bekommt nichts. · **Rotation** (`zwoelf-uhr-stopp`, CHAOS-97, EXP-054) |
+| MG-038 | Glockenspiel-Kette | Ar | A | Licht wandert über die Glocken; schlag deine zwei, wenn sie leuchten. | Das Licht springt zurück oder überspringt eine Glocke. Alle bauen an einer gemeinsamen Kette, ein Fehler reißt sie für alle. · **Rotation** (`glockenspiel-kette`, CHAOS-97, EXP-054) |
+| MG-039 | Kanu-Paddel | Hy | AB | Kanurennen: A links, B rechts paddeln. | Ein gleichmäßiger Wechsel ist schneller als Hämmern. Strudel drehen das Boot, dann muss man mehrmals auf derselben Seite paddeln. · **Rotation** (`kanu-paddel`, CHAOS-97, EXP-054) |
+| MG-040 | Eichhörnchen-Schanze | Ar | A | Skispringen, sechs Sprünge: A am Fähnchen abspringen. | Der Wind verschiebt das Fähnchen. Zweites A bei der Landung gibt Haltungsmeter, der letzte Sprung zählt doppelt. · **Rotation** (`eichhoernchen-schanze`, CHAOS-97, EXP-054) |
 | MG-204 | Schaukel-Weitsprung | Ph | A | Auf der Schaukel Schwung holen und in den Sandkasten springen; Weite = Punkte. | Kurz tippen gibt Schwung, aber nur am hinteren Umkehrpunkt. Halten und Loslassen springt ab. Zu viel Schwung = Überschlag. |
 
 ## 5. Reflex & Reaktion (FFA)

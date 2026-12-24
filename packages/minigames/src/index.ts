@@ -51,6 +51,15 @@ import { melonenRodeo } from './melonen-rodeo/index.ts';
 import { wippenStreit } from './wippen-streit/index.ts';
 import { teppichZieher } from './teppich-zieher/index.ts';
 import { badewannenWellen } from './badewannen-wellen/index.ts';
+import { spechtTrommel } from './specht-trommel/index.ts';
+import { froschChor } from './frosch-chor/index.ts';
+import { schlangenSeilspringen } from './schlangen-seilspringen/index.ts';
+import { waescheleine } from './waescheleine/index.ts';
+import { raupenMetronom } from './raupen-metronom/index.ts';
+import { zwoelfUhrStopp } from './zwoelf-uhr-stopp/index.ts';
+import { glockenspielKette } from './glockenspiel-kette/index.ts';
+import { kanuPaddel } from './kanu-paddel/index.ts';
+import { eichhoernchenSchanze } from './eichhoernchen-schanze/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -98,6 +107,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   wippenStreit,
   teppichZieher,
   badewannenWellen,
+  spechtTrommel,
+  froschChor,
+  schlangenSeilspringen,
+  waescheleine,
+  raupenMetronom,
+  zwoelfUhrStopp,
+  glockenspielKette,
+  kanuPaddel,
+  eichhoernchenSchanze,
   pumpDuell,
   pumpSolo,
   pumpRiese,

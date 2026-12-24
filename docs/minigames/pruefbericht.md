@@ -50,6 +50,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wippen-streit | 200 | 5 % | 23 % | 4,4 | 11 % | 54 % | 0,87 (Dauerdrücken (Schubsen)) | 2,9 |
 | teppich-zieher | 200 | 4 % | 13 % | 3,9 | 12 % | 66 % | 1,35 (Brav (zieht nie)) | 6,4 |
 | badewannen-wellen | 200 | 7 % | 30 % | 2,3 | 22 % | 35 % | 0,04 (Dauerdrücken (Bauchklatscher)) | 37,1 |
+| specht-trommel | 200 | 2 % | 9 % | 11,8 | 3 % | 93 % | 0,01 (Einhändig (nur A)) | 1,8 |
+| frosch-chor | 200 | 6 % | 4 % | 17,7 | 5 % | 44 % | 0,53 (Kurzatmig (hält nie)) | 1,6 |
+| schlangen-seilspringen | 200 | 9 % | 11 % | 2,8 | 6 % | 95 % | 0,28 (Metronom (ignoriert Finten)) | 0,8 |
+| waescheleine | 200 | 10 % | 4 % | 20,7 | 3 % | 89 % | 0,17 (Dauerdrücken (Klammern ins Leere)) | 1,8 |
+| raupen-metronom | 200 | 0 % | 4 % | 25,7 | 4 % | 81 % | 0,00 (Dauerdrücken (beide Seiten)) | 1,0 |
+| zwoelf-uhr-stopp | 200 | 5 % | 18 % | 4,0 | 9 % | 92 % | 0,78 (Immer die letzte Zwölf) | 1,2 |
+| glockenspiel-kette | 200 | 9 % | 5 % | 15,0 | 2 % | 74 % | 0,00 (Dauerdrücken (wildes Läuten)) | 1,3 |
+| kanu-paddel | 200 | 0 % | 2 % | 10,6 | 8 % | 69 % | 0,69 (Sturer Wechsel ohne Lenken) | 2,5 |
+| eichhoernchen-schanze | 200 | 3 % | 7 % | 10,7 | 3 % | 93 % | 0,00 (Dauerdrücken (zu früher Absprung)) | 0,8 |
 
 ## Ergebnis je Spiel
 
@@ -93,6 +102,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **wippen-streit:** besteht
 - **teppich-zieher:** besteht
 - **badewannen-wellen:** besteht
+- **specht-trommel:** besteht
+- **frosch-chor:** besteht
+- **schlangen-seilspringen:** besteht
+- **waescheleine:** besteht
+- **raupen-metronom:** besteht
+- **zwoelf-uhr-stopp:** besteht
+- **glockenspiel-kette:** besteht
+- **kanu-paddel:** besteht
+- **eichhoernchen-schanze:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -185,6 +203,26 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | teppich-zieher | Brav (zieht nie) | 1,35 |
 | badewannen-wellen | Dauerdrücken (Bauchklatscher) | 0,04 |
 | badewannen-wellen | Eckensteher (klatscht nur in der Ecke) | 0,00 |
+| specht-trommel | Dauerdrücken (falsche Töne) | 0,00 |
+| specht-trommel | Einhändig (nur A) | 0,01 |
+| frosch-chor | Dauerdrücken (heiser) | 0,00 |
+| frosch-chor | Kurzatmig (hält nie) | 0,53 |
+| schlangen-seilspringen | Dauerdrücken (dauernd hüpfen) | 0,09 |
+| schlangen-seilspringen | Metronom (ignoriert Finten) | 0,28 |
+| waescheleine | Dauerdrücken (Klammern ins Leere) | 0,17 |
+| waescheleine | Nur Laken | 0,00 |
+| raupen-metronom | Dauerdrücken (beide Seiten) | 0,00 |
+| raupen-metronom | Immer links | 0,00 |
+| zwoelf-uhr-stopp | Dauerdrücken (sofort stoppen) | 0,00 |
+| zwoelf-uhr-stopp | Immer die erste Zwölf | 0,22 |
+| zwoelf-uhr-stopp | Immer die letzte Zwölf | 0,78 |
+| glockenspiel-kette | Dauerdrücken (wildes Läuten) | 0,00 |
+| glockenspiel-kette | Saboteur (reißt die Kette) | 0,00 |
+| kanu-paddel | Dauerdrücken (Platschen) | 0,00 |
+| kanu-paddel | Abwechselnd hämmern | 0,00 |
+| kanu-paddel | Sturer Wechsel ohne Lenken | 0,69 |
+| eichhoernchen-schanze | Dauerdrücken (zu früher Absprung) | 0,00 |
+| eichhoernchen-schanze | Springt immer an der Kante | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -195,7 +233,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wackelturm | stapeln | meiste | frei | schraeg | SAB | FFA | ruhig | garten | pilzpfluecker | 3 / 7 |
 | kuckucks-klatsche | reagieren | meiste | buehne | fest | A | FFA | wechselnd | spielzimmer | schnapp-den-kaese | 3 / 7 |
 | kruemel-kehraus | rempeln | meiste | eckig | draufsicht | SA | FFA | hektisch | kueche | sockenregen | 3 / 7 |
-| toaster-timing | timen | genau | eigenbereiche | fest | A | FFA | ruhig | kueche | kuckucks-klatsche | 4 / 7 |
+| toaster-timing | timen | genau | eigenbereiche | fest | A | FFA | ruhig | kueche | specht-trommel | 3 / 7 |
 | nussregen-netz | fangen | meiste | frei | seite | SA | FFA | wechselnd | garten | sockenregen | 3 / 7 |
 | matschmaler | malen | mehrheit | frei | schraeg | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
 | rasensprenger-rodeo | ausweichen | ueberleben | rund | draufsicht | S | FFA | wechselnd | garten | igel-kreuzung | 3 / 7 |
@@ -230,3 +268,12 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wippen-streit | balancieren | meiste | strecke | seite | SA | FFA | ruhig | kueche | nussregen-netz | 3 / 7 |
 | teppich-zieher | reagieren | ueberleben | frei | fest | SA | FFA | ruhig | dachboden | drei-tueren | 3 / 7 |
 | badewannen-wellen | malen | mehrheit | eckig | fest | SA | FFA | wechselnd | bad | matschmaler | 3 / 7 |
+| specht-trommel | merken | genau | buehne | fest | AB | FFA | ruhig | wald | toaster-timing | 3 / 7 |
+| frosch-chor | timen | meiste | rund | verfolger | A | FFA | wechselnd | teich | kuckucks-klatsche | 3 / 7 |
+| schlangen-seilspringen | ausweichen | ueberleben | strecke | seite | A | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
+| waescheleine | fangen | meiste | bahnen | seite | A | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| raupen-metronom | timen | zuerst | bahnen | seite | AB | FFA | wechselnd | wald | kirschbaum-ruetteln | 3 / 7 |
+| zwoelf-uhr-stopp | zocken | genau | rund | draufsicht | A | FFA | wechselnd | dachboden | rasensprenger-rodeo | 3 / 7 |
+| glockenspiel-kette | reagieren | meiste | strecke | verfolger | A | FFA | ruhig | spielzimmer | kuckucks-klatsche | 3 / 7 |
+| kanu-paddel | rennen | zuerst | strecke | verfolger | AB | FFA | hektisch | teich | beeren-rally | 3 / 7 |
+| eichhoernchen-schanze | timen | meiste | bahnen | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |

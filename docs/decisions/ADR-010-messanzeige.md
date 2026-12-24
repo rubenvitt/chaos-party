@@ -77,3 +77,8 @@ Nach dem M1-Gerätetest: Werte in `docs/device-test-checklist.md`/Abnahmebericht
 - „Host unten rechts“ (Abschnitt „Wo der Code liegt“) gilt nur noch in der **Lobby**. Im Spiel lag die Anzeige dort bei 4 Spielern auf dem vierten Spielerchip (Arena und Brett) bzw. der vierten Punktekarte (Minispiel). Außerhalb der Lobby steht sie jetzt **links, vertikal mittig**: Oben links liegen Titel und Pause-Knopf, oben rechts Ereignis-Ticker bzw. Minispiel-Uhr, unten Spielerleiste bzw. Punktekarten. Im Siegerbildschirm liegt sie über der 3D-Szene, nicht über der Endstand-Karte rechts.
 - In der Lobby läge sie links mittig auf dem QR-Code, deshalb bleibt sie dort unten rechts (`.host[data-phase='lobby']`). Breite höchstens 390 px (vorher 440), damit sie bei 1920 × 1080 neben der Lobby-Karte Platz hat. **Grenze:** Bei 1280 × 720 füllt die Lobby-Karte mit 4 Spielern den Bildschirm; die Anzeige liegt dann über Rundenwahl und Start-Knopf (Klicks gehen durch, `pointer-events: none`).
 - Bild: [`docs/screenshots/chaos46-messanzeige-brett-4-spieler.jpg`](../screenshots/chaos46-messanzeige-brett-4-spieler.jpg) (Brett, 4 Spieler, 1280 × 720). E2E `debug-anzeige.spec.ts` prüft für Arena und Brett mit 4 Spielern, dass sich Anzeige und Spielerchips nicht überschneiden.
+
+## Nachtrag 2026-12-24 (CHAOS-97): Ausgleich in Timing-Spielen
+
+- Die Minispiele der Familie „Timing & Rhythmus“ gleichen die Verspätung je Platz aus, ohne sie zu messen: `LagTrim` in `packages/minigame-kit/src/tempo.ts` lernt sie aus den Drücken selbst (ADR-021 Nachtrag 8). Die RTT fließt bewusst nicht ein, sie enthält Fernseher und Rendern nicht.
+- Startwert 50 ms und Obergrenze 160 ms sind Annahmen, bis echte Werte aus der Gerätecheckliste §57 (TR3, TR4) vorliegen.

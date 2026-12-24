@@ -55,6 +55,15 @@ import { MELONEN_RODEO_INFO } from './melonen-rodeo/info.ts';
 import { WIPPEN_STREIT_INFO } from './wippen-streit/info.ts';
 import { TEPPICH_ZIEHER_INFO } from './teppich-zieher/info.ts';
 import { BADEWANNEN_WELLEN_INFO } from './badewannen-wellen/info.ts';
+import { SPECHT_TROMMEL_INFO } from './specht-trommel/info.ts';
+import { FROSCH_CHOR_INFO } from './frosch-chor/info.ts';
+import { SCHLANGEN_SEILSPRINGEN_INFO } from './schlangen-seilspringen/info.ts';
+import { WAESCHELEINE_INFO } from './waescheleine/info.ts';
+import { RAUPEN_METRONOM_INFO } from './raupen-metronom/info.ts';
+import { ZWOELF_UHR_STOPP_INFO } from './zwoelf-uhr-stopp/info.ts';
+import { GLOCKENSPIEL_KETTE_INFO } from './glockenspiel-kette/info.ts';
+import { KANU_PADDEL_INFO } from './kanu-paddel/info.ts';
+import { EICHHOERNCHEN_SCHANZE_INFO } from './eichhoernchen-schanze/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -108,6 +117,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   WIPPEN_STREIT_INFO,
   TEPPICH_ZIEHER_INFO,
   BADEWANNEN_WELLEN_INFO,
+  // Familien-Welle 4 „Timing & Rhythmus“ (CHAOS-97).
+  SPECHT_TROMMEL_INFO,
+  FROSCH_CHOR_INFO,
+  SCHLANGEN_SEILSPRINGEN_INFO,
+  WAESCHELEINE_INFO,
+  RAUPEN_METRONOM_INFO,
+  ZWOELF_UHR_STOPP_INFO,
+  GLOCKENSPIEL_KETTE_INFO,
+  KANU_PADDEL_INFO,
+  EICHHOERNCHEN_SCHANZE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -165,6 +184,16 @@ export const ROTATION: readonly string[] = [
   WIPPEN_STREIT_INFO.id,
   TEPPICH_ZIEHER_INFO.id,
   BADEWANNEN_WELLEN_INFO.id,
+  // Familien-Welle 4 „Timing & Rhythmus“ (CHAOS-97)
+  SPECHT_TROMMEL_INFO.id,
+  FROSCH_CHOR_INFO.id,
+  SCHLANGEN_SEILSPRINGEN_INFO.id,
+  WAESCHELEINE_INFO.id,
+  RAUPEN_METRONOM_INFO.id,
+  ZWOELF_UHR_STOPP_INFO.id,
+  GLOCKENSPIEL_KETTE_INFO.id,
+  KANU_PADDEL_INFO.id,
+  EICHHOERNCHEN_SCHANZE_INFO.id,
 ];
 
 /**

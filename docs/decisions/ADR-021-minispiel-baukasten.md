@@ -290,3 +290,36 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Badewannen-Wellen | 680 |
 
 Ø 560, Ziel ≤ 500. Überschreitungen stecken im Spiel selbst: Badewannen-Wellen (Wellen, Enten, Strudel), Wackelfloß (Neigung, Stämme, Fische), Kissenburg (Flugbahnen, Federwolken, Runden) und Melonen-Rodeo (zwei Fortbewegungsarten).
+
+## Nachtrag 8 (2026-12-24, CHAOS-97): Bausteine aus Welle 4
+
+**Anlass.** In der Familie „Timing & Rhythmus“ entscheidet eine Zehntelsekunde. Zwischen Bild am Fernseher und Druck in der Spiellogik liegen Anzeige, Funk und Browser, und diese Zeit ist je Gerät verschieden. Der Host kennt sie nicht (ADR-010: kein Uhrabgleich).
+
+| Baustein (`tempo.ts`) | Was er übernimmt |
+| --- | --- |
+| `LagTrim`, `LAG_RULES` | Ausgleich der Verspätung je Platz: Median der letzten Drücke, Start bei 50 ms, höchstens 160 ms |
+| `HIT_WINDOWS`, `gradeOf`, `missedAfter` | Trefferfenster (genau ±100 ms, gut ±220 ms) und wann ein Ziel auch auf der langsamsten Leitung verpasst ist |
+| `BeatClock` | Takt-Uhr mit wechselndem Tempo |
+| `TimedBot`, `pressTime` | Bot, der auf einen Zeitpunkt zielt und je nach Stärke danebenliegt |
+
+**Warum aus den Drücken lernen statt messen?** Die RTT aus ADR-010 enthält den Fernseher nicht, und der verzögert oft mehr als das WLAN. Wer immer gleich viel zu spät kommt, hat eine langsame Leitung; wer mal zu früh und mal zu spät kommt, hat kein Taktgefühl. Der Median trennt beides. Gelernt wird auch aus knappen Fehlversuchen, sonst findet der Ausgleich eine langsame Leitung nie ganz. Zwölf-Uhr-Stopp und Eichhörnchen-Schanze haben nur wenige Drücke je Partie und lernen deshalb schneller (`new LagTrim(1)`).
+
+**Grenzen.** Die 50 ms zum Start sind eine Annahme, keine Messung. Der Ausgleich beginnt in jedem Minispiel neu. Wer absichtlich immer gleich spät drückt, bekommt das bis 160 ms ausgeglichen; daraus entsteht kein Vorteil, weil alle auf denselben Zeitpunkt zielen. Kanu-Paddel braucht keinen Ausgleich, dort zählt nur der Abstand der eigenen Schläge.
+
+**Absicherung.** `packages/minigames/src/checks/latency.test.ts` verzögert in jedem der neun Spiele einen von drei gleich starken Bots um 100 ms. Er muss mindestens das 0,4-Fache seines fairen Anteils gewinnen (Werte in EXP-054).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Specht-Trommel | 489 |
+| Frosch-Chor | 498 |
+| Schlangen-Seilspringen | 416 |
+| Wäscheleine im Wind | 448 |
+| Raupen-Metronom | 459 |
+| Zwölf-Uhr-Stopp | 438 |
+| Glockenspiel-Kette | 458 |
+| Kanu-Paddel | 503 |
+| Eichhörnchen-Schanze | 504 |
+
+Ø 468, Ziel ≤ 500. Kanu-Paddel (Strömung, Strudel, Heckwelle) und Eichhörnchen-Schanze (Anlauf, Flug, Wertung) liegen drei und vier Zeilen darüber.

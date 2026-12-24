@@ -56,8 +56,12 @@ export const TEAM_SPECS: readonly MinigameSpec[] = [
   },
 ];
 
-/** Rotation mit drei von acht Spielen als Team-Spiel (mehr als später im Katalog, ~15 %). */
-export const MIXED_SPECS: readonly MinigameSpec[] = [...ROTATION_SPECS, ...TEAM_SPECS];
+/**
+ * Drei von acht Spielen als Team-Spiel (mehr als später im Katalog, ~15 %). Feste fünf Spiele wie
+ * bei der Messung in EXP-038: Mit der wachsenden Rotation (CHAOS-97: 49 Spiele) kämen sonst kaum
+ * noch Team-Spiele vor.
+ */
+export const MIXED_SPECS: readonly MinigameSpec[] = [...ROTATION_SPECS.slice(0, 5), ...TEAM_SPECS];
 
 export const TEAMS_SETUP: ExperimentSetup = {
   seeds: seedRange(300),
