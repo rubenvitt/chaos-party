@@ -114,6 +114,10 @@ const FROST_MEADOW: MeadowColors = { base: '#cfdcd8', light: '#e9f1ee', dark: '#
 const CREAM = '#f6efe2';
 const INK = '#2a2420';
 
+/** Farben des Meers um ein Brett (Szene und Export für den Apple-Host). */
+export const boardSeaColors = (boardId: string): WaterColors =>
+  getBoardInfo(boardId)?.theme === 'frost' ? FROST_SEA : SEA_COLORS;
+
 export interface NatureBoardWorld {
   readonly terrain: Terrain;
   /** Bäume, die im Wind wackeln (Wackelwald). */
@@ -500,7 +504,7 @@ export function buildNatureBoard(
     lanterns,
     grass,
     clock,
-    sea: frosty ? FROST_SEA : SEA_COLORS,
+    sea: boardSeaColors(board.id),
     fair,
     frost,
     setTileGlow,

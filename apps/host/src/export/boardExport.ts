@@ -17,17 +17,23 @@ import type { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
 import { EngineStore } from '@babylonjs/core/Engines/engineStore.js';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
+import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
+import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js';
+import { Color3 } from '@babylonjs/core/Maths/math.color.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { Node } from '@babylonjs/core/node.js';
+import type { Scene } from '@babylonjs/core/scene.js';
 import { GLTF2Export } from '@babylonjs/serializers/glTF/2.0/glTFSerializer.js';
 import { DEFAULT_BOARD, getBoard } from '@chaos-party/game-core';
 import { createBoardScene } from '../board/createBoardScene.ts';
 import { demoStartMessage } from '../board/demo.ts';
 import { createBoardDirector } from '../board/director.ts';
-import { TILE_TOP } from '../board/natureBoard.ts';
+import { boardSeaColors, boardTerrain, TILE_TOP } from '../board/natureBoard.ts';
 import { CAROUSEL_NODE, WHEEL_NODE } from '../board/rides.ts';
+import { BEACH_WIDTH, SEA_LEVEL } from '../nature/geometry.ts';
 import { isSeaMesh } from '../nature/sea.ts';
+import { BLADE_SHADE, meadowColorAt, type GrassBladePlugin } from '../nature/shaders.ts';
 import { FIELD_ANCHOR_GROUP, fieldAnchors } from './anchors.ts';
 
 declare global {
@@ -50,6 +56,44 @@ window.__boardExport = { ready: false };
  * x (`ConvertToRightHandedPosition`: x · −1); Kamera, Licht, Figuren und Instanzen genauso.
  */
 const rh = (v: { x: number; y: number; z: number }): [number, number, number] => [-v.x, v.y, v.z];
+
+/** Farben der Wiesen-Shader als Vertexfarben (der USDZ-Schritt löst dann Textur und Material). */
+function paintForExport(scene: Scene): void {
+  const ground = scene.getMeshByName('wiese');
+  const material = ground?.material;
+  if (
+    ground instanceof Mesh &&
+    material instanceof PBRMaterial &&
+    material.pluginManager?.getPlugin('Wiese')
+  ) {
+    const positions = ground.getVerticesData(VertexBuffer.PositionKind) ?? [];
+    const colors: number[] = [];
+    for (let i = 0; i < positions.length; i += 3) {
+      const c = meadowColorAt(positions[i] ?? 0, positions[i + 2] ?? 0);
+      colors.push(c.r, c.g, c.b, 1);
+    }
+    ground.setVerticesData(VertexBuffer.ColorKind, colors);
+    const plain = new PBRMaterial('wiese-export', scene);
+    plain.albedoColor = Color3.White();
+    plain.metallic = 0;
+    plain.roughness = 0.95;
+    ground.material = plain;
+  }
+  for (const mesh of scene.meshes) {
+    const blade = mesh.material?.pluginManager?.getPlugin<GrassBladePlugin>('Halme');
+    if (!blade || !(mesh instanceof Mesh)) continue;
+    const positions = mesh.getVerticesData(VertexBuffer.PositionKind) ?? [];
+    const heights = Array.from(positions).filter((_, i) => i % 3 === 1);
+    const top = Math.max(...heights);
+    const base = Color3.FromHexString(blade.colors.base).toLinearSpace();
+    const colors = heights.flatMap((y) => {
+      const { root, tip } = BLADE_SHADE;
+      const c = base.scale(root + (tip * blade.shade - root) * (y / top));
+      return [c.r, c.g, c.b, 1];
+    });
+    mesh.setVerticesData(VertexBuffer.ColorKind, colors);
+  }
+}
 
 async function run(): Promise<void> {
   const canvas = document.getElementById('brett') as HTMLCanvasElement;
@@ -89,6 +133,10 @@ async function run(): Promise<void> {
     return false;
   };
 
+  // Wiese und Halme (CHAOS-255): Ihre Farben rechnet im Browser ein Shader, den RealityKit nicht
+  // übernimmt. Darum als Vertexfarben mitgeben: der Boden mit Flecken, die Halme im Mittel.
+  paintForExport(scene);
+
   // Thin Instances (Gras, Blumen, Punkte): Matrizen getrennt, Grundmesh ohne Instanzen im GLB.
   const instanced: { mesh: string; matrices: number[][] }[] = [];
   for (const mesh of scene.meshes) {
@@ -117,6 +165,7 @@ async function run(): Promise<void> {
     node.position.set(field.position.x, field.position.y, field.position.z);
   }
 
+  const { terrain } = boardTerrain(definition);
   const camera = scene.activeCamera as FreeCamera;
   const sun = scene.lights.find((l): l is DirectionalLight => l instanceof DirectionalLight);
   const sky = scene.lights.find((l): l is HemisphericLight => l instanceof HemisphericLight);
@@ -180,6 +229,16 @@ async function run(): Promise<void> {
         : null,
       clearColor: scene.clearColor.asArray(),
       pawns,
+      /**
+       * Insel und Meer (CHAOS-255): Der Apple-Host baut das Meer selbst (`SeaView.swift`). In
+       * Babylon-Koordinaten (nicht gespiegelt), weil der Wellenrand der Insel am Winkel hängt.
+       */
+      sea: {
+        ...terrain.shape,
+        level: terrain.baseY + SEA_LEVEL,
+        beach: BEACH_WIDTH,
+        ...boardSeaColors(definition.id),
+      },
       /** Felder aus game-core: Anker-Knoten in `brett.usdz`, Ort auf der Feldoberfläche. */
       fields: fields.map((f) => ({ ...f, position: rh(f.position) })),
       instanced: instanced.map((i) => ({ mesh: i.mesh, count: i.matrices.length })),

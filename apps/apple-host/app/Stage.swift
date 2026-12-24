@@ -10,7 +10,8 @@ typealias PlatformColor = UIColor
 #endif
 
 /// Darstellung von `renderState` im `RealityRenderer` (CHAOS-142):
-/// - Lobby und Brett mit echter Grafik (`BoardScene`), sobald die USDZ-Assets geladen sind; je Brett eine Kulisse
+/// - Lobby mit den gewählten Figuren auf dem Festplatz (`LobbyScene`, CHAOS-255);
+/// - Brett mit echter Grafik (`BoardScene`), sobald die USDZ-Assets geladen sind; je Brett eine Kulisse
 ///   (CHAOS-212): Wackelwald beim Start, andere bei Bedarf (Lobby-Wahl lädt vor, Partie-Start lädt nach);
 /// - Minispiele mit echter Grafik (`MinigameScene`, CHAOS-144), auch in der Pause eines Minispiels;
 /// - Brett ohne Assets als Grundkörper (`Primitives`).
@@ -32,6 +33,8 @@ final class Stage {
     private var assetRoot: URL?
     private var models: [String: FigureModel] = [:]
     private var minigame: MinigameScene?
+    /// Lobby mit den gewählten Figuren (CHAOS-255); ohne Assets bleibt es bei Grundkörpern.
+    private var lobby: LobbyScene?
     /// Siegerpodest (CHAOS-145), mit den Figuren der Minispiel-Bühne.
     private var podium: PodiumScene?
     /// `pause`-/`resume`-Klang (CHAOS-145).
@@ -166,9 +169,16 @@ final class Stage {
         podium.root.isEnabled = false
         renderer.entities.append(podium.root)
         self.podium = podium
+        if let board, !models.isEmpty {
+            let lobby = LobbyScene(models: models, grass: board.grass, environment: board.sky, exponent: board.skyExponent)
+            lobby.root.isEnabled = false
+            renderer.entities.append(lobby.root)
+            self.lobby = lobby
+        }
     }
 
     func apply(_ s: RenderState) {
+        guard !warming else { return }
         let now = CACurrentMediaTime()
         let dt = lastApply > 0 ? min(0.1, now - lastApply) : 0
         lastApply = now
@@ -206,6 +216,14 @@ final class Stage {
         }
         let scene = boardScene(for: s)
         if scene !== board { switchBoard(to: scene) }
+        if s.phase == "lobby", let lobby {
+            // Die gewählte Kulisse lädt oben schon vor; zu sehen ist der Festplatz.
+            if !lobby.root.isEnabled { board?.showOverview(dt: 0) }
+            show(lobby: lobby)
+            lobby.apply(s.lobby?.players ?? [], dt: dt)
+            return
+        }
+        lobby?.root.isEnabled = false
         if let board {
             show(board: true)
             primitives.apply(RenderState(phase: "lobby"))
@@ -220,6 +238,7 @@ final class Stage {
     }
 
     private func show(minigame scene: MinigameScene) {
+        lobby?.root.isEnabled = false
         board?.root.isEnabled = false
         primitives.root.isEnabled = false
         scene.root.isEnabled = true
@@ -231,7 +250,19 @@ final class Stage {
         renderer.cameraSettings.colorBackground = .color(light.background)
     }
 
+    private func show(lobby scene: LobbyScene) {
+        board?.root.isEnabled = false
+        primitives.root.isEnabled = false
+        scene.root.isEnabled = true
+        renderer.activeCamera = scene.camera
+        let light = scene.sceneLight
+        renderer.lighting.resource = light.environment
+        renderer.lighting.intensityExponent = light.environment == nil ? 0 : light.exponent
+        renderer.cameraSettings.colorBackground = .color(light.background)
+    }
+
     private func show(podium scene: PodiumScene) {
+        lobby?.root.isEnabled = false
         board?.root.isEnabled = false
         primitives.root.isEnabled = false
         minigame?.root.isEnabled = false
@@ -260,11 +291,18 @@ final class Stage {
     /// So viele Bilder rendert das Aufwärmen (je Hälfte bei Tag und bei Nacht).
     private static let warmUpFrames = 8
 
+    /// `true`, solange ein Aufwärmbild entsteht. Das erste dauert mehrere Sekunden (Shader), und der Render-Thread
+    /// hält die Puffer der Szene nur ungesichert: Blendete der Hauptthread sie derweil aus oder baute um, stürzte er in
+    /// `re::encodeDrawCalls` auf einem freigegebenen `MTLBuffer` ab (CHAOS-255). Darum ruhen `apply` und Anzeige so lange.
+    private(set) var warming = false
+    /// Kein Bild der Anzeige mehr im Flug (`RenderLoop.isIdle`).
+    var displayIdle: (() -> Bool)?
+
     /// Beim ersten Minispiel nach dem Start erschien die Geometrie im tvOS-Simulator bis 2,2 s nach dem Aufbau
     /// (CHAOS-144): Der erste `MeshResource`-Bau und die ersten Shader der Minispiel-Materialien fielen in die Anleitung.
     /// Darum einmal nach dem Laden: Minispiel-Bühne mit allen Varianten aufbauen (`MinigameScene.prepareWarmUp`) und
     /// ein paar Bilder unsichtbar in eine kleine Textur rendern, mit demselben Renderer, Format und Kantenglätten wie
-    /// die Anzeige. Die Anzeige zeigt währenddessen weiter das Brett.
+    /// die Anzeige. Die Anzeige behält währenddessen ihr letztes Bild.
     private func warmUp() async {
         guard let scene = minigame, let device = MTLCreateSystemDefaultDevice() else { return }
         let t0 = CACurrentMediaTime()
@@ -277,6 +315,11 @@ final class Stage {
             scene.finishWarmUp()
             return
         }
+        warming = true
+        defer { warming = false }
+        // Auch die ersten Bilder der Anzeige übersetzen Shader: erst ausblenden, wenn sie fertig sind.
+        let deadline = CACurrentMediaTime() + 10
+        while displayIdle?() == false, CACurrentMediaTime() < deadline { try? await Task.sleep(for: .milliseconds(5)) }
         var frames: [String] = []
         for frame in 0..<Self.warmUpFrames {
             scene.warmUpNight(frame >= Self.warmUpFrames / 2)
@@ -289,12 +332,13 @@ final class Stage {
                        frames.joined(separator: ", "), (CACurrentMediaTime() - t0) * 1000))
     }
 
-    /// Ein Bild der Minispiel-Szene in `output`; danach steht alles wieder wie vorher (im selben Durchlauf des
-    /// Hauptthreads, das nächste Bild der Anzeige sieht nichts davon).
+    /// Ein Bild der Minispiel-Szene in `output`; erst wenn es fertig ist, steht alles wieder wie vorher. Die Anzeige
+    /// rendert derweil nicht (`warming`) und sieht nichts davon.
     private func renderOffscreen(_ scene: MinigameScene, output: RealityRenderer.CameraOutput) async -> Bool {
         let saved = (camera: renderer.activeCamera, lighting: renderer.lighting, background: renderer.cameraSettings.colorBackground,
-                     board: board?.root.isEnabled, primitives: primitives.root.isEnabled, minigame: scene.root.isEnabled)
+                     board: board?.root.isEnabled, lobby: lobby?.root.isEnabled, primitives: primitives.root.isEnabled, minigame: scene.root.isEnabled)
         board?.root.isEnabled = false
+        lobby?.root.isEnabled = false
         primitives.root.isEnabled = false
         scene.root.isEnabled = true
         renderer.activeCamera = scene.camera
@@ -308,13 +352,14 @@ final class Stage {
                 hostLog("FEHLER Aufwärmen: \(error)")
                 continuation.resume(returning: false)
             }
-            board?.root.isEnabled = saved.board ?? false
-            primitives.root.isEnabled = saved.primitives
-            scene.root.isEnabled = saved.minigame
-            renderer.activeCamera = saved.camera
-            renderer.lighting = saved.lighting
-            renderer.cameraSettings.colorBackground = saved.background
         }
+        board?.root.isEnabled = saved.board ?? false
+        lobby?.root.isEnabled = saved.lobby ?? false
+        primitives.root.isEnabled = saved.primitives
+        scene.root.isEnabled = saved.minigame
+        renderer.activeCamera = saved.camera
+        renderer.lighting = saved.lighting
+        renderer.cameraSettings.colorBackground = saved.background
         return done
     }
 }

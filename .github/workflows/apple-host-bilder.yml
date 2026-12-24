@@ -1,0 +1,147 @@
+name: Apple-Host Bilder
+
+# Sichtprüfung des nativen Hosts ohne Mac am Schreibtisch (CHAOS-255): baut die Mac-App mit echten Assets,
+# lässt vier Bots spielen und lädt die Bilder der 3D-Szene hoch. Nur Beleg, kein Pflicht-Test: Ohne Metal auf
+# dem Runner entstehen keine Bilder, darum bricht der Spiel-Schritt den Lauf nicht ab.
+on:
+  pull_request:
+    paths:
+      - 'apps/apple-host/app/**'
+      - '.github/workflows/apple-host-bilder.yml'
+  workflow_dispatch:
+    inputs:
+      brett:
+        description: Brett (wackelwald, rummelplatz, frostgipfel)
+        default: wackelwald
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-host-bilder-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bilder:
+    name: Apple-Host Bilder (macOS)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: packages/assets/blender/requirements.txt
+
+      - name: Install
+        run: |
+          pnpm install --frozen-lockfile
+          brew install xcodegen
+
+      - name: USDZ-Assets bauen
+        env:
+          BOARD_EXPORT_TIMEOUT: '900000'
+          RK_CHECK: '0'
+        run: |
+          python -m venv .venv-blender
+          .venv-blender/bin/pip install -r packages/assets/blender/requirements.txt
+          pnpm exec playwright install chromium
+          BLENDER_PYTHON="$PWD/.venv-blender/bin/python" pnpm build:apple-assets
+
+      - name: App bauen (macOS, ohne Signatur)
+        working-directory: apps/apple-host
+        run: |
+          ./prepare.sh
+          xcodegen generate
+          xcodebuild -project ChaosHost.xcodeproj -scheme ChaosHost \
+            -destination 'platform=macOS' -configuration Release \
+            -derivedDataPath build/bilder CODE_SIGN_IDENTITY=- build
+
+      - name: Bot-Partie spielen und Bilder machen
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          BRETT: ${{ inputs.brett || 'wackelwald' }}
+        run: |
+          bilder="$RUNNER_TEMP/bilder"
+          mkdir -p "$bilder"
+          app=$(find apps/apple-host/build/bilder/Build/Products/Release -maxdepth 1 -name '*.app' | head -1)
+          binary=$(find "$app/Contents/MacOS" -type f -perm +111 | head -1)
+          # lauf <name> <spieler> <sekunden> <startparameter …>
+          lauf() {
+            name=$1 spieler=$2 sekunden=$3
+            shift 3
+            "$binary" --stumm --brett="$BRETT" --bild="$bilder/$name" "$@" > "$bilder/$name.log" 2>&1 &
+            host=$!
+            url=''
+            for _ in $(seq 60); do
+              url=$(grep -o 'http://[^ ]*code=[A-Z0-9]*' "$bilder/$name.log" | head -1 || true)
+              [ -n "$url" ] && break
+              sleep 1
+            done
+            if [ -n "$url" ]; then
+              node apps/apple-host/scripts/live-bots.mjs "$url" --spieler "$spieler" --sekunden "$sekunden" \
+                > "$bilder/$name-bots.log" 2>&1 || true
+            else
+              tail -50 "$bilder/$name.log"
+            fi
+            if kill -0 "$host" 2>/dev/null; then
+              kill "$host" || true
+            else
+              code=0; wait "$host" || code=$?
+              echo "ABGESTÜRZT: $name endete von selbst mit Code $code"
+              sleep 15
+              bericht=$(ls -t "$HOME"/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -1 || true)
+              [ -n "$bericht" ] && node apps/apple-host/scripts/absturzbericht.mjs "$bericht" || true
+            fi
+            echo "::group::Protokoll $name"
+            tail -60 "$bilder/$name.log"
+            tail -20 "$bilder/$name-bots.log" || true
+            echo "::endgroup::"
+          }
+          # Lobby mit drei Figuren und einem freien Platz (`--lobbybild` legt die Oberfläche darüber), dann eine Partie.
+          lauf lobby 3 40 --bildtakt=8 --lobbybild="$bilder/lobby-oberflaeche.png"
+          # Mehrere kurze Starts: Fehler beim Laden und Aufwärmen treten nicht jedes Mal auf.
+          for i in 1 2 3 4 5 6; do lauf "start-$i" 4 16; done
+          lauf partie 4 330 --autostart --runden=3 --bildtakt=15
+
+      - name: Bilder verkleinern
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/bilder" || exit 0
+          find . -name '*.png' -exec sips -Z 1600 -s format jpeg {} --out {}.jpg \; > /dev/null
+          find . -name '*.png' -delete
+          ls -la | head -80
+          grep -h 'FEHLER\|Brett \|Minispiel \|Aufwärmen' ./*.log | tail -60 || true
+
+      # Kleine Vorschau als Base64 im Protokoll: So lassen sich die Bilder auch dort ansehen, wo nur das
+      # Protokoll und nicht der Artefakt-Speicher erreichbar ist. Höchstens 14 Bilder, 640 px breit.
+      - name: Vorschau ins Protokoll
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/bilder" || exit 0
+          mkdir -p "$RUNNER_TEMP/vorschau"
+          ls ./*.jpg 2>/dev/null | awk '{ zeile[NR] = $0 } END { n = NR > 14 ? 14 : NR; for (i = 0; i < n; i++) print zeile[int(i * NR / n) + 1] }' |
+            while read -r bild; do
+              klein="$RUNNER_TEMP/vorschau/$(basename "$bild")"
+              sips -Z 640 -s format jpeg -s formatOptions 60 "$bild" --out "$klein" > /dev/null
+              echo "VORSCHAU $(basename "$bild") $(base64 -i "$klein" | tr -d '\n')"
+            done
+
+      - name: Bilder hochladen
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: apple-host-bilder
+          path: ${{ runner.temp }}/bilder/
+          retention-days: 14
+          if-no-files-found: ignore

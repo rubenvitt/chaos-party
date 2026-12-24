@@ -171,8 +171,8 @@ struct OverlayView: View {
     }
 }
 
-/// Lobby wie im Babylon-Host (`apps/host/src/lobby/LobbyPanel.tsx`): QR-Code, Join-Code und Link, je Spieler eine
-/// Karte mit Porträt der Figur, Slot-Farbe und Status; Start über Return (Mac) bzw. die Fernbedienung (tvOS).
+/// Lobby wie im Babylon-Host (`apps/host/src/lobby/LobbyPanel.tsx`): QR-Code, Join-Code und Link, je Spieler ein
+/// Schild mit Name, Slot-Farbe und Status unter seiner Figur (3D dahinter, `LobbyScene`, CHAOS-255); Start über Return (Mac) bzw. die Fernbedienung (tvOS).
 struct LobbyView: View {
     let overlay: Overlay
     let start: () -> Void
@@ -252,7 +252,7 @@ struct LobbyView: View {
             .frame(width: 620)
             .background(.black.opacity(0.62), in: .rect(cornerRadius: 36))
 
-            VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 22) {
                 HStack(alignment: .center, spacing: 28) {
                     Text("Chaos Party").font(.system(size: 84, weight: .black, design: .rounded))
                         .shadow(color: .black.opacity(0.5), radius: 10, y: 4)
@@ -260,7 +260,9 @@ struct LobbyView: View {
                     BoardChoiceView(settings: overlay.settings, command: command)
                 }
                 .frame(width: 1068)
-                LazyVGrid(columns: [GridItem(.fixed(520), spacing: 28), GridItem(.fixed(520))], spacing: 28) {
+                // Hier stehen die Figuren (3D dahinter, `LobbyScene`), genau über ihren Schildern.
+                Color.clear.frame(width: 1068, height: 320)
+                HStack(alignment: .top, spacing: 28) {
                     ForEach(1...4, id: \.self) { slot in
                         PlayerCard(slot: slot, player: players.first { $0.slot == slot }, command: command)
                     }
@@ -279,7 +281,7 @@ struct LobbyView: View {
         .padding(.horizontal, 80)
         .padding(.vertical, 70)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(LinearGradient(colors: [.black.opacity(0.45), .black.opacity(0.05)], startPoint: .leading, endPoint: .trailing))
+        .background(LinearGradient(colors: [.black.opacity(0.35), .clear], startPoint: .leading, endPoint: .center))
     }
 
     @ViewBuilder private var startButton: some View {
@@ -310,7 +312,7 @@ struct LobbyView: View {
     }
 }
 
-/// Spielerkarte: Porträt der Figur mit Akzent in Slot-Farbe, Name, Figur, verbunden/bereit.
+/// Namensschild unter der Figur: Name, Figur, verbunden/bereit, Rand in Slot-Farbe. Maße passend zu `LobbyScene`.
 /// KI-Plätze (CHAOS-182, ADR-020): freier Platz mit „+ KI“, KI-Karte mit Abzeichen, Stärke als Wechselknopf und
 /// „Entfernen“, je als `configure:aiSeat=<platz>:<stärke|aus>`. Am Mac per Maus, an der Apple TV per Fernbedienung.
 struct PlayerCard: View {
@@ -323,31 +325,27 @@ struct PlayerCard: View {
 
     var body: some View {
         let color = Color(platformColor(player?.color ?? Self.fallbackColors[(slot - 1) & 3]))
-        HStack(spacing: 22) {
-            Portrait(character: player?.character, color: color)
-                .frame(width: 150, height: 150)
-                .background(color.opacity(0.25), in: .rect(cornerRadius: 22))
-                .opacity(player?.character == nil ? 0.35 : 1)
-            VStack(alignment: .leading, spacing: 8) {
-                if let player, player.isAi {
-                    aiContent(player)
-                } else if let player {
-                    Text(player.name ?? "Spieler \(slot)").font(.system(size: 38, weight: .heavy, design: .rounded)).lineLimit(1)
-                    Text(player.character.flatMap { Self.names[$0] } ?? "wählt noch …")
-                        .font(.system(size: 24, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
-                    HStack(spacing: 10) {
-                        if player.connected == false { chip("getrennt", .red) }
-                        chip(player.ready == true ? "bereit ✓" : "nicht bereit", player.ready == true ? .green : .white.opacity(0.35))
-                    }
+        VStack(spacing: 8) {
+            if let player, player.isAi {
+                aiContent(player)
+            } else if let player {
+                Text(player.name ?? "Spieler \(slot)").font(.system(size: 32, weight: .heavy, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text(player.character.flatMap { Self.names[$0] } ?? "wählt noch …")
+                    .font(.system(size: 21, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.85))
+                // Getrennt geht vor: Mehr als ein Hinweis passt nicht nebeneinander.
+                if player.connected == false {
+                    chip("getrennt", .red)
                 } else {
-                    freeContent
+                    chip(player.ready == true ? "bereit ✓" : "nicht bereit", player.ready == true ? .green : .white.opacity(0.35))
                 }
+            } else {
+                freeContent
             }
-            Spacer(minLength: 0)
         }
-        .padding(20)
-        .frame(width: 520, height: 190)
-        .background(.black.opacity(player == nil ? 0.35 : 0.62), in: .rect(cornerRadius: 28))
+        .padding(12)
+        .frame(width: 246, height: 164)
+        .background(.black.opacity(player == nil ? 0.4 : 0.66), in: .rect(cornerRadius: 28))
         .overlay {
             RoundedRectangle(cornerRadius: 28)
                 .strokeBorder(player == nil ? Color.white.opacity(0.3) : color, style: StrokeStyle(lineWidth: player == nil ? 3 : 6, dash: player == nil ? [12, 10] : []))
@@ -359,24 +357,21 @@ struct PlayerCard: View {
         let strength = player.strength
         let next = AiStrength.next(after: strength)
         HStack(spacing: 12) {
-            Text(player.name ?? "KI").font(.system(size: 34, weight: .heavy, design: .rounded)).lineLimit(1)
-            AiBadge(text: AiStrength.badge, size: 24)
+            Text(player.name ?? "KI").font(.system(size: 28, weight: .heavy, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+            AiBadge(text: AiStrength.badge, size: 21)
         }
-        Text("Figur beim Start").font(.system(size: 22, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.8))
         if let command {
-            HStack(spacing: 12) {
-                Button { command("configure:aiSeat=\(slot):\(next)") } label: {
-                    Text("\(AiStrength.name(strength)) ›").font(.system(size: 22, weight: .heavy, design: .rounded))
-                        .padding(.horizontal, 16).frame(height: 44)
-                }
-                .buttonStyle(LobbyChoiceStyle(selected: false))
-                .accessibilityLabel("Stärke \(AiStrength.name(strength)), weiter zu \(AiStrength.name(next))")
-                Button { command("configure:aiSeat=\(slot):aus") } label: {
-                    Text("Entfernen").font(.system(size: 22, weight: .bold, design: .rounded))
-                        .padding(.horizontal, 16).frame(height: 44)
-                }
-                .buttonStyle(LobbyChoiceStyle(selected: false))
+            Button { command("configure:aiSeat=\(slot):\(next)") } label: {
+                Text("\(AiStrength.name(strength)) ›").font(.system(size: 21, weight: .heavy, design: .rounded))
+                    .frame(width: 196, height: 42)
             }
+            .buttonStyle(LobbyChoiceStyle(selected: false))
+            .accessibilityLabel("Stärke \(AiStrength.name(strength)), weiter zu \(AiStrength.name(next))")
+            Button { command("configure:aiSeat=\(slot):aus") } label: {
+                Text("Entfernen").font(.system(size: 21, weight: .bold, design: .rounded))
+                    .frame(width: 196, height: 42)
+            }
+            .buttonStyle(LobbyChoiceStyle(selected: false))
         } else {
             chip(AiStrength.name(strength), .white.opacity(0.35))
         }
@@ -384,7 +379,7 @@ struct PlayerCard: View {
 
     /// Freier Platz, mit `command` und „+ KI“ (Stärke mittel).
     @ViewBuilder private var freeContent: some View {
-        Text("Platz \(slot) frei").font(.system(size: 32, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.6))
+        Text("Platz \(slot) frei").font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(.white.opacity(0.75))
         if let command {
             Button { command("configure:aiSeat=\(slot):\(AiStrength.standard)") } label: {
                 HStack(spacing: 10) {
@@ -509,6 +504,8 @@ extension StageView {
                     MainActor.assumeIsolated { loop?.capture(to: "\(path)-\(String(format: "%03d", n)).png") }
                 }
             }
+            loop.hold = { [weak stage] in stage?.warming ?? false }
+            stage.displayIdle = { [weak loop] in loop?.isIdle ?? true }
             coordinator.loop = loop
             coordinator.stage = stage
             EventSnapshots.attach(stage: stage, loop: loop, runtime: runtime)
@@ -552,7 +549,8 @@ enum LobbySnapshot {
         let args = RenderSettings()
         guard let path = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--lobbybild=") })?.dropFirst(12) else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
-            let background = args.screenshot.flatMap { NSImage(contentsOfFile: "\($0)-lobby.png") }
+            // Mit `--bildtakt=8` gibt es schon ein Bild der fertigen Szene; das erste (`-lobby`) entsteht vor dem Laden.
+            let background = args.screenshot.flatMap { NSImage(contentsOfFile: "\($0)-002.png") ?? NSImage(contentsOfFile: "\($0)-lobby.png") }
             let view = ZStack {
                 if let background { Image(nsImage: background).resizable() } else { Color.gray }
                 LobbyView(overlay: runtime.overlay, start: {})

@@ -126,6 +126,7 @@ final class MinigameScene {
         if let b = m.backdrop { placeBackdrop(b) }
         sceneLight.apply(m.light)
         backdrop?.apply(m.light)
+        backdrop?.update(dt: dt)
         if m.stage == "intro" { countdown = m.countdown }
         if m.ready == true, readySince == nil { readySince = now }
         // Erst zeigen, wenn die Geometrie da ist (kein Aufploppen von Grundformen); spätestens nach 3 s.
