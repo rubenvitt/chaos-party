@@ -1058,7 +1058,7 @@ Automatisch geprüft sind Bilder mit Software-Rendering. Offen auf echten Gerät
 
 ## 55. Welle 2 „Ausweichen & Überleben“: neun neue Minispiele (für CHAOS-95)
 
-**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-95 · **Experiment:** EXP-050
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-95 · **Experiment:** EXP-052
 
 Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, Apple-Darstellungs-Vertrag je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: Spaß und Tempo mit Menschen, echte iPhones/iPads, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
 

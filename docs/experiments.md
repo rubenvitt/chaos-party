@@ -3358,7 +3358,7 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 
 **Entscheidung:** B behalten. **Offen für Playtest:** Gerätecheckliste §54.
 
-## EXP-050: Familien-Welle 2 „Ausweichen & Überleben“ – neun Minispiele (2026-12-24, CHAOS-95)
+## EXP-052: Familien-Welle 2 „Ausweichen & Überleben“ – neun Minispiele (2026-12-24, CHAOS-95)
 
 **Hypothese / gewünschtes Spielerlebnis:** „Weich aus“ trägt neun verschiedene Spiele, wenn jedes eine eigene Bewegung verlangt (springen, überqueren, einrollen, mitkippen, Platz teilen, anführen oder nicht, anlaufen, Lücken finden, abwehren) und das Risiko etwas einbringt. Reines Davonlaufen soll nirgends die beste Strategie sein (Rubens Auflage, README §5.5).
 
