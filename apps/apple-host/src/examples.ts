@@ -95,7 +95,13 @@ const HUD: Hud = {
   roundText: 'Runde 3/10',
   banner: null,
   bannerSlot: null,
-  status: { slot: 2, kind: 'roll', text: 'Ben darf würfeln …', detail: null, countdown: null },
+  status: {
+    slot: 2,
+    kind: 'roll',
+    text: 'Ben, du bist dran: würfeln!',
+    detail: null,
+    countdown: null,
+  },
   players: [
     {
       slot: 1,

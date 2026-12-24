@@ -124,6 +124,12 @@ export interface Pacing {
   readonly stepMs: number;
   /** Anzeige eines Feldereignisses / Item-Effekts. */
   readonly spaceEventMs: number;
+  /**
+   * CHAOS-261: Nach der Feldwirkung (`spaceEventMs`) endet der Zug erst, wenn der Spieler am Zug
+   * „Weiter“ tippt (Prompt `continue`); spätestens nach dieser Frist geht es von selbst weiter.
+   * Fehlt oder 0 = ohne Bestätigung.
+   */
+  readonly continueTimeoutMs?: number;
   /** Zugende bis zum nächsten Spieler. */
   readonly turnEndMs: number;
   /** Anleitung vor einem Minispiel, das in dieser Partie zum ersten Mal läuft. */
@@ -501,8 +507,10 @@ export type GamePhase =
  * - `trophy`: beim Erreichen/Passieren der Trophäe, Optionen `buy` und `skip`.
  * - `reaction`: Reaktionsfenster des angegriffenen Spielers, Optionen `shield` (nur mit
  *   Schild) und `brace` („Festhalten!“, halbiert den Verlust). Zeitablauf = keine Reaktion.
+ * - `continue`: Zug beenden (CHAOS-261), einzige Option `continue`; der Titel sagt, was auf dem
+ *   Feld passiert ist. Phase bleibt `space-event`.
  */
-export type PromptKind = 'roll' | 'target' | 'path' | 'trophy' | 'reaction';
+export type PromptKind = 'roll' | 'target' | 'path' | 'trophy' | 'reaction' | 'continue';
 
 export interface PromptOption {
   readonly id: string;

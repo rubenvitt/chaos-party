@@ -108,3 +108,12 @@ Neu bewerten, wenn der Gerätetest Zoom, Scrollen, Zurück-Geste oder Touch-Verl
 - **Countdown:** Der Reducer speichert `deadlineAt = Empfangszeit + remainingMs` auf `performance.now()`. Der Balken läuft per `requestAnimationFrame` direkt im DOM. Er ist nur Anzeige; die Frist entscheidet der Server.
 - **Sperre:** Nach `choose` steht die Wahl in `state.choices[slot]`; die Session sendet für denselben Prompt kein zweites `choose`. Gelöst wird die Sperre durch einen Kontext mit anderem/keinem Prompt, durch `invalid-choice` (freundlicher Hinweis) oder durch Verbindungsverlust/neues `welcome`. Der Server schickt nach jeder abgewiesenen Wahl den aktuellen Kontext erneut.
 - **iPhone:** Normale Wahlknöpfe lösen bei `click` aus, Reaktionsknöpfe schon bei `pointerdown`. Symbole sind Inline-SVG (keine Emoji, gleiche Optik auf allen Geräten).
+
+## Nachtrag (2026-12-24, CHAOS-261): Signale zum eigenen Zug
+
+`board/turnSignals.ts` entscheidet rein aus dem Kontext, wann ein Signal fällig ist; `ui/useTurnSignals.ts` spielt Ton und Vibration, `ui/turn.tsx` zeigt die Einblendung. iPhone und iPad-Zone nutzen dasselbe.
+
+- **Zugbeginn:** Einblendung „Du bist dran!“ (1,5 s, fängt keine Berührungen ab), Dreiklang, Vibration. Danach leuchtet der Rahmen, bis der Zug vorbei ist.
+- **Offene Entscheidung:** kurzer Ton, danach Erinnerungen nach 8, 20 und 40 s, dann Ruhe. Der Tipp wird mit Klick und kurzer Vibration quittiert.
+- Angriffe behalten den Ton aus CHAOS-122. Knöpfe wachsen beim Pulsieren nicht, damit die Trefferfläche ruhig bleibt. `prefers-reduced-motion` schaltet die Bewegung ab.
+- Native App: `TurnSignals.swift`, statt Ton nur Haptik.

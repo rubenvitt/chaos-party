@@ -34,6 +34,7 @@ const DEFAULT_OPTION: Record<Exclude<PromptKind, 'path'>, string> = {
   target: 'cancel',
   trophy: 'skip',
   reaction: 'none',
+  continue: 'continue',
 };
 
 function idle(h: Harness, ms: number): void {

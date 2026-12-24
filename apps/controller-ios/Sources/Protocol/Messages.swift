@@ -145,7 +145,9 @@ struct PromptKind: OpenStringEnum {
     init(rawValue: String) { self.rawValue = rawValue }
     static let roll: Self = "roll", target: Self = "target", path: Self = "path"
     static let trophy: Self = "trophy", reaction: Self = "reaction"
-    static let known: [Self] = [.roll, .target, .path, .trophy, .reaction]
+    /// End of the own turn, one button „Weiter“ (v4 addendum CHAOS-261).
+    static let continueTurn: Self = "continue"
+    static let known: [Self] = [.roll, .target, .path, .trophy, .reaction, .continueTurn]
 }
 
 /// `CHARACTER_IDS` (`characters.ts`), fixed order: slot n defaults to the n-th.
@@ -288,6 +290,8 @@ struct ControllerBoardInfo: Codable, Equatable, Sendable {
     var tailwind: Int?
     /// Name and seat kind of `activeSlot` (v4 addendum CHAOS-239); `nil` with older servers.
     var activeSeat: ActiveSeat?
+    /// Dice total of the running turn (v4 addendum CHAOS-261); `nil` before the roll or with older servers.
+    var rolled: Int?
 }
 
 /// `ControllerBoardInfo.activeSeat` (CHAOS-239): who is on turn, for „Schraubi (KI) ist dran“.

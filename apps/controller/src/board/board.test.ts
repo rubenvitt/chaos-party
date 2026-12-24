@@ -13,6 +13,7 @@ import { chooseIntent, choiceById, describePrompt, isLocked, ownPrompt } from '.
 import {
   describeWaiting,
   otherTurnHeadline,
+  ownTurnLead,
   placeHeadline,
   roundLabel,
   slotName,
@@ -255,7 +256,16 @@ describe('Warte-Anzeige', () => {
     expect(describeWaiting({ ...board, activeSlot: 1 }, 1, players)).toEqual({
       kind: 'own-turn',
       slot: 1,
+      ready: false,
+      rolled: null,
     });
+    // Gewürfelte Augen nur, solange die eigene Figur läuft (CHAOS-261).
+    const moving = { ...board, activeSlot: 1, gamePhase: 'move', rolled: 5 } as const;
+    expect(describeWaiting(moving, 1, players)).toMatchObject({ rolled: 5 });
+    expect(describeWaiting({ ...moving, gamePhase: 'space-event' }, 1, players)).toMatchObject({
+      rolled: null,
+    });
+    expect(ownTurnLead({ ready: true, rolled: null })).toBe('Gleich darfst du würfeln!');
     expect(slotName(1, players)).toBe('Anna');
     expect(slotName(4, players)).toBe('Rosa');
   });
@@ -276,7 +286,7 @@ describe('Warte-Anzeige', () => {
         1,
         players,
       ),
-    ).toEqual({ kind: 'own-turn', slot: 1 });
+    ).toMatchObject({ kind: 'own-turn', slot: 1 });
   });
 
   it('Minispiel, Endstand, Start, niemand dran, kein Stand', () => {

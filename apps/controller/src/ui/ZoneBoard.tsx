@@ -1,3 +1,5 @@
+import { TurnFlare } from './turn.tsx';
+import { useTurnSignals } from './useTurnSignals.ts';
 import {
   memo,
   useCallback,
@@ -518,6 +520,7 @@ const Zone = memo(function Zone({
 }: ZoneProps) {
   const layout = context?.layout ?? 'wait';
   const screen = describeSlotScreen(context);
+  const turn = useTurnSignals(context, player.slot, pending);
   const style = {
     ...rectStyle(zone.rect),
     '--player': player.color,
@@ -576,6 +579,8 @@ const Zone = memo(function Zone({
       data-rotation={zone.rotation}
       // Angriff auf diese Zone (CHAOS-122): Rahmen pulsiert, damit der Ton einen Adressaten hat.
       data-alert={alertPromptId(context, player.slot) === null ? 'none' : 'reaction'}
+      data-own-turn={turn.turnKey === null ? 'false' : 'true'}
+      data-nudge={turn.nudges}
     >
       <div className="zone-content" style={contentStyle}>
         {play && play.title !== null ? (
@@ -708,6 +713,8 @@ const Zone = memo(function Zone({
             vote={vote}
           />
         )}
+
+        <TurnFlare turnKey={turn.turnKey} slot={player.slot} />
 
         {feedback && (
           <span

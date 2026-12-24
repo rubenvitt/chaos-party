@@ -208,6 +208,60 @@ test('Würfeln: großer Knopf und Item-Knöpfe senden choose; Sperre bis zum neu
   await expectNoScrollOrZoom(page);
 });
 
+test('Eigener Zug: Signal, Leuchtrahmen, Würfelzahl und „Weiter“ (CHAOS-261)', async ({
+  page,
+}, testInfo) => {
+  const vibrations = () =>
+    page.evaluate(() => (window as unknown as { __vibrations: unknown[] }).__vibrations);
+  await joinBoard(page);
+  fake.sendBoard(1, boardInfo({ gamePhase: 'move', activeSlot: 2 }));
+  await expect(slot(page)).toHaveAttribute('data-own-turn', 'false');
+  await expect(page.getByTestId('turn-flare')).toHaveCount(0);
+  expect(await vibrations()).toEqual([]);
+
+  // Zugbeginn: Einblendung, Rahmen und Vibration, bevor gewürfelt werden kann.
+  fake.sendBoard(1, boardInfo({ gamePhase: 'turn-start', activeSlot: 1 }));
+  await expect(slot(page)).toHaveAttribute('data-own-turn', 'true');
+  await expect(page.getByTestId('turn-flare')).toContainText('Du bist dran!');
+  await expect(page.getByTestId('board-waiting')).toContainText('Gleich darfst du würfeln!');
+  expect(await vibrations()).toEqual([[140, 70, 140, 70, 240]]);
+  // Die Einblendung verschwindet von selbst und fängt nie Berührungen ab.
+  await expect(page.getByTestId('turn-flare')).toBeHidden();
+
+  fake.sendBoard(1, boardInfo({ gamePhase: 'roll', activeSlot: 1 }), PROMPTS.roll(7));
+  await choice(page, 'roll').tap();
+  await expect.poll(vibrations).toEqual([[140, 70, 140, 70, 240], [70], [25]]);
+
+  fake.sendBoard(1, boardInfo({ gamePhase: 'move', activeSlot: 1, rolled: 5 }));
+  await expect(page.getByTestId('board-waiting')).toContainText('5 gewürfelt!');
+  await beleg(page, 'gewuerfelt', testInfo.project.name);
+
+  fake.sendBoard(1, boardInfo({ gamePhase: 'space-event', activeSlot: 1 }), PROMPTS.continue(8));
+  await expect(page.getByTestId('prompt-title')).toHaveText('+3 Münzen');
+  await expect(choice(page, 'continue')).toHaveText('Weiter');
+  await expectButtonsUsable(page);
+  await beleg(page, 'weiter', testInfo.project.name);
+  await choice(page, 'continue').tap();
+  await expect.poll(() => chooses().at(-1)).toMatchObject({ promptId: 8, option: 'continue' });
+
+  fake.sendBoard(1, boardInfo({ gamePhase: 'turn-start', activeSlot: 2 }));
+  await expect(slot(page)).toHaveAttribute('data-own-turn', 'false');
+});
+
+test('Erinnerung: offene Entscheidung meldet sich nach 8 s, nach dem Tipp nicht mehr (CHAOS-261)', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await joinBoard(page);
+  fake.sendBoard(1, boardInfo({ gamePhase: 'roll', activeSlot: 1 }), PROMPTS.roll(7));
+  await expect(choice(page, 'roll')).toBeVisible();
+  await expect(slot(page)).toHaveAttribute('data-nudge', '0');
+  await page.clock.runFor(8_500);
+  await expect(slot(page)).toHaveAttribute('data-nudge', '1');
+  await choice(page, 'roll').tap();
+  await expect(slot(page)).toHaveAttribute('data-nudge', '0');
+});
+
 test('Pfadwahl: große Wegknöpfe mit Label und Detail', async ({ page }, testInfo) => {
   await joinBoard(page);
   fake.sendBoard(1, boardInfo({ gamePhase: 'choose-path' }), PROMPTS.path(9));

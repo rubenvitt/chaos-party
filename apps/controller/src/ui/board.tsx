@@ -15,6 +15,7 @@ import type { ChoiceView } from '../board/prompt.ts';
 import {
   LOOK_AT_SCREEN,
   otherTurnHeadline,
+  ownTurnLead,
   placeHeadline,
   roundLabel,
   TAILWIND_LEAD,
@@ -173,12 +174,18 @@ export function WaitingCard({ view, compact = false }: { view: WaitingView; comp
       headline = otherTurnHeadline(view);
       break;
     case 'own-turn':
-      mark = (
-        <span className="waiting-who player-symbol" style={symbolStyle(view.slot)}>
-          {PLAYER_SLOTS[view.slot].symbol}
-        </span>
-      );
-      headline = 'Du bist dran!';
+      mark =
+        view.rolled === null ? (
+          <span className="waiting-who player-symbol" style={symbolStyle(view.slot)}>
+            {PLAYER_SLOTS[view.slot].symbol}
+          </span>
+        ) : (
+          <span className="waiting-rolled" style={symbolStyle(view.slot)} aria-hidden="true">
+            {view.rolled}
+          </span>
+        );
+      headline = view.rolled === null ? 'Du bist dran!' : `${String(view.rolled)} gewürfelt!`;
+      lead = ownTurnLead(view);
       break;
     case 'minigame':
       mark = <Icon name="star" size={compact ? 56 : 84} className="waiting-icon" />;

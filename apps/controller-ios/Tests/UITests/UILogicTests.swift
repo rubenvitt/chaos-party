@@ -278,6 +278,32 @@ import Testing
         #expect(layout.kind == "other" && layout.main.map(\.tone) == [.plain])
     }
 
+    /// CHAOS-261: end of the own turn, dice total while walking, key of the own turn.
+    @Test func ownTurnSignals() throws {
+        let prompt = Prompt(
+            id: 2, slot: 1, kind: .continueTurn, title: "+3 Münzen",
+            options: [PromptOption(id: "continue", label: "Weiter")], remainingMs: 15_000)
+        let layout = PromptLayout(prompt)
+        #expect(layout.kind == "continue" && layout.main.map(\.tone) == [.roll] && layout.extra.isEmpty)
+
+        var context = try #require(ControllerState.lobbySample.contexts[1])
+        context.layout = .board
+        var board = ControllerBoardInfo(
+            gamePhase: .turnStart, round: 2, rounds: 5, coins: 10, trophies: 0, items: [], activeSlot: 1,
+            paused: false, character: .robot, minigameWins: 0)
+        #expect(WaitingText.ownTurnHeadline(board) == "Du bist dran!")
+        #expect(WaitingText.ownTurnLead(board) == "Gleich darfst du würfeln!")
+        context.board = board
+        #expect(TurnSignal.key(context, slot: 1) == "2:1")
+        #expect(TurnSignal.key(context, slot: 2) == nil)
+        board.gamePhase = .move
+        board.rolled = 5
+        #expect(WaitingText.ownTurnHeadline(board) == "5 gewürfelt!")
+        board.paused = true
+        context.board = board
+        #expect(TurnSignal.key(context, slot: 1) == nil)
+    }
+
     @Test func lobbyMarksTakenOwnerAndPendingPick() throws {
         let context = try #require(ControllerState.lobbySample.contexts[1])
         let fresh = try #require(LobbyModel(context: context, pending: nil))

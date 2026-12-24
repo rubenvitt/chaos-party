@@ -16,6 +16,7 @@ import HavokPhysics from '@babylonjs/havok';
 import {
   DEFAULT_BOARD,
   DEFAULT_RULES,
+  withCalmPace,
   RAPID_FIRE_RULE,
   getBoard,
   withTailwind,
@@ -256,7 +257,8 @@ function create(env: HostEnv): ChaosHostInstance {
     rapidFireParsed === undefined || rapidFireValue === undefined || rapidFireValue === ''
       ? 'an'
       : rapidFireValue;
-  const baseRules = env.tailwind === true ? withTailwind() : DEFAULT_RULES;
+  // Ruhiges Tempo wie am PC-Server (CHAOS-261).
+  const baseRules = withCalmPace(env.tailwind === true ? withTailwind() : DEFAULT_RULES);
 
   // `joinUrl` bewusst nicht an die Session: zods URL-Prüfung braucht `URL`, das JSC fehlt. Der
   // QR-Code kommt ohnehin von Swift (`renderState().lobby.joinUrl`).

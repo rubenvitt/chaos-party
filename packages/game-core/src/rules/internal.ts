@@ -79,6 +79,8 @@ export interface Internal {
    * Fehlt in älteren Zuständen (= keine).
    */
   rapidFireRound?: number;
+  /** CHAOS-261: Was auf dem Feld passiert ist, Titel des Prompts `continue`. */
+  turnOutcome?: string;
   /** CHAOS-90: So viele Schnellfeuer-Runden liefen in dieser Partie (fehlt = 0). */
   rapidFireCount?: number;
 }

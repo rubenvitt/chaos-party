@@ -41,6 +41,7 @@ import {
   BUY_OPTION,
   CANCEL_OPTION,
   graceDeadline,
+  openContinuePrompt,
   openRollPrompt,
   ROLL_OPTION,
   slotOption,
@@ -380,9 +381,13 @@ function resume(ctx: Ctx, t: number): void {
     case 'move':
       if (resumeMovement(ctx, t)) enterSpaceEvent(ctx, t);
       return;
-    case 'space-event':
-      endTurn(ctx, t);
+    case 'space-event': {
+      // CHAOS-261: Der Zug endet erst mit „Weiter“ (oder nach der Frist).
+      const timeoutMs = pacing.continueTimeoutMs ?? 0;
+      if (timeoutMs > 0) openContinuePrompt(ctx, t, timeoutMs);
+      else endTurn(ctx, t);
       return;
+    }
     case 'reaction-window':
       // Anzeige des Reaktionsergebnisses vorbei: Angreifer würfelt weiter.
       d.internal.reaction = null;
@@ -447,6 +452,9 @@ function applyOption(ctx: Ctx, option: string, t: number): void {
     case 'reaction':
       resolveReaction(ctx, option, t);
       return;
+    case 'continue':
+      endTurn(ctx, t);
+      return;
   }
 }
 
@@ -455,12 +463,15 @@ function expirePrompt(ctx: Ctx, t: number): void {
   const prompt = ctx.d.prompt;
   if (!prompt) return;
   const connected = playerOf(ctx, prompt.slot).connected;
-  ctx.events.push({
-    type: 'player-auto',
-    slot: prompt.slot,
-    option: prompt.defaultOption,
-    reason: connected ? 'timeout' : 'disconnected',
-  });
+  // „Weiter“ (CHAOS-261) entscheidet nichts: läuft still ab, ohne Meldung am Bildschirm.
+  if (prompt.kind !== 'continue') {
+    ctx.events.push({
+      type: 'player-auto',
+      slot: prompt.slot,
+      option: prompt.defaultOption,
+      reason: connected ? 'timeout' : 'disconnected',
+    });
+  }
   applyOption(ctx, prompt.defaultOption, t);
 }
 

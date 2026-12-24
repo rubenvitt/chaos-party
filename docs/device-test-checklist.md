@@ -1141,3 +1141,19 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | PK6 | Mühlrad-Mehl, Marshmallow-Feuer, Heißluft-Korridor, Wasserbomben-Füllen am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
 | PK7 | Kurbelradio, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | PK8 | Mac-App mit `--autostart --minispiele=luftmatratze,kurbelradio,muehlrad-mehl,marshmallow-feuer,ruebenziehen,schaumschlaeger,zaehneputz-wette,heissluft-korridor,wasserbomben,kreisel-kampf --bild=/tmp/pk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/pk-mg-*-play.png` |
+
+## 60. Eigener Zug deutlich, Tempo ruhig (für CHAOS-261)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-261
+
+Automatisch geprüft (Linux): Regeln, Fristen, ganze Partien mit und ohne KI am Server, Anzeige und Signale in Chromium (iPhone hoch/quer, iPad). **Nicht** geprüft: Hörbarkeit, Vibration und Haptik auf echten Geräten, Eindruck am Fernseher, ob das Tempo mit Menschen passt.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| ZG1 | iPhone im Browser und native App, Blick auf den Fernseher, eigener Zug beginnt | Man merkt es sofort am Handy (Farbe, Ton bzw. Haptik) | | Notiz |
+| ZG2 | 10 s nicht würfeln | Erinnerung meldet sich, nervt aber nicht | | Notiz |
+| ZG3 | Eine Runde zu viert spielen | Alle können folgen; der Zug endet erst mit „Weiter“; niemand findet es zäh | | Notiz |
+| ZG4 | Am Zugende nicht tippen | Nach 15 s geht es weiter | | Notiz |
+| ZG5 | Geteiltes iPad mit vier Zonen | Nur die Zone am Zug leuchtet; der Ton ist klar zuzuordnen | | Video |
+| ZG6 | PC, Mac und Apple TV vom Sofa aus | Der farbige Rahmen zeigt auf einen Blick, wer dran ist, und verdeckt nichts | | Foto |
+| ZG7 | iPhone stumm geschaltet (Browser) | Kein Ton, Einblendung und Rahmen bleiben | | Notiz |

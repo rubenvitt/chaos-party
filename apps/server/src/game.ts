@@ -224,6 +224,8 @@ export class BoardGame {
   private stateValue: GameState;
   /** Ereignisse, die noch nicht an den Host gingen. */
   private pending: BoardEvent[] = [];
+  /** Augensumme des Wurfs im laufenden Zug (CHAOS-261). */
+  private rolled: number | null = null;
   /** Laufende Nummer des ersten Ereignisses in `pending`. */
   private pendingSeq = 0;
   /** Gesamtzahl erzeugter Ereignisse (nächste freie Nummer). */
@@ -305,6 +307,8 @@ export class BoardGame {
     if (!result.ok) return { ok: false, error: result.error };
     this.stateValue = result.state;
     for (const event of result.events) {
+      if (event.type === 'dice-rolled') this.rolled = event.total;
+      else if (event.type === 'turn-started') this.rolled = null;
       if (event.type === 'round-ended') this.adaptDynamicLevels();
       this.pending.push(toWireEvent(event));
       this.eventCount++;
@@ -710,6 +714,7 @@ export class BoardGame {
               name: active.name,
               kind: this.isAi(active.slot) ? ('ai' as const) : ('human' as const),
             },
+            ...(this.rolled === null ? {} : { rolled: this.rolled }),
           }),
       ...(entry === undefined
         ? {}

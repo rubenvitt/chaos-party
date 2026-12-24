@@ -264,6 +264,15 @@ export function BoardHud({ hud, boardName, connection }: BoardHudProps) {
       data-game-phase={view?.gamePhase ?? 'none'}
       data-sky={mood.night ? 'dunkel' : 'hell'}
     >
+      {view?.activeSlot != null && (
+        <div
+          className="board-turn-frame"
+          data-testid="board-turn-frame"
+          data-slot={view.activeSlot}
+          aria-hidden="true"
+          style={colorStyle(view.activeSlot)}
+        />
+      )}
       <header className="hud-top">
         <div className="hud-title">
           <h1>Chaos Party</h1>

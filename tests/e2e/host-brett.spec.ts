@@ -518,7 +518,7 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
     await expect(page.getByTestId('board-messages')).toContainText('Orange klaut Blau 6 Münzen!');
     await expect(page.getByTestId('board-coins-1')).toHaveText('6');
     await expect(page.getByTestId('board-coins-2')).toHaveText('13');
-    await expect(page.getByTestId('board-status')).toContainText('Orange darf würfeln');
+    await expect(page.getByTestId('board-status')).toContainText('Orange, du bist dran: würfeln!');
     expectNoProblems(problems);
   });
 

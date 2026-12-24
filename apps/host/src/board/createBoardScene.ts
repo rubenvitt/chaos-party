@@ -911,6 +911,9 @@ export function createBoardScene(
     const p = pawn.position;
     activeRing.setEnabled(true);
     activeRing.position.set(p.x, SPACE_TOP + 0.04, p.z);
+    // Ring atmet, damit die Figur am Zug auffällt (CHAOS-261).
+    const pulse = 1.12 + 0.12 * Math.sin(simMs / 260);
+    activeRing.scaling.set(pulse, 1, pulse);
     activeArrow.setEnabled(true);
     activeArrow.position.set(
       p.x,

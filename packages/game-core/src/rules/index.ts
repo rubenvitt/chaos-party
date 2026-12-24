@@ -12,6 +12,8 @@ export {
   ZERO_PACING,
   withRules,
   withRapidFire,
+  CALM_PACING,
+  withCalmPace,
   withTailwind,
   type RuleOverrides,
 } from './defaults.ts';
@@ -31,6 +33,7 @@ export { ITEM_KINDS } from './items.ts';
 export {
   ACTIVE_ITEMS,
   BRACE_OPTION,
+  CONTINUE_OPTION,
   BUY_OPTION,
   CANCEL_OPTION,
   NO_REACTION_OPTION,

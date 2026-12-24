@@ -22,6 +22,8 @@ import {
   MinigameHeader,
   MinigameSecretStrip,
 } from './minigame.tsx';
+import { TurnFlare } from './turn.tsx';
+import { useTurnSignals } from './useTurnSignals.ts';
 
 export interface SlotControllerProps {
   player: PlayerInfo;
@@ -61,6 +63,7 @@ export function SlotController({
   const minigame = context?.minigame;
   const screen = describeSlotScreen(context);
   const lobby = screen === 'lobby' ? describeLobby(context, pick) : null;
+  const turn = useTurnSignals(context, player.slot, pending);
 
   return (
     <section
@@ -71,6 +74,8 @@ export function SlotController({
       data-screen={screen}
       data-phase={context?.phase ?? 'none'}
       data-minigame-stage={minigame?.stage ?? 'none'}
+      data-own-turn={turn.turnKey === null ? 'false' : 'true'}
+      data-nudge={turn.nudges}
     >
       <header className="player-badge" data-testid="player-badge">
         <span className="badge-avatar">
@@ -156,6 +161,8 @@ export function SlotController({
           send={send}
         />
       )}
+
+      <TurnFlare turnKey={turn.turnKey} slot={player.slot} />
 
       {feedback && (
         <span

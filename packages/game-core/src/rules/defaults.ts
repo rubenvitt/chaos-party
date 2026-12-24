@@ -80,6 +80,30 @@ export const ZERO_PACING: Pacing = {
 };
 
 /**
+ * Ruhiges Tempo (CHAOS-261): Ruben fand, dass auf dem Brett zu viel zu schnell von selbst
+ * passiert. Pausen zum Mitlesen, langsamere Schritte, und der Zug endet erst mit „Weiter“.
+ * Wer nicht tippt, hält die Partie höchstens 15 s auf.
+ */
+export const CALM_PACING: Partial<Pacing> = {
+  turnStartMs: 1800,
+  rollMs: 1800,
+  stepMs: 450,
+  spaceEventMs: 2000,
+  continueTimeoutMs: 15_000,
+  turnEndMs: 700,
+  minigameResultsMs: 9000,
+  roundEndMs: 2800,
+};
+
+/**
+ * Regeln mit ruhigem Tempo. Wie beim Schnellfeuer bleibt `DEFAULT_RULES` unverändert (Tests,
+ * Simulation, Experimente); Server und Apple-Host schalten es ein (`TEMPO=zuegig` = aus).
+ */
+export function withCalmPace(base: RuleSet = DEFAULT_RULES): RuleSet {
+  return { ...base, pacing: { ...base.pacing, ...CALM_PACING } };
+}
+
+/**
  * Rückenwind (CHAOS-65/CHAOS-125, EXP-022): 2 Münzen je Trophäe Rückstand, höchstens 6, nach
  * jedem Minispiel außer dem letzten. Standard aus, bis der Playtest entscheidet; der Server
  * schaltet ihn mit `RUECKENWIND=1` ein (`withTailwind`).

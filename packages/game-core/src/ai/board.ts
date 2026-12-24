@@ -14,6 +14,7 @@ import {
   BRACE_OPTION,
   BUY_OPTION,
   CANCEL_OPTION,
+  CONTINUE_OPTION,
   itemOption,
   ROLL_OPTION,
   SHIELD_OPTION,
@@ -257,5 +258,7 @@ export function decideBoardPrompt(
       return policy.buyTrophies ? BUY_OPTION : SKIP_OPTION;
     case 'reaction':
       return ids.includes(SHIELD_OPTION) ? SHIELD_OPTION : BRACE_OPTION;
+    case 'continue':
+      return CONTINUE_OPTION;
   }
 }

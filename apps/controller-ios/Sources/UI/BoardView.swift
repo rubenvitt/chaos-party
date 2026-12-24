@@ -63,6 +63,10 @@ struct PromptLayout: Equatable {
                 $0.id == "shield" || $0.id == "brace" ? choice($0, .reaction, $0.id) : choice($0, .reaction, nil, withSlot: true)
             }
             extra = []
+        case .continueTurn:
+            kind = "continue"
+            main = options.map { $0.id == "continue" ? choice($0, .roll, "arrow") : plain($0) }
+            extra = []
         default:
             kind = "other"
             main = options.map(plain)
@@ -353,6 +357,20 @@ enum WaitingText {
         let name = seat?.name ?? players.first { $0.slot == slot }?.label ?? Slots.style(slot).label
         return seat?.kind == "ai" ? "\(name) (KI) ist dran" : "\(name) ist dran"
     }
+
+    /// Dice total while the own figure walks, otherwise `nil` (CHAOS-261).
+    static func rolled(_ board: ControllerBoardInfo?) -> Int? {
+        board?.gamePhase == .move ? board?.rolled : nil
+    }
+
+    static func ownTurnHeadline(_ board: ControllerBoardInfo?) -> String {
+        rolled(board).map { "\($0) gewürfelt!" } ?? "Du bist dran!"
+    }
+
+    static func ownTurnLead(_ board: ControllerBoardInfo?) -> String {
+        if rolled(board) != nil { return "Deine Figur läuft. \(lookAtScreen)" }
+        return board?.gamePhase == .turnStart ? "Gleich darfst du würfeln!" : lookAtScreen
+    }
 }
 
 private struct WaitingCard: View {
@@ -385,7 +403,20 @@ private struct WaitingCard: View {
     @ViewBuilder private var mark: some View {
         switch kind {
         case .otherTurn(let slot): SlotSymbol(slot: slot, size: 120)
-        case .ownTurn: SlotSymbol(slot: ownSlot, size: 120)
+        case .ownTurn:
+            if let rolled = WaitingText.rolled(board) {
+                let style = Slots.style(ownSlot)
+                Text("\(rolled)")
+                    .font(.system(size: 88, weight: .heavy))
+                    .foregroundStyle(style.onColor)
+                    .padding(.horizontal, 24)
+                    .frame(minWidth: 136, minHeight: 136)
+                    .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(style.color))
+                    .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white, lineWidth: 5))
+                    .accessibilityHidden(true)
+            } else {
+                SlotSymbol(slot: ownSlot, size: 120)
+            }
         case .minigame: GameIcon(name: "star", size: 84)
         case .results(let place):
             VStack(spacing: 6) {
@@ -400,7 +431,7 @@ private struct WaitingCard: View {
     private var headline: String {
         switch kind {
         case .otherTurn(let slot): WaitingText.otherTurn(slot: slot, board: board, players: players)
-        case .ownTurn: "Du bist dran!"
+        case .ownTurn: WaitingText.ownTurnHeadline(board)
         case .minigame: "Minispiel läuft …"
         case .results(let place): place == nil ? "Spiel vorbei!" : place == 1 ? "Du hast gewonnen!" : "Gut gespielt!"
         case .setup: "Gleich geht’s los …"
@@ -413,6 +444,7 @@ private struct WaitingCard: View {
         switch kind {
         case .results, .watch: nil
         case .tailwind: "Du liegst bei den Trophäen hinten – das hilft beim Aufholen."
+        case .ownTurn: WaitingText.ownTurnLead(board)
         default: lookAtScreen
         }
     }

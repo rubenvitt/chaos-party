@@ -164,6 +164,7 @@ export function scriptedOption(prompt: Prompt): string {
       return last;
     case 'target':
     case 'trophy':
+    case 'continue':
       return first;
   }
 }

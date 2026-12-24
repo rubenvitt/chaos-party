@@ -411,6 +411,10 @@ export function bannerText(view: BoardView | null): string | null {
   return `${playerName(view, view.activeSlot)} ist dran!`;
 }
 
+function isAi(view: BoardView, slot: SlotNumber): boolean {
+  return view.players.find((p) => p.slot === slot)?.kind === 'ai';
+}
+
 /** Statuszeile zur offenen Entscheidung („Blau wählt einen Weg …“) oder `null`. */
 export function promptStatus(view: BoardView | null): string | null {
   const prompt = view?.prompt;
@@ -418,7 +422,7 @@ export function promptStatus(view: BoardView | null): string | null {
   const who = playerName(view, prompt.slot);
   switch (prompt.kind) {
     case 'roll':
-      return `${who} darf würfeln …`;
+      return isAi(view, prompt.slot) ? `${who} würfelt gleich …` : `${who}, du bist dran: würfeln!`;
     case 'target':
       return `${who} wählt ein Ziel …`;
     case 'path':
@@ -427,11 +431,19 @@ export function promptStatus(view: BoardView | null): string | null {
       return `${who} überlegt: Trophäe kaufen?`;
     case 'reaction':
       return `${who} kann reagieren!`;
+    case 'continue':
+      return prompt.title;
   }
 }
 
 /** Zusatz zur Statuszeile, z. B. der Trophäenpreis. */
 export function promptDetail(view: BoardView | null): string | null {
+  // Zugende (CHAOS-261): Der Titel sagt, was passiert ist; hier, worauf gewartet wird.
+  if (view?.prompt?.kind === 'continue') {
+    return isAi(view, view.prompt.slot)
+      ? null
+      : `${playerName(view, view.prompt.slot)} tippt „Weiter“`;
+  }
   if (view?.prompt?.kind !== 'trophy') return null;
   return `Preis: ${coins(view.trophyPrice)}`;
 }

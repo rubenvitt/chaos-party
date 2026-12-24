@@ -47,6 +47,7 @@ struct SlotView: View {
         .overlay {
             if let pulse = state.feedback[slot] { FeedbackFlash(kind: pulse.kind, color: tint.color).id(pulse.id) }
         }
+        .turnSignals(state: state, slot: slot, tint: tint)
         .sensoryFeedback(trigger: state.feedback[slot]) { _, pulse in haptic(pulse?.kind) }
     }
 

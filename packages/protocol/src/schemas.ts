@@ -62,7 +62,15 @@ export const GAME_PHASES = [
   'game-results',
 ] as const;
 export const ITEM_KINDS = ['double-dice', 'coin-steal', 'trap', 'shield'] as const;
-export const PROMPT_KINDS = ['roll', 'target', 'path', 'trophy', 'reaction'] as const;
+export const PROMPT_KINDS = [
+  'roll',
+  'target',
+  'path',
+  'trophy',
+  'reaction',
+  // v4-Nachtrag (CHAOS-261): Zug beenden („Weiter“).
+  'continue',
+] as const;
 export const BOARD_EVENT_KINDS = [
   'coin-rain',
   'gust',
@@ -954,6 +962,11 @@ export const ControllerBoardInfoSchema = z.strictObject({
       kind: SeatKindSchema,
     })
     .optional(),
+  /**
+   * v4-Nachtrag (CHAOS-261, optional): Augensumme des Wurfs in diesem Zug, damit der Controller
+   * „5 gewürfelt!“ zeigt. Fehlt vor dem Wurf und außerhalb eines Zugs.
+   */
+  rolled: CountSchema.optional(),
 });
 
 /** Ein belegter Platz in `ControllerLobbyInfo.seats` (v4-Nachtrag CHAOS-179). */

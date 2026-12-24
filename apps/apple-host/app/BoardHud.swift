@@ -78,12 +78,15 @@ struct BoardHudView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
+            if let active = hud.players?.first(where: { $0.active == true }) {
+                TurnFrame(color: slotColor(hud, active.slot))
+            }
             title.padding(.leading, 36).padding(.top, 26)
             VStack(spacing: 16) {
                 if let notice = board.notice { NoticeView(notice: notice) }
                 if let banner = hud.banner {
-                    Outlined(text: banner, size: 66, stroke: 3)
-                        .padding(.horizontal, 50).padding(.vertical, 14)
+                    Outlined(text: banner, size: 92, stroke: 4)
+                        .padding(.horizontal, 64).padding(.vertical, 18)
                         .background(Capsule().fill(slotColor(hud, hud.bannerSlot)))
                         .overlay(Capsule().stroke(ink, lineWidth: 7))
                         .background(Capsule().fill(ink).offset(y: 10))
@@ -211,14 +214,35 @@ private struct PlayerDot: View {
     }
 }
 
+/// Leuchtender Bildrahmen in der Farbe der Person am Zug (CHAOS-261), wie `.board-turn-frame` am PC.
+private struct TurnFrame: View {
+    let color: Color
+
+    var body: some View {
+        ZStack {
+            Rectangle().strokeBorder(color, lineWidth: 40).blur(radius: 26).opacity(0.8)
+            Rectangle().strokeBorder(color, lineWidth: 15)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
 private struct StatusLine: View {
     let hud: RenderState.Hud
     let status: RenderState.Hud.Status
 
+    /// „…, du bist dran: würfeln!“ steht groß auf der Spielerfarbe (CHAOS-261).
+    private var loud: Bool { status.kind == "roll" }
+
     var body: some View {
         HStack(spacing: 16) {
-            PlayerDot(color: slotColor(hud, status.slot), slot: status.slot, size: 44)
-            Text(status.text).font(rounded(42, .heavy))
+            PlayerDot(color: slotColor(hud, status.slot), slot: status.slot, size: loud ? 56 : 44)
+            if loud {
+                Outlined(text: status.text, size: 54, stroke: 3)
+            } else {
+                Text(status.text).font(rounded(42, .heavy))
+            }
             if let detail = status.detail { Text(detail).font(rounded(32, .bold)).foregroundStyle(ink.opacity(0.7)) }
             if let countdown = status.countdown {
                 Text(countdown).font(rounded(42, .black).monospacedDigit()).foregroundStyle(Color(red: 0.84, green: 0.37, blue: 0))
@@ -226,7 +250,7 @@ private struct StatusLine: View {
         }
         .foregroundStyle(ink)
         .padding(.leading, 18).padding(.trailing, 33).padding(.vertical, 14)
-        .background(RoundedRectangle(cornerRadius: 33).fill(.white))
+        .background(RoundedRectangle(cornerRadius: 33).fill(loud ? slotColor(hud, status.slot) : .white))
         .overlay(RoundedRectangle(cornerRadius: 33).stroke(ink, lineWidth: 6))
         .background(RoundedRectangle(cornerRadius: 33).fill(ink).offset(y: 8))
     }

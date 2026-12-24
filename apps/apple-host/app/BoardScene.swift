@@ -447,6 +447,9 @@ final class BoardScene {
         let p = pawn.root.position
         activeRing?.isEnabled = true
         activeRing?.setPosition(SIMD3(p.x, surfaceY + 0.04, p.z), relativeTo: nil)
+        // Ring atmet, damit die Figur am Zug auffällt (CHAOS-261, wie `createBoardScene.ts`).
+        let pulse = 1.12 + 0.12 * Float(sin(time * 1000 / 260))
+        activeRing?.scale = SIMD3(pulse, 1, pulse)
         activeArrow?.isEnabled = true
         activeArrow?.position = SIMD3(p.x, p.y + BoardLook.pawnHeight + BoardLook.arrowAbove + BoardLook.arrowBob * Float(sin(time * 1000 / 180)), p.z)
         activeArrow?.orientation = facing

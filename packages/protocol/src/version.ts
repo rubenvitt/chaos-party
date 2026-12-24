@@ -80,6 +80,9 @@
  * Eingabe-Intent `pick`. Der Server bietet `pick` nur an, solange die Wahl offen ist. Controller
  * ohne den Nachtrag wählen weiter mit Stick und A; Controller mit ihm senden `pick` nur, wenn
  * der Server es anbietet.
+ * v4-Nachtrag (CHAOS-261, additiv, ohne Versionssprung): Prompt-Art `continue` („Weiter“ am
+ * Zugende, eine Option `continue`) und `ControllerBoardInfo.rolled` (optional, Augensumme des
+ * laufenden Zugs). Native Controller ohne den Nachtrag zeigen „Weiter“ als einfache Knopfliste.
  */
 export const PROTOCOL_VERSION = 4;
 

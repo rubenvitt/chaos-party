@@ -1,4 +1,4 @@
-import { DEFAULT_RULES, withTailwind, type RuleSet } from '@chaos-party/game-core';
+import { DEFAULT_RULES, withCalmPace, withTailwind, type RuleSet } from '@chaos-party/game-core';
 import { existsSync } from 'node:fs';
 import { homedir, networkInterfaces } from 'node:os';
 import { join } from 'node:path';
@@ -21,6 +21,7 @@ import { formatStartupLines, renderTerminalQr } from './startup.ts';
  * - `ROUNDS`: Runden des Brettspiels (Standard 10, EXP-011), `SEED`: fester Seed (reproduzierbar)
  * - `RUECKENWIND=1`: Rückenwind-Münzen für Zurückliegende einschalten (CHAOS-125, EXP-022;
  *   Standard aus bis zum Playtest)
+ * - `TEMPO=zuegig`: kurze Pausen ohne „Weiter“ am Zugende (Standard: ruhiges Tempo, CHAOS-261)
  * - `SCHNELLFEUER`: Schnellfeuer-Runde (CHAOS-90, EXP-041): `an` (Standard: Ereignis
  *   „Schnellfeuer!“, sonst im Finale), `aus`, oder nur `ereignis` | `halbzeit` | `finale`
  * - `BRETT`: Brett-Wahl zu Beginn, eine Brett-ID (`wackelwald`) oder `zufall` (CHAOS-197);
@@ -53,7 +54,9 @@ const rounds = parseIntegerEnv('ROUNDS', 1, 20);
 const seed = parseIntegerEnv('SEED', 0, 2 ** 31 - 1);
 const tailwind = process.env.RUECKENWIND?.trim() === '1';
 const rapidFire = parseRapidFireEnv();
-const rules = withRapidFireRule(tailwind ? withTailwind() : DEFAULT_RULES);
+const calm = process.env.TEMPO?.trim().toLowerCase() !== 'zuegig';
+const baseRules = tailwind ? withTailwind() : DEFAULT_RULES;
+const rules = withRapidFireRule(calm ? withCalmPace(baseRules) : baseRules);
 const boardId = parseBoardEnv();
 const ratingsFileEnv = process.env.STIMMEN_DATEI?.trim();
 const ratingsFile =

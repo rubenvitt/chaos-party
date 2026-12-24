@@ -57,3 +57,12 @@ M2 verlangt einen vollständig spielbaren Brett-Zugzyklus: Brett mit Verzweigung
 ## Überprüfung
 
 Neu bewerten, wenn echte Minispiele (M3) Host-seitige Ergebnisse liefern müssen (dann Ergebnis-Nachricht Host → Server mit Validierung), wenn Playtests ein anderes Pacing-Modell verlangen (z. B. Host meldet „Animation fertig“) oder wenn die Nachrichtengröße bei vielen Ereignissen spürbar Latenz kostet.
+
+## Nachtrag (2026-12-24, CHAOS-261): ruhiges Tempo und „Weiter“ am Zugende
+
+Ruben: „Der Nutzer braucht viel mehr Feedback wenn er dran ist“ und „Es darf nicht so krass viel schnell automatisch passieren“.
+
+- **Tempo:** `withCalmPace` (game-core) verlängert die Pausen (`CALM_PACING`). `DEFAULT_RULES` bleibt gleich, damit Tests, Simulationen und Experimente vergleichbar bleiben. PC-Server und Apple-Host spielen immer ruhig; `TEMPO=zuegig` schaltet es am PC-Server aus.
+- **„Weiter“:** Nach der Feldwirkung öffnet `continueTimeoutMs > 0` einen Prompt `continue` in der Phase `space-event`. Sein Titel nennt das Ergebnis („+3 Münzen“, „Neues Item: Schild“). Ohne Tipp geht es nach 15 s ohne Meldung weiter; für getrennte Spieler gilt die übliche kurze Frist, KI-Plätze antworten selbst.
+- **Protokoll (v4-Nachtrag, additiv):** `PROMPT_KINDS` + `continue`, `ControllerBoardInfo.rolled` (Augensumme im laufenden Zug). Ältere native Apps zeigen `continue` als einfache Knopfliste.
+- **Unverändert:** Das Reaktionsfenster (Münzklau) behält Frist und eigenes Signal.

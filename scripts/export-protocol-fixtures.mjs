@@ -152,6 +152,26 @@ const serverToController = {
     actions: [],
     board: board({ activeSlot: 3, activeSeat: { name: 'Schraubi', kind: 'ai' } }),
   }),
+  'context-board-moving': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({ gamePhase: 'move', rolled: 5 }),
+  }),
+  'context-board-continue-prompt': context({
+    phase: 'board',
+    layout: 'board',
+    actions: ['choose'],
+    prompt: {
+      id: 9,
+      slot: 1,
+      kind: 'continue',
+      title: '+3 Münzen',
+      options: [{ id: 'continue', label: 'Weiter' }],
+      remainingMs: 15_000,
+    },
+    board: board({ gamePhase: 'space-event', rolled: 5 }),
+  }),
   'context-board-roll-prompt': context({
     phase: 'board',
     layout: 'board',

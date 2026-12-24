@@ -119,6 +119,14 @@ export const PROMPTS = {
     ],
     remainingMs,
   }),
+  continue: (id: number, slot: SlotNumber = 1): PromptInfo => ({
+    id,
+    slot,
+    kind: 'continue',
+    title: '+3 Münzen',
+    options: [{ id: 'continue', label: 'Weiter' }],
+    remainingMs: 15_000,
+  }),
 } as const;
 
 export class FakeSession {
