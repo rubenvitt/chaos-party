@@ -125,6 +125,26 @@ import { FOTO_BOT_ADAPTER, FOTO_INTRUDERS } from '../tierfoto/bot.ts';
 import { TIERFOTO_INFO } from '../tierfoto/info.ts';
 import { KARTOFFEL_BOT_ADAPTER, KARTOFFEL_INTRUDERS } from '../heisse-kartoffel/bot.ts';
 import { HEISSE_KARTOFFEL_INFO } from '../heisse-kartoffel/info.ts';
+import { MATRATZE_BOT_ADAPTER, MATRATZE_INTRUDERS } from '../luftmatratze/bot.ts';
+import { LUFTMATRATZE_INFO } from '../luftmatratze/info.ts';
+import { RADIO_BOT_ADAPTER, RADIO_INTRUDERS } from '../kurbelradio/bot.ts';
+import { KURBELRADIO_INFO } from '../kurbelradio/info.ts';
+import { MEHL_BOT_ADAPTER, MEHL_INTRUDERS } from '../muehlrad-mehl/bot.ts';
+import { MUEHLRAD_MEHL_INFO } from '../muehlrad-mehl/info.ts';
+import { GLUT_BOT_ADAPTER, GLUT_INTRUDERS } from '../marshmallow-feuer/bot.ts';
+import { MARSHMALLOW_FEUER_INFO } from '../marshmallow-feuer/info.ts';
+import { RUEBEN_BOT_ADAPTER, RUEBEN_INTRUDERS } from '../ruebenziehen/bot.ts';
+import { RUEBENZIEHEN_INFO } from '../ruebenziehen/info.ts';
+import { SCHAUM_BOT_ADAPTER, SCHAUM_INTRUDERS } from '../schaumschlaeger/bot.ts';
+import { SCHAUMSCHLAEGER_INFO } from '../schaumschlaeger/info.ts';
+import { GEBISS_BOT_ADAPTER, GEBISS_INTRUDERS } from '../zaehneputz-wette/bot.ts';
+import { ZAEHNEPUTZ_WETTE_INFO } from '../zaehneputz-wette/info.ts';
+import { HEISSLUFT_BOT_ADAPTER, HEISSLUFT_INTRUDERS } from '../heissluft-korridor/bot.ts';
+import { HEISSLUFT_KORRIDOR_INFO } from '../heissluft-korridor/info.ts';
+import { BOMBEN_BOT_ADAPTER, BOMBEN_INTRUDERS } from '../wasserbomben/bot.ts';
+import { WASSERBOMBEN_INFO } from '../wasserbomben/info.ts';
+import { KREISEL_BOT_ADAPTER, KREISEL_INTRUDERS } from '../kreisel-kampf/bot.ts';
+import { KREISEL_KAMPF_INFO } from '../kreisel-kampf/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -630,5 +650,55 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: HEISSE_KARTOFFEL_INFO,
     adapter: KARTOFFEL_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (verbrennt sich)'), ...KARTOFFEL_INTRUDERS],
+  }),
+  [LUFTMATRATZE_INFO.id]: kitHarness({
+    info: LUFTMATRATZE_INFO,
+    adapter: MATRATZE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (halbe Hübe)'), ...MATRATZE_INTRUDERS],
+  }),
+  [KURBELRADIO_INFO.id]: kitHarness({
+    info: KURBELRADIO_INFO,
+    adapter: RADIO_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...RADIO_INTRUDERS],
+  }),
+  [MUEHLRAD_MEHL_INFO.id]: kitHarness({
+    info: MUEHLRAD_MEHL_INFO,
+    adapter: MEHL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (bindet nie zu)'), ...MEHL_INTRUDERS],
+  }),
+  [MARSHMALLOW_FEUER_INFO.id]: kitHarness({
+    info: MARSHMALLOW_FEUER_INFO,
+    adapter: GLUT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (kein Atem)'), ...GLUT_INTRUDERS],
+  }),
+  [RUEBENZIEHEN_INFO.id]: kitHarness({
+    info: RUEBENZIEHEN_INFO,
+    adapter: RUEBEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (fällt um)'), ...RUEBEN_INTRUDERS],
+  }),
+  [SCHAUMSCHLAEGER_INFO.id]: kitHarness({
+    info: SCHAUMSCHLAEGER_INFO,
+    adapter: SCHAUM_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...SCHAUM_INTRUDERS],
+  }),
+  [ZAEHNEPUTZ_WETTE_INFO.id]: kitHarness({
+    info: ZAEHNEPUTZ_WETTE_INFO,
+    adapter: GEBISS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...GEBISS_INTRUDERS],
+  }),
+  [HEISSLUFT_KORRIDOR_INFO.id]: kitHarness({
+    info: HEISSLUFT_KORRIDOR_INFO,
+    adapter: HEISSLUFT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Brenner stottert)'), ...HEISSLUFT_INTRUDERS],
+  }),
+  [WASSERBOMBEN_INFO.id]: kitHarness({
+    info: WASSERBOMBEN_INFO,
+    adapter: BOMBEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (nur Pfft)'), ...BOMBEN_INTRUDERS],
+  }),
+  [KREISEL_KAMPF_INFO.id]: kitHarness({
+    info: KREISEL_KAMPF_INFO,
+    adapter: KREISEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KREISEL_INTRUDERS],
   }),
 };

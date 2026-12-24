@@ -171,6 +171,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'eulen-starren': ['kulisse-wald'], // MG-048
   tierfoto: ['kulisse-teich'], // MG-049
   'heisse-kartoffel': ['kulisse-wald'], // MG-050
+  luftmatratze: ['kulisse-teich'], // MG-051
+  kurbelradio: ['kulisse-dachboden'], // MG-052
+  'muehlrad-mehl': ['kulisse-garten'], // MG-053
+  'marshmallow-feuer': ['kulisse-wald'], // MG-054
+  ruebenziehen: ['kulisse-garten'], // MG-055
+  schaumschlaeger: ['kulisse-kueche'], // MG-056
+  'zaehneputz-wette': ['kulisse-bad'], // MG-057
+  'heissluft-korridor': ['kulisse-garten'], // MG-058
+  wasserbomben: ['kulisse-garten'], // MG-059
+  'kreisel-kampf': ['kulisse-spielzimmer'], // MG-060
 };
 
 /**

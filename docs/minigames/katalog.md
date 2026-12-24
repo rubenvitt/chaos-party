@@ -24,6 +24,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 5 „Reflex & Reaktion“** (CHAOS-98, 2026-12-24): MG-041 … MG-044 und MG-046 … MG-050 sind in der Rotation (MG-045 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 5 einen Endstatus. In keinem Spiel gewinnt allein der schnellste Finger. Geschärfte Regeln und Zahlen: EXP-055.
 
+**Welle 6 „Pumpen, Kurbeln, Dosieren“** (CHAOS-99, 2026-12-24): MG-051 … MG-060 sind alle in der Rotation, keine Skizze verworfen. In keinem Spiel ist Hämmern oder schnelles Kurbeln die beste Taktik. Geschärfte Regeln und Zahlen: EXP-056.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -110,16 +112,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-051 | Luftmatratze | Ar | AB | A pumpt die Matratze auf. | Ein Leck wandert über die Matratze; B hält es zu, solange B gedrückt ist. Pumpen und Zuhalten gehen nicht gleichzeitig. *(Geschärft 2026-11-21: alter Kniff „Tempo halten statt hämmern“ war derselbe wie bei MG-039.)* |
-| MG-052 | Kurbelradio | Ar | S | Mit dem Stick im Kreis kurbeln und das Radio aufladen. | Ab und zu wechselt der Sender: Dann muss man rückwärts kurbeln. |
-| MG-053 | Mühlrad-Mehl | Ar | A | A mahlt Mehl in den Sack. | Volle Säcke mit langem Drücken zubinden, sonst rieselt alles raus. |
-| MG-054 | Marshmallow-Feuer | Ar | A | Das Lagerfeuer anpusten, um den Marshmallow zu rösten. | Zu viel Pusten und er brennt. Ziel ist goldbraun, nicht schwarz. |
-| MG-055 | Rübenziehen | Ph | AB | Eine Riesenrübe mit A/B im Wechsel herausziehen. | Die Rübe zieht zurück. Wer im falschen Moment zieht, fällt auf den Hintern. |
-| MG-056 | Schaumschläger | Ar | S | Mit Stick-Kreisen Schaum schlagen. | Zu hoher Schaum kippt zur Nachbarin und zählt für sie. |
-| MG-057 | Zähneputz-Wette | Ar | S | Ein Riesengebiss blitzblank putzen. | Karies-Monster hüpfen auf saubere Zähne zurück; gezielt putzen. |
-| MG-058 | Heißluft-Korridor | Ar | A | A zündet den Brenner, der Ballon soll in seinem Korridor bleiben. | Windschichten und Vögel; je länger im Korridor, desto mehr Punkte. |
-| MG-059 | Wasserbomben-Füllen | Ar | A | A halten füllt den Ballon, loslassen wirft ihn. | Zu voll = er platzt in der Hand. Größe beim Wurf = Punkte. |
-| MG-060 | Kreisel-Kampf | Ph | S | Kreisel per Stick-Kreisen aufziehen, dann kämpfen sie in der Schüssel. | Mehr Schwung = mehr Wucht, aber wackliger und schneller müde. |
+| MG-051 | Luftmatratze | Ar | AB | A pumpt die Matratze auf, B flickt Lecks. | Lecks wachsen, bis man sie mit gehaltenem B flickt, und Pumpen geht so lange nicht. Wer führt, bekommt öfter eins. *(Geschärft 2026-11-21: alter Kniff „Tempo halten statt hämmern“ war derselbe wie bei MG-039.)* · **Rotation** (`luftmatratze`, CHAOS-99, EXP-056) |
+| MG-052 | Kurbelradio | Ar | S | Mit dem Stick im Kreis kurbeln, so schnell wie der Sender es will. | Jeder Sender hat eigenes Tempo und eigene Richtung. Nur im grünen Feld spielt Musik; schneller hilft nicht. · **Rotation** (`kurbelradio`, CHAOS-99, EXP-056) |
+| MG-053 | Mühlrad-Mehl | Ar | A | A kurz mahlt Mehl, A lang bindet den Sack zu. | Das Mühlrad bestimmt, wie viel eine Portion wiegt. Ab 90 Kilo gibt es 25 extra, über 100 platzt der Sack. · **Rotation** (`muehlrad-mehl`, CHAOS-99, EXP-056) |
+| MG-054 | Marshmallow-Feuer | Ar | A | A halten pustet die Glut an und röstet den Marshmallow. | Er dreht sich, nur die Seite unten wird braun. Vier Seiten müssen golden werden, ohne dass eine schwarz wird. · **Rotation** (`marshmallow-feuer`, CHAOS-99, EXP-056) |
+| MG-055 | Rübenziehen | Ph | AB | Eine Riesenrübe mit A und B im Wechsel herausziehen. | Wer im Fluss bleibt, zieht stärker. Wackeln die Blätter, zieht die Rübe gleich zurück: Wer weiterzieht, fällt um. · **Rotation** (`ruebenziehen`, CHAOS-99, EXP-056) |
+| MG-056 | Schaumschläger | Ar | S | Mit Stick-Kreisen Schaum schlagen. | Gezählt wird, wenn es klingelt. Über 100 kippt der Schaum in die nächste Schüssel und hilft dort. · **Rotation** (`schaumschlaeger`, CHAOS-99, EXP-056) |
+| MG-057 | Zähneputz-Wette | Ar | S | Ein Riesengebiss mit der Bürste blitzblank rubbeln. | Karies-Monster hüpfen auf saubere Zähne; man stupst sie an, bevor alles wieder braun ist. · **Rotation** (`zaehneputz-wette`, CHAOS-99, EXP-056) |
+| MG-058 | Heißluft-Korridor | Ar | A | A zündet den Brenner, der Ballon soll im wandernden Band bleiben. | Die goldene Mitte zählt doppelt. Böen sind angekündigt, ein Vogel kostet 9 Punkte. · **Rotation** (`heissluft-korridor`, CHAOS-99, EXP-056) |
+| MG-059 | Wasserbomben-Füllen | Ar | A | A halten füllt den Ballon, loslassen wirft ihn ins Entenbecken. | Größer trifft leichter und zählt mehr. Wann er platzt, verrät nur das Zittern. · **Rotation** (`wasserbomben`, CHAOS-99, EXP-056) |
+| MG-060 | Kreisel-Kampf | Ph | S | Kreisel per Stick-Kreisen aufziehen, dann lenken und rammen. | Genau bis zum Strich: Darüber klemmt die Schnur und der Schwung ist weg. Jeder Rempler kostet den Schwächeren mehr. · **Rotation** (`kreisel-kampf`, CHAOS-99, EXP-056) |
 | MG-206 | Wasserrakete | Ph | AB | A pumpt Luft in die Flaschenrakete, B startet sie. Höhe = Punkte. | Mehr Druck fliegt höher, dreht aber unruhiger ab. Gezählt wird nur, wenn sie im eigenen Beet landet. |
 
 ## 7. Zielen & Werfen (FFA)

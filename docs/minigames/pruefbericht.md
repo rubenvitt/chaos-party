@@ -68,6 +68,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | eulen-starren | 200 | 7 % | 14 % | 1,4 | 17 % | 44 % | 0,38 (Stur (blinzelt nie)) | 1,1 |
 | tierfoto | 200 | 2 % | 18 % | 3,5 | 17 % | 39 % | 0,65 (Knipser (sobald im Rahmen)) | 1,0 |
 | heisse-kartoffel | 200 | 7 % | 23 % | 5,0 | 12 % | 38 % | 1,39 (Gierig (wartet auf Stufe 5)) | 1,2 |
+| luftmatratze | 200 | 18 % | 3 % | 24,4 | 4 % | 73 % | 0,00 (Dauerdrücken (halbe Hübe)) | 1,3 |
+| kurbelradio | 200 | 4 % | 4 % | 4,0 | 1 % | 81 % | 1,07 (Dauerdrücken (ohne Wirkung)) | 4,0 |
+| muehlrad-mehl | 200 | 1 % | 9 % | 10,7 | 4 % | 83 % | 0,49 (Gierig (ab 95)) | 1,0 |
+| marshmallow-feuer | 200 | 9 % | 7 % | 8,9 | 5 % | 93 % | 0,04 (Pustet stur im Takt) | 2,0 |
+| ruebenziehen | 200 | 0 % | 4 % | 10,0 | 2 % | 84 % | 0,21 (Zieht sauber, hört nie auf) | 1,0 |
+| schaumschlaeger | 200 | 5 % | 7 % | 1,2 | 17 % | 35 % | 1,11 (Dauerdrücken (ohne Wirkung)) | 2,9 |
+| zaehneputz-wette | 200 | 6 % | 10 % | 9,0 | 4 % | 82 % | 1,00 (Dauerdrücken (ohne Wirkung)) | 5,4 |
+| heissluft-korridor | 200 | 2 % | 7 % | 3,7 | 5 % | 47 % | 0,00 (Dauerdrücken (Brenner stottert)) | 2,1 |
+| wasserbomben | 200 | 1 % | 11 % | 10,4 | 11 % | 49 % | 0,47 (Wirft blind mit 90 %) | 1,3 |
+| kreisel-kampf | 200 | 4 % | 23 % | 3,2 | 21 % | 49 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 2,3 |
 
 ## Ergebnis je Spiel
 
@@ -129,6 +139,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **eulen-starren:** besteht
 - **tierfoto:** besteht
 - **heisse-kartoffel:** besteht
+- **luftmatratze:** besteht
+- **kurbelradio:** besteht
+- **muehlrad-mehl:** besteht
+- **marshmallow-feuer:** besteht
+- **ruebenziehen:** besteht
+- **schaumschlaeger:** besteht
+- **zaehneputz-wette:** besteht
+- **heissluft-korridor:** besteht
+- **wasserbomben:** besteht
+- **kreisel-kampf:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -264,6 +284,37 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | heisse-kartoffel | Dauerdrücken (verbrennt sich) | 1,04 |
 | heisse-kartoffel | Sofort weg damit | 1,36 |
 | heisse-kartoffel | Gierig (wartet auf Stufe 5) | 1,39 |
+| luftmatratze | Dauerdrücken (halbe Hübe) | 0,00 |
+| luftmatratze | Flickt nie | 0,00 |
+| luftmatratze | Hämmert, flickt normal | 0,00 |
+| kurbelradio | Dauerdrücken (ohne Wirkung) | 1,07 |
+| kurbelradio | Kurbelt so schnell es geht | 0,00 |
+| kurbelradio | Kurbelt immer mittel, immer rechts | 0,00 |
+| muehlrad-mehl | Dauerdrücken (bindet nie zu) | 0,00 |
+| muehlrad-mehl | Lauter kleine Säcke (ab 35) | 0,00 |
+| muehlrad-mehl | Gierig (ab 95) | 0,49 |
+| marshmallow-feuer | Dauerdrücken (kein Atem) | 0,00 |
+| marshmallow-feuer | Pustet ohne Pause | 0,00 |
+| marshmallow-feuer | Pustet stur im Takt | 0,04 |
+| ruebenziehen | Dauerdrücken (fällt um) | 0,00 |
+| ruebenziehen | Hämmert abwechselnd | 0,00 |
+| ruebenziehen | Zieht sauber, hört nie auf | 0,21 |
+| schaumschlaeger | Dauerdrücken (ohne Wirkung) | 1,11 |
+| schaumschlaeger | Kurbelt so schnell es geht | 0,11 |
+| schaumschlaeger | Kurbelt gemütlich weiter | 0,00 |
+| zaehneputz-wette | Dauerdrücken (ohne Wirkung) | 1,00 |
+| zaehneputz-wette | Fährt nur Runden | 0,00 |
+| zaehneputz-wette | Jagt nur Monster | 0,01 |
+| heissluft-korridor | Dauerdrücken (Brenner stottert) | 0,00 |
+| heissluft-korridor | Brenner immer an | 0,00 |
+| heissluft-korridor | Schwebt stur in der Mitte | 0,00 |
+| wasserbomben | Dauerdrücken (nur Pfft) | 0,00 |
+| wasserbomben | Wirft lauter kleine Ballons | 0,00 |
+| wasserbomben | Wirft blind mit 90 % | 0,47 |
+| kreisel-kampf | Dauerdrücken (ohne Wirkung) | 1,08 |
+| kreisel-kampf | Überdreht immer | 0,00 |
+| kreisel-kampf | Kurbelt auch im Kampf | 0,00 |
+| kreisel-kampf | Bleibt in der Mitte | 0,38 |
 
 ## Vielfalts-Steckbriefe
 
@@ -314,7 +365,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schlangen-seilspringen | ausweichen | ueberleben | strecke | seite | A | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
 | waescheleine | fangen | meiste | bahnen | seite | A | FFA | hektisch | garten | sockenregen | 3 / 7 |
 | raupen-metronom | timen | zuerst | bahnen | seite | AB | FFA | wechselnd | wald | kirschbaum-ruetteln | 3 / 7 |
-| zwoelf-uhr-stopp | zocken | genau | rund | draufsicht | A | FFA | wechselnd | dachboden | rasensprenger-rodeo | 3 / 7 |
+| zwoelf-uhr-stopp | zocken | genau | rund | draufsicht | A | FFA | wechselnd | dachboden | marshmallow-feuer | 2 / 7 |
 | glockenspiel-kette | reagieren | meiste | strecke | verfolger | A | FFA | ruhig | spielzimmer | kuckucks-klatsche | 3 / 7 |
 | kanu-paddel | rennen | zuerst | strecke | verfolger | AB | FFA | hektisch | teich | beeren-rally | 3 / 7 |
 | eichhoernchen-schanze | timen | meiste | bahnen | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |
@@ -327,3 +378,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | eulen-starren | zocken | meiste | buehne | seite | A | FFA | ruhig | wald | kuckucks-klatsche | 3 / 7 |
 | tierfoto | zielen | genau | strecke | seite | A | FFA | hektisch | teich | seifenblasen-platzer | 3 / 7 |
 | heisse-kartoffel | zocken | meiste | rund | fest | A | FFA | hektisch | wald | sockenregen | 3 / 7 |
+| luftmatratze | pumpen | meiste | eigenbereiche | draufsicht | AB | FFA | wechselnd | teich | bienenstock-honig | 3 / 7 |
+| kurbelradio | kurbeln | meiste | buehne | seite | S | FFA | wechselnd | dachboden | kuckucks-klatsche | 3 / 7 |
+| muehlrad-mehl | liefern | zuerst | buehne | fest | A | FFA | ruhig | garten | kuckucks-klatsche | 3 / 7 |
+| marshmallow-feuer | dosieren | genau | rund | fest | A | FFA | wechselnd | wald | zwoelf-uhr-stopp | 2 / 7 |
+| ruebenziehen | reagieren | zuerst | eigenbereiche | seite | AB | FFA | hektisch | garten | schnapp-den-kaese | 3 / 7 |
+| schaumschlaeger | kurbeln | genau | bahnen | seite | S | FFA | hektisch | kueche | waescheleine | 3 / 7 |
+| zaehneputz-wette | malen | meiste | frei | fest | S | FFA | ruhig | bad | wackelturm | 3 / 7 |
+| heissluft-korridor | balancieren | genau | frei | seite | A | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
+| wasserbomben | werfen | meiste | insel | draufsicht | A | FFA | hektisch | garten | kruemel-kehraus | 3 / 7 |
+| kreisel-kampf | rempeln | letzter | rund | schraeg | S | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |

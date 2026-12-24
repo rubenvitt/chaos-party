@@ -140,6 +140,22 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ['eulen-starren', () => import('./eulen-starren/index.ts').then((m) => m.eulenStarren)],
   ['tierfoto', () => import('./tierfoto/index.ts').then((m) => m.tierfoto)],
   ['heisse-kartoffel', () => import('./heisse-kartoffel/index.ts').then((m) => m.heisseKartoffel)],
+  ['luftmatratze', () => import('./luftmatratze/index.ts').then((m) => m.luftmatratze)],
+  ['kurbelradio', () => import('./kurbelradio/index.ts').then((m) => m.kurbelradio)],
+  ['muehlrad-mehl', () => import('./muehlrad-mehl/index.ts').then((m) => m.muehlradMehl)],
+  [
+    'marshmallow-feuer',
+    () => import('./marshmallow-feuer/index.ts').then((m) => m.marshmallowFeuer),
+  ],
+  ['ruebenziehen', () => import('./ruebenziehen/index.ts').then((m) => m.ruebenziehen)],
+  ['schaumschlaeger', () => import('./schaumschlaeger/index.ts').then((m) => m.schaumschlaeger)],
+  ['zaehneputz-wette', () => import('./zaehneputz-wette/index.ts').then((m) => m.zaehneputzWette)],
+  [
+    'heissluft-korridor',
+    () => import('./heissluft-korridor/index.ts').then((m) => m.heissluftKorridor),
+  ],
+  ['wasserbomben', () => import('./wasserbomben/index.ts').then((m) => m.wasserbomben)],
+  ['kreisel-kampf', () => import('./kreisel-kampf/index.ts').then((m) => m.kreiselKampf)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

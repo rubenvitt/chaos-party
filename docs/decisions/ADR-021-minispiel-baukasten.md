@@ -354,3 +354,37 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Heiße Kartoffel | 518 |
 
 Ø 490, Ziel ≤ 500. Darüber liegen Fliegenklatsche (Anschleichen, Wespen, Kuchenstücke), Heiße Kartoffel, Maulwurf-Beet und knapp Tierfoto; die Mehrzeilen stecken im Spiel selbst.
+
+## Nachtrag 10 (2026-12-24, CHAOS-99): Baustein aus Welle 6
+
+**Anlass.** Drei Spiele der Familie „Pumpen, Kurbeln, Dosieren“ brauchen Kreise mit dem Stick, auch in den kleinen Zonen am geteilten iPad.
+
+| Baustein | Was er übernimmt |
+| --- | --- |
+| `StickCrank` (`crank.ts`) | Macht aus Stick-Stellungen Umdrehungen mit Vorzeichen und eine geglättete Drehzahl |
+| `BotThumb` (`crank.ts`) | Daumen eines Bots, der den Stick mit gewünschter Drehzahl im Kreis führt, je nach Können unruhig |
+
+**Bewegungsrichtung statt Winkel.** Der Stick-Ring springt dorthin, wo der Daumen aufsetzt. Wer am Rand seines Kreises ansetzt, kreist um einen Punkt neben der Mitte; der Winkel zur Mitte wäre dann falsch. `StickCrank` zählt darum, wie sich die Bewegungsrichtung dreht: Jeder geschlossene Kreis ergibt eine Umdrehung, egal wo er liegt und wie klein er ist. Hin und her rütteln zählt nicht.
+
+**Halten und Dosieren bekommen keinen Baustein.** Pumpen, Glut, Brenner, Mahlen und Füllen teilen nur „A ist unten seit“. Was daraus wird, ist in jedem Spiel die Idee selbst (README §5.5).
+
+**Kernverben.** Der Steckbrief kennt jetzt `kurbeln` und `dosieren`.
+
+**Swift-Harness.** 68 Spiele brauchen fünf Teile (höchstens 15 je Teil); der nächste Schritt kommt ab 76 Spielen.
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Luftmatratze | 426 |
+| Kurbelradio | 454 |
+| Mühlrad-Mehl | 480 |
+| Marshmallow-Feuer | 428 |
+| Rübenziehen | 462 |
+| Schaumschläger | 420 |
+| Zähneputz-Wette | 493 |
+| Heißluft-Korridor | 454 |
+| Wasserbomben-Füllen | 515 |
+| Kreisel-Kampf | 535 |
+
+Ø 467, Ziel ≤ 500. Darüber liegen Kreisel-Kampf (Aufziehen und Kampf sind zwei Phasen) und Wasserbomben-Füllen (Flugbahn, Entenbecken).

@@ -69,6 +69,16 @@ import { popcornTopf } from './popcorn-topf/index.ts';
 import { eulenStarren } from './eulen-starren/index.ts';
 import { tierfoto } from './tierfoto/index.ts';
 import { heisseKartoffel } from './heisse-kartoffel/index.ts';
+import { luftmatratze } from './luftmatratze/index.ts';
+import { kurbelradio } from './kurbelradio/index.ts';
+import { muehlradMehl } from './muehlrad-mehl/index.ts';
+import { marshmallowFeuer } from './marshmallow-feuer/index.ts';
+import { ruebenziehen } from './ruebenziehen/index.ts';
+import { schaumschlaeger } from './schaumschlaeger/index.ts';
+import { zaehneputzWette } from './zaehneputz-wette/index.ts';
+import { heissluftKorridor } from './heissluft-korridor/index.ts';
+import { wasserbomben } from './wasserbomben/index.ts';
+import { kreiselKampf } from './kreisel-kampf/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -134,6 +144,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   eulenStarren,
   tierfoto,
   heisseKartoffel,
+  luftmatratze,
+  kurbelradio,
+  muehlradMehl,
+  marshmallowFeuer,
+  ruebenziehen,
+  schaumschlaeger,
+  zaehneputzWette,
+  heissluftKorridor,
+  wasserbomben,
+  kreiselKampf,
   pumpDuell,
   pumpSolo,
   pumpRiese,
