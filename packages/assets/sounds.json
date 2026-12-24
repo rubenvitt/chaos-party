@@ -1,5 +1,5 @@
 {
-  "$comment": "CHAOS-223: Auswahl der Klänge (nur CC0). Quellen: Kenney-Audio-Pakete (https://kenney.nl, alle CC0) und einzelne freesound.org-Klänge, deren CC0-Lizenz das Importskript auf der Seite jedes Klangs prüft. Import mit `pnpm --filter @chaos-party/assets import:sounds` (braucht ffmpeg mit libmp3lame): lädt nach .cache/sounds/, schneidet Stille ab, normalisiert, schreibt sounds/<name>-<n>.mp3, src/soundFiles.ts und die Manifest-Einträge (klang-…). Einen Klang tauschen = hier die Quelle ändern und neu importieren. `gain` ist die Lautstärke im Mix (1 = Standard), `jitter` die zufällige Tonhöhen-Streuung je Abspielen (0,05 = ±5 %), `pitch` verschiebt die Tonhöhe beim Import. `mix` legt mehrere Quellen zu einer Datei übereinander (`delay` in s).",
+  "$comment": "CHAOS-223: Auswahl der Klänge (nur CC0). Quellen: Kenney-Audio-Pakete (https://kenney.nl, alle CC0) und einzelne freesound.org-Klänge, deren CC0-Lizenz das Importskript auf der Seite jedes Klangs prüft. Import mit `pnpm --filter @chaos-party/assets import:sounds` (braucht ffmpeg mit libmp3lame): lädt nach .cache/sounds/, schneidet Stille ab, normalisiert, schreibt sounds/<name>-<n>.mp3, src/soundFiles.ts und die Manifest-Einträge (klang-…). Einen Klang tauschen = hier die Quelle ändern und neu importieren. `gain` ist die Lautstärke im Mix (1 = Standard), `jitter` die zufällige Tonhöhen-Streuung je Abspielen (0,05 = ±5 %), `pitch` verschiebt die Tonhöhe beim Import. `mix` legt mehrere Quellen zu einer Datei übereinander (`delay` in s ab hörbarem Beginn, `pitch` je Lage, `seconds` blendet die Lage nach so vielen Sekunden aus).",
   "license": "CC0-1.0",
   "kenneyPacks": {
     "casino-audio": "Casino Audio",
@@ -35,21 +35,77 @@
       "use": "Gummi-Boing beim Zusammenstoßen",
       "gain": 0.75,
       "jitter": 0.08,
-      "files": ["freesound:88451", "freesound:571119", "freesound:614749"]
+      "files": [
+        "freesound:88451",
+        "freesound:571119",
+        "freesound:614749",
+        {
+          "mix": [
+            {
+              "src": "freesound:576056",
+              "seconds": 0.36
+            }
+          ]
+        },
+        { "mix": [{ "src": "freesound:108737", "seconds": 0.34 }] }
+      ]
     },
     "coin": {
       "use": "Münze eingesammelt",
       "gain": 0.7,
       "jitter": 0.05,
-      "files": ["freesound:163451", "freesound:146723"]
+      "files": ["freesound:163451", "freesound:146723", "freesound:512216", "freesound:343462"]
     },
     "score": {
-      "use": "Punkt erzielt",
+      "use": "Punkt erzielt: zwei Marimba-Töne aufwärts",
       "gain": 0.8,
       "jitter": 0.03,
       "files": [
-        "kenney:interface-sounds/confirmation_001",
-        "kenney:interface-sounds/confirmation_003"
+        {
+          "mix": [
+            {
+              "src": "freesound:185833",
+              "pitch": 1,
+              "seconds": 0.3
+            },
+            {
+              "src": "freesound:185833",
+              "pitch": 1.335,
+              "delay": 0.1,
+              "seconds": 0.42
+            }
+          ]
+        },
+        {
+          "mix": [
+            {
+              "src": "freesound:185833",
+              "pitch": 1,
+              "seconds": 0.3
+            },
+            {
+              "src": "freesound:185833",
+              "pitch": 1.498,
+              "delay": 0.1,
+              "seconds": 0.42
+            }
+          ]
+        },
+        {
+          "mix": [
+            {
+              "src": "freesound:185833",
+              "pitch": 1.122,
+              "seconds": 0.3
+            },
+            {
+              "src": "freesound:185833",
+              "pitch": 1.498,
+              "delay": 0.1,
+              "seconds": 0.42
+            }
+          ]
+        }
       ]
     },
     "fall": {
@@ -62,31 +118,85 @@
       "use": "Platschen ins Wasser",
       "gain": 0.85,
       "jitter": 0.05,
-      "files": ["freesound:404829", "freesound:186748"]
+      "files": [
+        "freesound:404829",
+        "freesound:186748",
+        "freesound:398032",
+        {
+          "mix": [
+            {
+              "src": "freesound:316744",
+              "seconds": 1.2
+            }
+          ]
+        }
+      ]
     },
     "whoosh": {
       "use": "Luftzug (Werfen, Ausweichen, Items)",
       "gain": 0.6,
       "jitter": 0.08,
-      "files": ["freesound:60013", "freesound:59988", "freesound:389590"]
+      "files": [
+        "freesound:60013",
+        "freesound:59988",
+        "freesound:389590",
+        "freesound:607252",
+        "freesound:585257"
+      ]
     },
     "pop": {
       "use": "Plopp (Pumpen, Einsammeln, Item gefunden)",
       "gain": 0.7,
       "jitter": 0.1,
-      "files": ["freesound:447910", "freesound:221091"]
+      "files": [
+        "freesound:447910",
+        "freesound:221091",
+        "freesound:258269",
+        "freesound:259665",
+        "freesound:573153"
+      ]
     },
     "buzz": {
-      "use": "Fehler, zu langsam",
+      "use": "Fehler, zu langsam: zwei kurze Tuba-Töne abwärts",
       "gain": 0.6,
       "jitter": 0,
-      "files": ["kenney:interface-sounds/error_006"]
+      "files": [
+        {
+          "mix": [
+            {
+              "src": "freesound:578390",
+              "seconds": 0.2
+            },
+            {
+              "src": "freesound:578390",
+              "pitch": 0.84,
+              "delay": 0.2,
+              "seconds": 0.32
+            }
+          ]
+        }
+      ]
     },
     "cheer": {
       "use": "Jubel im Minispiel-Ergebnis",
       "gain": 0.7,
       "jitter": 0,
-      "files": ["freesound:393402"]
+      "files": [
+        "freesound:393402",
+        "freesound:162395",
+        {
+          "mix": [
+            {
+              "src": "freesound:393402",
+              "pitch": 1.1
+            },
+            {
+              "src": "freesound:162395",
+              "delay": 0.05
+            }
+          ]
+        }
+      ]
     },
     "win": {
       "use": "Sieg: kleine Fanfare",
@@ -95,10 +205,37 @@
       "files": ["freesound:397355", "freesound:397353", "freesound:397354"]
     },
     "lose": {
-      "use": "Missgeschick (Finte in Kuckucks-Klatsche, bis zu 8× je Spiel): kurzer Saxofon-Lauf abwärts",
+      "use": "Missgeschick (Finte in Kuckucks-Klatsche, bis zu 8× je Spiel): Saxofon-Lauf abwärts mit Tuba-Schlusston",
       "gain": 0.65,
       "jitter": 0.03,
-      "files": ["kenney:music-jingles/jingles_SAX01"]
+      "files": [
+        {
+          "mix": [
+            {
+              "src": "kenney:music-jingles/jingles_SAX01"
+            },
+            {
+              "src": "freesound:578390",
+              "pitch": 1.137,
+              "delay": 0.72,
+              "gain": 1.2
+            }
+          ]
+        },
+        {
+          "mix": [
+            {
+              "src": "kenney:music-jingles/jingles_SAX14"
+            },
+            {
+              "src": "freesound:578390",
+              "pitch": 1.137,
+              "delay": 0.6,
+              "gain": 1.2
+            }
+          ]
+        }
+      ]
     },
     "dice": {
       "use": "Würfeln am Brett",
@@ -107,7 +244,9 @@
       "files": [
         "kenney:casino-audio/dice-throw-1",
         "kenney:casino-audio/dice-throw-2",
-        "kenney:casino-audio/dice-throw-3"
+        "kenney:casino-audio/dice-throw-3",
+        "kenney:casino-audio/die-throw-1",
+        "kenney:casino-audio/die-throw-2"
       ]
     },
     "coin-gain": {
@@ -129,8 +268,14 @@
       "files": [
         {
           "mix": [
-            { "src": "freesound:59988" },
-            { "src": "kenney:rpg-audio/handleCoins2", "delay": 0.12, "gain": 0.8 }
+            {
+              "src": "freesound:59988"
+            },
+            {
+              "src": "kenney:rpg-audio/handleCoins2",
+              "delay": 0.12,
+              "gain": 0.8
+            }
           ]
         }
       ]
@@ -142,10 +287,37 @@
       "files": ["freesound:278151"]
     },
     "shield": {
-      "use": "Schild: schimmernder Glasklang",
+      "use": "Schild: federndes Blubb mit Kalimba-Dreiklang",
       "gain": 0.7,
       "jitter": 0.02,
-      "files": ["kenney:interface-sounds/glass_004"]
+      "files": [
+        {
+          "mix": [
+            {
+              "src": "freesound:618961",
+              "gain": 0.8
+            },
+            {
+              "src": "freesound:536549",
+              "pitch": 0.75,
+              "delay": 0.1,
+              "gain": 0.8
+            },
+            {
+              "src": "freesound:536549",
+              "pitch": 0.945,
+              "delay": 0.17,
+              "gain": 0.8
+            },
+            {
+              "src": "freesound:536549",
+              "pitch": 1.122,
+              "delay": 0.24,
+              "gain": 0.8
+            }
+          ]
+        }
+      ]
     },
     "trophy": {
       "use": "Trophäe gekauft: Fanfare",
@@ -154,10 +326,10 @@
       "files": ["freesound:580310"]
     },
     "turn": {
-      "use": "Zugbeginn: kurzes Pizzicato aufwärts",
-      "gain": 0.55,
+      "use": "Zugbeginn („Du bist dran“): Steeldrum-Lauf aufwärts, als einziger Klang mit Steeldrum",
+      "gain": 0.8,
       "jitter": 0,
-      "files": ["kenney:music-jingles/jingles_PIZZI04"]
+      "files": ["kenney:music-jingles/jingles_STEEL10"]
     },
     "minigame-start": {
       "use": "Minispiel-Zeit (Anleitung erscheint): Pizzicato-Lauf aufwärts",
@@ -166,16 +338,48 @@
       "files": ["kenney:music-jingles/jingles_PIZZI02"]
     },
     "pause": {
-      "use": "Pause",
+      "use": "Pause: zwei Kalimba-Töne abwärts",
       "gain": 0.6,
       "jitter": 0,
-      "files": ["kenney:interface-sounds/minimize_004"]
+      "files": [
+        {
+          "mix": [
+            {
+              "src": "freesound:536549",
+              "pitch": 0.75,
+              "seconds": 0.3
+            },
+            {
+              "src": "freesound:536549",
+              "pitch": 0.5,
+              "delay": 0.14,
+              "seconds": 0.55
+            }
+          ]
+        }
+      ]
     },
     "resume": {
-      "use": "Weiter",
+      "use": "Weiter: zwei Kalimba-Töne aufwärts (Gegenstück zu Pause)",
       "gain": 0.6,
       "jitter": 0,
-      "files": ["kenney:interface-sounds/maximize_004"]
+      "files": [
+        {
+          "mix": [
+            {
+              "src": "freesound:536549",
+              "pitch": 0.5,
+              "seconds": 0.3
+            },
+            {
+              "src": "freesound:536549",
+              "pitch": 0.75,
+              "delay": 0.14,
+              "seconds": 0.55
+            }
+          ]
+        }
+      ]
     }
   }
 }

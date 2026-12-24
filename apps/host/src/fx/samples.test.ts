@@ -21,7 +21,7 @@ const MAX_SECONDS: Partial<Record<SoundName, number>> = {
   buzz: 0.6,
   score: 0.6,
   go: 0.8,
-  turn: 0.8,
+  turn: 1.3,
   'coin-gain': 1,
   'coin-loss': 1,
   // Finte in Kuckucks-Klatsche: bis zu 8× je Spiel.
