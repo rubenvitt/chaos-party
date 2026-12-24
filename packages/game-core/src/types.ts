@@ -297,7 +297,7 @@ export interface RuleSet {
      */
     readonly shieldBlocksTrap?: boolean;
     /**
-     * Münzklau als Drück-Duell (CHAOS-262, EXP-057) statt Reaktionsfenster. Fehlt = das
+     * Münzklau als Drück-Duell (CHAOS-262, EXP-058) statt Reaktionsfenster. Fehlt = das
      * Reaktionsfenster mit „Festhalten!“ (`pacing.reactionWindowMs`).
      */
     readonly stealDuel?: StealDuelRules;

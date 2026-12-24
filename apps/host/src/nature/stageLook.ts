@@ -24,6 +24,7 @@ import type {
   LookMaterialOptions,
   MinigameLook,
 } from '@chaos-party/minigame-sdk/babylon';
+import { visualOf } from '@chaos-party/minigame-sdk/babylon';
 import {
   buildIsland,
   flowers,
@@ -46,6 +47,14 @@ import { createTerrain, type Terrain } from './terrain.ts';
 
 /** Halme bei Grafikstufe `hoch` (kleinere Insel als das Brett). */
 export const STAGE_GRASS = 30000;
+
+/** Rollen, die nur anzeigen statt im Raum zu stehen: Zielkreuz und Schild des Platzes. */
+const MARKER_ROLES: ReadonlySet<string> = new Set(['zielkreuz', 'slotschild']);
+
+/** Zeichen werfen keinen Schatten: Er sähe wie ein zweites Ziel aus und kostet Zeichenaufrufe. */
+export function isMarker(mesh: AbstractMesh): boolean {
+  return MARKER_ROLES.has(visualOf(mesh)?.role ?? '');
+}
 
 export interface StageLookOptions {
   /** Halme bei Grafikstufe `hoch` (Standard {@link STAGE_GRASS}). */
@@ -310,6 +319,7 @@ export function createStageLook(
         if (isSeaMesh(mesh.name) || isSkyMesh(mesh.name)) continue;
         // Figuren werfen über ihren Schattenkörper; ihr Abzeichen läge sonst selbst darin.
         if (mesh.skeleton || mesh.name.startsWith('figur-')) continue;
+        if (isMarker(mesh)) continue;
         casters.add(mesh);
         if (mesh.getClassName() !== 'InstancedMesh') mesh.receiveShadows = true;
       }

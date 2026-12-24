@@ -1,5 +1,5 @@
 /**
- * Münzklau als Drück-Duell (CHAOS-262, `docs/experiments.md` EXP-057). Zwei Fragen: Wie viel
+ * Münzklau als Drück-Duell (CHAOS-262, `docs/experiments.md` EXP-058). Zwei Fragen: Wie viel
  * wechselt den Besitzer, wenn beide gleich schnell oder verschieden schnell drücken? Und was
  * macht das Duell mit der ganzen Partie (Dauer, Beute, Sieg der schnellen Finger)?
  *
@@ -61,7 +61,7 @@ export function matchupExperiment(samples = 2000): Table {
     ];
   });
   return {
-    title: `EXP-057a: Beute bei Einsatz ${String(STAKE)}, 4 s Drücken (alles / nichts)`,
+    title: `EXP-058a: Beute bei Einsatz ${String(STAKE)}, 4 s Drücken (alles / nichts)`,
     headers: ['Tempo Dieb : Opfer', ...LEAD_FACTORS.map((f) => `Faktor ${num(f)}`)],
     rows,
   };
@@ -126,7 +126,7 @@ export function gameExperiment(setup: StealDuelSetup = STEAL_DUEL_SETUP): Table 
     }
   }
   return {
-    title: `EXP-057b: Ganze Partien (${String(setup.rounds)} Runden, ${seedText(setup)})`,
+    title: `EXP-058b: Ganze Partien (${String(setup.rounds)} Runden, ${seedText(setup)})`,
     headers: [
       'Variante',
       'Sp.',

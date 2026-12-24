@@ -146,7 +146,7 @@ export function withRapidFire(
 }
 
 /**
- * Münzklau-Duell (CHAOS-262, EXP-057): 2 s Ansage, 4 s Drücken. Wer die Hälfte mehr drückt
+ * Münzklau-Duell (CHAOS-262, EXP-058): 2 s Ansage, 4 s Drücken. Wer die Hälfte mehr drückt
  * (30 zu 20), räumt fast alles ab, bei Gleichstand ist es wie das frühere „Festhalten!“.
  */
 export const STEAL_DUEL_RULE: StealDuelRules = { introMs: 2000, playMs: 4000, leadFactor: 2 };

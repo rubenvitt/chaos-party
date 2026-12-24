@@ -195,7 +195,7 @@ Die App kommt als „Chaos Party“ mit der Bundle-ID `dev.rubeen.chaosparty.tv`
 ```sh
 pnpm --filter @chaos-party/apple-host build
 apps/apple-host/harness/run.sh        # bis zum ersten angenommenen Minispiel
-apps/apple-host/harness/run.sh full teil=1/5   # ganze Partie mit einem Fünftel der Rotation (68 Spiele); teil=2/5 bis teil=5/5 spielen den Rest
+apps/apple-host/harness/run.sh full teil=1/6   # ganze Partie mit einem Sechstel der Rotation (78 Spiele); teil=2/6 bis teil=6/6 spielen den Rest
 apps/apple-host/harness/run.sh uebung stimmen=/tmp/stimmen.json vorher=0   # Übungsrunde aus der Galerie (CHAOS-220)
 apps/apple-host/harness/run.sh uebung stimmen=/tmp/stimmen.json vorher=2   # zweiter Lauf: Stimmen des ersten geladen
 ```
@@ -218,7 +218,8 @@ Baut jedes Minispiel der Rotation in einer Headless-Bühne mit Budget 0, sodass 
 ## CI
 
 - Linux-Job: Typecheck, Lint, Unit-Tests (inkl. Bündel im `node:vm`), `pnpm build`, `pnpm check:bundle`, `bots --full --matches 3` (Speicher über drei Partien, CHAOS-141), Beispielnachrichten aktuell.
-- macOS-Job „Native Apps“: JS-Kern und Controller bauen, Harness `full` in JavaScriptCore, App für macOS und tvOS bauen (ohne Signatur, ohne USDZ: `OHNE_ASSETS=1`).
+- macOS-Job „Apple-Host – Bot-Partien“ (eigener Job seit CHAOS-100): JS-Kern und Controller bauen, Harness `full` und `uebung` in JavaScriptCore.
+- macOS-Job „Native Apps“: JS-Kern und Controller bauen, App für macOS und tvOS bauen (ohne Signatur, ohne USDZ: `OHNE_ASSETS=1`).
 - macOS-Job, letzter Schritt: `release-macos.sh` als Probelauf (ad hoc signiert, Hardened Runtime, Selbsttest der fertigen App).
 - Workflow „Release (Mac-App)“: signiert, notarisiert und veröffentlicht (Abschnitt „Release“).
 - Workflow „TestFlight (Apple TV)“: tvOS-Archiv zu TestFlight (Abschnitt „TestFlight“, CHAOS-151).

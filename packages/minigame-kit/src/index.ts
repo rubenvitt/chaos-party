@@ -6,6 +6,7 @@
  * Gefahren, Grundbewegung, Bots, Höhepunkte, Steckbrief. Kernmechanik und Kniff schreibt jedes
  * Spiel selbst.
  */
+export * from './aim.ts';
 export * from './arena.ts';
 export * from './bank.ts';
 export * from './bots.ts';

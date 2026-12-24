@@ -1,5 +1,5 @@
 /**
- * Münzklau-Duell (CHAOS-262, EXP-057). Smoke-Test immer; volle Tabellen nur mit
+ * Münzklau-Duell (CHAOS-262, EXP-058). Smoke-Test immer; volle Tabellen nur mit
  *
  * ```sh
  * EXPERIMENTS=stealduel pnpm exec vitest run packages/game-core/src/rules/experimentsStealDuel.test.ts --silent=false

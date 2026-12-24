@@ -3623,9 +3623,74 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 68 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §59).
 
+## EXP-057: Familien-Welle 7 „Zielen & Werfen“ – zehn Minispiele (2026-12-24, CHAOS-100)
+
+**Hypothese / gewünschtes Spielerlebnis:** Zielen macht zu viert Spaß, wenn jede Person ihr Kreuz im Gewusel findet und das Ziel sich wehrt. Jedes Spiel fragt etwas anderes: nicht zu lange starren, klein oder groß formen, wohin mit dem Wasser, wie krumm, welche Farbe, wann, wie tief, wie weit vorhalten, wann stoppen, wie hoch.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Je Spiel treten Bots an, die nur drücken, nie zielen oder stur dieselbe Taktik spielen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 80 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode, Bild mit vier Zielkreuzen auf einem Fleck.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 68 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-061 Dosen-Roboter | 1 % | 20 % | 4,2 | 3 % | 53 % | 0,14 (Dauerdrücken (zielt nie)) | 0,95 / 0,92 | 524 |
+| MG-062 Schneeball-Fort | 11 % | 18 % | 3,9 | 12 % | 48 % | 0,68 (Wirft nur Riesenbälle, weicht nie aus) | 0,98 / 0,70 | 567 |
+| MG-063 Gießkannen-Garten | 9 % | 4 % | 14,0 | 4 % | 66 % | 0,15 (Lässt das Wasser immer laufen) | 0,99 / 0,93 | 560 |
+| MG-064 Frisbee-Hund | 4 % | 19 % | 5,5 | 3 % | 73 % | 0,87 (Dauerdrücken (nie eine Kurve)) | 0,99 / 0,91 | 627 |
+| MG-065 Kaktus-Darts | 14 % | 29 % | 1,7 | 6 % | 56 % | 1,20 (Wirft nur auf die teuerste Farbe) | 0,93 / 0,79 | 572 |
+| MG-066 Tomaten-Torwand | 10 % | 5 % | 14,6 | 2 % | 66 % | 0,00 (Dauerdrücken (Tomate im Gesicht)) | 1,00 / 0,89 | 573 |
+| MG-067 Angel-Auswurf | 0 % | 23 % | 4,6 | 10 % | 50 % | 0,11 (Wirft immer weit) | 0,95 / 0,91 | 640 |
+| MG-068 Papierflieger-Post | 2 % | 20 % | 4,3 | 7 % | 60 % | 0,63 (Zielt direkt auf den Kasten) | 1,00 / 0,81 | 536 |
+| MG-069 Kirschkern-Spucken | 5 % | 11 % | 7,8 | 10 % | 48 % | 0,06 (Dauerdrücken (flach und schwach)) | 0,86 / 0,71 | 567 |
+| MG-070 Würstchenkanone | 0 % | 16 % | 2,5 | 13 % | 55 % | 0,99 (Dauerdrücken (stellt nie nach)) | 0,90 / 0,72 | 545 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. In der Tomaten-Torwand gewinnt der Neuling nur 2 %, genau an der Untergrenze; das ist das härteste Spiel für Schwächere.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | Siegfaktor |
+| --- | --- |
+| Dosen-Roboter | 0,48 |
+| Schneeball-Fort | 0,63 |
+| Gießkannen-Garten | 0,68 |
+| Frisbee-Hund | 0,82 |
+| Kaktus-Darts | 0,75 |
+| Tomaten-Torwand (mit `LagTrim`) | 0,50 |
+| Angel-Auswurf | 0,86 |
+| Papierflieger-Post | 0,48 |
+| Kirschkern-Spucken | 0,50 |
+| Würstchenkanone | 0,45 |
+
+`checks/latency.test.ts` hält mindestens 0,4 je Spiel fest. Menschen gleichen eine gleichmäßig träge Leitung besser aus als die Bots, weil sie das Kreuz sehen und nachsteuern; wie viel, zeigt erst das Gerät.
+
+**Vier Zielkreuze:** Im Bild in 1920×1080 stehen alle vier Kreuze auf einem Fleck. Von den Ringen sieht man nur den obersten, die vier Symbolschilder liegen frei in den Ecken und lassen sich zuordnen. Dasselbe gilt für die flachen Kreuze im Beet und die großen an der Torwand. Ob das vom Sofa reicht, zeigt erst der Fernseher (Gerätecheckliste §60, ZW3).
+
+**Nachgestellt nach Messung oder Bild:**
+- **Dosen-Roboter:** Zwei schwere Bots zielten auf denselben Roboter und verscheuchten ihn sich gegenseitig, „mittel“ spielte darum besser als „schwer“. Jetzt meiden Bots Roboter unter einem fremden Kreuz.
+- **Gießkannen-Garten:** Mit gleichen Blumen war Zielen Fließbandarbeit. Gewählt: drei Sorten mit unterschiedlicher Dauer und Blüte. Figuren stehen vor dem Beet, damit sie keine Blumen verdecken.
+- **Kaktus-Darts:** Eine Farbe gehört schon mit zwei von drei Feldern, und die Farben werden nacheinander gewertet.
+- **Tomaten-Torwand:** Goldene Münder geben Zurückliegenden etwas zum Aufholen; wer höchstens 0,42 s später trifft, bekommt den Mund auch.
+- **Schneeball-Fort:** Weiße Bälle verschwanden auf weißem Boden. Jetzt ist der Boden eisblau, und fliegende Bälle haben einen dunklen Rand.
+
+**Abweichungen von der Skizze:** Die Dosen weichen nur aus, wenn man sie anstarrt. Das Würstchen im Frisbee-Hund ist ein zweiter Druck auf A während des Flugs. Kaktus-Darts braucht keinen Stick, jede Person wirft auf ihre feste Stelle. Beim Angeln hält der Stick dagegen, Hämmern bringt weniger.
+
+**Subjektive Fragen an den Spieltest:** Findet jede Person ihr Kreuz sofort? Versteht man ohne Hilfe, warum der Hund gerade Würfe verschläft? Ist Vorhalten bei der Post spannend oder frustig? Fühlt sich der große Fisch gefährlich an?
+
+**Grenze der Messung:** Bots führen den Stick ruhiger als Menschen und sehen jedes Ziel sofort. Die Verspätung ist simuliert.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 84–179 ms, am langsamsten Würstchenkanone. Draw Calls im Median 191–396, am meisten Gießkannen-Garten (vor dem Vereinfachen der Blumen 585) und Würstchenkanone (372). Zielkreuze und Slot-Schilder werfen keinen Schatten mehr: Der sah wie ein zweites Ziel aus und kostete Draw Calls. Bildrate auf echter GPU: offen (Gerätecheckliste §60).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 78 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §60).
+
+**Nebenbei:** Die Prüfung „mittlere KI gewinnt 20–35 % gegen drei typische Menschen“ (EXP-045) fiel mit der neuen Spielfolge auf 19,4 %. Mit 6 000 Partien liegt die Quote vorher bei 22,3 % und jetzt bei 22,2 %, es war Stichprobenrauschen. Diese eine Prüfung rechnet jetzt mit 2 400 statt 600 Partien, die Grenzen sind unverändert.
+
 ---
 
-## EXP-057: Münzklau als Drück-Duell (2026-12-24, CHAOS-262)
+## EXP-058: Münzklau als Drück-Duell (2026-12-24, CHAOS-262)
 
 **Hypothese / gewünschtes Spielerlebnis:** Ein kurzer, lauter Moment für zwei: Der Dieb will die Münzen, das Opfer hält dagegen. Wer deutlich schneller drückt, gewinnt deutlich. Ein knappes Duell endet ungefähr mit halber Beute, damit ein einzelner Drücker nicht alles entscheidet. Die Partie wird kaum länger, und schnelle Finger allein gewinnen keine Partie.
 
@@ -3637,7 +3702,7 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt
 
 **Ergebnisse:**
 
-**EXP-057a: Beute bei Einsatz 5, 4 s Drücken (alles / nichts)**
+**EXP-058a: Beute bei Einsatz 5, 4 s Drücken (alles / nichts)**
 
 | Tempo Dieb : Opfer | Faktor 1,0 | Faktor 1,5 | Faktor 2,0 | Faktor 3,0 |
 | --- | --- | --- | --- | --- |
@@ -3649,7 +3714,7 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt
 | 6,0 : 9,0 | 1,5 (0 % / 0 %) | 1,0 (0 % / 20 %) | 0,6 (0 % / 49 %) | 0,3 (0 % / 78 %) |
 | 6,0 : 0,0 | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) | 5,0 (100 % / 0 %) |
 
-**EXP-057b: Ganze Partien (10 Runden, Seeds 1–200 je Zeile)**
+**EXP-058b: Ganze Partien (10 Runden, Seeds 1–200 je Zeile)**
 
 | Variante | Sp. | Duelle je Partie | Beute je Klau | Dauer (min) | Sieg Platz 1 (alle 6/s) | Sieg Platz 1 (mit 9/s) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3672,4 +3737,4 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt
 
 **Entscheidung:** **Behalten**, Faktor 2 (`STEAL_DUEL_RULE`). Server und Apple-Host schalten das Duell ein, `MUENZKLAU_DUELL=aus` schaltet zurück.
 
-**Offen für Playtest:** Wie schnell tippen echte Daumen am Glas (die 6 je Sekunde sind angenommen)? Sind 4 s zu kurz, zu lang oder anstrengend? Fühlt sich der Dieb belohnt, wenn das Opfer gut dagegenhält? Reicht der Klau als Item noch? (Gerätecheckliste §60)
+**Offen für Playtest:** Wie schnell tippen echte Daumen am Glas (die 6 je Sekunde sind angenommen)? Sind 4 s zu kurz, zu lang oder anstrengend? Fühlt sich der Dieb belohnt, wenn das Opfer gut dagegenhält? Reicht der Klau als Item noch? (Gerätecheckliste §62)

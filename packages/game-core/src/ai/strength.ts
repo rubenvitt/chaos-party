@@ -43,7 +43,7 @@ export interface BoardAiParams extends BoardAiChances {
   readonly reactionDelayMs: LogNormalMs;
   /** Denkpause für Würfeln, Weg, Item, Trophäe und Ziel (ADR-020 §6: etwa 0,8–2,5 s). */
   readonly decisionMs: MsRange;
-  /** Drücker je Sekunde im Münzklau-Duell (CHAOS-262, EXP-057); ein Mensch schafft etwa 5–8. */
+  /** Drücker je Sekunde im Münzklau-Duell (CHAOS-262, EXP-058); ein Mensch schafft etwa 5–8. */
   readonly mashRate: number;
   /** Pause bis „Bereit“ in der Minispiel-Anleitung (Lesen der Anleitung). */
   readonly readyMs: MsRange;

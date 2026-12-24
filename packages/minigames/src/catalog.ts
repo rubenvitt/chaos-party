@@ -83,6 +83,16 @@ import { ZAEHNEPUTZ_WETTE_INFO } from './zaehneputz-wette/info.ts';
 import { HEISSLUFT_KORRIDOR_INFO } from './heissluft-korridor/info.ts';
 import { WASSERBOMBEN_INFO } from './wasserbomben/info.ts';
 import { KREISEL_KAMPF_INFO } from './kreisel-kampf/info.ts';
+import { DOSEN_ROBOTER_INFO } from './dosen-roboter/info.ts';
+import { SCHNEEBALL_FORT_INFO } from './schneeball-fort/info.ts';
+import { GIESSKANNEN_GARTEN_INFO } from './giesskannen-garten/info.ts';
+import { FRISBEE_HUND_INFO } from './frisbee-hund/info.ts';
+import { KAKTUS_DARTS_INFO } from './kaktus-darts/info.ts';
+import { TOMATEN_TORWAND_INFO } from './tomaten-torwand/info.ts';
+import { ANGEL_AUSWURF_INFO } from './angel-auswurf/info.ts';
+import { PAPIERFLIEGER_POST_INFO } from './papierflieger-post/info.ts';
+import { KIRSCHKERN_SPUCKEN_INFO } from './kirschkern-spucken/info.ts';
+import { WUERSTCHENKANONE_INFO } from './wuerstchenkanone/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -166,6 +176,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   HEISSLUFT_KORRIDOR_INFO,
   WASSERBOMBEN_INFO,
   KREISEL_KAMPF_INFO,
+  DOSEN_ROBOTER_INFO,
+  SCHNEEBALL_FORT_INFO,
+  GIESSKANNEN_GARTEN_INFO,
+  FRISBEE_HUND_INFO,
+  KAKTUS_DARTS_INFO,
+  TOMATEN_TORWAND_INFO,
+  ANGEL_AUSWURF_INFO,
+  PAPIERFLIEGER_POST_INFO,
+  KIRSCHKERN_SPUCKEN_INFO,
+  WUERSTCHENKANONE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -253,6 +273,16 @@ export const ROTATION: readonly string[] = [
   HEISSLUFT_KORRIDOR_INFO.id,
   WASSERBOMBEN_INFO.id,
   KREISEL_KAMPF_INFO.id,
+  DOSEN_ROBOTER_INFO.id,
+  SCHNEEBALL_FORT_INFO.id,
+  GIESSKANNEN_GARTEN_INFO.id,
+  FRISBEE_HUND_INFO.id,
+  KAKTUS_DARTS_INFO.id,
+  TOMATEN_TORWAND_INFO.id,
+  ANGEL_AUSWURF_INFO.id,
+  PAPIERFLIEGER_POST_INFO.id,
+  KIRSCHKERN_SPUCKEN_INFO.id,
+  WUERSTCHENKANONE_INFO.id,
 ];
 
 /**

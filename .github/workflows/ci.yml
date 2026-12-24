@@ -253,7 +253,7 @@ jobs:
           retention-days: 7
 
   # Native Apps (CHAOS-115, CHAOS-78, CHAOS-139): bauen ohne Signatur, Controller-Tests im
-  # Simulator, Apple-Host: Bot-Partie in JavaScriptCore und App für macOS und tvOS.
+  # Simulator, Apple-Host als App für macOS und tvOS.
   # Öffentliches Repo: macOS-Runner kosten keine Minuten.
   apple:
     name: Native Apps (iOS, iPadOS, tvOS, macOS)
@@ -332,52 +332,13 @@ jobs:
               -derivedDataPath build/ci CODE_SIGNING_ALLOWED=NO build
           done
 
-      # Apple-Host (ADR-019, CHAOS-139): JS-Kern und Controller bauen, eine ganze Bot-Partie im
-      # JSContext spielen (Swift-Harness, scheitert bei jeder JS-Ausnahme), dann die App bauen.
+      # Apple-Host (ADR-019, CHAOS-139): JS-Kern und Controller bauen, dann die App. Die Bot-Partien
+      # im JSContext laufen parallel im Job „harness“.
       - name: Apple-Host – JS-Kern und Controller bauen
         if: hashFiles('apps/apple-host/project.yml') != ''
         run: |
           pnpm --filter @chaos-party/apple-host --filter @chaos-party/controller build
           pnpm notices
-
-      - name: Apple-Host – ganze Bot-Partie in JavaScriptCore (Swift-Harness)
-        if: hashFiles('apps/apple-host/project.yml') != ''
-        env:
-          # Ohne JIT wie auf tvOS; JSC im Harness läuft auf macOS ohnehin faktisch ohne (EXP-024).
-          JSC_useJIT: 'false'
-        # Die Rotation hat mehr Spiele als eine Partie Runden: fünf Teile (je höchstens 15
-        # Spiele) bauen zusammen alle auf.
-        run: |
-          apps/apple-host/harness/run.sh full teil=1/5
-          apps/apple-host/harness/run.sh full teil=2/5
-          apps/apple-host/harness/run.sh full teil=3/5
-          apps/apple-host/harness/run.sh full teil=4/5
-          apps/apple-host/harness/run.sh full teil=5/5
-
-      # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
-      # Ende des Countdowns fertig sein (Aufbau-Budget wächst mit der Tick-Dauer).
-      - name: Apple-Host – ganze Bot-Partie mit 10 Hz in JavaScriptCore (Swift-Harness)
-        if: hashFiles('apps/apple-host/project.yml') != ''
-        env:
-          JSC_useJIT: 'false'
-        run: |
-          apps/apple-host/harness/run.sh full teil=1/5 hz=10
-          apps/apple-host/harness/run.sh full teil=2/5 hz=10
-          apps/apple-host/harness/run.sh full teil=3/5 hz=10
-          apps/apple-host/harness/run.sh full teil=4/5 hz=10
-          apps/apple-host/harness/run.sh full teil=5/5 hz=10
-
-      # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in
-      # die Lobby. Der zweite Lauf lädt die Stimmen-Datei des ersten wie nach einem App-Neustart.
-      - name: Apple-Host – Übungsrunde und Stimmen über einen Neustart (Swift-Harness)
-        if: hashFiles('apps/apple-host/project.yml') != ''
-        env:
-          JSC_useJIT: 'false'
-        run: |
-          stimmen="$RUNNER_TEMP/minispiel-stimmen.json"
-          rm -f "$stimmen"
-          apps/apple-host/harness/run.sh uebung "stimmen=$stimmen" vorher=0
-          apps/apple-host/harness/run.sh uebung "stimmen=$stimmen" vorher=2
 
       - name: Apple-Host bauen (macOS, tvOS, ohne Signatur)
         if: hashFiles('apps/apple-host/project.yml') != ''
@@ -444,7 +405,70 @@ jobs:
             DOWNLOAD_URL=https://example.invalid/Chaos-Party-0.1.0-macOS.zip RELEASE_URL=https://example.invalid/ \
             PRERELEASE=true apps/apple-host/scripts/sparkle-feed.sh
 
-  # Sammel-Check im Ruleset für main (dort stehen auch die vier Jobs oben einzeln). `needs` statt
+  # Swift-Harness des Apple-Hosts (CHAOS-139): ganze Bot-Partien und eine Übungsrunde im JSContext,
+  # scheitert bei jeder JS-Ausnahme. Eigener Job seit CHAOS-100: Mit jeder Spiele-Welle wächst die
+  # Rotation, zusammen mit den App-Builds lief „Native Apps“ an seine 45 Minuten heran.
+  harness:
+    name: Apple-Host – Bot-Partien (Swift-Harness)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Apple-Host – JS-Kern und Controller bauen
+        run: |
+          pnpm --filter @chaos-party/apple-host --filter @chaos-party/controller build
+          pnpm notices
+
+      - name: Apple-Host – ganze Bot-Partie in JavaScriptCore (Swift-Harness)
+        env:
+          # Ohne JIT wie auf tvOS; JSC im Harness läuft auf macOS ohnehin faktisch ohne (EXP-024).
+          JSC_useJIT: 'false'
+        # Die Rotation hat mehr Spiele als eine Partie Runden: sechs Teile (je höchstens 15
+        # Spiele) bauen zusammen alle auf.
+        run: |
+          apps/apple-host/harness/run.sh full teil=1/6
+          apps/apple-host/harness/run.sh full teil=2/6
+          apps/apple-host/harness/run.sh full teil=3/6
+          apps/apple-host/harness/run.sh full teil=4/6
+          apps/apple-host/harness/run.sh full teil=5/6
+          apps/apple-host/harness/run.sh full teil=6/6
+
+      # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
+      # Ende des Countdowns fertig sein (Aufbau-Budget wächst mit der Tick-Dauer).
+      - name: Apple-Host – ganze Bot-Partie mit 10 Hz in JavaScriptCore (Swift-Harness)
+        env:
+          JSC_useJIT: 'false'
+        run: |
+          apps/apple-host/harness/run.sh full teil=1/6 hz=10
+          apps/apple-host/harness/run.sh full teil=2/6 hz=10
+          apps/apple-host/harness/run.sh full teil=3/6 hz=10
+          apps/apple-host/harness/run.sh full teil=4/6 hz=10
+          apps/apple-host/harness/run.sh full teil=5/6 hz=10
+          apps/apple-host/harness/run.sh full teil=6/6 hz=10
+
+      # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in
+      # die Lobby. Der zweite Lauf lädt die Stimmen-Datei des ersten wie nach einem App-Neustart.
+      - name: Apple-Host – Übungsrunde und Stimmen über einen Neustart (Swift-Harness)
+        env:
+          JSC_useJIT: 'false'
+        run: |
+          stimmen="$RUNNER_TEMP/minispiel-stimmen.json"
+          rm -f "$stimmen"
+          apps/apple-host/harness/run.sh uebung "stimmen=$stimmen" vorher=0
+          apps/apple-host/harness/run.sh uebung "stimmen=$stimmen" vorher=2
+
+  # Sammel-Check im Ruleset für main (dort stehen auch vier Jobs von oben einzeln). `needs` statt
   # Abfrage der Check Runs (CHAOS-256): Nach einem zweiten Push fand die Abfrage noch keine Checks
   # und meldete grün. Jeder neue Job muss in `needs`; scripts/ci-workflow.test.mjs prüft das.
   all:
@@ -452,7 +476,7 @@ jobs:
     # always(): Ohne das würde der Job nach einem Fehlschlag übersprungen, und „übersprungen“ zählt
     # für GitHub als bestanden.
     if: always() && github.event_name == 'pull_request'
-    needs: [commits, check, e2e, apple-assets, apple]
+    needs: [commits, check, e2e, apple-assets, apple, harness]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
