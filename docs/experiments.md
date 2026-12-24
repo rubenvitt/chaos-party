@@ -3441,3 +3441,64 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 106–187 ms gegen 132 ms bei Sockenregen im selben Lauf. Am langsamsten sind Melonen-Rodeo (187 ms) und Badewannen-Wellen (181 ms). Draw Calls 189–318, am meisten Melonen-Rodeo. Mit fester Grafikstufe `niedrig` (`PERF_QUERY=&qualitaet=niedrig`, die drei langsamsten gegen Sockenregen im selben Lauf): Melonen-Rodeo 405 ms, Teppich-Zieher 530 ms und Badewannen-Wellen 587 ms gegen 367 ms, Draw Calls 222–303. Die absoluten Werte sind hoch, weil der Software-Renderer sonst die Sparstufe `minimal` nimmt. Bildrate auf echter GPU: offen (Gerätecheckliste §56).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 40 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §56).
+
+## EXP-054: Familien-Welle 4 „Timing & Rhythmus“ – neun Minispiele (2026-12-24, CHAOS-97)
+
+**Hypothese / gewünschtes Spielerlebnis:** „Im richtigen Moment drücken“ trägt neun Spiele, wenn jedes eine andere Frage stellt: nachklopfen, auf die eigene Welle warten, eine Finte erkennen, das wertvolle Stück abwarten, hören statt sehen, jetzt oder eine Runde später, meine Glocke oder nicht, gleichmäßig bleiben, erst springen und dann landen. Niemand darf wegen eines langsamen Fernsehers oder WLANs verlieren.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Für die Leitung: mit und ohne Ausgleich je Platz (`LagTrim`, ADR-021 Nachtrag 8).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 40 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht` je Spiel; Seeds wie in der Vorlage. Die Zeilen der neuen Spiele sind in den bestehenden Prüfbericht eingetragen, die 40 älteren Zeilen sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-031 Specht-Trommel | 2 % | 9 % | 11,8 | 3 % | 93 % | 0,01 (Einhändig (nur A)) | 1,00 / 0,95 | 489 |
+| MG-032 Frosch-Chor | 6 % | 4 % | 17,7 | 5 % | 44 % | 0,53 (Kurzatmig (hält nie)) | 0,97 / 0,88 | 498 |
+| MG-034 Schlangen-Seilspringen | 9 % | 11 % | 2,8 | 6 % | 95 % | 0,28 (Metronom (ignoriert Finten)) | 1,00 / 0,85 | 416 |
+| MG-035 Wäscheleine im Wind | 10 % | 4 % | 20,7 | 3 % | 89 % | 0,17 (Dauerdrücken (Klammern ins Leere)) | 1,00 / 0,94 | 448 |
+| MG-036 Raupen-Metronom | 0 % | 4 % | 25,7 | 4 % | 81 % | 0,00 (Dauerdrücken (beide Seiten)) | 1,00 / 0,93 | 459 |
+| MG-037 Zwölf-Uhr-Stopp | 5 % | 18 % | 4,0 | 9 % | 92 % | 0,78 (Immer die letzte Zwölf) | 1,00 / 0,66 | 438 |
+| MG-038 Glockenspiel-Kette | 9 % | 5 % | 15,0 | 2 % | 74 % | 0,00 (Dauerdrücken (wildes Läuten)) | 1,00 / 0,85 | 458 |
+| MG-039 Kanu-Paddel | 0 % | 2 % | 10,6 | 8 % | 69 % | 0,69 (Sturer Wechsel ohne Lenken) | 1,00 / 0,85 | 503 |
+| MG-040 Eichhörnchen-Schanze | 3 % | 7 % | 10,7 | 3 % | 93 % | 0,00 (Dauerdrücken (zu früher Absprung)) | 1,00 / 0,93 | 504 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet, 150 Seeds; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | mit Ausgleich | ohne |
+| --- | --- | --- |
+| Specht-Trommel | 0,82 | 0,04 |
+| Frosch-Chor | 1,01 | 0,08 |
+| Schlangen-Seilspringen | 0,65 | 0,44 |
+| Wäscheleine im Wind | 0,65 | 0,12 |
+| Raupen-Metronom | 1,04 | 0,18 |
+| Zwölf-Uhr-Stopp | 0,61 | 0,02 |
+| Glockenspiel-Kette | 0,63 | 0,01 |
+| Kanu-Paddel | 0,96 | 0,96 (kein fester Zeitpunkt, kein Ausgleich nötig) |
+| Eichhörnchen-Schanze | 0,89 | 0,81 |
+
+Ein Rest bleibt: Bis der Ausgleich gelernt hat, sind die ersten Drücke schon gewertet. `checks/latency.test.ts` hält mindestens 0,4 je Spiel fest.
+
+**Verworfene Fassungen** (Siegfaktor 1,00 = fair, Grenze 1,50):
+- **Enge Fenster und harte Strafen** (erste Fassung aller Spiele): Neulinge gewannen 0 %. Gewählt: genau ±100 ms, gut ±220 ms, kurze Pausen statt Punktabzug.
+- **Ausgleich nur aus Treffern gelernt:** Eine langsame Leitung wurde nie ganz erkannt. Gewählt: Auch knappe Fehlversuche zählen; Spiele mit wenigen Drücken lernen schneller.
+- **Raupen-Metronom:** Tautropfen mit festem Bonus ließen Neulinge bei 0 bis 1 %. Gewählt: 4 plus 40 % des Rückstands.
+- **Wäscheleine im Wind:** Genaue Treffer doppelt: Neulinge 0 %. Gewählt: 1 Punkt mehr und weniger Wäsche.
+- **Schlangen-Seilspringen:** Serienbonus: Wer Finten einfach ignorierte, kam auf 1,53. Gewählt: 3 extra für eine durchschaute Finte (0,28).
+- **Kanu-Paddel:** Starke Strudel führten zu über 30 Uferberührungen, und sturer Wechsel gewann das 2,9-Fache. Gewählt: schwächere Drehung, und Strudel verlieren mit jedem Boot an Kraft.
+- **Specht-Trommel:** Goldene Phrase ×3 → ×4, damit bis zum Schluss etwas offen ist.
+
+**Abweichungen von der Skizze:** Im Frosch-Chor bekommt das Solo die hinterste Person, die den Schlusston genau trifft, nicht jede genaue. Die Glocken bauen eine gemeinsame Kette, an der alle verdienen. In Zwölf-Uhr-Stopp entscheidet man selbst, in welcher Runde man stoppt. Nachts verschwinden im Raupen-Metronom nur die Blätter, die Raupen bleiben zu sehen.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die neun Spiele verschieden an? Hört man in der Raupen-Nacht links und rechts sicher heraus? Ist die Schlangen-Finte fies oder lustig? Ärgert man sich in der Glockenspiel-Kette übereinander oder lacht man? Fühlt sich „genau“ am eigenen Fernseher genau an?
+
+**Grenze der Messung:** Timing-Spiele trennen Geübte stark von Neulingen: Der Profi-Bot gewinnt in sechs der neun Spiele 80 % oder mehr, in Glockenspiel-Kette gewinnt der Neuling nur 2 %. Die Verspätung ist simuliert, kein echtes iPhone und kein echter Fernseher wurden gemessen.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 104–160 ms, am langsamsten Raupen-Metronom (160 ms) und Kanu-Paddel (155 ms). Das liegt im Bereich der Welle 3 (106–187 ms, EXP-053, anderer Lauf). Draw Calls 194–331, am meisten Kanu-Paddel und Eichhörnchen-Schanze. Feste Grafikstufe `niedrig` nicht gesondert gemessen. Bildrate auf echter GPU: offen (Gerätecheckliste §57).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 49 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §57).

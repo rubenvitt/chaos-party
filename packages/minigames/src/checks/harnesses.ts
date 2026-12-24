@@ -89,6 +89,24 @@ import { TEPPICH_BOT_ADAPTER, TEPPICH_INTRUDERS } from '../teppich-zieher/bot.ts
 import { TEPPICH_ZIEHER_INFO } from '../teppich-zieher/info.ts';
 import { WANNE_BOT_ADAPTER, WANNE_INTRUDERS } from '../badewannen-wellen/bot.ts';
 import { BADEWANNEN_WELLEN_INFO } from '../badewannen-wellen/info.ts';
+import { SPECHT_BOT_ADAPTER, SPECHT_INTRUDERS } from '../specht-trommel/bot.ts';
+import { SPECHT_TROMMEL_INFO } from '../specht-trommel/info.ts';
+import { FROSCH_BOT_ADAPTER, FROSCH_INTRUDERS } from '../frosch-chor/bot.ts';
+import { FROSCH_CHOR_INFO } from '../frosch-chor/info.ts';
+import { SEIL_BOT_ADAPTER, SEIL_INTRUDERS } from '../schlangen-seilspringen/bot.ts';
+import { SCHLANGEN_SEILSPRINGEN_INFO } from '../schlangen-seilspringen/info.ts';
+import { LEINE_BOT_ADAPTER, LEINE_INTRUDERS } from '../waescheleine/bot.ts';
+import { WAESCHELEINE_INFO } from '../waescheleine/info.ts';
+import { RAUPEN_BOT_ADAPTER, RAUPEN_INTRUDERS } from '../raupen-metronom/bot.ts';
+import { RAUPEN_METRONOM_INFO } from '../raupen-metronom/info.ts';
+import { ZWOELF_BOT_ADAPTER, ZWOELF_INTRUDERS } from '../zwoelf-uhr-stopp/bot.ts';
+import { ZWOELF_UHR_STOPP_INFO } from '../zwoelf-uhr-stopp/info.ts';
+import { GLOCKEN_BOT_ADAPTER, GLOCKEN_INTRUDERS } from '../glockenspiel-kette/bot.ts';
+import { GLOCKENSPIEL_KETTE_INFO } from '../glockenspiel-kette/info.ts';
+import { KANU_BOT_ADAPTER, KANU_INTRUDERS } from '../kanu-paddel/bot.ts';
+import { KANU_PADDEL_INFO } from '../kanu-paddel/info.ts';
+import { SCHANZE_BOT_ADAPTER, SCHANZE_INTRUDERS } from '../eichhoernchen-schanze/bot.ts';
+import { EICHHOERNCHEN_SCHANZE_INFO } from '../eichhoernchen-schanze/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -504,5 +522,50 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: BADEWANNEN_WELLEN_INFO,
     adapter: WANNE_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (Bauchklatscher)'), ...WANNE_INTRUDERS],
+  }),
+  [SPECHT_TROMMEL_INFO.id]: kitHarness({
+    info: SPECHT_TROMMEL_INFO,
+    adapter: SPECHT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (falsche Töne)'), ...SPECHT_INTRUDERS],
+  }),
+  [FROSCH_CHOR_INFO.id]: kitHarness({
+    info: FROSCH_CHOR_INFO,
+    adapter: FROSCH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (heiser)'), ...FROSCH_INTRUDERS],
+  }),
+  [SCHLANGEN_SEILSPRINGEN_INFO.id]: kitHarness({
+    info: SCHLANGEN_SEILSPRINGEN_INFO,
+    adapter: SEIL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (dauernd hüpfen)'), ...SEIL_INTRUDERS],
+  }),
+  [WAESCHELEINE_INFO.id]: kitHarness({
+    info: WAESCHELEINE_INFO,
+    adapter: LEINE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Klammern ins Leere)'), ...LEINE_INTRUDERS],
+  }),
+  [RAUPEN_METRONOM_INFO.id]: kitHarness({
+    info: RAUPEN_METRONOM_INFO,
+    adapter: RAUPEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (beide Seiten)'), ...RAUPEN_INTRUDERS],
+  }),
+  [ZWOELF_UHR_STOPP_INFO.id]: kitHarness({
+    info: ZWOELF_UHR_STOPP_INFO,
+    adapter: ZWOELF_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (sofort stoppen)'), ...ZWOELF_INTRUDERS],
+  }),
+  [GLOCKENSPIEL_KETTE_INFO.id]: kitHarness({
+    info: GLOCKENSPIEL_KETTE_INFO,
+    adapter: GLOCKEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (wildes Läuten)'), ...GLOCKEN_INTRUDERS],
+  }),
+  [KANU_PADDEL_INFO.id]: kitHarness({
+    info: KANU_PADDEL_INFO,
+    adapter: KANU_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (Platschen)'), ...KANU_INTRUDERS],
+  }),
+  [EICHHOERNCHEN_SCHANZE_INFO.id]: kitHarness({
+    info: EICHHOERNCHEN_SCHANZE_INFO,
+    adapter: SCHANZE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (zu früher Absprung)'), ...SCHANZE_INTRUDERS],
   }),
 };

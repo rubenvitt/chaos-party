@@ -153,6 +153,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'wippen-streit': ['kulisse-kueche'], // MG-028
   'teppich-zieher': ['kulisse-dachboden'], // MG-029
   'badewannen-wellen': ['kulisse-bad'], // MG-030
+  'specht-trommel': ['kulisse-wald'], // MG-031
+  'frosch-chor': ['kulisse-teich'], // MG-032
+  'schlangen-seilspringen': ['kulisse-garten'], // MG-034
+  waescheleine: ['kulisse-garten'], // MG-035
+  'raupen-metronom': ['kulisse-wald'], // MG-036
+  'zwoelf-uhr-stopp': ['kulisse-dachboden'], // MG-037
+  'glockenspiel-kette': ['kulisse-spielzimmer'], // MG-038
+  'kanu-paddel': ['kulisse-teich'], // MG-039
+  'eichhoernchen-schanze': ['kulisse-wald'], // MG-040
 };
 
 /**

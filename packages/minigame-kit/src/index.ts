@@ -22,3 +22,4 @@ export * from './shove.ts';
 export * from './spawner.ts';
 export * from './status.ts';
 export * from './steckbrief.ts';
+export * from './tempo.ts';

@@ -1090,3 +1090,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | RS5 | iPad-Zone: Wippen-Streit, Badewannen-Wellen | Knöpfe und Sticks in beiden Zonen gleichzeitig bedienbar | | Video |
 | RS6 | Mac-App mit `--autostart --minispiele=wackelfloss,kissenburg,huepfburg-hoppla,pinguin-kegeln,spieluhr-tanzflaeche,melonen-rodeo,wippen-streit,teppich-zieher,badewannen-wellen --bild=/tmp/rs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rs-mg-*-play.png` |
 | RS7 | Teppich-Zieher und Spieluhr-Tanzfläche am Fernseher | Wackelnder Teppich und stockende Musik sind aus 3 m rechtzeitig zu erkennen | | Foto |
+
+## 57. Welle 4 „Timing & Rhythmus“: neun neue Minispiele (für CHAOS-97)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-97 · **Experiment:** EXP-054
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, ein Bot mit 100 ms Verspätung je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: echte Verzögerung von iPhone und Fernseher, Ton gegen Bild, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| TR1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Specht-Trommel, Frosch-Chor, Schlangen-Seilspringen, Wäscheleine im Wind, Raupen-Metronom, Zwölf-Uhr-Stopp, Glockenspiel-Kette, Kanu-Paddel, Eichhörnchen-Schanze) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| TR2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Specht-Trommel, Frosch-Chor und Toaster-Timing | | Notiz |
+| TR3 | Zwölf-Uhr-Stopp und Specht-Trommel, ein iPhone im WLAN, eines als iPad-Zone oder im schwachen WLAN | Nach wenigen Drücken fühlt sich „genau“ auf beiden Geräten genau an; niemand muss absichtlich zu früh drücken | | Notiz, RTT aus der Messanzeige |
+| TR4 | Dasselbe am Fernseher mit und ohne Spielmodus und an der Apple TV | Kein spürbarer Nachteil durch die Bildverzögerung. Sonst Wert notieren, die Obergrenze des Ausgleichs ist 160 ms | | Notiz |
+| TR5 | Raupen-Metronom mit Ton, zweite Hälfte (Nacht) | Hoher und tiefer Ton sind sicher zu unterscheiden, der Ton läuft nicht spürbar hinter dem Bild her | | Video |
+| TR6 | Frosch-Chor am iPhone | A zwei Schläge halten klappt; langes Halten öffnet kein Kontextmenü | | Video |
+| TR7 | iPad-Zone: Raupen-Metronom, Kanu-Paddel | Links und rechts in beiden Zonen gleichzeitig bedienbar | | Video |
+| TR8 | Mac-App mit `--autostart --minispiele=specht-trommel,frosch-chor,schlangen-seilspringen,waescheleine,raupen-metronom,zwoelf-uhr-stopp,glockenspiel-kette,kanu-paddel,eichhoernchen-schanze --bild=/tmp/tr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/tr-mg-*-play.png` |

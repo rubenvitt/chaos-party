@@ -61,6 +61,15 @@ import { MELONEN_RODEO_INFO } from './melonen-rodeo/info.ts';
 import { WIPPEN_STREIT_INFO } from './wippen-streit/info.ts';
 import { TEPPICH_ZIEHER_INFO } from './teppich-zieher/info.ts';
 import { BADEWANNEN_WELLEN_INFO } from './badewannen-wellen/info.ts';
+import { SPECHT_TROMMEL_INFO } from './specht-trommel/info.ts';
+import { FROSCH_CHOR_INFO } from './frosch-chor/info.ts';
+import { SCHLANGEN_SEILSPRINGEN_INFO } from './schlangen-seilspringen/info.ts';
+import { WAESCHELEINE_INFO } from './waescheleine/info.ts';
+import { RAUPEN_METRONOM_INFO } from './raupen-metronom/info.ts';
+import { ZWOELF_UHR_STOPP_INFO } from './zwoelf-uhr-stopp/info.ts';
+import { GLOCKENSPIEL_KETTE_INFO } from './glockenspiel-kette/info.ts';
+import { KANU_PADDEL_INFO } from './kanu-paddel/info.ts';
+import { EICHHOERNCHEN_SCHANZE_INFO } from './eichhoernchen-schanze/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -180,6 +189,31 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   [
     BADEWANNEN_WELLEN_INFO.id,
     () => import('./badewannen-wellen/index.ts').then((m) => m.badewannenWellen),
+  ],
+  // Familien-Welle 4 (CHAOS-97).
+  [SPECHT_TROMMEL_INFO.id, () => import('./specht-trommel/index.ts').then((m) => m.spechtTrommel)],
+  [FROSCH_CHOR_INFO.id, () => import('./frosch-chor/index.ts').then((m) => m.froschChor)],
+  [
+    SCHLANGEN_SEILSPRINGEN_INFO.id,
+    () => import('./schlangen-seilspringen/index.ts').then((m) => m.schlangenSeilspringen),
+  ],
+  [WAESCHELEINE_INFO.id, () => import('./waescheleine/index.ts').then((m) => m.waescheleine)],
+  [
+    RAUPEN_METRONOM_INFO.id,
+    () => import('./raupen-metronom/index.ts').then((m) => m.raupenMetronom),
+  ],
+  [
+    ZWOELF_UHR_STOPP_INFO.id,
+    () => import('./zwoelf-uhr-stopp/index.ts').then((m) => m.zwoelfUhrStopp),
+  ],
+  [
+    GLOCKENSPIEL_KETTE_INFO.id,
+    () => import('./glockenspiel-kette/index.ts').then((m) => m.glockenspielKette),
+  ],
+  [KANU_PADDEL_INFO.id, () => import('./kanu-paddel/index.ts').then((m) => m.kanuPaddel)],
+  [
+    EICHHOERNCHEN_SCHANZE_INFO.id,
+    () => import('./eichhoernchen-schanze/index.ts').then((m) => m.eichhoernchenSchanze),
   ],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
