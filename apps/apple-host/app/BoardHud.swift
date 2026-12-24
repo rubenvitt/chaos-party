@@ -115,7 +115,10 @@ struct BoardHudView: View {
                 .shadow(color: ink, radius: 0, y: 6)
                 .rotationEffect(.degrees(-2), anchor: .leading)
             Text([hud.boardName, hud.roundText].compactMap { $0 }.joined(separator: " · "))
-                .font(rounded(27, .heavy)).foregroundStyle(ink.opacity(0.75)).padding(.leading, 6)
+                // Hell auf Tinte: über Wiese, Meer und Nacht gleich gut lesbar (CHAOS-257).
+                .font(rounded(28, .heavy)).foregroundStyle(.white)
+                .padding(.horizontal, 20).padding(.vertical, 6)
+                .background(Capsule().fill(ink.opacity(0.88)))
         }
     }
 }
