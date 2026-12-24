@@ -11,6 +11,7 @@ import {
   type MinigameRating,
   type SlotNumber,
 } from '@chaos-party/protocol';
+import { MINIGAME_COUNT } from '@chaos-party/minigames/lazy';
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import type { ConnectionStatus } from '../net/hostConnection.ts';
 import type { HostPlayer } from '../players.ts';
@@ -20,6 +21,7 @@ import {
   boardOptions,
   cardCharacter,
   chosenBoardName,
+  minigameCountSummary,
   minigamePrefs,
   minigameSummary,
   nextBoardId,
@@ -29,9 +31,8 @@ import {
   toggleMinigame,
   type MinigamePrefs,
 } from './lobbyState.ts';
-import { galleryCountSummary } from './gallery.ts';
-import { MinigameGallery } from './MinigameGallery.tsx';
 import { QrCode } from './QrCode.tsx';
+import { useMinigameGallery } from './useMinigameGallery.ts';
 
 /** Export der Daumen-Stimmen am Server (CHAOS-87, `RATINGS_PATH` in `apps/server`). */
 const RATINGS_EXPORT_HREF = '/ratings.json';
@@ -112,6 +113,7 @@ export function LobbyPanel({
   onAiSeat,
 }: LobbyPanelProps) {
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const MinigameGallery = useMinigameGallery();
   const closeGallery = useCallback(() => {
     setGalleryOpen(false);
   }, []);
@@ -160,7 +162,7 @@ export function LobbyPanel({
   const rotation = lobby.settings.minigames ?? [];
   const rotationSummary = onMinigames === undefined ? null : minigameSummary(lobby.settings);
   // Ohne Rotation vom Server (alter Server) zeigt der Knopf nur die Zahl der Spiele.
-  const minigamesDetail = rotationSummary ?? galleryCountSummary();
+  const minigamesDetail = rotationSummary ?? minigameCountSummary(MINIGAME_COUNT);
   const toggleRotation = (id: string, kind: 'blocked' | 'favorite') => {
     onMinigames?.(
       toggleMinigame(
@@ -421,7 +423,9 @@ export function LobbyPanel({
           {start.hint}
         </p>
       </div>
-      {galleryOpen && (
+      {galleryOpen && MinigameGallery !== null && (
+        // Stabile Identität: Export des geladenen Chunks, einmal im State (`useMinigameGallery`).
+        // eslint-disable-next-line react-hooks/static-components
         <MinigameGallery
           ratings={ratings}
           rotation={rotation}

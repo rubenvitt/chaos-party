@@ -2,14 +2,19 @@
  * Lade-Register (CHAOS-86): passt zu Katalog und synchronem Register, lädt einmal je Spiel,
  * vergisst Fehlschläge.
  */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { MinigameModule } from '@chaos-party/minigame-sdk/babylon';
 import { describe, expect, it, vi } from 'vitest';
+import { MINIGAME_INFOS } from './catalog.ts';
 import { getMinigameModule, MINIGAME_MODULES } from './index.ts';
 import {
   createMinigameModuleCache,
+  isKnownMinigame,
   loadedMinigameModule,
   loadMinigameModule,
-  MINIGAME_INFOS,
+  MINIGAME_COUNT,
   MINIGAME_LOADERS,
   type MinigameLoader,
 } from './lazy.ts';
@@ -17,6 +22,7 @@ import {
 describe('Lade-Register der Minispiele', () => {
   it('hat genau eine Lade-Funktion je Steckbrief, in Katalog-Reihenfolge', () => {
     expect([...MINIGAME_LOADERS.keys()]).toEqual(MINIGAME_INFOS.map((info) => info.id));
+    expect(MINIGAME_COUNT).toBe(MINIGAME_INFOS.length);
   });
 
   it.each(MINIGAME_MODULES.map((module) => [module.info.id] as const))(
@@ -29,9 +35,22 @@ describe('Lade-Register der Minispiele', () => {
     },
   );
 
+  it('Steckbriefe importieren nur Typen, sonst zöge der Host-Start ihren Code mit (CHAOS-258)', () => {
+    const src = fileURLToPath(new URL('.', import.meta.url));
+    const infos = readdirSync(src, { withFileTypes: true })
+      .map((entry) => join(src, entry.name, 'info.ts'))
+      .filter((file) => existsSync(file));
+    expect(infos).toHaveLength(MINIGAME_INFOS.length);
+    for (const file of infos) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/^import (?!type\b)/m);
+    }
+  });
+
   it('unbekannte Kennung lädt nichts', () => {
     expect(loadMinigameModule('gibt-es-nicht')).toBeUndefined();
     expect(loadedMinigameModule('gibt-es-nicht')).toBeUndefined();
+    expect(isKnownMinigame('gibt-es-nicht')).toBe(false);
+    expect(isKnownMinigame('pump-parade')).toBe(true);
   });
 });
 

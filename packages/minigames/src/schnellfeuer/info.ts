@@ -1,5 +1,4 @@
 import type { MinigameInfo } from '@chaos-party/minigame-sdk';
-import { CHAIN_MAX_MS } from './chain.ts';
 
 /**
  * Schnellfeuer (CHAOS-90, README §7 Nr. 3): eigene Rundenart, keine Nummer im Katalog der
@@ -17,7 +16,8 @@ export const SCHNELLFEUER_INFO: MinigameInfo = {
     'Jeder Platz bringt Punkte, alle fünf zählen.',
   ],
   controls: { joystick: 'Zielen', a: 'Los!', b: null },
-  durationMs: CHAIN_MAX_MS,
+  // = `CHAIN_MAX_MS` (`chain.ts`), als Zahl: Steckbriefe laden keinen Code (CHAOS-258).
+  durationMs: 42_500,
   physics: false,
   scoring: 'higher',
   scoreUnit: 'Punkte',

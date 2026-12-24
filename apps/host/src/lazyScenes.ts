@@ -11,6 +11,8 @@
  *   sobald der Stand das Minispiel der Runde nennt: vorab im letzten Zug der Runde (`nextMinigame`,
  *   CHAOS-225), spätestens ab der Anleitung. So wächst weder Start
  *   noch Bühne mit dem Katalog.
+ * - **Minispiel-Galerie** der Lobby mit den Titeln und Texten aller Spiele (CHAOS-258): lädt
+ *   gleich nach dem ersten Bild der Lobby (`useMinigameGallery`).
  * - **Entwickler-Ansichten** (`?local=1&minigame=…`): nur bei Bedarf.
  *
  * Vite legt gemeinsam genutzte Babylon-Module in geteilte Chunks; jeder Import lädt also nur,
@@ -19,6 +21,7 @@
 export const loadArenaScene = () => import('./scene/createGameScene.ts');
 export const loadBoardStage = () => import('./board/BoardStage.tsx');
 export const loadMinigameScreen = () => import('./minigame/MinigameScreenById.tsx');
+export const loadMinigameGallery = () => import('./lobby/MinigameGallery.tsx');
 export const loadLocalMinigameFlow = () => import('./minigame/LocalMinigameFlow.tsx');
 export const loadMinigamePreview = () => import('./minigame/MinigamePreview.tsx');
 

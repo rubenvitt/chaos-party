@@ -135,6 +135,8 @@ describe('Schnellfeuer-Kette', () => {
     // Ohne Eingaben hat niemand etwas: alle gleichauf mit 0 Punkten, niemand gewinnt.
     expect(chain.totals.placements().every((entry) => entry.place === 1)).toBe(true);
     expect(chain.time * 1000).toBeLessThanOrEqual(CHAIN_MAX_MS);
+    // Der Steckbrief nennt die Länge als Zahl (CHAOS-258).
+    expect(SCHNELLFEUER_INFO.durationMs).toBe(CHAIN_MAX_MS);
   });
 
   it('Controller-Hinweis wechselt mit dem Bildwort und bleibt bis zum nächsten (CHAOS-231)', () => {

@@ -4,6 +4,7 @@ import {
   cardCharacter,
   chosenBoardName,
   minigamePrefs,
+  minigameCountSummary,
   minigameSummary,
   nextBoardId,
   roundOptions,
@@ -267,5 +268,8 @@ describe('Minispiel-Rotation in der Lobby (CHAOS-85)', () => {
     ).toEqual({ short: '3 im Topf · 3 ★', long: '3 im Topf, 3 Favoriten' });
     expect(minigameSummary({ rounds: 10, roundPresets: [10] })).toBeNull();
     expect(minigameSummary({ ...settings, minigames: [] })).toBeNull();
+    // Ohne Rotation vom Server zeigt der Knopf nur die Zahl der Spiele.
+    expect(minigameCountSummary(1).short).toBe('1 Spiel');
+    expect(minigameCountSummary(62)).toEqual({ short: '62 Spiele', long: '62 Spiele' });
   });
 });
