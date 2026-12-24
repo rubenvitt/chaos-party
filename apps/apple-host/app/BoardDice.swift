@@ -74,7 +74,7 @@ final class BoardDice {
         var material = PhysicallyBasedMaterial()
         material.baseColor = .init(tint: platformColor(hex))
         material.roughness = 0.4
-        material.metallic = 0
+        material.metallic = 0.0
         return material
     }
 }
