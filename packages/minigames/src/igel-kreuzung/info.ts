@@ -11,9 +11,9 @@ export const IGEL_KREUZUNG_INFO: MinigameInfo = {
   title: 'Igel-Kreuzung',
   tagline: 'Roll dich ein und klau den Igeln die Äpfel!',
   instructions: [
-    'A = einrollen: Du kullerst ungesteuert geradeaus.',
-    'Kuller in Igel mit Apfel! Mehrere je Rolle zählen mehr.',
-    'Zu Fuß pieksen Igel: 2 Punkte weg und kurz benommen.',
+    'Mit A rollst du dich ein und kullerst ungebremst geradeaus.',
+    'Kuller in Igel mit Apfel, am besten in mehrere auf einmal!',
+    'Komm ihnen nie zu Fuß zu nah. Das piekst und kostet Punkte.',
   ],
   controls: { joystick: 'Laufen', a: 'Einrollen', b: null },
   durationMs: 35_000,

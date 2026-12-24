@@ -10,9 +10,9 @@ export const KURBELRADIO_INFO: MinigameInfo = {
   title: 'Kurbelradio',
   tagline: 'Walzer links herum, Polka rechts herum!',
   instructions: [
-    'Stick im Kreis drehen, so herum und so schnell wie die Pfeile.',
-    'Halte den Zeiger im grünen Feld, nur dann spielt Musik.',
-    'Neuer Sender, neues Tempo! Wer ihn zuerst trifft: 4 extra.',
+    'Dreh den Stick im Kreis, so herum, wie es die Pfeile zeigen.',
+    'Bleibt der Zeiger im grünen Feld, spielt die Musik für dich.',
+    'Neuer Sender, neues Tempo! Wer es zuerst trifft, bekommt extra.',
   ],
   controls: { joystick: 'Kurbeln', a: null, b: null },
   durationMs: 40_000,

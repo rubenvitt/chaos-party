@@ -10,9 +10,9 @@ export const SAUGROBOTER_SOG_INFO: MinigameInfo = {
   title: 'Saugroboter-Sog',
   tagline: 'Rette die Murmeln vor dem Roboter!',
   instructions: [
-    'Schnapp Murmeln, bevor der Roboter sie frisst. Gold zählt 3.',
-    'Lauf gegen den Sog an! Eingesaugt kostet 3 Punkte.',
-    'Ist er satt, pustet er alles wieder raus: Bleib nah dran!',
+    'Schnapp dir Murmeln, bevor der Roboter sie frisst.',
+    'Lauf gegen den Sog an, sonst landest du selbst im Beutel.',
+    'Ist er satt, spuckt er alles wieder aus. Dann sei in der Nähe!',
   ],
   controls: { joystick: 'Laufen', a: null, b: null },
   durationMs: 35_000,

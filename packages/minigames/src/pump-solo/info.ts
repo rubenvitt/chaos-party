@@ -10,7 +10,10 @@ export const PUMP_SOLO_INFO: MinigameInfo = {
   category: 'arcade',
   title: 'Pump-Solo',
   tagline: 'Eine Person pumpt allein gegen alle anderen!',
-  instructions: ['Tippe A so oft du kannst.', 'Allein zählt jeder Stoß dreifach.'],
+  instructions: [
+    'Tipp A, so schnell du kannst.',
+    'Wer allein pumpt, ist stärker. Da zählt jeder Stoß dreifach.',
+  ],
   controls: { joystick: null, a: 'Pumpen', b: null },
   durationMs: 8_000,
   physics: false,

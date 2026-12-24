@@ -11,9 +11,9 @@ export const GOLDFISCH_TEICH_INFO: MinigameInfo = {
   title: 'Goldfisch-Teich',
   tagline: 'Pssst! Duck dich, dann kommen die Fische.',
   instructions: [
-    'A halten: ducken. Nur zu ruhigen Stegen kommen Fische.',
-    'A loslassen: zuschnappen! Bis 4 zählt jeder Fisch mehr.',
-    'Bei 5 reißt das Netz. Goldfische zählen wie zwei.',
+    'Halt A und bleib geduckt, dann trauen sich die Fische zu dir.',
+    'Lass los, wenn viele da sind. Zusammen zählen sie viel mehr!',
+    'Aber bei fünf reißt dein Netz, und Goldfische zählen wie zwei.',
   ],
   controls: { joystick: null, a: 'Ducken & fangen', b: null },
   durationMs: 35_000,

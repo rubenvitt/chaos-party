@@ -10,7 +10,7 @@ export const PUMP_PARADE_INFO: MinigameInfo = {
   category: 'arcade',
   title: 'Pump-Parade',
   tagline: 'Pumpt euren Ballon am schnellsten auf!',
-  instructions: ['Tippe A so oft du kannst.', 'Größter Ballon gewinnt.'],
+  instructions: ['Tipp A, so schnell du kannst.', 'Wer am Ende den größten Ballon hat, gewinnt.'],
   controls: { joystick: null, a: 'Pumpen', b: null },
   durationMs: 8_000,
   physics: false,

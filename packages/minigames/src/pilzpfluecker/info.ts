@@ -10,9 +10,9 @@ export const PILZPFLUECKER_INFO: MinigameInfo = {
   title: 'Pilzpflücker',
   tagline: 'Pflück die Pilze groß, aber bevor sie platzen!',
   instructions: [
-    'Pilze wachsen: klein 1, mittel 3, groß 10. Dann platzen sie!',
-    'A pflückt den Pilz neben dir. Daneben greifen kostet Zeit.',
-    'A am Fliegenpilz zündet eine Niesewolke. Lauf weg!',
+    'Lass die Pilze schön groß werden, dann zählen sie viel mehr.',
+    'Pflück sie mit A, bevor sie platzen oder jemand schneller ist.',
+    'Tritt mit A gegen einen Fliegenpilz und renn. Hatschi!',
   ],
   controls: { joystick: 'Laufen', a: 'Pflücken', b: null },
   durationMs: 35_000,

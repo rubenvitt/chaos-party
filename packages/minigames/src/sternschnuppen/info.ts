@@ -11,9 +11,9 @@ export const STERNSCHNUPPEN_INFO: MinigameInfo = {
   title: 'Sternschnuppen',
   tagline: 'Fang die Funken, bevor sie verglühen!',
   instructions: [
-    'Schatten zeigen, wo ein Stern einschlägt. Steh nicht drunter!',
-    'Danach hüpfen Funken weiter. Lauf hin, wo sie landen.',
-    'Erster Hüpfer 3 Punkte, dann 2, dann 1.',
+    'Wo ein Schatten ist, schlägt gleich ein Stern ein. Weg da!',
+    'Danach hüpfen Funken davon. Lauf hin, wo sie landen.',
+    'Je früher du einen Funken erwischst, desto mehr zählt er.',
   ],
   controls: { joystick: 'Laufen', a: null, b: null },
   durationMs: 30_000,
