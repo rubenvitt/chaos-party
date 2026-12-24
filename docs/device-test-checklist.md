@@ -1158,3 +1158,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | ZW6 | Angel-Auswurf, Schneeball-Fort und Kirschkern-Spucken am iPhone | Knöpfe lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
 | ZW7 | Tomaten-Torwand, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | ZW8 | Mac-App mit `--autostart --minispiele=dosen-roboter,schneeball-fort,giesskannen-garten,frisbee-hund,kaktus-darts,tomaten-torwand,angel-auswurf,papierflieger-post,kirschkern-spucken,wuerstchenkanone --bild=/tmp/zw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zw-mg-*-play.png` |
+
+## 64. Welle 8 „Balance & Stapeln“: zehn neue Minispiele (für CHAOS-101)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-101 · **Experiment:** EXP-059
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, alle zehn Spiele mit 100 ms Verspätung, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus Bot-Partien. **Nicht** geprüft: Lesbarkeit vom Sofa am echten Fernseher, Gefühl der Balance mit echten Daumen, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| BS1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Tablett-Kellner, Steinmännchen, Seiltanz, Kartenhaus, Vier-Arm-Waage, Neige-Labyrinth, Jonglier-Robo, Stelzenlauf, Spielzeugkran, Katzenbrett) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| BS2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Seiltanz gegen Stelzenlauf und Steinmännchen gegen Spielzeugkran | | Notiz |
+| BS3 | Seiltanz, Stelzenlauf und Katzenbrett am iPhone, ohne Erklärung | Nach einer Runde kann man gegenhalten; Kippen wirkt verdient, nicht zufällig | | Video, Notiz |
+| BS4 | Tablett-Kellner und Neige-Labyrinth, iPhone und geteiltes iPad mit vier Zonen | Der Stick lässt sich weich führen, kleine Bewegungen kommen an | | Video |
+| BS5 | Fernseher, vom Sofa (etwa 3 m), zu viert: Neige-Labyrinth und Tablett-Kellner | Jede Person sieht die eigene Kugel und die rutschenden Gläser | | Foto, Notiz |
+| BS6 | Vier-Arm-Waage und Spielzeugkran zu viert | Man merkt, wer den Turm oder die Schale zum Kippen gebracht hat; es wird gelacht, nicht gestritten | | Notiz |
+| BS7 | Jonglier-Robo, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| BS8 | Mac-App mit `--autostart --minispiele=tablett-kellner,steinmaennchen,seiltanz,kartenhaus,vier-arm-waage,neige-labyrinth,jonglier-robo,stelzenlauf,spielzeugkran,katzenbrett --bild=/tmp/bs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/bs-mg-*-play.png` |

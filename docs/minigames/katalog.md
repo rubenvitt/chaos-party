@@ -28,6 +28,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 7 „Zielen & Werfen“** (CHAOS-100, 2026-12-24): MG-061 … MG-070 sind alle in der Rotation, keine Skizze verworfen. Vier Zielkreuze auf einem Fleck bleiben am Fernseher lesbar, weil jedes Schild in eine eigene Ecke zeigt. Geschärfte Regeln und Zahlen: EXP-057.
 
+**Welle 8 „Balance & Stapeln“** (CHAOS-101, 2026-12-24): MG-071 … MG-074, MG-076 … MG-080 und die Ersatzskizze MG-209 sind in der Rotation. MG-075 war schon vorher als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 8 einen Endstatus. Jedes Spiel wackelt anders, und man sieht immer, wohin es gleich kippt. Geschärfte Regeln und Zahlen: EXP-059.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -147,17 +149,17 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-071 | Tablett-Kellner | Ph | S | Gläser auf dem Tablett durchs Lokal tragen. | Andere Kellner rempeln; jedes umgekippte Glas fehlt. |
-| MG-072 | Steinmännchen | Hy | AB | Steine stapeln: A fallen lassen, B drehen. | Höher = mehr Punkte, aber oben weht Wind. |
-| MG-073 | Seiltanz | Ph | SA | Über ein Seil balancieren. | A wackelt am Seil – trifft alle, auch dich ein bisschen. |
-| MG-074 | Kartenhaus | Hy | AB | Karten anlegen, wenn das Zittern ruhig ist. | B niest: Alle Häuser wackeln, deines am wenigsten. |
+| MG-071 | Tablett-Kellner | Ph | S | Gläser auf dem Tablett durchs Lokal tragen. | Nicht das Tempo kippt die Gläser, sondern der Ruck: weich anlaufen, Kurven sanft nehmen, nach einem Rempler kurz anhalten. · **Rotation** (`tablett-kellner`, CHAOS-101, EXP-059) |
+| MG-072 | Steinmännchen | Hy | AB | Steine stapeln: A fallen lassen, B drehen. | Hochkant ist höher, aber schmaler. Oben drückt der Wind stärker, und eine Vorwarnung zeigt, von wo er gleich kommt. · **Rotation** (`steinmaennchen`, CHAOS-101, EXP-059) |
+| MG-073 | Seiltanz | Ph | SA | Über ein Seil balancieren. | Rütteln schickt eine Welle über alle Seile. Wer dann stehen bleibt, federt sie ab. · **Rotation** (`seiltanz`, CHAOS-101, EXP-059) |
+| MG-074 | Kartenhaus | Hy | AB | Karten anlegen, wenn das Zittern ruhig ist. | Fertige Stockwerke sind sicher, offene fallen. Nieser haben einen Anlauf und fegen frisch gelegte Karten weg. · **Rotation** (`kartenhaus`, CHAOS-101, EXP-059) |
 | MG-075 ✗ | ~~Eierlauf~~ | Ph | S | **Verworfen** (Dublette von MG-071, ersetzt durch MG-209). Ei auf dem Löffel durch den Hühnerhof. | Hühner legen unterwegs neue Hindernisse. |
-| MG-076 | Vier-Arm-Waage | Hy | SA | Gewichte auf eine Waage mit vier Armen legen. | Deine Seite soll unten sein, doch jedes Gewicht verändert alle vier Arme. |
-| MG-077 | Neige-Labyrinth | Ph | S | Eigenes Holzlabyrinth neigen, Kugel ins Ziel. | Löcher öffnen sich, später rollen zwei Kugeln gleichzeitig. |
-| MG-078 | Jonglier-Robo | Ar | AB | Bälle mit links (A) und rechts (B) fangen und hochwerfen. | Jede Runde ein Ball mehr; manchmal fliegt eine Gummiente dazwischen. |
-| MG-079 | Stelzenlauf | Ph | AB | A und B setzen abwechselnd die Stelzen. | Eine Wackelanzeige verrät, wann man ausgleichen muss; Matschstellen. |
-| MG-080 | Spielzeugkran | Hy | SA | Mit einem Kran Kisten stapeln. | Gemeinsamer Stapel: Wer ihn umwirft, verliert alle eigenen Kisten darin. |
-| MG-209 | Katzenbrett | Ph | AB | Eine Katze schläft auf deinem Brett über dem Bach; A neigt links, B rechts. | Springen Fische, lehnt sich die Katze danach. Du musst gegenneigen, bevor sie ins Wasser rutscht. |
+| MG-076 | Vier-Arm-Waage | Hy | SA | Gewichte auf eine Waage mit vier Armen legen. | Die tiefste Schale bringt Punkte, die zweite halb so viele. Hängt eine viel zu tief, rutscht alles herunter. Das kann man auch anderen antun. · **Rotation** (`vier-arm-waage`, CHAOS-101, EXP-059) |
+| MG-077 | Neige-Labyrinth | Ph | S | Eigenes Holzlabyrinth neigen, Kugel ins Ziel. | Jedes Ziel ist am Anfang am meisten wert. Löcher kündigen sich an, später rollen zwei Kugeln auf demselben Brett. · **Rotation** (`neige-labyrinth`, CHAOS-101, EXP-059) |
+| MG-078 | Jonglier-Robo | Ar | AB | Bälle mit links (A) und rechts (B) fangen und hochwerfen. | Mehr Bälle in der Luft machen jeden Fang wertvoller. Die Gummiente muss man fallen lassen. · **Rotation** (`jonglier-robo`, CHAOS-101, EXP-059) |
+| MG-079 | Stelzenlauf | Ph | AB | A und B setzen abwechselnd die Stelzen. | Jeder Schritt stößt zur Gegenseite, ruhige Schritte sind lang. Matsch bremst, schiefe Stege ziehen zur Seite. · **Rotation** (`stelzenlauf`, CHAOS-101, EXP-059) |
+| MG-080 | Spielzeugkran | Hy | SA | Mit einem Kran Kisten stapeln. | Je höher die eigene Kiste, desto mehr zählt sie. Wer den gemeinsamen Turm umwirft, verliert nur seine eigenen. Ein voller Turm fährt mit dem Laster ab. · **Rotation** (`spielzeugkran`, CHAOS-101, EXP-059) |
+| MG-209 | Katzenbrett | Ph | AB | Eine Katze schläft auf deinem Brett über dem Bach; A neigt links, B rechts. | In der Mitte schnurrt sie dreimal so viele Punkte wie am Rand. Blubbern verrät, auf welcher Seite gleich der Fisch springt. · **Rotation** (`katzenbrett`, CHAOS-101, EXP-059) |
 
 ## 9. Rennen & Parcours (FFA)
 

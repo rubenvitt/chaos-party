@@ -93,6 +93,16 @@ import { ANGEL_AUSWURF_INFO } from './angel-auswurf/info.ts';
 import { PAPIERFLIEGER_POST_INFO } from './papierflieger-post/info.ts';
 import { KIRSCHKERN_SPUCKEN_INFO } from './kirschkern-spucken/info.ts';
 import { WUERSTCHENKANONE_INFO } from './wuerstchenkanone/info.ts';
+import { TABLETT_KELLNER_INFO } from './tablett-kellner/info.ts';
+import { STEINMAENNCHEN_INFO } from './steinmaennchen/info.ts';
+import { SEILTANZ_INFO } from './seiltanz/info.ts';
+import { KARTENHAUS_INFO } from './kartenhaus/info.ts';
+import { VIER_ARM_WAAGE_INFO } from './vier-arm-waage/info.ts';
+import { NEIGE_LABYRINTH_INFO } from './neige-labyrinth/info.ts';
+import { JONGLIER_ROBO_INFO } from './jonglier-robo/info.ts';
+import { STELZENLAUF_INFO } from './stelzenlauf/info.ts';
+import { SPIELZEUGKRAN_INFO } from './spielzeugkran/info.ts';
+import { KATZENBRETT_INFO } from './katzenbrett/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -186,6 +196,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   PAPIERFLIEGER_POST_INFO,
   KIRSCHKERN_SPUCKEN_INFO,
   WUERSTCHENKANONE_INFO,
+  TABLETT_KELLNER_INFO,
+  STEINMAENNCHEN_INFO,
+  SEILTANZ_INFO,
+  KARTENHAUS_INFO,
+  VIER_ARM_WAAGE_INFO,
+  NEIGE_LABYRINTH_INFO,
+  JONGLIER_ROBO_INFO,
+  STELZENLAUF_INFO,
+  SPIELZEUGKRAN_INFO,
+  KATZENBRETT_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -283,6 +303,16 @@ export const ROTATION: readonly string[] = [
   PAPIERFLIEGER_POST_INFO.id,
   KIRSCHKERN_SPUCKEN_INFO.id,
   WUERSTCHENKANONE_INFO.id,
+  TABLETT_KELLNER_INFO.id,
+  STEINMAENNCHEN_INFO.id,
+  SEILTANZ_INFO.id,
+  KARTENHAUS_INFO.id,
+  VIER_ARM_WAAGE_INFO.id,
+  NEIGE_LABYRINTH_INFO.id,
+  JONGLIER_ROBO_INFO.id,
+  STELZENLAUF_INFO.id,
+  SPIELZEUGKRAN_INFO.id,
+  KATZENBRETT_INFO.id,
 ];
 
 /**

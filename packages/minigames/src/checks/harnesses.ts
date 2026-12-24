@@ -164,6 +164,26 @@ import { PAPIERFLIEGER_POST_INFO } from '../papierflieger-post/info.ts';
 import { KERN_BOT_ADAPTER, KERN_INTRUDERS } from '../kirschkern-spucken/bot.ts';
 import { KIRSCHKERN_SPUCKEN_INFO } from '../kirschkern-spucken/info.ts';
 import { KANONE_BOT_ADAPTER, KANONE_INTRUDERS } from '../wuerstchenkanone/bot.ts';
+import { KELLNER_BOT_ADAPTER, KELLNER_INTRUDERS } from '../tablett-kellner/bot.ts';
+import { TABLETT_KELLNER_INFO } from '../tablett-kellner/info.ts';
+import { STEIN_BOT_ADAPTER, STEIN_INTRUDERS } from '../steinmaennchen/bot.ts';
+import { STEINMAENNCHEN_INFO } from '../steinmaennchen/info.ts';
+import { SEIL_TANZ_ADAPTER, SEIL_TANZ_INTRUDERS } from '../seiltanz/bot.ts';
+import { SEILTANZ_INFO } from '../seiltanz/info.ts';
+import { KARTEN_BOT_ADAPTER, KARTEN_INTRUDERS } from '../kartenhaus/bot.ts';
+import { KARTENHAUS_INFO } from '../kartenhaus/info.ts';
+import { WAAGE_BOT_ADAPTER, WAAGE_INTRUDERS } from '../vier-arm-waage/bot.ts';
+import { VIER_ARM_WAAGE_INFO } from '../vier-arm-waage/info.ts';
+import { NEIGE_BOT_ADAPTER, NEIGE_INTRUDERS } from '../neige-labyrinth/bot.ts';
+import { NEIGE_LABYRINTH_INFO } from '../neige-labyrinth/info.ts';
+import { JONGLIER_BOT_ADAPTER, JONGLIER_INTRUDERS } from '../jonglier-robo/bot.ts';
+import { JONGLIER_ROBO_INFO } from '../jonglier-robo/info.ts';
+import { STELZEN_BOT_ADAPTER, STELZEN_INTRUDERS } from '../stelzenlauf/bot.ts';
+import { STELZENLAUF_INFO } from '../stelzenlauf/info.ts';
+import { KRAN_BOT_ADAPTER, KRAN_INTRUDERS } from '../spielzeugkran/bot.ts';
+import { SPIELZEUGKRAN_INFO } from '../spielzeugkran/info.ts';
+import { KATZEN_BOT_ADAPTER, KATZEN_INTRUDERS } from '../katzenbrett/bot.ts';
+import { KATZENBRETT_INFO } from '../katzenbrett/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
@@ -770,5 +790,58 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: WUERSTCHENKANONE_INFO,
     adapter: KANONE_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (stellt nie nach)'), ...KANONE_INTRUDERS],
+  }),
+  [TABLETT_KELLNER_INFO.id]: kitHarness({
+    info: TABLETT_KELLNER_INFO,
+    adapter: KELLNER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KELLNER_INTRUDERS],
+  }),
+  [STEINMAENNCHEN_INFO.id]: kitHarness({
+    info: STEINMAENNCHEN_INFO,
+    adapter: STEIN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (lässt sofort los)'), ...STEIN_INTRUDERS],
+  }),
+  [SEILTANZ_INFO.id]: kitHarness({
+    info: SEILTANZ_INFO,
+    adapter: SEIL_TANZ_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (rüttelt ständig)'), ...SEIL_TANZ_INTRUDERS],
+  }),
+  [KARTENHAUS_INFO.id]: kitHarness({
+    info: KARTENHAUS_INFO,
+    adapter: KARTEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (zittert und niest)'), ...KARTEN_INTRUDERS],
+  }),
+  [VIER_ARM_WAAGE_INFO.id]: kitHarness({
+    info: VIER_ARM_WAAGE_INFO,
+    adapter: WAAGE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (erste Schale am Weg)'), ...WAAGE_INTRUDERS],
+  }),
+  [NEIGE_LABYRINTH_INFO.id]: kitHarness({
+    info: NEIGE_LABYRINTH_INFO,
+    adapter: NEIGE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...NEIGE_INTRUDERS],
+  }),
+  [JONGLIER_ROBO_INFO.id]: kitHarness({
+    info: JONGLIER_ROBO_INFO,
+    adapter: JONGLIER_BOT_ADAPTER,
+    intruders: [
+      dauerDruecker(['a', 'b'], 'Dauerdrücken (greift ins Leere)'),
+      ...JONGLIER_INTRUDERS,
+    ],
+  }),
+  [STELZENLAUF_INFO.id]: kitHarness({
+    info: STELZENLAUF_INFO,
+    adapter: STELZEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (Trippelschritte)'), ...STELZEN_INTRUDERS],
+  }),
+  [SPIELZEUGKRAN_INFO.id]: kitHarness({
+    info: SPIELZEUGKRAN_INFO,
+    adapter: KRAN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (lässt sofort los)'), ...KRAN_INTRUDERS],
+  }),
+  [KATZENBRETT_INFO.id]: kitHarness({
+    info: KATZENBRETT_INFO,
+    adapter: KATZEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (tippt nur kurz)'), ...KATZEN_INTRUDERS],
   }),
 };

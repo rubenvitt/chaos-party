@@ -3687,3 +3687,65 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. In der Tomaten-Torwand g
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 78 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §60).
 
 **Nebenbei:** Die Prüfung „mittlere KI gewinnt 20–35 % gegen drei typische Menschen“ (EXP-045) fiel mit der neuen Spielfolge auf 19,4 %. Mit 6 000 Partien liegt die Quote vorher bei 22,3 % und jetzt bei 22,2 %, es war Stichprobenrauschen. Diese eine Prüfung rechnet jetzt mit 2 400 statt 600 Partien, die Grenzen sind unverändert.
+
+## EXP-059: Familien-Welle 8 „Balance & Stapeln“ – zehn Minispiele (2026-12-24, CHAOS-101)
+
+**Hypothese / gewünschtes Spielerlebnis:** Wackeln macht Spaß, wenn man kommen sieht, was gleich kippt, und noch etwas dagegen tun kann. Jedes Spiel fragt etwas anderes: wie weich, wie hoch, wann stehen bleiben, wann ist die Hand ruhig, wie viel ist zu viel, welcher Weg, welche Hand, welcher Fuß, wohin auf den Turm, wann gegenneigen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Je Spiel treten Bots an, die nur drücken, stur im Takt tippen oder immer dieselbe Taktik spielen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 100 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode, Bilder mitten aus Bot-Partien.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 78 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-071 Tablett-Kellner | 0 % | 16 % | 5,7 | 17 % | 33 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 0,79 / 0,62 | 644 |
+| MG-072 Steinmännchen | 3 % | 11 % | 9,2 | 11 % | 36 % | 1,05 (Legt alles flach in die Mitte) | 0,88 / 0,69 | 605 |
+| MG-073 Seiltanz | 0 % | 6 % | 4,4 | 11 % | 51 % | 1,09 (Dauerdrücken (rüttelt ständig)) | 0,81 / 0,72 | 471 |
+| MG-074 Kartenhaus | 11 % | 18 % | 8,2 | 10 % | 49 % | 0,85 (Niest, sobald es geht) | 0,84 / 0,78 | 499 |
+| MG-076 Vier-Arm-Waage | 4 % | 22 % | 2,3 | 11 % | 46 % | 0,83 (Dauerdrücken (erste Schale am Weg)) | 0,88 / 0,77 | 632 |
+| MG-077 Neige-Labyrinth | 13 % | 10 % | 4,6 | 6 % | 68 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 0,93 / 0,92 | 603 |
+| MG-078 Jonglier-Robo | 3 % | 8 % | 20,1 | 3 % | 85 % | 0,00 (Dauerdrücken (greift ins Leere)) | 1,00 / 0,92 | 536 |
+| MG-079 Stelzenlauf | 10 % | 5 % | 8,9 | 5 % | 77 % | 0,58 (Tippt stur im Takt abwechselnd) | 1,00 / 0,90 | 474 |
+| MG-080 Spielzeugkran | 3 % | 15 % | 8,1 | 12 % | 57 % | 0,00 (Dauerdrücken (lässt sofort los)) | 0,98 / 0,77 | 601 |
+| MG-209 Katzenbrett | 19 % | 4 % | 3,6 | 7 % | 26 % | 0,00 (Dauerdrücken (tippt nur kurz)) | 0,72 / 0,77 | 459 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am meisten entscheidet das Können im Jonglier-Robo und im Stelzenlauf: Dort gewinnen Neulinge nur selten.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | Siegfaktor |
+| --- | --- |
+| Tablett-Kellner | 0,45 |
+| Steinmännchen | 0,76 |
+| Seiltanz | 0,43 |
+| Kartenhaus | 0,58 |
+| Vier-Arm-Waage | 0,78 |
+| Neige-Labyrinth | 0,54 |
+| Jonglier-Robo (mit `LagTrim`) | 0,54 |
+| Stelzenlauf | 0,47 |
+| Spielzeugkran | 2,24 |
+| Katzenbrett | 0,48 |
+
+`checks/latency.test.ts` hält mindestens 0,4 je Spiel fest. Beim Spielzeugkran liegt der Wert über 1. Vermutung: Wer etwas später loslässt, legt öfter auf statt darunter und bekommt die höhere Lage.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Tablett-Kellner:** Mit zu wenigen winkenden Tischen war das Laufen egal, alle standen an. Jetzt winken so viele Tische, wie Leute spielen.
+- **Steinmännchen:** Bots bauten Nebentürme am Rand des Felsens. Jetzt zählt nur die Höhe, und der Wind trifft hohe Türme stärker.
+- **Vier-Arm-Waage:** Nur die tiefste Schale zu bezahlen ließ zwei Leute leer ausgehen. Die zweite bekommt jetzt die Hälfte, eine ausgekippte kostet Punkte. Heruntergefallenes kullert irgendwohin, sonst lohnte sich das Überladen.
+- **Stelzenlauf:** Stures Abwechseln schaukelte sich auf, egal wie gut man spielte. Jetzt fängt jeder Schritt einen Teil des Schwungs ab. Wer liegt, steht nach 2 statt 2,4 s wieder.
+- **Jonglier-Robo:** Etwas größeres Fangfenster und schneller ein neuer Ball, damit Neulinge nicht nur zuschauen.
+- **Spielzeugkran:** Wer langsamer plant, kam kaum zum Zug. Mit 1,6 statt 1,1 s Pause zwischen zwei Kisten gewinnen Neulinge 12 % statt 2 %. Die Schienen hängen jetzt weit auseinander, sonst verdeckten sich die vier Krane.
+
+**Abweichungen von der Skizze:** Beim Seiltanz warnt ein Pfeil vor jeder Welle, und wer steht, übersteht sie. Kartenhaus sichert fertige Stockwerke. Der volle Turm im Spielzeugkran fährt mit einem Laster ab, sonst wäre nach sechs Lagen Schluss.
+
+**Subjektive Fragen an den Spieltest:** Fühlt sich Kippen verdient an? Rüttelt und niest man gern, oder nervt es? Versteht man bei der Waage sofort, warum man gerade Punkte bekommt? Ist Jonglieren mit vier Bällen lustig oder zu viel?
+
+**Grenze der Messung:** Bots sehen Schieflage und Schwerpunkt genau, Menschen schätzen sie. Die Verspätung ist simuliert.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 114–164 ms, am langsamsten Jonglier-Robo. Draw Calls im Median 189–345, am meisten Steinmännchen und Neige-Labyrinth, unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §64).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 88 Spiele). Keine weitere Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §64).
