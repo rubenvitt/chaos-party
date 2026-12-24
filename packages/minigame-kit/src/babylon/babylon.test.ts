@@ -27,6 +27,12 @@ import { KULISSE, PLACES, buildArena, mix } from './arena.ts';
 import { createSlotBadge, createSlotRing, createStunStars, symbolMesh } from './badges.ts';
 import { createCamera } from './camera.ts';
 import {
+  buildCrosshair,
+  CROSSHAIR_CORNERS,
+  CROSSHAIR_OFFSET,
+  CROSSHAIR_PLATE,
+} from './crosshair.ts';
+import {
   AnimationSync,
   SlotFigure,
   celebrate,
@@ -35,6 +41,7 @@ import {
 } from './figures.ts';
 import { NodePool } from './pool.ts';
 import { MinigameStage } from './stage.ts';
+import { WindView } from './wind.ts';
 
 const cleanups: (() => void)[] = [];
 afterEach(() => {
@@ -450,5 +457,49 @@ describe('Bau-Helfer, Pool und Spielerfigur', () => {
     b.dispose();
     stage.dispose();
     expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+});
+
+describe('Zielkreuz und Wind (CHAOS-100)', () => {
+  it('vier Kreuze auf demselben Fleck: kein Schild verdeckt ein anderes oder die Mitte', () => {
+    const slots = [1, 2, 3, 4] as const;
+    for (const a of slots) {
+      const [ax, ay] = CROSSHAIR_CORNERS[a];
+      expect(Math.hypot(ax, ay) * CROSSHAIR_OFFSET).toBeGreaterThan(CROSSHAIR_PLATE * 2);
+      for (const b of slots) {
+        if (a === b) continue;
+        const [bx, by] = CROSSHAIR_CORNERS[b];
+        const gap = Math.hypot(ax - bx, ay - by) * CROSSHAIR_OFFSET;
+        expect(gap).toBeGreaterThan(CROSSHAIR_PLATE * 2 * 1.15);
+      }
+    }
+  });
+
+  it('jedes Kreuz trägt Rolle, Platz und eine eigene Ebene', () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const nodes = ctx.players.map((player) => buildCrosshair(stage, player));
+    expect(nodes.map((node) => visualOf(node)?.role)).toEqual(nodes.map(() => 'zielkreuz'));
+    const depths = nodes.map((node) => node.getChildMeshes()[1]?.position.z);
+    expect(new Set(depths).size).toBe(4);
+    stage.dispose();
+  });
+
+  it('der Windsack legt sich in den Wind, bei Flaute verschwinden die Striche', () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const wind = new WindView(stage, {
+      halfX: 5,
+      streaks: [{ y: 1, z: 0 }],
+      socks: [{ x: 0, z: 0 }],
+    });
+    const find = (role: string) =>
+      ctx.scene.transformNodes.find((node) => visualOf(node)?.role === role);
+    for (let n = 0; n < 60; n++) wind.sync(1, n / 60, 1 / 60);
+    expect(find('windsack')?.rotation.z).toBeGreaterThan(1);
+    expect(find('windstrich')?.isEnabled()).toBe(true);
+    wind.sync(0, 2, 1 / 60);
+    expect(find('windstrich')?.isEnabled()).toBe(false);
+    stage.dispose();
   });
 });

@@ -67,7 +67,10 @@ describe('EXP-045: KI-Stärken gegen die Mensch-Näherung', () => {
   });
 
   it('eine KI gegen drei typische Menschen: leicht 5–15 %, mittel 20–35 %, schwer 35–50 %', () => {
-    const rate = (strength: BoardAiStrength) => aiAgainstHumans(strength, 'typisch', SEEDS).winRate;
+    // Mehr Partien als sonst: „mittel“ liegt bei 22 %, also nur gut einen Standardfehler (600
+    // Partien) über der Grenze. Jede Welle würfelt die Spielfolge neu (CHAOS-100).
+    const rate = (strength: BoardAiStrength) =>
+      aiAgainstHumans(strength, 'typisch', SEEDS * 4).winRate;
     const [leicht, mittel, schwer] = [rate('leicht'), rate('mittel'), rate('schwer')];
     expect(leicht).toBeGreaterThanOrEqual(0.05);
     expect(leicht).toBeLessThanOrEqual(0.15);

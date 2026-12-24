@@ -38,6 +38,26 @@ import { RUEBEN_BOT_ADAPTER } from '../ruebenziehen/bot.ts';
 import { RUEBENZIEHEN_INFO } from '../ruebenziehen/info.ts';
 import { BOMBEN_BOT_ADAPTER } from '../wasserbomben/bot.ts';
 import { WASSERBOMBEN_INFO } from '../wasserbomben/info.ts';
+import { DOSEN_BOT_ADAPTER } from '../dosen-roboter/bot.ts';
+import { DOSEN_ROBOTER_INFO } from '../dosen-roboter/info.ts';
+import { FORT_BOT_ADAPTER } from '../schneeball-fort/bot.ts';
+import { SCHNEEBALL_FORT_INFO } from '../schneeball-fort/info.ts';
+import { GARTEN_BOT_ADAPTER } from '../giesskannen-garten/bot.ts';
+import { GIESSKANNEN_GARTEN_INFO } from '../giesskannen-garten/info.ts';
+import { FRISBEE_BOT_ADAPTER } from '../frisbee-hund/bot.ts';
+import { FRISBEE_HUND_INFO } from '../frisbee-hund/info.ts';
+import { KAKTUS_BOT_ADAPTER } from '../kaktus-darts/bot.ts';
+import { KAKTUS_DARTS_INFO } from '../kaktus-darts/info.ts';
+import { TORWAND_BOT_ADAPTER } from '../tomaten-torwand/bot.ts';
+import { TOMATEN_TORWAND_INFO } from '../tomaten-torwand/info.ts';
+import { ANGEL_BOT_ADAPTER } from '../angel-auswurf/bot.ts';
+import { ANGEL_AUSWURF_INFO } from '../angel-auswurf/info.ts';
+import { POST_BOT_ADAPTER } from '../papierflieger-post/bot.ts';
+import { PAPIERFLIEGER_POST_INFO } from '../papierflieger-post/info.ts';
+import { KERN_BOT_ADAPTER } from '../kirschkern-spucken/bot.ts';
+import { KIRSCHKERN_SPUCKEN_INFO } from '../kirschkern-spucken/info.ts';
+import { KANONE_BOT_ADAPTER } from '../wuerstchenkanone/bot.ts';
+import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
 import { HEISSLUFT_BOT_ADAPTER } from '../heissluft-korridor/bot.ts';
 import { HEISSLUFT_KORRIDOR_INFO } from '../heissluft-korridor/info.ts';
 import { FOTO_BOT_ADAPTER } from '../tierfoto/bot.ts';
@@ -122,6 +142,17 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Rübenziehen', () => slowSeatFactor(RUEBENZIEHEN_INFO, RUEBEN_BOT_ADAPTER)],
   ['Wasserbomben-Füllen', () => slowSeatFactor(WASSERBOMBEN_INFO, BOMBEN_BOT_ADAPTER)],
   ['Heißluft-Korridor', () => slowSeatFactor(HEISSLUFT_KORRIDOR_INFO, HEISSLUFT_BOT_ADAPTER)],
+  // Welle 7: Zielen über die Leitung. Nur die Torwand braucht den Ausgleich.
+  ['Dosen-Roboter', () => slowSeatFactor(DOSEN_ROBOTER_INFO, DOSEN_BOT_ADAPTER)],
+  ['Schneeball-Fort', () => slowSeatFactor(SCHNEEBALL_FORT_INFO, FORT_BOT_ADAPTER)],
+  ['Gießkannen-Garten', () => slowSeatFactor(GIESSKANNEN_GARTEN_INFO, GARTEN_BOT_ADAPTER)],
+  ['Frisbee-Hund', () => slowSeatFactor(FRISBEE_HUND_INFO, FRISBEE_BOT_ADAPTER)],
+  ['Kaktus-Darts', () => slowSeatFactor(KAKTUS_DARTS_INFO, KAKTUS_BOT_ADAPTER)],
+  ['Tomaten-Torwand', () => slowSeatFactor(TOMATEN_TORWAND_INFO, TORWAND_BOT_ADAPTER)],
+  ['Angel-Auswurf', () => slowSeatFactor(ANGEL_AUSWURF_INFO, ANGEL_BOT_ADAPTER)],
+  ['Papierflieger-Post', () => slowSeatFactor(PAPIERFLIEGER_POST_INFO, POST_BOT_ADAPTER)],
+  ['Kirschkern-Spucken', () => slowSeatFactor(KIRSCHKERN_SPUCKEN_INFO, KERN_BOT_ADAPTER)],
+  ['Würstchenkanone', () => slowSeatFactor(WUERSTCHENKANONE_INFO, KANONE_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

@@ -78,6 +78,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | heissluft-korridor | 200 | 2 % | 7 % | 3,7 | 5 % | 47 % | 0,00 (Dauerdrücken (Brenner stottert)) | 2,1 |
 | wasserbomben | 200 | 1 % | 11 % | 10,4 | 11 % | 49 % | 0,47 (Wirft blind mit 90 %) | 1,3 |
 | kreisel-kampf | 200 | 4 % | 23 % | 3,2 | 21 % | 49 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 2,3 |
+| dosen-roboter | 200 | 1 % | 20 % | 4,2 | 3 % | 53 % | 0,14 (Dauerdrücken (zielt nie)) | 4,6 |
+| schneeball-fort | 200 | 11 % | 18 % | 3,9 | 12 % | 48 % | 0,68 (Wirft nur Riesenbälle, weicht nie aus) | 9,1 |
+| giesskannen-garten | 200 | 9 % | 4 % | 14,0 | 4 % | 66 % | 0,15 (Lässt das Wasser immer laufen) | 8,9 |
+| frisbee-hund | 200 | 4 % | 19 % | 5,5 | 3 % | 73 % | 0,87 (Dauerdrücken (nie eine Kurve)) | 28,8 |
+| kaktus-darts | 200 | 14 % | 29 % | 1,7 | 6 % | 56 % | 1,20 (Wirft nur auf die teuerste Farbe) | 2,2 |
+| tomaten-torwand | 200 | 10 % | 5 % | 14,6 | 2 % | 66 % | 0,00 (Dauerdrücken (Tomate im Gesicht)) | 3,3 |
+| angel-auswurf | 200 | 0 % | 23 % | 4,6 | 10 % | 50 % | 0,11 (Wirft immer weit) | 3,2 |
+| papierflieger-post | 200 | 2 % | 20 % | 4,3 | 7 % | 60 % | 0,63 (Zielt direkt auf den Kasten) | 10,3 |
+| kirschkern-spucken | 200 | 5 % | 11 % | 7,8 | 10 % | 48 % | 0,06 (Dauerdrücken (flach und schwach)) | 3,2 |
+| wuerstchenkanone | 200 | 0 % | 16 % | 2,5 | 13 % | 55 % | 0,99 (Dauerdrücken (stellt nie nach)) | 2,3 |
 
 ## Ergebnis je Spiel
 
@@ -149,6 +159,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **heissluft-korridor:** besteht
 - **wasserbomben:** besteht
 - **kreisel-kampf:** besteht
+- **dosen-roboter:** besteht
+- **schneeball-fort:** besteht
+- **giesskannen-garten:** besteht
+- **frisbee-hund:** besteht
+- **kaktus-darts:** besteht
+- **tomaten-torwand:** besteht
+- **angel-auswurf:** besteht
+- **papierflieger-post:** besteht
+- **kirschkern-spucken:** besteht
+- **wuerstchenkanone:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -315,6 +335,36 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | kreisel-kampf | Überdreht immer | 0,00 |
 | kreisel-kampf | Kurbelt auch im Kampf | 0,00 |
 | kreisel-kampf | Bleibt in der Mitte | 0,38 |
+| dosen-roboter | Dauerdrücken (zielt nie) | 0,14 |
+| dosen-roboter | Zielt nie, wirft nur | 0,00 |
+| dosen-roboter | Bleibt auf dem unteren Brett | 0,00 |
+| schneeball-fort | Dauerdrücken (nur Pulver) | 0,00 |
+| schneeball-fort | Wirft lauter kleine Bälle | 0,00 |
+| schneeball-fort | Wirft nur Riesenbälle, weicht nie aus | 0,68 |
+| giesskannen-garten | Dauerdrücken (zielt nie) | 0,00 |
+| giesskannen-garten | Lässt das Wasser immer laufen | 0,15 |
+| giesskannen-garten | Gießt nur fremde Blumen | 0,00 |
+| frisbee-hund | Dauerdrücken (nie eine Kurve) | 0,87 |
+| frisbee-hund | Wirft immer gerade | 0,00 |
+| frisbee-hund | Lenkt immer voll nach rechts | 0,10 |
+| kaktus-darts | Dauerdrücken (trifft besetzte Felder) | 0,08 |
+| kaktus-darts | Wirft auf jedes freie Feld | 0,22 |
+| kaktus-darts | Wirft nur auf die teuerste Farbe | 1,20 |
+| tomaten-torwand | Dauerdrücken (Tomate im Gesicht) | 0,00 |
+| tomaten-torwand | Wirft erst auf offene Münder | 0,00 |
+| tomaten-torwand | Bleibt bei einem Mund | 0,00 |
+| angel-auswurf | Dauerdrücken (wirft zu kurz) | 0,00 |
+| angel-auswurf | Wirft immer kurz | 0,00 |
+| angel-auswurf | Wirft immer weit | 0,11 |
+| papierflieger-post | Dauerdrücken (zielt nie) | 0,39 |
+| papierflieger-post | Vergisst den Wind | 0,15 |
+| papierflieger-post | Zielt direkt auf den Kasten | 0,63 |
+| kirschkern-spucken | Dauerdrücken (flach und schwach) | 0,06 |
+| kirschkern-spucken | Bläst die Backen nur halb auf | 0,03 |
+| kirschkern-spucken | Spuckt immer ganz flach | 0,06 |
+| wuerstchenkanone | Dauerdrücken (stellt nie nach) | 0,99 |
+| wuerstchenkanone | Schießt immer flach | 0,39 |
+| wuerstchenkanone | Schießt immer im Bogen | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -365,7 +415,7 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schlangen-seilspringen | ausweichen | ueberleben | strecke | seite | A | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
 | waescheleine | fangen | meiste | bahnen | seite | A | FFA | hektisch | garten | sockenregen | 3 / 7 |
 | raupen-metronom | timen | zuerst | bahnen | seite | AB | FFA | wechselnd | wald | kirschbaum-ruetteln | 3 / 7 |
-| zwoelf-uhr-stopp | zocken | genau | rund | draufsicht | A | FFA | wechselnd | dachboden | marshmallow-feuer | 2 / 7 |
+| zwoelf-uhr-stopp | zocken | genau | rund | draufsicht | A | FFA | wechselnd | dachboden | rasensprenger-rodeo | 3 / 7 |
 | glockenspiel-kette | reagieren | meiste | strecke | verfolger | A | FFA | ruhig | spielzimmer | kuckucks-klatsche | 3 / 7 |
 | kanu-paddel | rennen | zuerst | strecke | verfolger | AB | FFA | hektisch | teich | beeren-rally | 3 / 7 |
 | eichhoernchen-schanze | timen | meiste | bahnen | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |
@@ -381,10 +431,20 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | luftmatratze | pumpen | meiste | eigenbereiche | draufsicht | AB | FFA | wechselnd | teich | bienenstock-honig | 3 / 7 |
 | kurbelradio | kurbeln | meiste | buehne | seite | S | FFA | wechselnd | dachboden | kuckucks-klatsche | 3 / 7 |
 | muehlrad-mehl | liefern | zuerst | buehne | fest | A | FFA | ruhig | garten | kuckucks-klatsche | 3 / 7 |
-| marshmallow-feuer | dosieren | genau | rund | fest | A | FFA | wechselnd | wald | zwoelf-uhr-stopp | 2 / 7 |
+| marshmallow-feuer | dosieren | genau | rund | seite | A | FFA | ruhig | wald | toaster-timing | 3 / 7 |
 | ruebenziehen | reagieren | zuerst | eigenbereiche | seite | AB | FFA | hektisch | garten | schnapp-den-kaese | 3 / 7 |
 | schaumschlaeger | kurbeln | genau | bahnen | seite | S | FFA | hektisch | kueche | waescheleine | 3 / 7 |
 | zaehneputz-wette | malen | meiste | frei | fest | S | FFA | ruhig | bad | wackelturm | 3 / 7 |
 | heissluft-korridor | balancieren | genau | frei | seite | A | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
 | wasserbomben | werfen | meiste | insel | draufsicht | A | FFA | hektisch | garten | kruemel-kehraus | 3 / 7 |
 | kreisel-kampf | rempeln | letzter | rund | schraeg | S | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
+| dosen-roboter | werfen | zuerst | buehne | fest | SA | FFA | wechselnd | spielzimmer | kuckucks-klatsche | 3 / 7 |
+| schneeball-fort | werfen | meiste | eckig | draufsicht | SAB | FFA | wechselnd | wald | kruemel-kehraus | 3 / 7 |
+| giesskannen-garten | zielen | meiste | eckig | schraeg | SA | FFA | ruhig | garten | sockenregen | 3 / 7 |
+| frisbee-hund | werfen | genau | frei | draufsicht | SA | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
+| kaktus-darts | zielen | mehrheit | rund | fest | A | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |
+| tomaten-torwand | timen | genau | buehne | fest | SA | FFA | hektisch | kueche | toaster-timing | 3 / 7 |
+| angel-auswurf | dosieren | zuerst | bahnen | fest | SA | FFA | ruhig | teich | drei-tueren | 3 / 7 |
+| papierflieger-post | liefern | genau | strecke | draufsicht | SA | FFA | ruhig | garten | gluehwuermchen-glas | 3 / 7 |
+| kirschkern-spucken | werfen | genau | strecke | fest | A | FFA | wechselnd | garten | kuckucks-klatsche | 3 / 7 |
+| wuerstchenkanone | zielen | zuerst | bahnen | schraeg | SA | FFA | wechselnd | kueche | pudding-gerangel | 3 / 7 |
