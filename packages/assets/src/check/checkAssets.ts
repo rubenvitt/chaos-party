@@ -5,10 +5,11 @@
  *
  * Geprüft wird:
  * - Manifest-Schema (zod), eindeutige IDs und Pfade;
- * - jede Manifest-Datei existiert; jede Datei unter `packages/assets/models|sounds|textures`
+ * - jede Manifest-Datei existiert; jede Datei unter `packages/assets/models|music|sounds|textures`
  *   steht im Manifest; Generator-Skripte existieren;
  * - Lizenz auf der Positivliste, Attribution, wo die Lizenz sie verlangt; bei npm-Paketen
  *   stimmt die Lizenz mit deren `package.json` überein;
+ *   Icons8-Lizenz nur bei Musik (CHAOS-260);
  * - Dateigröße ≤ `budgetBytes` ≤ Budget der Art;
  * - GLB-Figuren: Animationsnamen genau wie im Vertrag, Höhe/Füße/Grundfläche aus den echten
  *   Eckpunkten (Ruhepose, mit Knoten-Transformen), Meshes/Primitives/Materialien/Dreiecke im
@@ -45,6 +46,7 @@ import {
   ALLOWED_ASSET_LICENSES,
   ASSET_FILE_DIRS,
   ATTRIBUTION_REQUIRED,
+  KIND_LICENSES,
   ManifestSchema,
   type AssetEntry,
   type AssetManifest,
@@ -361,9 +363,10 @@ export async function checkAssets(options: CheckOptions): Promise<CheckResult> {
     ids.add(entry.id);
 
     // Lizenz und Attribution.
-    if (!ALLOWED.has(entry.license)) {
+    const kindLicenses = KIND_LICENSES[entry.kind] ?? [];
+    if (!ALLOWED.has(entry.license) && !kindLicenses.includes(entry.license)) {
       errors.push(
-        `${label}: Lizenz „${entry.license}“ nicht auf der Positivliste (${ALLOWED_ASSET_LICENSES.join(', ')})`,
+        `${label}: Lizenz „${entry.license}“ nicht auf der Positivliste (${[...ALLOWED_ASSET_LICENSES, ...kindLicenses].join(', ')})`,
       );
     }
     if (ATTRIBUTION_REQUIRED.has(entry.license) && !entry.attribution) {
@@ -424,9 +427,11 @@ export async function checkAssets(options: CheckOptions): Promise<CheckResult> {
             ? manifest.budgets.texture.maxBytes
             : entry.kind === 'sound'
               ? manifest.budgets.sound.maxBytes
-              : entry.kind === 'hdri'
-                ? manifest.budgets.hdri.maxBytes
-                : undefined;
+              : entry.kind === 'music'
+                ? manifest.budgets.music.maxBytes
+                : entry.kind === 'hdri'
+                  ? manifest.budgets.hdri.maxBytes
+                  : undefined;
     if (entry.budgetBytes === undefined) {
       errors.push(`${label}: Feld „budgetBytes“ fehlt (Datei ${kib(bytes.byteLength)})`);
     } else {

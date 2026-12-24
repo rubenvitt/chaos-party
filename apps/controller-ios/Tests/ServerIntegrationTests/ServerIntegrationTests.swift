@@ -51,14 +51,29 @@ private let integrationTarget: JoinTarget? = {
     return JoinTarget(socketURL: url, joinCode: code)
 }()
 
+/// Obergrenze, kein Warten: Erfüllt sich die Bedingung früher, geht es sofort weiter. 5 s waren auf
+/// überlasteten CI-Runnern zu knapp (dort lief alles rund 30-mal langsamer als sonst).
 @MainActor
-private func eventually(_ timeout: Duration = .seconds(5), _ condition: () -> Bool) async -> Bool {
+private func eventually(_ timeout: Duration = .seconds(20), _ condition: () -> Bool) async -> Bool {
     let end = ContinuousClock.now + timeout
     while ContinuousClock.now < end {
         if condition() { return true }
         try? await Task.sleep(for: .milliseconds(20))
     }
     return condition()
+}
+
+/// Wartet, bis der Server über einen echten Socket antwortet. Der allererste Socket eines frisch
+/// gestarteten Simulators braucht auf überlasteten CI-Runnern länger als `connectTimeout` (5 s); die
+/// Session bräche ihn richtigerweise ab, und der Test prüfte den Runner statt der App.
+@MainActor
+private func warmUp(_ target: JoinTarget) async -> Bool {
+    var events: [TransportEvent] = []
+    let transport = URLSessionTransport(url: target.socketURL) { events.append($0) }
+    defer { transport.close() }
+    guard await eventually(.seconds(60), { events.contains(.opened) }) else { return false }
+    transport.send(#"{"v":3,"type":"join","joinCode":"\#(target.joinCode)","seats":1}"#)
+    return await eventually(.seconds(60)) { events.count > 1 }
 }
 
 @MainActor
@@ -68,6 +83,7 @@ struct ServerIntegrationTests {
     @Test func fullLoopReconnectAndReplace() async throws {
         let target = try #require(integrationTarget)
         let defaults = try #require(UserDefaults(suiteName: "chaos-integration-\(UUID().uuidString)"))
+        try #require(await warmUp(target), "Server antwortet nicht")
         let recorder = Recorder()
         let session = LiveControllerSession(defaults: defaults, makeTransport: recorder.factory, watchesNetwork: false)
 
@@ -90,14 +106,15 @@ struct ServerIntegrationTests {
         #expect(await eventually { session.state.ownContext?.layout == .wait })
 
         // 4. Heartbeat ack → RTT.
-        #expect(await eventually(.seconds(7)) { session.state.rttMs != nil })
+        #expect(await eventually { session.state.rttMs != nil })
 
         // 5. Socket dies → reconnect with the token to the same slot, no new join.
-        let first = try #require(recorder.transports.first)
+        let connects = recorder.transports.count
+        let first = try #require(recorder.transports.last)
         #expect(first.sentTypes.first == "join")
         first.kill()
         #expect(session.state.link == .reconnecting(attempt: 1, hadSession: true))
-        #expect(await eventually { recorder.transports.count == 2 && session.state.link == .online(rttMs: session.state.rttMs) })
+        #expect(await eventually { recorder.transports.count == connects + 1 && session.state.link == .online(rttMs: session.state.rttMs) })
         let second = try #require(recorder.transports.last)
         #expect(second.sentTypes.first == "reconnect")
         #expect(!second.sentTypes.contains("join"))
@@ -111,7 +128,7 @@ struct ServerIntegrationTests {
         #expect(await eventually { session.state.fatal == .replaced })
         #expect(session.state.screen == .error)
         try? await Task.sleep(for: .seconds(1))
-        #expect(recorder.transports.count == 2, "kein automatisches Zurückdrängeln")
+        #expect(recorder.transports.count == connects + 1, "kein automatisches Zurückdrängeln")
 
         // 6. Leave.
         other.leave()

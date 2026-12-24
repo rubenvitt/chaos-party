@@ -1,0 +1,78 @@
+{
+  "$comment": "CHAOS-260: Hintergrundmusik aus Rubens Icons8-Abo (Lizenz LicenseRef-Icons8, NICHT frei wie CC0 oder GPL; Freigabe fürs öffentliche Repository durch Ruben am 2026-12-24). Die Originale liegen nicht im Repository: `source` nennt die Datei unter packages/assets/.cache/music/, `page` die Seite des Stücks. Import mit `pnpm --filter @chaos-party/assets import:music` (braucht ffmpeg mit libmp3lame). `end` ist die Schnittstelle in s (leise Stelle am Ende eines Abschnitts), die letzten 1,5 s werden ausgeblendet. `gain` ist die Lautstärke im Mix.",
+  "music": {
+    "lobby": {
+      "use": "Lobby",
+      "gain": 0.5,
+      "files": [
+        {
+          "source": "cheerful-jazzed-ukulele.mp3",
+          "title": "Cheerful Jazzed Ukulele",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/cheerful-jazzed-ukulele--1",
+          "end": 107.7
+        }
+      ]
+    },
+    "board": {
+      "use": "Spielbrett",
+      "gain": 0.5,
+      "files": [
+        {
+          "source": "be-curious-be-quirky.mp3",
+          "title": "Be Curious Be Quirky",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/be-curious-be-quirky--piccadillycircus",
+          "end": 98.5
+        },
+        {
+          "source": "children-pizzicato.mp3",
+          "title": "Children Pizzicato",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/children-pizzicato--piccadillycircus",
+          "end": 95.9
+        }
+      ]
+    },
+    "minigame": {
+      "use": "Minispiel",
+      "gain": 0.5,
+      "files": [
+        {
+          "source": "boing.mp3",
+          "title": "Boing",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/boing--piccadillycircus",
+          "end": 108.2
+        },
+        {
+          "source": "mambo-madness.mp3",
+          "title": "Mambo Madness",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/mambo-madness--1",
+          "end": 104.3
+        },
+        {
+          "source": "variety-show.mp3",
+          "title": "Variety Show",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/variety-show--1",
+          "end": 111.9
+        }
+      ]
+    },
+    "finale": {
+      "use": "Finale",
+      "gain": 0.6,
+      "files": [
+        {
+          "source": "joyful-orchestra.mp3",
+          "title": "Joyful Orchestra",
+          "artist": "piccadillyCircus",
+          "page": "https://icons8.com/music/track/joyful-orchestra--1",
+          "end": 104.7
+        }
+      ]
+    }
+  }
+}

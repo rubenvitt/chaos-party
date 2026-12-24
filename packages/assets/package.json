@@ -2,7 +2,7 @@
   "name": "@chaos-party/assets",
   "version": "0.0.0",
   "private": true,
-  "description": "Assets mit Manifest (Herkunft, Lizenz, Budget): Figuren (GLB), Porträts (WebP) und Minispiel-Requisiten (GLB) aus Blender-Skripten, Klänge (MP3, CC0), Prüfskript.",
+  "description": "Assets mit Manifest (Herkunft, Lizenz, Budget): Figuren (GLB), Porträts (WebP) und Minispiel-Requisiten (GLB) aus Blender-Skripten, Klänge (MP3, CC0), Musik (MP3, Icons8-Lizenz), Prüfskript.",
   "license": "GPL-3.0-only",
   "type": "module",
   "exports": {
@@ -12,7 +12,9 @@
     "./textures/*": "./textures/*",
     "./props": "./src/props.ts",
     "./sound-files": "./src/soundFiles.ts",
-    "./sounds/*": "./sounds/*"
+    "./sounds/*": "./sounds/*",
+    "./music-files": "./src/musicFiles.ts",
+    "./music/*": "./music/*"
   },
   "scripts": {
     "generate": "blender/build-all.sh && blender/portraits-all.sh && blender/props-all.sh",
@@ -21,7 +23,8 @@
     "check": "node src/check/cli.ts",
     "typecheck": "tsc -p tsconfig.json",
     "generate:props": "blender/props-all.sh",
-    "import:sounds": "node src/import/sounds.ts"
+    "import:sounds": "node src/import/sounds.ts",
+    "import:music": "node src/import/music.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

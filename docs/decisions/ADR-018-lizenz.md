@@ -54,3 +54,13 @@ Laufzeit-Abhängigkeiten heute: Apache-2.0 (Babylon.js), MIT (Havok, React, ws, 
 ## Überprüfung
 
 Neu bewerten, wenn eine Abhängigkeit mit GPL-unverträglicher Lizenz dazukommen soll (die Positivliste in `scripts/check-licenses.mjs` verhindert das bis zur Prüfung), wenn Fremdbeiträge in Apps einfließen sollen, die über App Store/TestFlight verteilt werden (Controller-App CHAOS-115, tvOS CHAOS-74) oder wenn Fremdbeiträge angenommen werden sollen.
+
+## Nachtrag (2026-12-24, CHAOS-260): Musik von Icons8 ist nicht frei
+
+Die Hintergrundmusik (`packages/assets/music/`, sieben Stücke) kommt aus Rubens Icons8-Abo. Sie steht unter der Lizenz von Icons8 (`LicenseRef-Icons8` im Asset-Manifest), nicht unter der GPL.
+
+- **Entscheidung (Ruben, 2026-12-24):** Die Dateien liegen im öffentlichen Repository („Darf ins öffentliche.“). Ruben wusste dabei, dass die Icons8-Lizenz das Anbieten der Dateien zum Herunterladen untersagt.
+- **Risiko:** Icons8 kann verlangen, die Dateien zu entfernen. Dann müssten sie auch aus der Git-Historie. Das Spiel läuft ohne sie weiter, nur ohne Musik.
+- **Grenzen laut Icons8** (Hilfeseite und Preisseite, gelesen am 2026-12-24): Nutzung in unabhängig entwickelten Spielen bis unter 1.000 verkaufte Exemplare; für Spiele als Produkt bittet Icons8 um Kontakt. Vor einem Verkauf oder einer Verteilung über einen Store ist das zu klären.
+- **Abgrenzung:** README und `THIRD-PARTY-NOTICES.txt` beider Hosts nennen die Ausnahme. Klänge (CC0) sind nicht betroffen.
+- **Ausweg:** Stücke unter CC0 oder CC-BY an dieselben Dateinamen legen und `music.json` anpassen; am Code ändert sich nichts.

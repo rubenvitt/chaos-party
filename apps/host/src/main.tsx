@@ -20,7 +20,11 @@ reloadOnChunkError(window);
 
 // Ton (CHAOS-33): im Testmodus und mit `?mute=1` stumm. Der AudioContext entsteht erst mit
 // einer Nutzer-Geste („Los geht’s!“ in der Lobby oder die erste Taste/der erste Klick).
-const sound = configureSound({ muted: config.mute || config.test, volume: config.volume / 100 });
+const sound = configureSound({
+  muted: config.mute || config.test,
+  volume: config.volume / 100,
+  musicEnabled: config.music,
+});
 if (!sound.muted) unlockOnFirstGesture(sound, window);
 
 // Bildwiederholrate messen, solange noch keine 3D-Szene rendert (CHAOS-76): Die Grafik-Automatik

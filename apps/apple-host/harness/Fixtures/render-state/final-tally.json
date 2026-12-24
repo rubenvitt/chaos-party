@@ -503,6 +503,10 @@
     "canRematch": false,
     "sounds": []
   },
+  "music": {
+    "file": "finale-1.mp3",
+    "gain": 0.6
+  },
   "pause": {
     "paused": false,
     "canPause": false,

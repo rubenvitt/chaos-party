@@ -61,6 +61,8 @@ export interface HostConfig {
   readonly ready: LocalReadiness | null;
   /** Ton aus (`?mute=1`, CHAOS-33). Im Testmodus ist der Ton immer aus. */
   readonly mute: boolean;
+  /** Hintergrundmusik (`?music=0` schaltet nur sie ab, die Klänge bleiben; CHAOS-260). */
+  readonly music: boolean;
   /** Gesamtlautstärke 0–100 (`?volume=`), Standard 70. */
   readonly volume: number;
   /**
@@ -109,6 +111,7 @@ export const DEFAULT_CONFIG: HostConfig = {
   repeat: false,
   ready: null,
   mute: false,
+  music: true,
   volume: 70,
   finale: null,
   gpu: 'webgl',
@@ -161,6 +164,7 @@ export function parseHostConfig(search: string): HostConfig {
       ? { ready: slotList(params.get('ready')), offline: slotList(params.get('offline')) }
       : null,
     mute: flag(params.get('mute')),
+    music: params.get('music') !== '0',
     volume: Number.isInteger(volume) ? Math.min(100, Math.max(0, volume)) : DEFAULT_CONFIG.volume,
     finale: FINALE_SPEEDS.find((speed) => speed === params.get('finale')) ?? null,
     gpu: GPU_BACKENDS.find((backend) => backend === params.get('gpu')) ?? DEFAULT_CONFIG.gpu,

@@ -20,17 +20,22 @@
  * `pnpm exec prettier --write packages/assets/manifest.json packages/assets/src/soundFiles.ts`
  * und `pnpm check:assets`.
  */
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AssetEntry, AssetManifest } from '../manifest.ts';
+import { budget, duration, ffmpeg, ffmpegStderr, round } from './audio.ts';
 
 interface Layer {
   readonly src: string;
   readonly delay?: number;
   readonly gain?: number;
+  /** Tonhöhe (und Tempo) dieser Lage, 2 = eine Oktave höher. */
+  readonly pitch?: number;
+  /** Lage nach so vielen Sekunden (ab Klangbeginn) weich ausblenden. */
+  readonly seconds?: number;
 }
 type FileSpec = string | { readonly mix: readonly Layer[] };
 
@@ -62,6 +67,8 @@ const TARGET_RMS_DB = -18;
 const MAX_PEAK_DB = -1;
 /** Höchstens so viel dB Spitze nimmt der Begrenzer weg. */
 const LIMIT_DB = 6;
+const TRIM_START =
+  'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.004:detection=peak';
 /** Längster erlaubter Klang (Fanfaren, Jubel); kurze Effekte bleiben weit darunter. */
 const MAX_SECONDS = 3.2;
 /** Neutraler Browser-Kennzeichner: kenney.nl lehnt Abrufe ohne ab. Keine persönlichen Daten. */
@@ -69,29 +76,6 @@ const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
 
 const selection = JSON.parse(await readFile(join(packageDir, 'sounds.json'), 'utf8')) as Selection;
-
-function ffmpeg(args: readonly string[]): string {
-  return execFileSync('ffmpeg', ['-hide_banner', '-nostdin', '-y', ...args], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-}
-
-/** ffmpeg schreibt Messwerte nach stderr. */
-function ffmpegStderr(args: readonly string[]): string {
-  const result = spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
-  if (result.status !== 0) throw new Error(`ffmpeg: ${result.stderr}`);
-  return result.stderr;
-}
-
-function duration(path: string): number {
-  const out = execFileSync(
-    'ffprobe',
-    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
-    { encoding: 'utf8' },
-  );
-  return Number(out.trim());
-}
 
 /** Spitze und Effektivwert (dBFS) über die ganze Datei. */
 function levels(path: string): { peak: number; rms: number } {
@@ -218,15 +202,13 @@ async function source(spec: string): Promise<Source> {
 
 /** Mono, 44,1 kHz, Stille weg, kurz ein- und ausblenden; optional Tonhöhe verschieben. */
 function clean(input: string, output: string, pitch = 1) {
-  const trim =
-    'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.004:detection=peak';
   const filters = [
     ...(pitch === 1
       ? []
       : [`asetrate=${String(SAMPLE_RATE * pitch)}`, `aresample=${String(SAMPLE_RATE)}`]),
-    trim,
+    TRIM_START,
     'areverse',
-    trim.replace('-48dB', '-55dB'),
+    TRIM_START.replace('-48dB', '-55dB'),
     'areverse',
     'afade=t=in:d=0.003',
   ];
@@ -269,6 +251,26 @@ async function render(file: FileSpec, name: string, index: number, pitch: number
     sources.push(src);
     const part = join(work, `layer-${String(i)}.wav`);
     const delayMs = Math.round((layer.delay ?? 0) * 1000);
+    const fade = Math.min(0.15, (layer.seconds ?? 0) / 3);
+    const filters = [
+      `aresample=${String(SAMPLE_RATE)}`,
+      ...(layer.pitch === undefined
+        ? []
+        : [
+            `asetrate=${String(Math.round(SAMPLE_RATE * layer.pitch))}`,
+            `aresample=${String(SAMPLE_RATE)}`,
+          ]),
+      // Stille vorn weg, damit `delay` und `seconds` ab dem hörbaren Beginn zählen.
+      ...(typeof file === 'string' ? [] : [TRIM_START]),
+      ...(layer.seconds === undefined
+        ? []
+        : [
+            `atrim=end=${String(layer.seconds)}`,
+            `afade=t=out:st=${(layer.seconds - fade).toFixed(3)}:d=${fade.toFixed(3)}`,
+          ]),
+      `adelay=${String(delayMs)}`,
+      `volume=${String(layer.gain ?? 1)}`,
+    ];
     ffmpeg([
       '-i',
       src.path,
@@ -277,7 +279,7 @@ async function render(file: FileSpec, name: string, index: number, pitch: number
       '-ar',
       String(SAMPLE_RATE),
       '-af',
-      `adelay=${String(delayMs)},volume=${String(layer.gain ?? 1)}`,
+      filters.join(','),
       '-c:a',
       'pcm_f32le',
       part,
@@ -331,11 +333,6 @@ async function render(file: FileSpec, name: string, index: number, pitch: number
   return { rel, seconds, peak: after.peak, rms: after.rms, sources };
 }
 
-/** Budget: Dateigröße + 25 %, auf 4 KiB aufgerundet, höchstens das Budget der Art. */
-function budget(bytes: number, kindMax: number): number {
-  return Math.min(kindMax, Math.ceil((bytes * 1.25) / 4096) * 4096);
-}
-
 const manifestPath = join(packageDir, 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as AssetManifest;
 await rm(outDir, { recursive: true, force: true });
@@ -377,11 +374,6 @@ for (const [name, spec] of Object.entries(selection.sounds)) {
     );
   }
   index[name] = { gain: spec.gain, jitter: spec.jitter, files };
-}
-
-function round(value: number, digits: number): number {
-  const f = 10 ** digits;
-  return Math.round(value * f) / f;
 }
 
 manifest.assets = [...manifest.assets.filter((a) => !a.id.startsWith('klang-')), ...entries];

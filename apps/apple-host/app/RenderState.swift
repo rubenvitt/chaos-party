@@ -6,6 +6,8 @@ import Foundation
 /// Shared by the app and the harness, so it must only depend on Foundation.
 struct RenderState: Decodable, Equatable {
     var phase: String
+    /// Hintergrundmusik (CHAOS-260); `nil` = Stille (oder ein älterer Kern).
+    var music: MusicCue?
     var lobby: Lobby?
     var board: Board?
     var minigame: Minigame?
@@ -13,6 +15,12 @@ struct RenderState: Decodable, Equatable {
     var final: Final?
     /// Pause (CHAOS-145): Server-Stand, ob Pausieren gerade geht, Rundentext, Klänge.
     var pause: Pause?
+
+    /// Stück unter `web-assets/music/` und Lautstärke 0…1 (Wahl im Kern: `apps/host/src/fx/music.ts`).
+    struct MusicCue: Decodable, Equatable {
+        var file: String
+        var gain: Double
+    }
 
     struct Lobby: Decodable, Equatable {
         var joinUrl: String?
