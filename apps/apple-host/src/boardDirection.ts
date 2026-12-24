@@ -15,7 +15,13 @@
  * Zeigen des Bretts holt `settle()` auf, ohne Nachgeholtes zu animieren oder zu vertonen.
  */
 import { DEFAULT_BOARD, getBoard, type BoardDefinition } from '@chaos-party/game-core';
-import { aiTagline, PLAYER_SLOTS, type BoardMessage, type BoardView } from '@chaos-party/protocol';
+import {
+  aiTagline,
+  PLAYER_SLOTS,
+  type BoardMessage,
+  type BoardView,
+  type SlotNumber,
+} from '@chaos-party/protocol';
 import { CAMERA_ASPECT, cameraShot, createCameraRig } from '../../host/src/board/camera.ts';
 import {
   createBoardDirector,
@@ -49,7 +55,7 @@ import {
   tailwindAmount,
   tailwindRows,
 } from '../../host/src/board/texts.ts';
-import { boardEventSound } from '../../host/src/fx/boardSounds.ts';
+import { boardEventSound, rattleSound } from '../../host/src/fx/boardSounds.ts';
 import {
   CAROUSEL_NODE,
   createRideMotion,
@@ -80,6 +86,7 @@ const FLIGHT_TURNS = { gust: 2, swap: 1 } as const;
 export interface BoardDirectionFields {
   readonly pawns: Pawn[];
   readonly popups: Popup[];
+  readonly dice: BoardState['dice'];
   readonly ticker: TickerEntry[];
   readonly hud: Hud | null;
   /** Kamera-Pose aus der gemeinsamen Regie (Babylon-Koordinaten). */
@@ -102,6 +109,8 @@ export interface BoardCamera {
 
 export interface BoardDirection {
   receive(message: BoardMessage): void;
+  /** Schüttel-Kraft vom Controller (CHAOS-263). */
+  shake(slot: SlotNumber, power: number): void;
   /**
    * Lässt `ms` vergehen (je `tick`, auf `MAX_STEP_MS` begrenzt). `visible: false` (Minispiel) hält
    * die Regie an; beim nächsten sichtbaren Aufruf holt sie ohne Animation auf. `aspect`: Breite /
@@ -316,6 +325,11 @@ export function createBoardDirection(): BoardDirection {
     sounds.push({ ...soundCue(nextSoundId++, cue.name, cue.options), at: now });
   });
 
+  director.onRattle((power) => {
+    const cue = rattleSound(power);
+    sounds.push({ ...soundCue(nextSoundId++, cue.name, cue.options), at: now });
+  });
+
   const hudParts = () => {
     const snapshot = director.getHud();
     if (hudCache?.snapshot !== snapshot) {
@@ -336,6 +350,9 @@ export function createBoardDirection(): BoardDirection {
   return {
     receive(message) {
       director.receive(message);
+    },
+    shake(slot, power) {
+      director.shake(slot, power);
     },
     advance(ms, visible, aspect) {
       const step = Math.min(MAX_STEP_MS, Math.max(0, ms));
@@ -384,6 +401,13 @@ export function createBoardDirection(): BoardDirection {
           progress: p.progress,
           stack: p.stack,
           reaction: p.slot === null ? null : reactionFor(p),
+        })),
+        dice: frame.dice.map(({ id, spaceId, offset: o, rotation: r, scale }) => ({
+          id,
+          spaceId,
+          offset: [round3(o.x), round3(o.y), round3(o.z)],
+          rot: [round3(r.x), round3(r.y), round3(r.z), round3(r.w)],
+          scale: round3(scale),
         })),
         ticker,
         hud,

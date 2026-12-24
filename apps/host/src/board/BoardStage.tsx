@@ -13,7 +13,7 @@ import { markFirstFrame, markScene } from '../debug/sceneMarks.ts';
 import { Finale } from '../finale/Finale.tsx';
 import { soundEngine } from '../fx/audio.ts';
 import { createHostEngine } from '../scene/engineFactory.ts';
-import { boardEventSound } from '../fx/boardSounds.ts';
+import { boardEventSound, rattleSound } from '../fx/boardSounds.ts';
 import type { ConnectionStatus } from '../net/hostConnection.ts';
 import type { ChaosBoardTestHook, ChaosTestHook } from '../testHook.ts';
 import { BoardHud } from './BoardHud.tsx';
@@ -108,6 +108,16 @@ export function BoardStage({
       director.onEvent((event) => {
         const cue = boardEventSound(event);
         if (cue) soundEngine().play(cue.name, cue.options);
+      }),
+    [director],
+  );
+
+  // Klappern beim Schütteln des Würfels (CHAOS-263).
+  useEffect(
+    () =>
+      director.onRattle((power) => {
+        const cue = rattleSound(power);
+        soundEngine().play(cue.name, cue.options);
       }),
     [director],
   );

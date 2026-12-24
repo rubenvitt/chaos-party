@@ -168,6 +168,7 @@ const BOARD: BoardState = {
   messages: ['Anna würfelt eine 4.', 'Anna bekommt 3 Münzen.', 'Ben ist am Zug.'],
   notice: null,
   popups: [],
+  dice: [],
   ticker: [
     { id: 4, text: 'Anna würfelt 4!', slot: 1, tone: 'neutral' },
     { id: 7, text: 'Anna bekommt 3 Münzen', slot: 1, tone: 'good' },
@@ -245,6 +246,17 @@ const BOARD_EVENTS: BoardState = {
       stack: 0,
       reaction: null,
     },
+  ],
+  // Bens Würfel fliegt noch, der zweite (Doppelwürfel) liegt schon mit der Eins oben (CHAOS-263).
+  dice: [
+    {
+      id: 0,
+      spaceId: 's03',
+      offset: [1.41, 2.36, -0.2],
+      rot: [0.271, 0.653, 0.271, 0.653],
+      scale: 1,
+    },
+    { id: 1, spaceId: 's03', offset: [2.7, 0.475, -0.35], rot: [0, 0, 0, 1], scale: 0.6 },
   ],
   hud: {
     ...HUD,

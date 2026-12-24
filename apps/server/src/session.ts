@@ -1098,6 +1098,12 @@ export class Session {
       return;
     }
 
+    if (message.type === 'shake' && !this.contextFor(player).actions.includes('shake')) {
+      // CHAOS-263: Schütteln ist nur Anzeige. Zu spät (schon gewürfelt, Pause) ist kein Fehler.
+      conn.seq.accept(seq);
+      return;
+    }
+
     if (this.game?.paused) {
       // Pause (ADR-015): Minispiel-Eingaben gehen nicht an den Host.
       this.reject(conn, 'paused', 'Spiel ist pausiert', seq);
@@ -1998,8 +2004,14 @@ export class Session {
       return { layout: 'joystick-buttons', actions: duelActions, board };
     }
     const prompt = game.promptFor(slot, this.now());
+    // CHAOS-263: Beim offenen Wurf darf geschüttelt werden; der Host zeigt es live.
     return prompt
-      ? { layout: 'board', actions: ['choose'], prompt, board }
+      ? {
+          layout: 'board',
+          actions: prompt.kind === 'roll' ? ['choose', 'shake'] : ['choose'],
+          prompt,
+          board,
+        }
       : { layout: 'board', actions: [], board };
   }
 
@@ -2136,6 +2148,8 @@ function actionOf(message: InputMessage): Action {
       return 'reaction';
     case 'pick':
       return 'pick';
+    case 'shake':
+      return 'shake';
   }
 }
 
@@ -2159,5 +2173,7 @@ function toIntent(message: InputMessage): InputIntent {
       };
     case 'pick':
       return { type: 'pick', slot: message.slot, seq: message.seq, option: message.option };
+    case 'shake':
+      return { type: 'shake', slot: message.slot, seq: message.seq, power: message.power };
   }
 }

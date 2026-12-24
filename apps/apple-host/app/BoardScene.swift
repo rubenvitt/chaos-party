@@ -59,6 +59,8 @@ final class BoardScene {
     private let lanterns: LanternRig
     /// Windringe und Tausch-Ring (CHAOS-193, `app/BoardFlightFx.swift`).
     private let flightFx = BoardFlightFx()
+    /// Würfel neben der Figur am Zug (CHAOS-263, `app/BoardDice.swift`).
+    private let dice = BoardDice()
     /// Grashalme des Bretts als Vorlage für die Minispiel-Kulisse (CHAOS-193).
     let grass: [GrassTemplate]
     /// Fahrgeschäfte der Kulisse nach USD-Name (CHAOS-199: `karussell_dreh`, `riesenrad_rad`) mit ihrer Weltdrehung im
@@ -152,6 +154,7 @@ final class BoardScene {
         root.addChild(board)
         root.addChild(popups.root)
         root.addChild(flightFx.root)
+        root.addChild(dice.root)
         root.addChild(sceneLight.sun)
         root.addChild(lanterns.root)
         if let activeArrow {
@@ -250,6 +253,7 @@ final class BoardScene {
         sea?.update(dt: dt)
         lanterns.apply(nil)
         flightFx.clear()
+        dice.update([], anchors: anchors)
         for (_, pawn) in pawns { pawn.root.removeFromParent() }
         pawns.removeAll()
         sync(trophies: [])
@@ -305,6 +309,7 @@ final class BoardScene {
             if let slot = popup.slot { return pawns[slot]?.root.position(relativeTo: nil) }
             return popup.spaceId.flatMap { anchors[$0] }
         }
+        dice.update(board.dice ?? [], anchors: anchors)
         sounds.play(board.sounds ?? [])
         sceneLight.apply(board.light)
         lanterns.apply(board.light)

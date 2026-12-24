@@ -31,7 +31,8 @@
       "choose",
       "pick-character",
       "rate",
-      "pick"
+      "pick",
+      "shake"
     ],
     "feedbackKinds": [
       "confirm",

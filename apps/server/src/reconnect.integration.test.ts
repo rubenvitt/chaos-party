@@ -114,7 +114,7 @@ function promptScenario(
     reconnectSlot(h, slot);
     expect(context(h, slot)).toMatchObject({
       layout: 'board',
-      actions: ['choose'],
+      actions: kind === 'roll' ? ['choose', 'shake'] : ['choose'],
       prompt: { id: prompt.id, kind },
     });
     if (kind === 'reaction') {

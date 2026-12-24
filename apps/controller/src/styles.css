@@ -1782,6 +1782,68 @@ button {
   font-size: 48px;
 }
 
+/* Würfel schütteln (CHAOS-263): `--shake` 0…1 kommt je Takt aus dem Skript. */
+.roll-button {
+  --shake: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Füllstand der Kraft, wächst von unten. */
+.roll-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.32);
+  transform: scaleY(var(--shake));
+  transform-origin: bottom;
+  transition: transform 90ms linear;
+  pointer-events: none;
+}
+
+.roll-button > * {
+  position: relative;
+}
+
+.roll-button[data-shaking='true'] .choice-icon {
+  animation: shake-dice 0.16s linear infinite;
+}
+
+@keyframes shake-dice {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(calc(var(--shake) * -9px), calc(var(--shake) * 6px))
+      rotate(calc(var(--shake) * -30deg));
+  }
+  75% {
+    transform: translate(calc(var(--shake) * 9px), calc(var(--shake) * -6px))
+      rotate(calc(var(--shake) * 30deg));
+  }
+}
+
+.roll-hint-held,
+.roll-button[data-pressed='true'] .roll-hint-idle {
+  display: none;
+}
+
+.roll-button[data-pressed='true'] .roll-hint-held {
+  display: inline;
+}
+
+.waiting-dice {
+  animation: waiting-dice 0.7s linear infinite;
+}
+
+@keyframes waiting-dice {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .prompt-panel[data-kind='roll'] .prompt-title {
   font-size: 34px;
   text-align: center;
@@ -1792,7 +1854,9 @@ button {
   .zone[data-own-turn='true']::before,
   .choice-main .tone-roll:not(:disabled),
   .choice-main.tone-roll:not([data-disabled='true']),
-  [data-nudge] .tone-roll .choice-icon {
+  [data-nudge] .tone-roll .choice-icon,
+  .roll-button[data-shaking='true'] .choice-icon,
+  .waiting-dice {
     animation: none;
   }
 

@@ -524,6 +524,14 @@ export const EdgeMarkerSchema = z.strictObject({
   opacity: z.number().gt(0).max(1),
 });
 
+export const DieSchema = z.strictObject({
+  id: z.number().int().min(0),
+  spaceId: z.string(),
+  offset: vec3,
+  rot: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  scale: z.number().min(0).max(1),
+});
+
 export const BoardStateSchema = z.strictObject({
   /**
    * Gespieltes Brett (CHAOS-212): ID aus dem Brett-Register, schon aufgelöst (unbekannte ID →
@@ -544,6 +552,12 @@ export const BoardStateSchema = z.strictObject({
   notice: NoticeSchema.nullable(),
   /** Popups über Figuren und Feldern (Münzen, Würfel, Items …) aus der Brett-Regie (CHAOS-143). */
   popups: z.array(PopupSchema),
+  /**
+   * Würfel neben der Figur am Zug (CHAOS-263, `apps/host/src/board/dice.ts`): schwebt, folgt dem
+   * Schütteln, fliegt und liegt. `offset` = Mitte ab dem Feld-Anker, `rot` = Quaternion
+   * (x, y, z, w), beides Babylon-Koordinaten; `scale` blendet ein und aus.
+   */
+  dice: z.array(DieSchema),
   /** Ereignis-Ticker der Regie: höchstens 4, je 5 s, mit Ton und Spielerfarbe. */
   ticker: z.array(TickerEntrySchema),
   /** HUD-Daten aus dem gezeigten Stand der Regie. */

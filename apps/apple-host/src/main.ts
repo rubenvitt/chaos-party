@@ -571,6 +571,7 @@ function create(env: HostEnv): ChaosHostInstance {
       },
       onBoard,
       onInput: (intent) => {
+        if (intent.type === 'shake') direction.shake(intent.slot, intent.power);
         const mapped = intentToMinigameInput(intent);
         if (mapped && stage) stage.headless.runner.input(mapped.slot, mapped.input);
       },

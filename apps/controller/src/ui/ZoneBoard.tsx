@@ -25,6 +25,7 @@ import { alertPromptId } from '../board/alertTone.ts';
 import { describeDuel, duelAlertId } from '../board/duel.ts';
 import { chooseIntent, choiceById, describePrompt, isLocked, ownPrompt } from '../board/prompt.ts';
 import { describeWaiting } from '../board/status.ts';
+import { createShakeLoop, type ShakeLoop } from '../input/shake.ts';
 import { createMoveSender, type MoveSender } from '../input/moveSender.ts';
 import {
   describeLobby,
@@ -75,6 +76,9 @@ import { routeTouchEvent, TOUCH_EVENT_TYPES } from '../zones/touchRouter.ts';
 import { contextKey, zoneControlsInput } from '../zones/zoneInput.ts';
 import { createZoneTracker, type ZoneEffect, type ZoneTracker } from '../zones/zoneTracker.ts';
 import { ChoiceFace, CountdownBar, ReactionBuzz, StatusBar, WaitingCard } from './board.tsx';
+import { RollHint } from './RollButton.tsx';
+import { showShake } from './showShake.ts';
+import { shakeVibration, THROW_VIBRATION, vibrate } from './vibrate.ts';
 import { CharacterPortrait } from './CharacterPortrait.tsx';
 import { readableTextColor, slotColorVars } from './color.ts';
 import { DuelCard } from './duel.tsx';
@@ -318,6 +322,34 @@ export function ZoneBoard({
     return map;
   }, [seated, send]);
 
+  /** Würfel schütteln je Zone (CHAOS-263), wie `RollButton` am iPhone. */
+  const shakers = useRef<ReadonlyMap<SlotNumber, ShakeLoop>>(new Map());
+  useEffect(() => {
+    const map = new Map<SlotNumber, ShakeLoop>();
+    for (const { slot } of seated) {
+      map.set(
+        slot,
+        createShakeLoop({
+          send: (power) => {
+            send({ type: 'shake', slot, power });
+          },
+          onPower: (power) => {
+            const button = boardRef.current?.querySelector<HTMLElement>(
+              `[data-zone-slot="${String(slot)}"] [data-shake-button]`,
+            );
+            showShake(button ?? null, power);
+            const pulse = shakeVibration(power);
+            if (pulse) vibrate(pulse);
+          },
+        }),
+      );
+    }
+    shakers.current = map;
+    return () => {
+      for (const loop of map.values()) loop.cancel();
+    };
+  }, [seated, send]);
+
   // Neueste Werte für Ereignis-Handler (vor dem setZones-Effekt aktualisiert).
   const latest = useRef({ contexts, choices, movers, send, zones });
   useLayoutEffect(() => {
@@ -342,6 +374,17 @@ export function ZoneBoard({
           case 'release':
             sendIntent({ type: effect.type, slot: effect.slot, button: effect.button });
             break;
+          case 'shake': {
+            const loop = shakers.current.get(effect.slot);
+            if (effect.stage === 'press') loop?.press(effect.point);
+            else if (effect.stage === 'move') loop?.move(effect.point);
+            else if (effect.stage === 'cancel') loop?.cancel();
+            else {
+              loop?.release();
+              vibrate(THROW_VIBRATION);
+            }
+            break;
+          }
           case 'secret':
             // Geheime Wahl antippen (CHAOS-244), nur solange der Server `pick` anbietet.
             if (!ctxs[effect.slot]?.actions.includes('pick')) break;
@@ -1015,9 +1058,10 @@ function ZoneBoardContent({
           {choices.map(({ control, choice }) => (
             <div
               key={control.kind}
-              className={`choice-button ${extraIds.has(choice.id) ? 'choice-extra' : 'choice-main'} tone-${choice.tone} zone-choice`}
+              className={`choice-button ${extraIds.has(choice.id) ? 'choice-extra' : 'choice-main'} tone-${choice.tone} zone-choice${control.shake ? ' roll-button' : ''}`}
               data-testid={`choice-${choice.id}`}
               data-role="choice"
+              data-shake-button={control.shake}
               data-control={control.kind}
               data-option={choice.id}
               data-pressed="false"
@@ -1029,7 +1073,7 @@ function ZoneBoardContent({
                   CSSProperties | undefined),
               }}
             >
-              <ChoiceFace choice={choice} />
+              <ChoiceFace choice={choice} hint={control.shake && <RollHint />} />
             </div>
           ))}
         </div>

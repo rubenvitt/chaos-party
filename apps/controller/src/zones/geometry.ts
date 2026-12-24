@@ -87,6 +87,8 @@ export interface ControlGeometry {
   readonly hit: Rect;
   /** Löst schon beim Aufsetzen aus (Reaktion), nicht erst beim Abheben auf dem Knopf. */
   readonly instant?: true;
+  /** Würfelknopf (CHAOS-263): Halten schüttelt, Loslassen wirft, auch neben dem Knopf. */
+  readonly shake?: true;
   /** Nur sichtbar, reagiert nicht (Wahl gesendet, Knöpfe gesperrt). */
   readonly inert?: true;
 }
@@ -324,6 +326,8 @@ export interface ZoneChoicesInput {
   readonly extra: readonly string[];
   /** Reaktion: Hauptknöpfe füllen die Fläche und lösen beim Aufsetzen aus. */
   readonly instant: boolean;
+  /** Option, deren Knopf geschüttelt wird (`roll`, CHAOS-263); fehlt = keiner. */
+  readonly shake?: string;
   /** Wahl gesendet: Knöpfe sichtbar, aber ohne Wirkung. */
   readonly locked: boolean;
 }
@@ -723,6 +727,7 @@ export function layoutChoiceControls(body: Rect, input: ZoneChoicesInput): Contr
       rect: main[i] ?? { x: 0, y: 0, width: 0, height: 0 },
       hit: main[i] ?? { x: 0, y: 0, width: 0, height: 0 },
       ...flags(input.instant),
+      ...(input.shake === option && { shake: true as const }),
     })),
     ...input.extra.map((option, i) => ({
       kind: choiceControl(input.promptId, option),

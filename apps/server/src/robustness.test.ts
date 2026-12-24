@@ -290,7 +290,7 @@ function pick<T>(rng: Rng, items: readonly T[]): T {
 /** Zufällige Controller-Nachricht: meist schemagültig, oft unpassend, manchmal Müll. */
 function junkFromController(rng: Rng, own: SlotNumber[], seq: () => number): string {
   const slot = rng.int(0, 3) === 0 ? (rng.int(1, 4) as SlotNumber) : pick(rng, own);
-  const roll = rng.int(0, 13);
+  const roll = rng.int(0, 14);
   switch (roll) {
     case 0:
       return pick(rng, GARBAGE);
@@ -328,6 +328,8 @@ function junkFromController(rng: Rng, own: SlotNumber[], seq: () => number): str
       return JSON.stringify(createMessage('join', { joinCode: CODE, seats: 1 }));
     case 11:
       return JSON.stringify(pick(rng, HOST_COMMANDS));
+    case 13:
+      return JSON.stringify(createMessage('shake', { slot, seq: seq(), power: rng.next() }));
     case 12:
       return JSON.stringify(createMessage('gesture', { slot, seq: seq(), kind: 'swipe-up' }));
     default:

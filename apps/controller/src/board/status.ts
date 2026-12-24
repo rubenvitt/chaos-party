@@ -32,6 +32,8 @@ export type WaitingView =
       readonly slot: SlotNumber;
       readonly ready: boolean;
       readonly rolled: number | null;
+      /** Der Würfel fliegt noch (CHAOS-263); die Zahl kommt, sobald er liegt. */
+      readonly rolling: boolean;
     }
   | { readonly kind: 'minigame' }
   /** Endstand; `place` fehlt, wenn der Server ihn (noch) nicht mitschickt. */
@@ -73,6 +75,7 @@ export function describeWaiting(
       slot: active,
       ready: board.gamePhase === 'turn-start',
       rolled: board.gamePhase === 'move' ? (board.rolled ?? null) : null,
+      rolling: board.gamePhase === 'move' && board.rolled === undefined,
     };
   }
   // CHAOS-239: Neuere Server nennen Name und Platzart des Platzes am Zug.
@@ -88,6 +91,15 @@ export function describeWaiting(
 /** „Schraubi ist dran“ bzw. bei KI „Schraubi (KI) ist dran“ (ADR-020 §7, CHAOS-239). */
 export function otherTurnHeadline(view: { readonly name: string; readonly ai: boolean }): string {
   return view.ai ? `${view.name} (${AI_BADGE}) ist dran` : `${view.name} ist dran`;
+}
+
+/** „Du bist dran!“, „Der Würfel rollt!“ oder „5 gewürfelt!“. */
+export function ownTurnHeadline(view: {
+  readonly rolled: number | null;
+  readonly rolling: boolean;
+}): string {
+  if (view.rolling) return 'Der Würfel rollt!';
+  return view.rolled === null ? 'Du bist dran!' : `${String(view.rolled)} gewürfelt!`;
 }
 
 /** Zeile unter „Du bist dran!“ bzw. „5 gewürfelt!“ (CHAOS-261). */

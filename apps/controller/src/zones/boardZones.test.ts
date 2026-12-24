@@ -165,6 +165,20 @@ describe('Geometrie der Wahlknöpfe', () => {
     });
     expect(zoneChoicesInput(2, context, { promptId: 6, option: 'cancel' })?.locked).toBe(true);
     expect(zoneChoicesInput(1, context, undefined)).toBeUndefined();
+    // Würfelknopf zum Schütteln nur, wenn der Server `shake` anbietet (CHAOS-263).
+    const info = {
+      id: 7,
+      slot: 2 as const,
+      kind: 'roll' as const,
+      title: 'Du bist dran!',
+      options: [{ id: 'roll', label: 'Würfeln' }],
+      remainingMs: null,
+    };
+    const roll: SlotContext = { ...context, prompt: { info, deadlineAt: null, totalMs: null } };
+    expect(zoneChoicesInput(2, roll, undefined)?.shake).toBeUndefined();
+    expect(zoneChoicesInput(2, { ...roll, actions: ['choose', 'shake'] }, undefined)?.shake).toBe(
+      'roll',
+    );
   });
 });
 
@@ -211,6 +225,33 @@ describe('Zonen-Tracker mit Wahlknöpfen', () => {
     t.start(3, s12);
     expect(t.end(3)).toEqual([]);
     expect(t.cancel(2)).toEqual([]);
+  });
+
+  it('Würfelknopf (CHAOS-263): Wackeln melden, Loslassen wirft auch neben dem Knopf, Abbruch nicht', () => {
+    const roll = choices(22, { main: ['roll'], extra: ['item:trap'], shake: 'roll' });
+    const zones = zonesFor(LANDSCAPE, { 1: choices(21), 2: roll });
+    const t = createZoneTracker(zones);
+    const on = at(zones, 2, 'choice:22:roll');
+    const beside = at(zones, 2, 'choice:22:item:trap');
+    const shake = (stage: string, point: Point) => ({ type: 'shake', slot: 2, stage, point });
+    expect(t.start(1, on)).toEqual([shake('press', on)]);
+    expect(t.view(2).choicesHeld).toEqual(['choice:22:roll']);
+    expect(t.move(1, beside)).toEqual([shake('move', beside)]);
+    expect(t.end(1)).toEqual([
+      shake('release', beside),
+      { type: 'choose', slot: 2, promptId: 22, option: 'roll' },
+    ]);
+    t.start(2, on);
+    expect(t.cancel(2)).toEqual([shake('cancel', on)]);
+    // Gesendet: Der Knopf ist gesperrt, ein liegender Finger wird stillgelegt.
+    t.start(3, on);
+    const locked = zonesFor(LANDSCAPE, { 1: choices(21), 2: { ...roll, locked: true } });
+    expect(t.setZones(locked)).toEqual([shake('cancel', on)]);
+    expect(t.end(3)).toEqual([]);
+    // Zusatzknopf wie bisher.
+    t.setZones(zones);
+    t.start(4, beside);
+    expect(t.end(4)).toEqual([{ type: 'choose', slot: 2, promptId: 22, option: 'item:trap' }]);
   });
 
   it('Reaktion (instant): Wahl schon beim Aufsetzen, Abheben wählt nicht erneut', () => {

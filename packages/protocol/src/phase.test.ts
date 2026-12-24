@@ -15,6 +15,8 @@ const MATRIX: Record<ClientMessageType, [lobby: boolean, play: boolean, board: b
   reaction: [false, true, false],
   // CHAOS-244: geheime Wahl antippen, nur im Minispiel (die M1-Arena hat keine).
   pick: [false, false, true],
+  // CHAOS-263: Würfel schütteln, nur auf dem Brett.
+  shake: [false, false, true],
   heartbeat: [true, true, true],
   'host-hello': [true, true, true],
   // v4-Nachtrag (CHAOS-68): Szene geladen; der Server wertet sie nur nach einer Auto-Pause aus.
@@ -52,10 +54,18 @@ describe('isIntentAllowed', () => {
 
 describe('isInputIntentType', () => {
   it('erkennt genau die weitergeleiteten Spieleingaben', () => {
-    expect(INPUT_INTENT_TYPES).toEqual(['move', 'press', 'release', 'gesture', 'reaction', 'pick']);
+    expect(INPUT_INTENT_TYPES).toEqual([
+      'move',
+      'press',
+      'release',
+      'gesture',
+      'reaction',
+      'pick',
+      'shake',
+    ]);
     for (const type of INPUT_INTENT_TYPES) {
       expect(isInputIntentType(type)).toBe(true);
-      expect(isIntentAllowed('play', type)).toBe(type !== 'pick');
+      expect(isIntentAllowed('play', type)).toBe(type !== 'pick' && type !== 'shake');
       expect(isIntentAllowed('lobby', type)).toBe(false);
     }
     for (const type of ['join', 'ready', 'heartbeat', 'start', 'toString', '__proto__']) {

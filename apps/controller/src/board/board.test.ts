@@ -13,6 +13,7 @@ import { chooseIntent, choiceById, describePrompt, isLocked, ownPrompt } from '.
 import {
   describeWaiting,
   otherTurnHeadline,
+  ownTurnHeadline,
   ownTurnLead,
   placeHeadline,
   roundLabel,
@@ -258,7 +259,12 @@ describe('Warte-Anzeige', () => {
       slot: 1,
       ready: false,
       rolled: null,
+      rolling: false,
     });
+    // Der Würfel fliegt noch: die Zahl nicht verraten (CHAOS-263).
+    const flying = describeWaiting({ ...board, activeSlot: 1, gamePhase: 'move' }, 1, players);
+    expect(flying).toMatchObject({ kind: 'own-turn', rolling: true, rolled: null });
+    expect(flying.kind === 'own-turn' && ownTurnHeadline(flying)).toBe('Der Würfel rollt!');
     // Gewürfelte Augen nur, solange die eigene Figur läuft (CHAOS-261).
     const moving = { ...board, activeSlot: 1, gamePhase: 'move', rolled: 5 } as const;
     expect(describeWaiting(moving, 1, players)).toMatchObject({ rolled: 5 });

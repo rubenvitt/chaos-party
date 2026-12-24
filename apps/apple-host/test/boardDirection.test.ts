@@ -159,6 +159,11 @@ describe('Brett-Regie im JS-Kern (CHAOS-143)', () => {
     direction.receive(fourth);
     run(direction, 100);
     let fields = board(direction);
+    // Der Würfel fliegt, die Zahl kommt erst mit der Landung (CHAOS-263).
+    expect(fields.dice).toMatchObject([{ id: 0, scale: 1 }]);
+    expect(fields.popups).toEqual([]);
+    run(direction, 760);
+    fields = board(direction);
     expect(fields.popups).toMatchObject([{ kind: 'dice', slot: 3, text: '4' }]);
     expect(fields.sounds.map((s) => s.name)).toContain('dice');
     expect(fields.hud?.players.find((p) => p.slot === 3)?.coins).toBe(18);

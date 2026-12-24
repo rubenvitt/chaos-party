@@ -152,6 +152,13 @@ const serverToController = {
     actions: [],
     board: board({ activeSlot: 3, activeSeat: { name: 'Schraubi', kind: 'ai' } }),
   }),
+  // CHAOS-263: geworfen, die Zahl liegt noch nicht.
+  'context-board-rolling': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({ gamePhase: 'move' }),
+  }),
   'context-board-moving': context({
     phase: 'board',
     layout: 'board',
@@ -175,7 +182,7 @@ const serverToController = {
   'context-board-roll-prompt': context({
     phase: 'board',
     layout: 'board',
-    actions: ['choose'],
+    actions: ['choose', 'shake'],
     prompt: {
       id: 7,
       slot: 1,
@@ -550,6 +557,8 @@ const controllerToServer = {
   'ai-seat-remove': createMessage('ai-seat', { slot: 1, seq: 12, seat: 3, strength: null }),
   // CHAOS-244: Option der geheimen Wahl antippen.
   pick: createMessage('pick', { slot: 1, seq: 14, option: 'links' }),
+  // CHAOS-263: Würfel schütteln, reine Anzeige am großen Bildschirm.
+  shake: createMessage('shake', { slot: 1, seq: 15, power: 0.62 }),
   // CHAOS-87: Daumen nach dem Minispiel (native App: CHAOS-219).
   rate: createMessage('rate', {
     slot: 1,

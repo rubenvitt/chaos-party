@@ -241,8 +241,10 @@ export class BoardGame {
   private stateValue: GameState;
   /** Ereignisse, die noch nicht an den Host gingen. */
   private pending: BoardEvent[] = [];
-  /** Augensumme des Wurfs im laufenden Zug (CHAOS-261). */
+  /** Augensumme des Wurfs im laufenden Zug (CHAOS-261), sobald die Figur losläuft. */
   private rolled: number | null = null;
+  /** Wurf, der auf dem großen Bildschirm noch rollt (CHAOS-263): das Handy verrät ihn nicht. */
+  private rolling: number | null = null;
   /** Laufende Nummer des ersten Ereignisses in `pending`. */
   private pendingSeq = 0;
   /** Gesamtzahl erzeugter Ereignisse (nächste freie Nummer). */
@@ -332,8 +334,16 @@ export class BoardGame {
       this.duelPresses = result.state.duel?.presses ?? { attacker: 0, target: 0 };
     }
     for (const event of result.events) {
-      if (event.type === 'dice-rolled') this.rolled = event.total;
-      else if (event.type === 'turn-started') this.rolled = null;
+      if (event.type === 'dice-rolled') {
+        this.rolling = event.total;
+      } else if (event.type === 'turn-started') {
+        this.rolled = null;
+        this.rolling = null;
+      } else if (this.rolling !== null) {
+        // Das nächste Ereignis kommt erst nach `rollMs`: Der Würfel liegt.
+        this.rolled = this.rolling;
+        this.rolling = null;
+      }
       if (event.type === 'round-ended') this.adaptDynamicLevels();
       this.pending.push(toWireEvent(event));
       this.eventCount++;
@@ -764,6 +774,8 @@ export class BoardGame {
         ? undefined
         : state.players.find((candidate) => candidate.slot === state.activeSlot);
     const duel = this.duelFor(slot, now);
+    // Steht die Figur schon an einer Gabel, folgt auf den Wurf kein Ereignis, nur die Wegwahl.
+    const rolled = this.rolled ?? (state.phase === 'move' ? null : this.rolling);
     return {
       gamePhase: state.phase,
       round: state.round,
@@ -784,7 +796,7 @@ export class BoardGame {
               name: active.name,
               kind: this.isAi(active.slot) ? ('ai' as const) : ('human' as const),
             },
-            ...(this.rolled === null ? {} : { rolled: this.rolled }),
+            ...(rolled === null ? {} : { rolled }),
           }),
       ...(entry === undefined
         ? {}

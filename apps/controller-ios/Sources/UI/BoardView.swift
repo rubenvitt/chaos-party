@@ -92,7 +92,8 @@ struct BoardPanel: View {
             if let prompt = state.ownPrompt(slot) {
                 PromptPanel(
                     prompt: prompt, layout: PromptLayout(prompt.info), tint: tint,
-                    locked: state.isLocked(slot), chosen: state.choices[slot]?.option
+                    locked: state.isLocked(slot), chosen: state.choices[slot]?.option,
+                    shake: { session.shake(slot: slot, power: $0) }
                 ) { option in
                     session.choose(slot: slot, promptId: prompt.info.id, option: option)
                 }
@@ -177,6 +178,7 @@ private struct PromptPanel: View {
     let tint: Tint
     let locked: Bool
     let chosen: String?
+    let shake: (Double) -> Void
     let choose: (String) -> Void
 
     var body: some View {
@@ -189,7 +191,10 @@ private struct PromptPanel: View {
             if prompt.deadline != nil { CountdownBar(deadline: prompt.deadline, totalMs: prompt.totalMs, big: reaction) }
             VStack(spacing: 12) {
                 ForEach(layout.main, id: \.id) { choice in
-                    ChoiceButton(choice: choice, tint: tint, main: true, chosen: locked && chosen == choice.id, onTouchDown: reaction) {
+                    ChoiceButton(
+                        choice: choice, tint: tint, main: true, chosen: locked && chosen == choice.id, onTouchDown: reaction,
+                        shake: layout.kind == "roll" && choice.tone == .roll ? shake : nil
+                    ) {
                         choose(choice.id)
                     }
                     .frame(maxHeight: layout.main.count == 1 || reaction ? .infinity : 120)
@@ -220,8 +225,11 @@ private struct ChoiceButton: View {
     let chosen: Bool
     /// Reactions count from touch down (faster than a tap).
     let onTouchDown: Bool
+    /// Roll button only (CHAOS-263): hold and wiggle shakes the die, letting go throws it.
+    var shake: ((Double) -> Void)? = nil
     let action: () -> Void
     @Environment(\.isEnabled) private var enabled
+    @State private var held = false
 
     var body: some View {
         let target = choice.slot.map(Slots.style)
@@ -239,6 +247,11 @@ private struct ChoiceButton: View {
                     .minimumScaleFactor(0.6)
                 if let detail = choice.detail {
                     Text(detail).font(main ? .callout.weight(.semibold) : .caption.weight(.semibold)).opacity(0.85)
+                } else if shake != nil {
+                    Text(held ? "Loslassen zum Werfen!" : "Halten und wackeln!")
+                        .font(.title3.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                 }
             }
         }
@@ -255,7 +268,9 @@ private struct ChoiceButton: View {
         .opacity(enabled || chosen ? 1 : 0.55)
         .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
 
-        if onTouchDown {
+        if let shake {
+            face.modifier(RollShake(held: $held, radius: radius, onShake: shake, onThrow: action))
+        } else if onTouchDown {
             face
                 .onLongPressGesture(minimumDuration: 0) {} onPressingChanged: { pressing in
                     if pressing && enabled { action() }
@@ -364,8 +379,14 @@ enum WaitingText {
         board?.gamePhase == .move ? board?.rolled : nil
     }
 
+    /// Thrown, but the die still tumbles on the big screen (CHAOS-263).
+    static func rolling(_ board: ControllerBoardInfo?) -> Bool {
+        board?.gamePhase == .move && board?.rolled == nil
+    }
+
     static func ownTurnHeadline(_ board: ControllerBoardInfo?) -> String {
-        rolled(board).map { "\($0) gewürfelt!" } ?? "Du bist dran!"
+        if rolling(board) { return "Der Würfel rollt!" }
+        return rolled(board).map { "\($0) gewürfelt!" } ?? "Du bist dran!"
     }
 
     static func ownTurnLead(_ board: ControllerBoardInfo?) -> String {
@@ -415,6 +436,8 @@ private struct WaitingCard: View {
                     .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(style.color))
                     .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white, lineWidth: 5))
                     .accessibilityHidden(true)
+            } else if WaitingText.rolling(board) {
+                GameIcon(name: "dice", size: 110)
             } else {
                 SlotSymbol(slot: ownSlot, size: 120)
             }

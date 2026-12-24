@@ -297,11 +297,56 @@ import Testing
         #expect(TurnSignal.key(context, slot: 1) == "2:1")
         #expect(TurnSignal.key(context, slot: 2) == nil)
         board.gamePhase = .move
+        #expect(WaitingText.ownTurnHeadline(board) == "Der Würfel rollt!")
         board.rolled = 5
         #expect(WaitingText.ownTurnHeadline(board) == "5 gewürfelt!")
         board.paused = true
         context.board = board
         #expect(TurnSignal.key(context, slot: 1) == nil)
+    }
+
+    /// CHAOS-263: same numbers as `input/shake.test.ts`.
+    @Test func shakeMeterFollowsHoldingAndWiggling() {
+        let t0 = ContinuousClock.now
+        func at(_ ms: Int) -> ContinuousClock.Instant { t0 + .milliseconds(ms) }
+        var still = ShakeMeter(startedAt: t0, at: .zero)
+        let tapped = still.power(now: at(100))
+        let held = still.power(now: at(5000))
+        #expect(tapped == 0)
+        #expect(abs(held - ShakeMeter.holdPower) < 1e-9)
+
+        var wild = ShakeMeter(startedAt: t0, at: .zero)
+        for step in 1...30 { wild.move(now: at(step * 50), to: CGPoint(x: step.isMultiple(of: 2) ? 0 : 140, y: 0)) }
+        let wiggled = wild.power(now: at(1500))
+        let calmed = wild.power(now: at(6000))
+        #expect(wiggled > 0.95)
+        #expect(abs(calmed - ShakeMeter.holdPower) < 0.01)
+
+        // The device itself: resting noise counts for nothing, real shaking charges.
+        var device = ShakeMeter(startedAt: t0, at: .zero)
+        for step in 1...20 { device.jolt(now: at(step * 80), g: 0.1) }
+        let resting = device.power(now: at(1600))
+        for step in 21...40 { device.jolt(now: at(step * 80), g: 1.2) }
+        let shaken = device.power(now: at(3200))
+        #expect(abs(resting - ShakeMeter.holdPower) < 1e-9)
+        #expect(shaken > 0.95)
+    }
+
+    @Test func shakeThrottleSendsChangesAndRepeats() {
+        let t0 = ContinuousClock.now
+        var throttle = ShakeThrottle()
+        func send(_ power: Double, _ ms: Int) -> Bool { throttle.shouldSend(power, now: t0 + .milliseconds(ms)) }
+        let sent = [send(0, 80), send(0.2, 160), send(0.21, 240), send(0.3, 320), send(0.3, 480), send(0.3, 560)]
+        #expect(sent == [false, true, false, true, false, true])
+    }
+
+    /// Only the roll decision offers `shake`.
+    @MainActor @Test func shakeIsSentOnlyWhenOffered() {
+        let session = FakeControllerSession(.rollPromptSample)
+        session.shake(slot: 1, power: 0.5)
+        session.state.contexts[1]?.actions = [.choose]
+        session.shake(slot: 1, power: 0.7)
+        #expect(session.sent == ["shake 1 0.5"])
     }
 
     @Test func lobbyMarksTakenOwnerAndPendingPick() throws {

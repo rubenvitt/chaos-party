@@ -166,7 +166,7 @@ export function phaseSecondsLeft(
   return Math.max(0, Math.ceil((remainingMs - Math.max(0, now - receivedAt)) / 1000));
 }
 
-/** Vom Server geprüfte Controller-Eingabe → Minispiel-Eingabe (Gesten/Reaktion: keine). */
+/** Vom Server geprüfte Controller-Eingabe → Minispiel-Eingabe (Gesten, Reaktion und Schütteln: keine). */
 export function intentToMinigameInput(
   intent: InputIntent,
 ): { readonly slot: SlotNumber; readonly input: MinigameInput } | null {
@@ -180,6 +180,7 @@ export function intentToMinigameInput(
       return { slot: intent.slot, input: { type: 'pick', option: intent.option } };
     case 'gesture':
     case 'reaction':
+    case 'shake':
       return null;
   }
 }

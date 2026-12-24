@@ -96,6 +96,8 @@ struct RenderState: Decodable, Equatable {
         var notice: Notice?
         // Board direction from the shared director (CHAOS-143): what the scene and HUD show this frame.
         var popups: [Popup]?
+        /// Dice beside the active pawn (CHAOS-263, `dice.ts`): hovering, shaken, thrown or resting; mostly empty.
+        var dice: [Die]?
         var ticker: [TickerEntry]?
         var hud: Hud?
         /// Camera pose from the shared direction (`camera.ts`, CHAOS-194), already eased; Babylon coordinates (flip x).
@@ -153,6 +155,15 @@ struct RenderState: Decodable, Equatable {
         var node: String
         var axis: String
         var angle: Float
+    }
+
+    /// One die: centre relative to the field anchor and quaternion (x, y, z, w), both in Babylon coordinates (flip x).
+    struct Die: Decodable, Equatable {
+        var id: Int
+        var spaceId: String
+        var offset: [Float]
+        var rot: [Float]
+        var scale: Float
     }
 
     struct Trap: Decodable, Equatable {

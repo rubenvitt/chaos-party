@@ -127,6 +127,8 @@ export const ACTIONS = [
   'rate',
   /** v4-Nachtrag (CHAOS-244): Option der geheimen Wahl antippen (`pick`). */
   'pick',
+  /** v4-Nachtrag (CHAOS-263): Würfel schütteln, solange der Wurf offen ist (`shake`). */
+  'shake',
 ] as const;
 /** Bildschirmaufbau eines Controller-Slots. `board` = Brettphase (Status + ggf. Prompt). */
 export const LAYOUTS = ['wait', 'lobby', 'joystick-buttons', 'board'] as const;
@@ -543,6 +545,16 @@ export const PickIntentSchema = z.strictObject({
   option: MinigameSecretOptionIdSchema,
 });
 
+/** v4-Nachtrag (CHAOS-263): So kräftig wird der Würfel gerade geschüttelt, 0 = Ruhe … 1 = wild. */
+export const ShakePowerSchema = z.number().min(0).max(1);
+
+/** v4-Nachtrag (CHAOS-263): Würfel schütteln, nur Anzeige am Host. Den Wurf löst `choose` aus. */
+export const ShakeIntentSchema = z.strictObject({
+  type: z.literal('shake'),
+  ...slotSeq,
+  power: ShakePowerSchema,
+});
+
 /** Spieleingaben, die der Server nach Prüfung an den Host weiterreicht. */
 export const InputIntentSchema = z.discriminatedUnion('type', [
   MoveIntentSchema,
@@ -551,6 +563,7 @@ export const InputIntentSchema = z.discriminatedUnion('type', [
   GestureIntentSchema,
   ReactionIntentSchema,
   PickIntentSchema,
+  ShakeIntentSchema,
 ]);
 
 // ---------------------------------------------------------------------------
@@ -654,6 +667,17 @@ export const PickMessageSchema = z.strictObject({
 });
 
 /**
+ * Würfel schütteln (v4-Nachtrag CHAOS-263): Stärke beim Halten des Würfelknopfs, höchstens etwa
+ * 12 je Sekunde. Nur senden, solange der Kontext `shake` anbietet. Verändert die Augenzahl nicht.
+ */
+export const ShakeMessageSchema = z.strictObject({
+  v: VersionSchema,
+  type: z.literal('shake'),
+  ...slotSeq,
+  power: ShakePowerSchema,
+});
+
+/**
  * Daumen hoch/runter zum gerade beendeten Minispiel (v4-Nachtrag CHAOS-87). Freiwillig und nur,
  * solange der Kontext `rate` anbietet (Ergebnisanzeige). Erneut senden ändert die Stimme.
  * `minigameId` und `round` benennen den Lauf; passen sie nicht, antwortet der Server mit
@@ -699,6 +723,7 @@ const controllerMessageOptions = [
   GestureMessageSchema,
   ReactionMessageSchema,
   PickMessageSchema,
+  ShakeMessageSchema,
   ChooseMessageSchema,
   PickCharacterMessageSchema,
   RateMessageSchema,

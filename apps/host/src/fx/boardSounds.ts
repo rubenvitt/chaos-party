@@ -11,6 +11,11 @@ export interface SoundCue {
   readonly options?: PlayOptions;
 }
 
+/** Ein Schlag des Würfels beim Schütteln (CHAOS-263): lauter und heller, je kräftiger. */
+export function rattleSound(power: number): SoundCue {
+  return { name: 'tick', options: { volume: 0.25 + 0.35 * power, pitch: 0.8 + 0.3 * power } };
+}
+
 export function boardEventSound(event: BoardEvent): SoundCue | null {
   switch (event.type) {
     case 'turn-started':

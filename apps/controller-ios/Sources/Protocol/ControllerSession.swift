@@ -319,6 +319,9 @@ protocol ControllerSessionProtocol: AnyObject, Observable {
     func release(slot: Int, _ button: Button)
     /// Lock in an option of the own secret choice by tapping it (CHAOS-244).
     func pick(slot: Int, option: String)
+    /// Shake the die on the big screen (CHAOS-263), `power` 0…1. Already throttled by the
+    /// button (`ShakeThrottle`); ignored while the context does not offer `shake`.
+    func shake(slot: Int, power: Double)
     func dismissNotice(id: Int)
 }
 
@@ -390,6 +393,10 @@ final class FakeControllerSession: ControllerSessionProtocol {
     func press(slot: Int, _ button: Button) { sent.append("press \(slot) \(button.rawValue)") }
     func release(slot: Int, _ button: Button) { sent.append("release \(slot) \(button.rawValue)") }
     func pick(slot: Int, option: String) { sent.append("pick \(slot) \(option)") }
+    func shake(slot: Int, power: Double) {
+        guard state.contexts[slot]?.actions.contains(.shake) == true else { return }
+        sent.append("shake \(slot) \(power)")
+    }
 
     func dismissNotice(id: Int) {
         if state.notice?.id == id { state.notice = nil }
@@ -449,7 +456,7 @@ extension ControllerState {
 
     static let rollPromptSample = online(
         SlotContext(
-            phase: .board, layout: .board, actions: [.choose],
+            phase: .board, layout: .board, actions: [.choose, .shake],
             prompt: ActivePrompt(
                 info: Prompt(
                     id: 7, slot: 1, kind: .roll, title: "Du bist dran!",

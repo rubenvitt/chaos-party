@@ -66,6 +66,7 @@ import type {
   PHASES,
   PlayerInfoSchema,
   PickMessageSchema,
+  ShakeMessageSchema,
   PressMessageSchema,
   PROMPT_KINDS,
   PromptOptionSchema,
@@ -124,6 +125,7 @@ export type ChooseMessage = z.infer<typeof ChooseMessageSchema>;
 export type PickCharacterMessage = z.infer<typeof PickCharacterMessageSchema>;
 /** v4-Nachtrag (CHAOS-244). */
 export type PickMessage = z.infer<typeof PickMessageSchema>;
+export type ShakeMessage = z.infer<typeof ShakeMessageSchema>;
 export type RateMessage = z.infer<typeof RateMessageSchema>;
 export type AiSeatMessage = z.infer<typeof AiSeatMessageSchema>;
 export type HeartbeatMessage = z.infer<typeof HeartbeatMessageSchema>;

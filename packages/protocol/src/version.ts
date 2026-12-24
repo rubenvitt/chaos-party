@@ -88,6 +88,10 @@
  * Gedrückt wird mit der vorhandenen Nachricht `press` (`a` = Drücken, `b` = Schild) in der
  * Brettphase; der Kontext bietet dafür `joystick-buttons` mit `button-a`/`button-b` an. Controller
  * ohne den Nachtrag zeigen die Knöpfe A und B ohne Beschriftung und spielen trotzdem mit.
+ * v4-Nachtrag (CHAOS-263, additiv, ohne Versionssprung): Aktion `shake` beim offenen Wurf und
+ * Controller-Nachricht `shake` (`power` 0…1), weitergereicht als Eingabe-Intent `shake`. Reine
+ * Anzeige am Host; gewürfelt wird weiter mit `choose`. `ControllerBoardInfo.rolled` kommt erst,
+ * wenn die Figur losläuft, damit das Handy die Zahl nicht vor dem Würfel verrät.
  */
 export const PROTOCOL_VERSION = 4;
 

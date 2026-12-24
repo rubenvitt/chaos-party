@@ -5,7 +5,8 @@
   "phase": "board",
   "layout": "board",
   "actions": [
-    "choose"
+    "choose",
+    "shake"
   ],
   "prompt": {
     "id": 7,

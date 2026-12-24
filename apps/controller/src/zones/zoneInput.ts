@@ -28,6 +28,7 @@ export function zoneChoicesInput(
     extra: view.extra.map((choice) => choice.id),
     instant: view.kind === 'reaction',
     locked: isLocked(prompt, pending),
+    ...(view.kind === 'roll' && context?.actions.includes('shake') && { shake: 'roll' }),
   };
 }
 

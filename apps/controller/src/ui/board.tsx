@@ -15,6 +15,7 @@ import type { ChoiceView } from '../board/prompt.ts';
 import {
   LOOK_AT_SCREEN,
   otherTurnHeadline,
+  ownTurnHeadline,
   ownTurnLead,
   placeHeadline,
   roundLabel,
@@ -70,7 +71,7 @@ export function StatusBar({
 }
 
 /** Inhalt eines Wahlknopfs: Symbol (bzw. Spielersymbol), Text, Zusatz. */
-export function ChoiceFace({ choice }: { choice: ChoiceView }) {
+export function ChoiceFace({ choice, hint }: { choice: ChoiceView; hint?: ReactNode }) {
   return (
     <>
       {choice.slot !== null ? (
@@ -83,6 +84,7 @@ export function ChoiceFace({ choice }: { choice: ChoiceView }) {
       <span className="choice-text">
         <span className="choice-label ui-text">{choice.label}</span>
         {choice.detail !== null && <span className="choice-detail ui-text">{choice.detail}</span>}
+        {hint}
       </span>
     </>
   );
@@ -177,17 +179,18 @@ export function WaitingCard({ view, compact = false }: { view: WaitingView; comp
       headline = otherTurnHeadline(view);
       break;
     case 'own-turn':
-      mark =
-        view.rolled === null ? (
-          <span className="waiting-who player-symbol" style={symbolStyle(view.slot)}>
-            {PLAYER_SLOTS[view.slot].symbol}
-          </span>
-        ) : (
-          <span className="waiting-rolled" style={symbolStyle(view.slot)} aria-hidden="true">
-            {view.rolled}
-          </span>
-        );
-      headline = view.rolled === null ? 'Du bist dran!' : `${String(view.rolled)} gewürfelt!`;
+      mark = view.rolling ? (
+        <Icon name="dice" size={compact ? 64 : 96} className="waiting-icon waiting-dice" />
+      ) : view.rolled === null ? (
+        <span className="waiting-who player-symbol" style={symbolStyle(view.slot)}>
+          {PLAYER_SLOTS[view.slot].symbol}
+        </span>
+      ) : (
+        <span className="waiting-rolled" style={symbolStyle(view.slot)} aria-hidden="true">
+          {view.rolled}
+        </span>
+      );
+      headline = ownTurnHeadline(view);
       lead = ownTurnLead(view);
       break;
     case 'minigame':

@@ -75,9 +75,11 @@ struct Action: OpenStringEnum {
     static let rate: Self = "rate"
     /// Tap an option of the own secret choice (CHAOS-244), offered while it is open.
     static let pick: Self = "pick"
+    /// Shake the die before throwing it (CHAOS-263), offered while the own roll decision is open.
+    static let shake: Self = "shake"
     static let known: [Self] = [
         .ready, .move, .buttonA, .buttonB, .gesture, .reaction, .choose, .pickCharacter, .rate,
-        .pick,
+        .pick, .shake,
     ]
 }
 
@@ -597,6 +599,8 @@ enum SlotIntent: Equatable, Sendable {
     case rate(slot: Int, minigameId: String, round: Int, vote: Vote)
     /// Tap an option of the own secret choice (CHAOS-244): `option` from `minigame.secret.options`.
     case pick(slot: Int, option: String)
+    /// Shake the die (CHAOS-263): `power` 0…1, display only.
+    case shake(slot: Int, power: Double)
     /// Lobby, lead only (CHAOS-179): set/change an AI seat (`strength` from `AI_STRENGTHS`) or
     /// remove it (`nil`, wire `null`). No UI yet (CHAOS-182).
     case aiSeat(slot: Int, seat: Int, strength: String?)
@@ -606,7 +610,7 @@ enum SlotIntent: Equatable, Sendable {
         case .ready(let slot), .move(let slot, _, _), .press(let slot, _),
             .release(let slot, _), .gesture(let slot, _), .reaction(let slot, _),
             .choose(let slot, _, _), .pickCharacter(let slot, _), .rate(let slot, _, _, _),
-            .aiSeat(let slot, _, _), .pick(let slot, _):
+            .aiSeat(let slot, _, _), .pick(let slot, _), .shake(let slot, _):
             slot
         }
     }
@@ -624,6 +628,7 @@ enum SlotIntent: Equatable, Sendable {
         case .rate: "rate"
         case .aiSeat: "ai-seat"
         case .pick: "pick"
+        case .shake: "shake"
         }
     }
 }
@@ -664,7 +669,7 @@ extension ControllerMessage: Codable {
     private enum Key: String, CodingKey {
         case v, type, joinCode, seats, names, sessionToken, t, slot, seq
         case x, y, button, kind, windowId, promptId, option, character
-        case minigameId, round, vote, seat, strength
+        case minigameId, round, vote, seat, strength, power
     }
 
     func encode(to encoder: Encoder) throws {
@@ -705,6 +710,8 @@ extension ControllerMessage: Codable {
                 try c.encode(vote, forKey: .vote)
             case .pick(_, let option):
                 try c.encode(option, forKey: .option)
+            case .shake(_, let power):
+                try c.encode(power, forKey: .power)
             case .aiSeat(_, let seat, let strength):
                 try c.encode(seat, forKey: .seat)
                 // `null` removes the AI seat: the key must be present (zod `nullable`, not optional).
@@ -768,6 +775,8 @@ extension ControllerMessage: Codable {
                 vote: try c.decode(Vote.self, forKey: .vote))
         case "pick":
             intent = .pick(slot: slot, option: try c.decode(String.self, forKey: .option))
+        case "shake":
+            intent = .shake(slot: slot, power: try c.decode(Double.self, forKey: .power))
         case "ai-seat":
             intent = .aiSeat(
                 slot: slot, seat: try c.decode(Int.self, forKey: .seat),
