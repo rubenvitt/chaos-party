@@ -547,7 +547,8 @@ enum LobbySnapshot {
         let args = RenderSettings()
         guard let path = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("--lobbybild=") })?.dropFirst(12) else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
-            let background = args.screenshot.flatMap { NSImage(contentsOfFile: "\($0)-lobby.png") }
+            // Mit `--bildtakt=8` gibt es schon ein Bild der fertigen Szene; das erste (`-lobby`) entsteht vor dem Laden.
+            let background = args.screenshot.flatMap { NSImage(contentsOfFile: "\($0)-002.png") ?? NSImage(contentsOfFile: "\($0)-lobby.png") }
             let view = ZStack {
                 if let background { Image(nsImage: background).resizable() } else { Color.gray }
                 LobbyView(overlay: runtime.overlay, start: {})

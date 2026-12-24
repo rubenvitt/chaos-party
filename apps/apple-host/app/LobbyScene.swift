@@ -1,6 +1,5 @@
 import CoreGraphics
 import Foundation
-import QuartzCore
 import RealityKit
 
 /// Lobby in 3D (CHAOS-255) wie im Browser-Host (`view: 'lobby'` in `apps/host/src/scene/createGameScene.ts`): Die
@@ -18,8 +17,9 @@ final class LobbyScene {
     private let backdrop: MinigameBackdrop
     private var seats: [Int: Seat] = [:]
     private var time: Double = 0
-    /// Abgebautes, das der Render-Thread womöglich noch benutzt (wie `MinigameScene.reset`).
-    private var retired: [(at: CFTimeInterval, entity: Entity)] = []
+    /// Einmal gebaute Figuren je Platz, Figur und Farbe. Sie werden nur ausgeblendet, nie freigegeben: Beim Aufwärmen
+    /// kann ein Bild mehrere Sekunden dauern, und der Render-Thread stürzte ab, wenn eine Figur darin schon weg war.
+    private var figures: [String: Entity] = [:]
 
     private struct Seat {
         let figure: Entity
@@ -72,24 +72,19 @@ final class LobbyScene {
     func apply(_ players: [RenderState.Player], dt: Double) {
         time += dt
         backdrop.update(dt: dt)
-        let now = CACurrentMediaTime()
-        retired.removeAll { now - $0.at > 3 }
         // Wer noch wählt, steht schon mit einer freien Figur da (die der Server sonst zuweist).
         var free = FigureModel.characters.filter { id in !players.contains { $0.character == id } }
         for slot in 1...4 {
             guard let player = players.first(where: { $0.slot == slot }),
                   let character = player.character ?? (free.isEmpty ? nil : free.removeFirst()), let model = models[character] else {
-                clear(slot, now: now)
+                clear(slot)
                 continue
             }
             let color = player.color ?? "", ready = player.ready == true
-            if let seat = seats[slot], seat.character != character || seat.color != color { clear(slot, now: now) }
+            if let seat = seats[slot], seat.character != character || seat.color != color { clear(slot) }
             if seats[slot] == nil {
-                let figure = model.instance(color: color, character: character)
-                figure.name = "figur-\(slot)"
-                figure.scale = SIMD3(repeating: Self.characterScale)
-                figure.position = position(slot) + [0, 0.19, 0]
-                root.addChild(figure)
+                let figure = self.figure(slot, character, color, model)
+                figure.isEnabled = true
                 seats[slot] = Seat(figure: figure, character: character, color: color, ready: ready, oneShotUntil: 0)
                 play("jump", slot, model)
             }
@@ -110,10 +105,20 @@ final class LobbyScene {
         seats[slot]?.oneShotUntil = time + max(0.3, model.durations[clip] ?? 1)
     }
 
-    private func clear(_ slot: Int, now: CFTimeInterval) {
-        guard let seat = seats.removeValue(forKey: slot) else { return }
-        seat.figure.removeFromParent()
-        retired.append((now, seat.figure))
+    private func figure(_ slot: Int, _ character: String, _ color: String, _ model: FigureModel) -> Entity {
+        let key = "\(slot)-\(character)-\(color)"
+        if let known = figures[key] { return known }
+        let figure = model.instance(color: color, character: character)
+        figure.name = "figur-\(slot)"
+        figure.scale = SIMD3(repeating: Self.characterScale)
+        figure.position = position(slot) + [0, 0.19, 0]
+        root.addChild(figure)
+        figures[key] = figure
+        return figure
+    }
+
+    private func clear(_ slot: Int) {
+        seats.removeValue(forKey: slot)?.figure.isEnabled = false
     }
 
     /// Runder Festplatz aus Sand mit dunklerem Saum wie `plaza` in `apps/host/src/scene/party.ts`.
