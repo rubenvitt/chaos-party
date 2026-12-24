@@ -11,9 +11,9 @@ export const MAULWURF_BEET_INFO: MinigameInfo = {
   title: 'Maulwurf-Beet',
   tagline: 'Finger weg von meinen Radieschen!',
   instructions: [
-    'Stick wählt das Loch, loslassen heißt Mitte. A haut drauf.',
-    'Zu langsam? Der Maulwurf klaut ein Radieschen. Helm: 2 Schläge.',
-    'Gold flieht ins Nachbarbeet. Der dritte Treffer bringt Beute.',
+    'Ziel mit dem Stick auf ein Loch und hau mit A drauf.',
+    'Trödelst du, ist ein Radieschen weg. Bei Helm hau zweimal zu!',
+    'Der goldene flieht reihum. Erst der dritte Treffer bringt Beute.',
   ],
   controls: { joystick: 'Loch wählen', a: 'Hauen', b: null },
   durationMs: 35_000,

@@ -10,9 +10,9 @@ export const LUFTMATRATZE_INFO: MinigameInfo = {
   title: 'Luftmatratze',
   tagline: 'Pumpen, flicken, pumpen. Irgendwo pfeift es immer!',
   instructions: [
-    'A pumpt. Lass die Pumpe hochkommen, Hämmern bringt nichts.',
-    'Es spritzt? B halten, bis das Leck dicht ist. Es wächst sonst.',
-    'Voll? Die nächste kommt. Wer führt, bekommt öfter ein Leck.',
+    'Pump mit A und lass dir Zeit. Wildes Hämmern bringt nichts.',
+    'Spritzt es irgendwo, halt B, bis das Leck wieder dicht ist.',
+    'Ist sie voll, kommt die nächste. Wer führt, hat öfter ein Leck.',
   ],
   controls: { joystick: null, a: 'Pumpen', b: 'Leck zuhalten' },
   durationMs: 35_000,

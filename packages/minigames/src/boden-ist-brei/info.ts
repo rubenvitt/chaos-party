@@ -10,9 +10,9 @@ export const BODEN_IST_BREI_INFO: MinigameInfo = {
   title: 'Der Boden ist Brei',
   tagline: 'Rauf aufs Kissen, die Flut kommt!',
   instructions: [
-    'Steigt der Brei, sind nur Kissen sicher. A = weiter Satz.',
-    'Kleine Kissen tragen 1, große 2. Mehr? Dann sinken sie!',
-    'Bei Ebbe liegen Zuckerwürfel herum: 12 Punkte je Stück.',
+    'Wenn der Brei steigt, rette dich auf ein Kissen. A springt weit.',
+    'Auf kleine Kissen passt eine Figur, auf große passen zwei.',
+    'Bei Ebbe liegt Würfelzucker herum. Hol ihn dir, er zählt viel!',
   ],
   controls: { joystick: 'Laufen', a: 'Weiter Satz', b: null },
   durationMs: 40_000,

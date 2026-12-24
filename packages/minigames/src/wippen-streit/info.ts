@@ -11,9 +11,9 @@ export const WIPPEN_STREIT_INFO: MinigameInfo = {
   title: 'Wippen-Streit',
   tagline: 'Ganz oben ist es am schönsten. Und am rutschigsten.',
   instructions: [
-    'Oben gibt es Punkte, für die höchste Person doppelt.',
-    'Sie kippt dorthin, wo mehr stehen. Drüben geht es hoch!',
-    'A schubst. In den Pudding gefallen: 3 weg, Schubser 3 dazu.',
+    'Nur oben gibt es Punkte. Wer am höchsten ist, kriegt doppelt.',
+    'Die Wippe kippt zu den meisten. Lauf also auf die andere Seite!',
+    'Mit A schubst du andere in den Pudding und kassierst dafür.',
   ],
   controls: { joystick: 'Laufen', a: 'Schubsen', b: null },
   durationMs: 35_000,

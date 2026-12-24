@@ -10,9 +10,9 @@ export const KREISEL_KAMPF_INFO: MinigameInfo = {
   title: 'Kreisel-Kampf',
   tagline: 'Aufziehen, loslassen, wegrempeln!',
   instructions: [
-    'Erst im Kreis drehen: Das zieht deinen Kreisel auf.',
-    'Dann lenken und rammen. Der letzte Kreisel holt am meisten.',
-    'Genau bis zum Strich! Darüber klemmt die Schnur. 3 Runden.',
+    'Dreh den Stick im Kreis und zieh deinen Kreisel auf.',
+    'Hör genau am Strich auf, sonst klemmt dir die Schnur.',
+    'Dann lenk und ramm die anderen, bis nur noch deiner tanzt.',
   ],
   controls: { joystick: 'Drehen, Lenken', a: null, b: null },
   durationMs: 48_000,
