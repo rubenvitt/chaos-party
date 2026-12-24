@@ -145,6 +145,26 @@ import { BOMBEN_BOT_ADAPTER, BOMBEN_INTRUDERS } from '../wasserbomben/bot.ts';
 import { WASSERBOMBEN_INFO } from '../wasserbomben/info.ts';
 import { KREISEL_BOT_ADAPTER, KREISEL_INTRUDERS } from '../kreisel-kampf/bot.ts';
 import { KREISEL_KAMPF_INFO } from '../kreisel-kampf/info.ts';
+import { DOSEN_BOT_ADAPTER, DOSEN_INTRUDERS } from '../dosen-roboter/bot.ts';
+import { DOSEN_ROBOTER_INFO } from '../dosen-roboter/info.ts';
+import { FORT_BOT_ADAPTER, FORT_INTRUDERS } from '../schneeball-fort/bot.ts';
+import { SCHNEEBALL_FORT_INFO } from '../schneeball-fort/info.ts';
+import { GARTEN_BOT_ADAPTER, GARTEN_INTRUDERS } from '../giesskannen-garten/bot.ts';
+import { GIESSKANNEN_GARTEN_INFO } from '../giesskannen-garten/info.ts';
+import { FRISBEE_BOT_ADAPTER, FRISBEE_INTRUDERS } from '../frisbee-hund/bot.ts';
+import { FRISBEE_HUND_INFO } from '../frisbee-hund/info.ts';
+import { KAKTUS_BOT_ADAPTER, KAKTUS_INTRUDERS } from '../kaktus-darts/bot.ts';
+import { KAKTUS_DARTS_INFO } from '../kaktus-darts/info.ts';
+import { TORWAND_BOT_ADAPTER, TORWAND_INTRUDERS } from '../tomaten-torwand/bot.ts';
+import { TOMATEN_TORWAND_INFO } from '../tomaten-torwand/info.ts';
+import { ANGEL_BOT_ADAPTER, ANGEL_INTRUDERS } from '../angel-auswurf/bot.ts';
+import { ANGEL_AUSWURF_INFO } from '../angel-auswurf/info.ts';
+import { POST_BOT_ADAPTER, POST_INTRUDERS } from '../papierflieger-post/bot.ts';
+import { PAPIERFLIEGER_POST_INFO } from '../papierflieger-post/info.ts';
+import { KERN_BOT_ADAPTER, KERN_INTRUDERS } from '../kirschkern-spucken/bot.ts';
+import { KIRSCHKERN_SPUCKEN_INFO } from '../kirschkern-spucken/info.ts';
+import { KANONE_BOT_ADAPTER, KANONE_INTRUDERS } from '../wuerstchenkanone/bot.ts';
+import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -700,5 +720,55 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: KREISEL_KAMPF_INFO,
     adapter: KREISEL_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KREISEL_INTRUDERS],
+  }),
+  [DOSEN_ROBOTER_INFO.id]: kitHarness({
+    info: DOSEN_ROBOTER_INFO,
+    adapter: DOSEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (zielt nie)'), ...DOSEN_INTRUDERS],
+  }),
+  [SCHNEEBALL_FORT_INFO.id]: kitHarness({
+    info: SCHNEEBALL_FORT_INFO,
+    adapter: FORT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (nur Pulver)'), ...FORT_INTRUDERS],
+  }),
+  [GIESSKANNEN_GARTEN_INFO.id]: kitHarness({
+    info: GIESSKANNEN_GARTEN_INFO,
+    adapter: GARTEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (zielt nie)'), ...GARTEN_INTRUDERS],
+  }),
+  [FRISBEE_HUND_INFO.id]: kitHarness({
+    info: FRISBEE_HUND_INFO,
+    adapter: FRISBEE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (nie eine Kurve)'), ...FRISBEE_INTRUDERS],
+  }),
+  [KAKTUS_DARTS_INFO.id]: kitHarness({
+    info: KAKTUS_DARTS_INFO,
+    adapter: KAKTUS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (trifft besetzte Felder)'), ...KAKTUS_INTRUDERS],
+  }),
+  [TOMATEN_TORWAND_INFO.id]: kitHarness({
+    info: TOMATEN_TORWAND_INFO,
+    adapter: TORWAND_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Tomate im Gesicht)'), ...TORWAND_INTRUDERS],
+  }),
+  [ANGEL_AUSWURF_INFO.id]: kitHarness({
+    info: ANGEL_AUSWURF_INFO,
+    adapter: ANGEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (wirft zu kurz)'), ...ANGEL_INTRUDERS],
+  }),
+  [PAPIERFLIEGER_POST_INFO.id]: kitHarness({
+    info: PAPIERFLIEGER_POST_INFO,
+    adapter: POST_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (zielt nie)'), ...POST_INTRUDERS],
+  }),
+  [KIRSCHKERN_SPUCKEN_INFO.id]: kitHarness({
+    info: KIRSCHKERN_SPUCKEN_INFO,
+    adapter: KERN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (flach und schwach)'), ...KERN_INTRUDERS],
+  }),
+  [WUERSTCHENKANONE_INFO.id]: kitHarness({
+    info: WUERSTCHENKANONE_INFO,
+    adapter: KANONE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (stellt nie nach)'), ...KANONE_INTRUDERS],
   }),
 };

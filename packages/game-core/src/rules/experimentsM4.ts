@@ -110,6 +110,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'heissluft-korridor', playMs: 40_000, scoring: 'higher' },
   { id: 'wasserbomben', playMs: 40_000, scoring: 'higher' },
   { id: 'kreisel-kampf', playMs: 48_000, scoring: 'higher' },
+  { id: 'dosen-roboter', playMs: 45_000, scoring: 'higher' },
+  { id: 'schneeball-fort', playMs: 45_000, scoring: 'higher' },
+  { id: 'giesskannen-garten', playMs: 45_000, scoring: 'higher' },
+  { id: 'frisbee-hund', playMs: 45_000, scoring: 'higher' },
+  { id: 'kaktus-darts', playMs: 43_000, scoring: 'higher' },
+  { id: 'tomaten-torwand', playMs: 40_000, scoring: 'higher' },
+  { id: 'angel-auswurf', playMs: 60_000, scoring: 'higher' },
+  { id: 'papierflieger-post', playMs: 45_000, scoring: 'higher' },
+  { id: 'kirschkern-spucken', playMs: 48_000, scoring: 'higher' },
+  { id: 'wuerstchenkanone', playMs: 60_000, scoring: 'higher' },
 ];
 
 /**

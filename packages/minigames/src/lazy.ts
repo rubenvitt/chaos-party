@@ -156,6 +156,25 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ],
   ['wasserbomben', () => import('./wasserbomben/index.ts').then((m) => m.wasserbomben)],
   ['kreisel-kampf', () => import('./kreisel-kampf/index.ts').then((m) => m.kreiselKampf)],
+  ['dosen-roboter', () => import('./dosen-roboter/index.ts').then((m) => m.dosenRoboter)],
+  ['schneeball-fort', () => import('./schneeball-fort/index.ts').then((m) => m.schneeballFort)],
+  [
+    'giesskannen-garten',
+    () => import('./giesskannen-garten/index.ts').then((m) => m.giesskannenGarten),
+  ],
+  ['frisbee-hund', () => import('./frisbee-hund/index.ts').then((m) => m.frisbeeHund)],
+  ['kaktus-darts', () => import('./kaktus-darts/index.ts').then((m) => m.kaktusDarts)],
+  ['tomaten-torwand', () => import('./tomaten-torwand/index.ts').then((m) => m.tomatenTorwand)],
+  ['angel-auswurf', () => import('./angel-auswurf/index.ts').then((m) => m.angelAuswurf)],
+  [
+    'papierflieger-post',
+    () => import('./papierflieger-post/index.ts').then((m) => m.papierfliegerPost),
+  ],
+  [
+    'kirschkern-spucken',
+    () => import('./kirschkern-spucken/index.ts').then((m) => m.kirschkernSpucken),
+  ],
+  ['wuerstchenkanone', () => import('./wuerstchenkanone/index.ts').then((m) => m.wuerstchenkanone)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

@@ -181,6 +181,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'heissluft-korridor': ['kulisse-garten'], // MG-058
   wasserbomben: ['kulisse-garten'], // MG-059
   'kreisel-kampf': ['kulisse-spielzimmer'], // MG-060
+  'dosen-roboter': ['kulisse-spielzimmer'], // MG-061
+  'schneeball-fort': ['kulisse-wald'], // MG-062
+  'giesskannen-garten': ['kulisse-garten'], // MG-063
+  'frisbee-hund': ['kulisse-garten'], // MG-064
+  'kaktus-darts': ['kulisse-dachboden'], // MG-065
+  'tomaten-torwand': ['kulisse-kueche'], // MG-066
+  'angel-auswurf': ['kulisse-teich'], // MG-067
+  'papierflieger-post': ['kulisse-garten'], // MG-068
+  'kirschkern-spucken': ['kulisse-garten'], // MG-069
+  wuerstchenkanone: ['kulisse-kueche'], // MG-070
 };
 
 /**

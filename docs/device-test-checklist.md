@@ -1142,7 +1142,24 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | PK7 | Kurbelradio, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | PK8 | Mac-App mit `--autostart --minispiele=luftmatratze,kurbelradio,muehlrad-mehl,marshmallow-feuer,ruebenziehen,schaumschlaeger,zaehneputz-wette,heissluft-korridor,wasserbomben,kreisel-kampf --bild=/tmp/pk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/pk-mg-*-play.png` |
 
-## 60. Musik und neue Klänge (für CHAOS-260)
+## 60. Welle 7 „Zielen & Werfen“: zehn neue Minispiele (für CHAOS-100)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-100 · **Experiment:** EXP-057
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, alle zehn Spiele mit 100 ms Verspätung, Linux-Bildbaselines (Szene und Anleitung), vier Zielkreuze auf einem Fleck am Bild in 1920×1080. **Nicht** geprüft: Lesbarkeit vom Sofa am echten Fernseher, Zielen mit echten Daumen, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| ZW1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Dosen-Roboter, Schneeball-Fort, Gießkannen-Garten, Frisbee-Hund, Kaktus-Darts, Tomaten-Torwand, Angel-Auswurf, Papierflieger-Post, Kirschkern-Spucken, Würstchenkanone) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| ZW2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Dosen-Roboter, Gießkannen-Garten und Tomaten-Torwand | | Notiz |
+| ZW3 | Fernseher, vom Sofa (etwa 3 m), zu viert: Dosen-Roboter, Gießkannen-Garten, Tomaten-Torwand; alle zielen auf dieselbe Stelle | Jede Person findet ihr Zielkreuz sofort wieder, auch bei Rot-Grün-Schwäche über das Symbol | | Foto, Notiz |
+| ZW4 | iPhone und geteiltes iPad mit vier Zonen: Dosen-Roboter und Gießkannen-Garten | Das Zielkreuz lässt sich genau setzen, ohne zu zittern oder vorbeizurutschen | | Video |
+| ZW5 | Frisbee-Hund und Papierflieger-Post, ohne Erklärung | Kurve lenken und Vorhalten werden nach zwei, drei Würfen verstanden | | Notiz |
+| ZW6 | Angel-Auswurf, Schneeball-Fort und Kirschkern-Spucken am iPhone | Knöpfe lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
+| ZW7 | Tomaten-Torwand, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| ZW8 | Mac-App mit `--autostart --minispiele=dosen-roboter,schneeball-fort,giesskannen-garten,frisbee-hund,kaktus-darts,tomaten-torwand,angel-auswurf,papierflieger-post,kirschkern-spucken,wuerstchenkanone --bild=/tmp/zw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zw-mg-*-play.png` |
+
+## 61. Musik und neue Klänge (für CHAOS-260)
 
 **Stand:** 2026-12-24 · **Aufgabe:** CHAOS-260
 
