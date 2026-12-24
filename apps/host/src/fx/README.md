@@ -82,3 +82,11 @@ Höchstens 24 Ausbrüche gleichzeitig; jeder entsorgt sich nach dem Verglühen s
 
 `shake(stärke 0…1)`: höchstens 0,35 Einheiten Versatz, klingt in 380 ms linear ab. Der Versatz
 gilt nur fürs Rendern (vor dem Bild addiert, danach abgezogen).
+
+## Musik (CHAOS-260)
+
+`music.ts` wählt je Spielphase das Stück (Lobby, Brett, Minispiel, Finale; Brett und Minispiele wechseln mit der Runde), rein und für beide Hosts gleich. `musicPlayer.ts` spielt im Browser über `<audio>` und einen eigenen Lautstärkeregler neben den Klängen: weiches Überblenden, ein pausiertes Stück setzt später fort. In der Pause und während der Anleitung ist die Musik leiser.
+
+Auswahl und Lautstärke stehen in [`packages/assets/music.json`](../../../../packages/assets/music.json), Import mit `pnpm --filter @chaos-party/assets import:music`. Die Stücke stehen unter der Icons8-Lizenz, nicht unter der GPL (ADR-018, Nachtrag).
+
+Abschalten: `?music=0` (nur Musik) oder `?mute=1` (alles). Im Testmodus ist sie aus.

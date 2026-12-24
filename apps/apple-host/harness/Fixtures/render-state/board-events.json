@@ -358,6 +358,10 @@
     "rides": []
   },
   "minigame": null,
+  "music": {
+    "file": "board-1.mp3",
+    "gain": 0.5
+  },
   "final": null,
   "pause": {
     "paused": false,

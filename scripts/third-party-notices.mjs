@@ -59,6 +59,15 @@ function normalize(/** @type {string} */ text) {
 
 const RULE = '='.repeat(78);
 
+/** Die Musik (CHAOS-260) liegt nur den Hosts bei und steht nicht unter der GPL (ADR-018, Nachtrag). */
+const MUSIC_APPS = new Set(['@chaos-party/host', '@chaos-party/apple-host']);
+const MUSIC_NOTICE = [
+  'Ausnahme: Die Hintergrundmusik (music/ bzw. board-*, finale-*, lobby-*, minigame-*.mp3) stammt',
+  'von Icons8 (https://icons8.com/music, Komponist piccadillyCircus) und steht unter der Lizenz',
+  'von Icons8, nicht unter der GPL. Sie darf nicht einzeln weitergegeben oder anderswo genutzt werden.',
+  '',
+];
+
 /**
  * Baut den Text von THIRD-PARTY-NOTICES.txt (rein, ohne Dateizugriff).
  * @param {string} app Paketname der App
@@ -75,6 +84,7 @@ export function renderNotices(app, packages) {
     `Chaos Party selbst steht unter der GNU General Public License v3.0 (${PROJECT_LICENSE}),`,
     `siehe ${LICENSE_FILE}. Quellcode: ${SOURCE_URL}`,
     '',
+    ...(MUSIC_APPS.has(app) ? MUSIC_NOTICE : []),
     'Dieser Build enthält oder lädt die folgenden Pakete. Die Liste umfasst alle',
     'Laufzeit-Abhängigkeiten der App und ihrer Workspace-Pakete; Teile davon können beim',
     'Bündeln weggefallen sein. Jedes Paket steht unter seiner eigenen Lizenz:',

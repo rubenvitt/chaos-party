@@ -546,6 +546,10 @@
     ],
     "hud": "48 s · Anna 3 · Ben 1"
   },
+  "music": {
+    "file": "minigame-1.mp3",
+    "gain": 0.175
+  },
   "final": null,
   "pause": {
     "paused": true,

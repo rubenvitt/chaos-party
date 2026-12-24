@@ -104,6 +104,7 @@ import {
   scoreboardView,
   teamsView,
 } from './minigameView.ts';
+import { musicFor } from '../../host/src/fx/music.ts';
 import { createMinigameSounds } from './minigameSounds.ts';
 import { createNoticeTracker } from './notice.ts';
 import {
@@ -794,6 +795,7 @@ function create(env: HostEnv): ChaosHostInstance {
       }));
       const state: RenderState = {
         phase: contractPhase(),
+        music: musicFor(inGame() ? view : null, minigameShown()),
         lobby: {
           joinUrl: env.joinUrl,
           joinCode: env.joinCode,

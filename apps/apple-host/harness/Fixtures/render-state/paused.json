@@ -297,5 +297,9 @@
       }
     ]
   },
+  "music": {
+    "file": "board-1.mp3",
+    "gain": 0.175
+  },
   "final": null
 }

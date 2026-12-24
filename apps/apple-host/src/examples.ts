@@ -737,8 +737,22 @@ function pauseFor(example: ExampleBase): PauseState {
   }
 }
 
-/** Beispiele ohne die Felder, die fast immer gleich sind (`final`, `pause`, CHAOS-145). */
-type ExampleBase = Omit<RenderState, 'final' | 'pause'> &
+/** Musik passend zur Phase (CHAOS-260); in der Pause leiser, wie `apps/host/src/fx/music.ts`. */
+function exampleMusic(example: ExampleBase): RenderState['music'] {
+  switch (example.phase) {
+    case 'lobby':
+      return { file: 'lobby-1.mp3', gain: 0.5 };
+    case 'final':
+      return { file: 'finale-1.mp3', gain: 0.6 };
+    case 'paused':
+      return { file: example.minigame ? 'minigame-1.mp3' : 'board-1.mp3', gain: 0.175 };
+    default:
+      return { file: `${example.phase}-1.mp3`, gain: 0.5 };
+  }
+}
+
+/** Beispiele ohne die Felder, die fast immer gleich sind (`final`, `pause`, CHAOS-145; `music`). */
+type ExampleBase = Omit<RenderState, 'final' | 'pause' | 'music'> &
   Partial<Pick<RenderState, 'final' | 'pause'>>;
 
 const EXAMPLES: Readonly<Record<string, ExampleBase>> = {
@@ -1271,7 +1285,12 @@ export const RENDER_STATE_EXAMPLES: Readonly<Record<string, RenderState>> = Obje
   Object.entries({ ...EXAMPLES, 'minigame-practice-results': practiceResults() }).map(
     ([name, example]) => [
       name,
-      { ...example, final: example.final ?? null, pause: example.pause ?? pauseFor(example) },
+      {
+        ...example,
+        music: exampleMusic(example),
+        final: example.final ?? null,
+        pause: example.pause ?? pauseFor(example),
+      },
     ],
   ),
 );

@@ -55,6 +55,13 @@ describe('renderNotices', () => {
     expect(text.endsWith('MIT License\n')).toBe(true);
   });
 
+  it('nimmt die Musik nur bei den Hosts von der GPL aus (CHAOS-260)', () => {
+    for (const app of ['@chaos-party/host', '@chaos-party/apple-host']) {
+      expect(renderNotices(app, [ws]), app).toContain('Lizenz\nvon Icons8, nicht unter der GPL');
+    }
+    expect(renderNotices('@chaos-party/controller', [ws])).not.toContain('Icons8');
+  });
+
   it('ist unabhängig von der Reihenfolge der Pakete', () => {
     expect(renderNotices('x', [ws, babylon])).toBe(renderNotices('x', [babylon, ws]));
   });

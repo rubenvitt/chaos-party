@@ -1141,3 +1141,17 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | PK6 | Mühlrad-Mehl, Marshmallow-Feuer, Heißluft-Korridor, Wasserbomben-Füllen am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
 | PK7 | Kurbelradio, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | PK8 | Mac-App mit `--autostart --minispiele=luftmatratze,kurbelradio,muehlrad-mehl,marshmallow-feuer,ruebenziehen,schaumschlaeger,zaehneputz-wette,heissluft-korridor,wasserbomben,kreisel-kampf --bild=/tmp/pk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/pk-mg-*-play.png` |
+
+## 60. Musik und neue Klänge (für CHAOS-260)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-260
+
+Automatisch geprüft: Wahl je Phase und Runde, Überblenden, Dateien vorhanden, Lautheit der Dateien. **Nicht** geprüft: Niemand hat die Stücke bisher im Spiel gehört. Sie sind nach Titel und Kategorie ausgesucht.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| MU1 | Ganze Partie am Fernseher (Apple TV) mit Ton | Lobby, Brett, Minispiele und Finale haben eigene Musik, Wechsel ohne Knacken, nichts nervt nach zehn Runden | | Notiz je Stück |
+| MU2 | Dabei auf die Klänge achten | Klänge bleiben über der Musik gut hörbar, besonders „Du bist dran“ | | Notiz |
+| MU3 | Pause, dann weiter; Anleitung vor einem Minispiel | Musik wird leiser und danach wieder normal | | Notiz |
+| MU4 | Ein Stück bis zum Ende laufen lassen (Lobby, über zwei Minuten) | Die Schleife fällt nicht störend auf | | Notiz |
+| MU5 | PC-Host mit `?music=0`, Mac-App mit `--ohne-musik` | Keine Musik, Klänge laufen | | Notiz |

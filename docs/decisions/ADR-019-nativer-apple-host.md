@@ -232,3 +232,10 @@ In JavaScriptCore selbst (Swift-Harness und Selbsttest auf dem macOS-Runner der 
 - **Budget aufgeteilt** (`pnpm check:bundle`): Kern höchstens 3584 KiB, je Minispiel höchstens 16 KiB (sechs Spiele von vor dem Baukasten bzw. Schnellfeuer: 40 KiB), gesamt 5888 KiB = Kern + 200 × 11,5 KiB. So fällt ein zu schweres Spiel in seinem eigenen PR auf, nicht erst nach der zehnten Welle. Das Skript gibt dazu eine Prognose für 200 Spiele aus.
 - **Verworfen, Spiele einzeln nachladen:** Das brauchte einen neuen Weg im Vertrag mit Swift, viele Dateien in der Nutzlast und einen Ladezustand vor jedem Spiel. Es sparte nur den kleinen Spiele-Anteil; der Kern bliebe ganz.
 - **Neu bewerten,** wenn die Prognose über das Gesamtbudget steigt oder die App auf der Apple TV merklich langsamer startet (`Bündel geladen: … ms` im App-Log). Auf der echten Apple TV ist die neue Größe nicht gemessen.
+
+## Nachtrag 10 (2026-12-24, CHAOS-260): Hintergrundmusik
+
+- **Der JS-Kern wählt, Swift spielt.** `renderState().music` nennt Datei und Lautstärke; die Wahl trifft dieselbe reine Funktion wie im Browser-Host (`apps/host/src/fx/music.ts`).
+- **`AVAudioPlayer` statt der `AVAudioEngine` der Klänge:** Er liest die Datei laufend von der Platte, statt Minuten an Musik entpackt im Speicher zu halten, und schleift selbst.
+- Zustand statt Ereignis: Es gibt keine IDs. Nennt der Kern ein anderes Stück, blendet Swift über. Ein Stück, das schon lief, setzt dort fort, wo es aufgehört hat.
+- `--ohne-musik` schaltet nur die Musik ab, `--stumm` weiter alles.
