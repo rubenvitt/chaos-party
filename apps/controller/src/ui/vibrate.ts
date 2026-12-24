@@ -11,9 +11,6 @@ export function vibrate(pattern: readonly number[]) {
   }
 }
 
-/** Vibration beim Loslassen: der Wurf. */
-export const THROW_VIBRATION: readonly number[] = [35];
-
 /** Kurzer Schlag je Takt, solange der Würfel geschüttelt wird (CHAOS-263). */
 export function shakeVibration(power: number): readonly number[] | null {
   return power < 0.12 ? null : [Math.round(6 + 16 * power)];

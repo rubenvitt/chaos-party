@@ -497,6 +497,8 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
     await expect(page.getByTestId('board-banner')).toHaveText('Grün ist dran!');
     await expect(page.getByTestId('board-player-3')).toHaveAttribute('data-active', 'true');
     await feedDemo(page, 3);
+    // Erst fliegt der Würfel (0,85 s, CHAOS-263), dann steht die Zahl da.
+    await stepFrames(page, 60);
     await expect(page.getByTestId('board-messages')).toContainText('Grün würfelt 4!');
     await playUntilIdle(page);
     expect((await pawnSpaces(page))[3]).toBe('s40');
@@ -577,9 +579,9 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
       mask: hudMask(page),
     });
 
-    // Ereignis: Grün würfelt, kurzer Zoom auf die Figur.
+    // Ereignis: Grün würfelt, kurzer Zoom auf die Figur. Der Würfel ist noch unterwegs (CHAOS-263).
     await feedDemo(page, 3);
-    await stepFrames(page, 30);
+    await stepFrames(page, 45);
     cam = await camera();
     expect(cam?.kind).toBe('event');
     await settleGpu(page);
@@ -974,6 +976,76 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
     await expect(card).toHaveAttribute('data-stage', 'result');
     await expect(card).toContainText('Orange klaut 4 Münzen!');
     await expect(card).toContainText('Blau rettet 2 Münzen.');
+    expectNoProblems(problems);
+  });
+
+  test('Würfel: schwebt, wird geschüttelt, fliegt und liegt, erst dann die Zahl (CHAOS-263)', async ({
+    page,
+  }) => {
+    const problems = collectProblems(page);
+    await openBoard(page);
+    const base = await demoView(page, 0);
+    const view = { ...base, activeSlot: 3, prompt: null };
+    const seq = await page.evaluate(() => window.__chaos?.board?.nextEventSeq ?? 0);
+    await feed(page, {
+      v: PROTOCOL_VERSION,
+      type: 'board',
+      view: {
+        ...view,
+        gamePhase: 'roll',
+        prompt: {
+          id: 40,
+          slot: 3,
+          kind: 'roll',
+          title: 'Würfeln!',
+          options: [{ id: 'roll', label: 'Würfeln' }],
+          remainingMs: null,
+        },
+      },
+      events: [],
+      eventSeq: seq,
+    });
+    const dice = () => page.evaluate(() => window.__chaos?.board?.getDice() ?? []);
+    const messages = () =>
+      page.evaluate(() => window.__chaos?.board?.getHud().messages.join(' ') ?? '');
+    /** Belege ohne Vergleich: `WUERFEL_BELEG=<ordner>`. */
+    const beleg = async (name: string) => {
+      const dir = process.env.WUERFEL_BELEG;
+      if (!dir) return;
+      await settleGpu(page);
+      await page.screenshot({ path: `${dir}/host-${name}.png`, animations: 'disabled' });
+    };
+    await playUntilIdle(page);
+    await stepFrames(page, 150);
+    expect(await dice()).toHaveLength(1);
+    const [waiting] = await dice();
+    expect(waiting?.spaceId).toBe('s34');
+    expect(waiting?.scale).toBeCloseTo(1);
+    await beleg('1-schwebt');
+
+    for (let i = 0; i < 6; i++) {
+      await page.evaluate(() => window.__chaos?.board?.shake?.(3, 0.9));
+      await stepFrames(page, 5);
+    }
+    await beleg('2-schuetteln');
+
+    await feed(page, {
+      v: PROTOCOL_VERSION,
+      type: 'board',
+      view: { ...view, gamePhase: 'move' },
+      events: [{ type: 'dice-rolled', slot: 3, faces: [4], total: 4 }],
+      eventSeq: seq,
+    });
+    await stepFrames(page, 24);
+    await beleg('3-fliegt');
+    expect(await messages()).not.toContain('4');
+    await stepFrames(page, 45);
+    await beleg('4-liegt');
+    expect(await messages()).toContain('4');
+    const [landed] = await dice();
+    expect(landed?.height ?? 9).toBeLessThan(waiting?.height ?? 0);
+    await stepFrames(page, 150);
+    expect(await dice()).toEqual([]);
     expectNoProblems(problems);
   });
 });

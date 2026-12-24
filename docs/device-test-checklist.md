@@ -1173,3 +1173,19 @@ Automatisch geprüft (Linux): Regeln, KI in beiden Rollen, Duell über den echte
 | MK5 | Opfer mit Schild drückt B, einmal in der Ansage, einmal mittendrin | Das Duell endet sofort, nichts ist weg | | Notiz |
 | MK6 | Ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | MK7 | Mac-App und Apple TV: Münzklau gegen KI | Duell-Karte lesbar vom Sofa, der Balken läuft flüssig, beide Figuren sind im Bild | | Foto |
+
+## 62. Würfel schütteln und werfen (für CHAOS-263)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-263
+
+Automatisch geprüft (Linux): Kraft und Takt, Weiterleitung am Server, Würfelbewegung und oben liegende Seite, Halten/Wackeln/Loslassen mit simulierten Fingern (iPhone hoch/quer, iPad-Zonen), Bild am PC-Host. **Nicht** geprüft: echte Hände, Bewegungssensor und Haptik der iPhone-App, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| WU1 | iPhone im Browser: Würfelknopf halten, wackeln, loslassen | Der Würfel am Fernseher folgt ohne spürbare Verzögerung, fliegt beim Loslassen und zeigt die Zahl aus der Meldung | | Video |
+| WU2 | Knopf nur kurz antippen | Der Würfel fliegt sofort, niemand muss schütteln | | Notiz |
+| WU3 | iPhone-App: Knopf halten und das ganze iPhone schütteln | Haptik und Würfel werden stärker; das Bild dreht sich dabei nicht ins Querformat, das Handy bleibt sicher in der Hand | | Video |
+| WU4 | Beim Wackeln vom Knopf rutschen, bis an den Bildschirmrand | Der Wurf zählt trotzdem; keine Zurück-Geste, kein Scrollen, kein Zoom | | Video |
+| WU5 | Geteiltes iPad mit zwei und mit vier Zonen | Nur die Zone am Zug schüttelt; der Hinweis im Knopf ist lesbar | | Foto |
+| WU6 | Doppelwürfel einsetzen, dann würfeln | Zwei Würfel schweben, fliegen und liegen nebeneinander | | Foto |
+| WU7 | Mac-App und Apple TV: eine Runde mit KI | Die KI schüttelt kurz und wirft; die obere Seite passt zur Zahl, der Würfel verdeckt keine Figur | | Foto |

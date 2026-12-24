@@ -66,3 +66,14 @@ Ruben: „Der Nutzer braucht viel mehr Feedback wenn er dran ist“ und „Es da
 - **„Weiter“:** Nach der Feldwirkung öffnet `continueTimeoutMs > 0` einen Prompt `continue` in der Phase `space-event`. Sein Titel nennt das Ergebnis („+3 Münzen“, „Neues Item: Schild“). Ohne Tipp geht es nach 15 s ohne Meldung weiter; für getrennte Spieler gilt die übliche kurze Frist, KI-Plätze antworten selbst.
 - **Protokoll (v4-Nachtrag, additiv):** `PROMPT_KINDS` + `continue`, `ControllerBoardInfo.rolled` (Augensumme im laufenden Zug). Ältere native Apps zeigen `continue` als einfache Knopfliste.
 - **Unverändert:** Das Reaktionsfenster (Münzklau) behält Frist und eigenes Signal.
+
+## Nachtrag (2026-12-24, CHAOS-263): Würfel schütteln und werfen
+
+Ruben: „Würfeln muss auch interaktiver werden“.
+
+- **Geste:** Den Würfelknopf halten und wackeln schüttelt den Würfel, Loslassen wirft ihn. Ein kurzer Tipp, Tastatur und Bedienungshilfen werfen direkt. In der iPhone-App zählt beim Halten zusätzlich die Bewegung des ganzen Geräts (CoreMotion). Im Browser geht das nicht: `DeviceMotionEvent` braucht HTTPS, der Controller läuft im WLAN über HTTP.
+- **Die Geste ändert die Zahl nie.** Der Server lost wie bisher mit dem Seed aus, wenn `choose` ankommt. Die Kraft bestimmt nur Bewegung, Klappern und Umdrehungen. So bleibt das Spiel fair und reproduzierbar.
+- **Protokoll (v4-Nachtrag, additiv):** Controller-Nachricht und Host-Eingabe `shake` (`power` 0…1), Aktion `shake` neben `choose`, solange der eigene Prompt `roll` offen ist. Sonst verwirft der Server sie stillschweigend, damit ein spätes `shake` nach dem Wurf keinen Fehler zeigt.
+- **Großer Bildschirm:** `apps/host/src/board/dice.ts` rechnet Lage und Drehung ohne Babylon; PC und Apple-Host zeichnen dieselbe Bewegung (`renderState().board.dice`). Eine KI schüttelt von allein.
+- **Zahl erst nach der Landung:** Zahl und Meldung am Host erscheinen 0,85 s nach `dice-rolled`. Auf dem Handy steht so lange „Der Würfel rollt!“; `rolled` kommt erst mit dem nächsten Ereignis.
+- **Verworfen:** nur wischen (auf dem iPad in kleinen Zonen zu eng), Physik mit Havok (Ergebnis nicht vorgebbar, auf dem Apple-Host doppelt zu pflegen).

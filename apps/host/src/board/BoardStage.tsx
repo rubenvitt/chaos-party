@@ -4,7 +4,7 @@
  * die Regie je Frame, React liest den HUD-Schnappschuss der Regie (`useSyncExternalStore`).
  */
 import { DEFAULT_BOARD, getBoard } from '@chaos-party/game-core';
-import { parseServerToHostMessage } from '@chaos-party/protocol';
+import { parseServerToHostMessage, type SlotNumber } from '@chaos-party/protocol';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
 import type { FinaleSpeed, GpuBackend } from '../config.ts';
@@ -194,6 +194,13 @@ export function BoardStage({
                   }
                 : null;
             },
+            getDice: () =>
+              director.getFrame().dice.map((die) => ({
+                id: die.id,
+                spaceId: die.spaceId,
+                height: die.offset.y,
+                scale: die.scale,
+              })),
             getHud: () => {
               const view = director.getHud().view;
               return {
@@ -209,6 +216,9 @@ export function BoardStage({
                     if (!parsed.ok || parsed.message.type !== 'board') return false;
                     director.receive(parsed.message);
                     return true;
+                  },
+                  shake: (slot: SlotNumber, power: number) => {
+                    director.shake(slot, power);
                   },
                   demoMessages: createDemoMessages(),
                 }

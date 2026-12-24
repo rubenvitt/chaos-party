@@ -120,6 +120,9 @@ test('gleichzeitige Finger in zwei Zonen wählen je für den richtigen Slot', as
   await touch.down(2, await centerOf(choiceIn(page, 2, 'roll')));
   await expect(choiceIn(page, 1, 's20')).toHaveAttribute('data-pressed', 'true');
   await expect(choiceIn(page, 2, 'roll')).toHaveAttribute('data-pressed', 'true');
+  // Wer den Würfel hält, schüttelt ihn; geworfen wird erst beim Loslassen (CHAOS-263).
+  await expect.poll(() => fake.ofType('shake').at(-1)?.power ?? 0).toBeGreaterThan(0);
+  expect(fake.ofType('shake').every((m) => m.slot === 2)).toBe(true);
   expect(chooses()).toEqual([]);
   await touch.upAll();
 

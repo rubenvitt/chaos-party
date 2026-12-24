@@ -10,7 +10,7 @@ import { createShakeLoop, type ShakeLoop } from '../input/shake.ts';
 import { ChoiceFace } from './board.tsx';
 import { showShake } from './showShake.ts';
 import { useInterruption, useStableCallback } from './useInterruption.ts';
-import { shakeVibration, THROW_VIBRATION, vibrate } from './vibrate.ts';
+import { shakeVibration, vibrate } from './vibrate.ts';
 
 /** Der `click` nach dem Loslassen gehört zum selben Wurf. */
 const CLICK_AFTER_THROW_MS = 500;
@@ -96,7 +96,6 @@ export function RollButton({ choice, locked, chosen, onShake, onThrow }: RollBut
         loop.current?.release();
         setHeld(false);
         thrownAt.current = performance.now();
-        vibrate(THROW_VIBRATION);
         onThrow();
       }}
       onPointerCancel={cancel}

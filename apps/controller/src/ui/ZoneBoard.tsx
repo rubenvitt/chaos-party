@@ -78,7 +78,7 @@ import { createZoneTracker, type ZoneEffect, type ZoneTracker } from '../zones/z
 import { ChoiceFace, CountdownBar, ReactionBuzz, StatusBar, WaitingCard } from './board.tsx';
 import { RollHint } from './RollButton.tsx';
 import { showShake } from './showShake.ts';
-import { shakeVibration, THROW_VIBRATION, vibrate } from './vibrate.ts';
+import { shakeVibration, vibrate } from './vibrate.ts';
 import { CharacterPortrait } from './CharacterPortrait.tsx';
 import { readableTextColor, slotColorVars } from './color.ts';
 import { DuelCard } from './duel.tsx';
@@ -379,10 +379,7 @@ export function ZoneBoard({
             if (effect.stage === 'press') loop?.press(effect.point);
             else if (effect.stage === 'move') loop?.move(effect.point);
             else if (effect.stage === 'cancel') loop?.cancel();
-            else {
-              loop?.release();
-              vibrate(THROW_VIBRATION);
-            }
+            else loop?.release();
             break;
           }
           case 'secret':

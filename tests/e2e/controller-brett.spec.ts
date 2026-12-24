@@ -7,6 +7,7 @@ import {
   PROTOCOL_VERSION,
   VALID_CODE,
 } from './fixtures/fakeSession.ts';
+import { centerOf, TouchScreen } from './fixtures/touch.ts';
 
 /**
  * Brettphase am iPhone (CHAOS-22) gegen den Production-Build mit nachgebautem
@@ -139,7 +140,7 @@ test('Wartebildschirm: eigener Stand, wer dran ist, Minispiel, eigener Zug', asy
 
   fake.sendBoard(1, boardInfo({ gamePhase: 'move', activeSlot: 1, items: [] }));
   await expect(waiting).toHaveAttribute('data-kind', 'own-turn');
-  await expect(waiting).toContainText('Du bist dran!');
+  await expect(waiting).toContainText('Der Würfel rollt!');
   await expect(items).toContainText('Keine Items');
   await expectNoScrollOrZoom(page);
 });
@@ -248,6 +249,57 @@ test('Eigener Zug: Signal, Leuchtrahmen, Würfelzahl und „Weiter“ (CHAOS-261
 
   fake.sendBoard(1, boardInfo({ gamePhase: 'turn-start', activeSlot: 2 }));
   await expect(slot(page)).toHaveAttribute('data-own-turn', 'false');
+});
+
+test('Würfeln: halten und wackeln schüttelt, Loslassen wirft (CHAOS-263)', async ({
+  page,
+}, testInfo) => {
+  await joinBoard(page);
+  fake.sendBoard(1, boardInfo({ gamePhase: 'roll', activeSlot: 1 }), PROMPTS.roll(7));
+  const roll = choice(page, 'roll');
+  await expect(roll).toContainText('Halten und wackeln!');
+  await expect(page.getByTestId('turn-flare')).toBeHidden();
+  await beleg(page, 'wuerfel-bereit', testInfo.project.name);
+
+  const touch = await TouchScreen.create(page);
+  const middle = await centerOf(roll);
+  await touch.down(1, middle);
+  for (let i = 0; i < 12; i++) {
+    await touch.move(1, { x: middle.x + (i % 2 ? -70 : 70), y: middle.y }, 3);
+    await page.waitForTimeout(40);
+  }
+  await expect(roll).toHaveAttribute('data-shaking', 'true');
+  await expect(roll.getByText('Loslassen zum Werfen!')).toBeVisible();
+  const powers = () => fake.ofType('shake').map((m) => m.power);
+  await expect.poll(() => Math.max(0, ...powers())).toBeGreaterThan(0.3);
+  await beleg(page, 'wuerfel-geschuettelt', testInfo.project.name);
+  // Nichts geworfen, solange der Finger liegt; er darf dabei vom Knopf rutschen.
+  expect(chooses()).toEqual([]);
+  await touch.up(1);
+  await expect.poll(chooses).toHaveLength(1);
+  expect(chooses()[0]).toMatchObject({ promptId: 7, option: 'roll' });
+  await expect(roll).toHaveAttribute('data-shaking', 'false');
+
+  // Der Würfel fliegt noch: Die Zahl kommt erst, wenn er liegt.
+  fake.sendBoard(1, boardInfo({ gamePhase: 'move', activeSlot: 1 }));
+  await expect(page.getByTestId('board-waiting')).toContainText('Der Würfel rollt!');
+  await expectNoScrollOrZoom(page);
+});
+
+test('Würfeln: bricht das System die Berührung ab, wird nicht geworfen (CHAOS-263)', async ({
+  page,
+}) => {
+  await joinBoard(page);
+  fake.sendBoard(1, boardInfo({ gamePhase: 'roll', activeSlot: 1 }), PROMPTS.roll(7));
+  const touch = await TouchScreen.create(page);
+  await touch.down(1, await centerOf(choice(page, 'roll')));
+  await expect.poll(() => fake.ofType('shake').length).toBeGreaterThan(0);
+  await touch.cancelAll();
+  await expect.poll(() => fake.ofType('shake').at(-1)?.power).toBe(0);
+  await expect(choice(page, 'roll')).toHaveAttribute('data-shaking', 'false');
+  expect(chooses()).toEqual([]);
+  await choice(page, 'roll').tap();
+  await expect.poll(chooses).toHaveLength(1);
 });
 
 test('Erinnerung: offene Entscheidung meldet sich nach 8 s, nach dem Tipp nicht mehr (CHAOS-261)', async ({

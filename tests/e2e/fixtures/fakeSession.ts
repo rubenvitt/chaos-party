@@ -372,7 +372,7 @@ export class FakeSession {
 
   /**
    * Brettphase für einen Slot: Stand und optional eine offene Entscheidung (dann mit
-   * Aktion `choose`). Wechselt die Sitzung in Phase `board`.
+   * Aktion `choose`, beim Würfeln auch `shake`). Wechselt die Sitzung in Phase `board`.
    */
   sendBoard(slot: SlotNumber, board: ControllerBoardInfo, prompt?: PromptInfo) {
     this.phase = 'board';
@@ -380,7 +380,7 @@ export class FakeSession {
       slot,
       phase: 'board',
       layout: 'board',
-      actions: prompt ? ['choose'] : [],
+      actions: !prompt ? [] : prompt.kind === 'roll' ? ['choose', 'shake'] : ['choose'],
       board,
       ...(prompt && { prompt }),
     });
