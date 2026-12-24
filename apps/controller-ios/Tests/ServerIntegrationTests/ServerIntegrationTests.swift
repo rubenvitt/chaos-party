@@ -51,8 +51,10 @@ private let integrationTarget: JoinTarget? = {
     return JoinTarget(socketURL: url, joinCode: code)
 }()
 
+/// Obergrenze, kein Warten: Erfüllt sich die Bedingung früher, geht es sofort weiter. 5 s waren auf
+/// überlasteten CI-Runnern zu knapp (dort lief alles rund 30-mal langsamer als sonst).
 @MainActor
-private func eventually(_ timeout: Duration = .seconds(5), _ condition: () -> Bool) async -> Bool {
+private func eventually(_ timeout: Duration = .seconds(20), _ condition: () -> Bool) async -> Bool {
     let end = ContinuousClock.now + timeout
     while ContinuousClock.now < end {
         if condition() { return true }
@@ -90,7 +92,7 @@ struct ServerIntegrationTests {
         #expect(await eventually { session.state.ownContext?.layout == .wait })
 
         // 4. Heartbeat ack → RTT.
-        #expect(await eventually(.seconds(7)) { session.state.rttMs != nil })
+        #expect(await eventually() { session.state.rttMs != nil })
 
         // 5. Socket dies → reconnect with the token to the same slot, no new join.
         let first = try #require(recorder.transports.first)
