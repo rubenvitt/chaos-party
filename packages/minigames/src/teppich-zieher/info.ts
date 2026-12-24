@@ -11,9 +11,9 @@ export const TEPPICH_ZIEHER_INFO: MinigameInfo = {
   title: 'Teppich-Zieher',
   tagline: 'Wackelt dein Teppich? Dann nichts wie runter!',
   instructions: [
-    'Auf einem Teppich stehen zählt. Es passt nur eine Person.',
-    'A halten zieht den nächsten Teppich weg: Umgeworfen = 2.',
-    'Wer zieht, ist wehrlos. Renn hinein und wirf ihn um: 2!',
+    'Such dir einen Teppich und bleib drauf. Es passt nur eine Figur.',
+    'Halt A, um anderen den Teppich unter den Füßen wegzuziehen.',
+    'Wer zieht, ist wehrlos. Renn hinein und wirf die Person um!',
   ],
   controls: { joystick: 'Laufen', a: 'Ziehen', b: null },
   durationMs: 35_000,

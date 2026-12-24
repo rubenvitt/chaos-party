@@ -11,9 +11,9 @@ export const SCHLANGEN_SEILSPRINGEN_INFO: MinigameInfo = {
   title: 'Schlangen-Seilspringen',
   tagline: 'Hüpf über die Schlange. Sie findet das sehr lustig.',
   instructions: [
-    'A springt, wenn die Schlange unter dir durchschwingt.',
-    'Geschafft 1 Punkt, genau 2.',
-    'Zögert sie oben, ist das eine Finte: durchschaut 3 mehr!',
+    'Spring mit A, wenn die Schlange unter dir durchschwingt.',
+    'Je genauer du springst, desto besser.',
+    'Zögert sie oben, will sie dich reinlegen. Spring dann später!',
   ],
   controls: { joystick: null, a: 'Springen', b: null },
   durationMs: 35_000,

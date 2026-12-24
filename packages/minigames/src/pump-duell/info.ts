@@ -9,7 +9,10 @@ export const PUMP_DUELL_INFO: MinigameInfo = {
   category: 'arcade',
   title: 'Pump-Duell',
   tagline: 'Pumpt im Team den größeren Ballon auf!',
-  instructions: ['Tippe A so oft du kannst.', 'Der größere Team-Ballon gewinnt.'],
+  instructions: [
+    'Tipp A, so schnell du kannst. Dein Team pumpt mit.',
+    'Der größere Team-Ballon gewinnt.',
+  ],
   controls: { joystick: null, a: 'Pumpen', b: null },
   durationMs: 8_000,
   physics: false,

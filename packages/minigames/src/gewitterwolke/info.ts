@@ -11,9 +11,9 @@ export const GEWITTERWOLKE_INFO: MinigameInfo = {
   title: 'Gewitterwolke',
   tagline: 'Sie verfolgt immer die Führung!',
   instructions: [
-    'Sammle Sonnenstrahlen. Die Wolke jagt, wer vorne liegt.',
-    'Blitz kostet 3 Punkte, aber jetzt bist du aufgeladen!',
-    'A = Blitz an die nächste Figur weitergeben: klaut ihr 3.',
+    'Sammle Sonnenstrahlen. Die Wolke jagt immer, wer gerade führt.',
+    'Trifft dich der Blitz, verlierst du Punkte und bist aufgeladen.',
+    'Gib ihn mit A an jemanden neben dir weiter und klau dort Punkte!',
   ],
   controls: { joystick: 'Laufen', a: 'Blitz weiter', b: null },
   durationMs: 35_000,

@@ -11,9 +11,9 @@ export const PUDDING_GERANGEL_INFO: MinigameInfo = {
   title: 'Pudding-Gerangel',
   tagline: 'Wer hält sich auf der Kirsche, wenn der Pudding wackelt?',
   instructions: [
-    'Steh auf dem Kirschfleck – jede Sekunde gibt Punkte.',
-    'Der Pudding kippt, wo alle stehen. Nicht runterfallen!',
-    'A = Rempeln. Wer führt, trägt die wackelige Krone.',
+    'Stell dich auf den Kirschfleck und bleib da, so lange es geht.',
+    'Der Pudding kippt dahin, wo alle stehen. Fall nicht runter!',
+    'Mit A rempelst du andere weg, am besten die mit der Krone.',
   ],
   controls: { joystick: 'Laufen', a: 'Rempeln', b: null },
   durationMs: 30_000,

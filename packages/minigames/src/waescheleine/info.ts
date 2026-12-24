@@ -11,9 +11,9 @@ export const WAESCHELEINE_INFO: MinigameInfo = {
   title: 'Wäscheleine im Wind',
   tagline: 'Klammer die Wäsche fest, bevor der Wind sie holt!',
   instructions: [
-    'A klammert, wenn ein Wäschestück genau unter der Klammer ist.',
-    'Socke 1, Hemd 2, Laken 8. Genau getroffen: 1 mehr.',
-    'Böen treiben die Leine an. Ins Leere geklammert? Kurz warten.',
+    'Drück A, wenn ein Wäschestück genau unter der Klammer hängt.',
+    'Große Laken bringen am meisten, kleine Socken nur ein bisschen.',
+    'Achte auf den Wind, er schiebt die Leine. Daneben kostet Zeit.',
   ],
   controls: { joystick: null, a: 'Klammern', b: null },
   durationMs: 40_000,

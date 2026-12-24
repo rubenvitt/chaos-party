@@ -11,9 +11,9 @@ export const WACKELFLOSS_INFO: MinigameInfo = {
   title: 'Wackelfloß',
   tagline: 'Festkrallen oder Fische fangen?',
   instructions: [
-    'Das Floß kippt, wo alle stehen. Fische an Deck zählen 1.',
-    'A halten = festkrallen. Wer einen Baumstamm aushält: 1.',
-    'Reinlaufen schubst. Wer baden geht, verliert 2.',
+    'Sammle Fische an Deck. Das Floß kippt dahin, wo alle stehen.',
+    'Rauscht ein Baumstamm an, krall dich kurz vorher mit A fest.',
+    'Du darfst auch schubsen. Aber wer baden geht, verliert Punkte.',
   ],
   controls: { joystick: 'Laufen', a: 'Festkrallen', b: null },
   durationMs: 35_000,

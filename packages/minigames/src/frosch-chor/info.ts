@@ -11,9 +11,9 @@ export const FROSCH_CHOR_INFO: MinigameInfo = {
   title: 'Frosch-Chor',
   tagline: 'Quak im Takt der Wellen und sing dich ins Solo!',
   instructions: [
-    'Drück A, wenn die Welle deine Seerose erreicht: Quak!',
-    'Goldene Welle: A halten, bis die zweite Welle ankommt.',
-    'Schlusston genau? Wer hinten liegt, singt dann das Solo: ×3!',
+    'Drück A, sobald die Welle deine Seerose erreicht. Quak!',
+    'Bei goldenen Wellen hältst du A, bis die zweite Welle da ist.',
+    'Triff den Schlusston! Wer weit hinten liegt, darf dann solo ran.',
   ],
   controls: { joystick: null, a: 'Quaken', b: null },
   durationMs: 40_000,

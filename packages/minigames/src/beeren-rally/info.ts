@@ -10,9 +10,9 @@ export const BEEREN_RALLY_INFO: MinigameInfo = {
   title: 'Beeren-Rally',
   tagline: 'Wer hat zuerst 24 Beeren im Nest?',
   instructions: [
-    'Am Busch füllt sich dein Korb. Voll ist er, aber schwer!',
-    'B leert ihn in dein Nest. Wer zuerst 24 hat, gewinnt.',
-    'A wirft eine Beere: Auf dem Matsch rutschen andere aus.',
+    'Füll am Busch deinen Korb. Je voller er ist, desto lahmer du.',
+    'Lauf zu deinem Nest und kipp die Beeren mit B hinein.',
+    'Wirst du verfolgt? Wirf mit A eine Beere, darauf rutscht man.',
   ],
   controls: { joystick: 'Rennen', a: 'Beere werfen', b: 'Ausleeren' },
   durationMs: 45_000,

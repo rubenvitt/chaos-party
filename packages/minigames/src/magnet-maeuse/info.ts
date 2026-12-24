@@ -11,9 +11,9 @@ export const MAGNET_MAEUSE_INFO: MinigameInfo = {
   title: 'Magnet-Mäuse',
   tagline: 'Zieh die meisten Schrauben an und klau dir den Rest!',
   instructions: [
-    'Fahr zu den Schrauben: Dein Magnet zieht sie an.',
-    'A stößt ab: Mäuse in der Nähe verlieren Schrauben.',
-    'Am Ende zählt, was an dir klebt.',
+    'Fahr zu den Schrauben, dein Magnet zieht sie von allein an.',
+    'Mit A stößt du alles ab. Mäuse neben dir verlieren Schrauben!',
+    'Am Ende zählt nur, was noch an dir klebt.',
   ],
   controls: { joystick: 'Fahren', a: 'Abstoßen', b: null },
   durationMs: 35_000,

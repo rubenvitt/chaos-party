@@ -11,9 +11,9 @@ export const AMPEL_RASER_INFO: MinigameInfo = {
   title: 'Ampel-Raser',
   tagline: 'Bei Gelb wird es schnell, bei Rot wird es peinlich.',
   instructions: [
-    'A halten: Gas. Loslassen: bremsen. Zuerst im Ziel gewinnt.',
-    'Gelb blinkt: Turbo! Aber keiner weiß, wie lange es dauert.',
-    'Wer bei Rot noch rollt, wird geblitzt und muss zurück.',
+    'Halt A und rase ins Ziel. Zum Bremsen lässt du einfach los.',
+    'Bei Gelb hast du Turbo, aber niemand weiß, wie lange noch.',
+    'Wer bei Rot noch rollt, wird geblitzt und muss ein Stück zurück.',
   ],
   controls: { joystick: null, a: 'Gas', b: null },
   durationMs: 45_000,
