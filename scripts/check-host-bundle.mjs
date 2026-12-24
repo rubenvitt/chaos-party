@@ -13,8 +13,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-/** Obergrenze Start roh in Bytes (Stand CHAOS-53: ≈ 404 kB, davon React-DOM ≈ 200 kB). */
-const BUDGET_BYTES = 520 * 1024;
+/**
+ * Obergrenze Start roh in Bytes (Stand CHAOS-53: ≈ 404 kB, davon React-DOM ≈ 200 kB; CHAOS-98:
+ * 520 kB mit 58 Spielen, denn Titel und Anleitungen aller Spiele liegen im Start).
+ */
+const BUDGET_BYTES = 560 * 1024;
 /**
  * Höchstzahl Dateien im Start (Stand CHAOS-86: 6). Fängt ab, wenn Rolldown je Minispiel eine
  * eigene Datei in den Start legt (z. B. je Steckbrief `info.ts`, siehe `codeSplitting` in

@@ -162,6 +162,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'glockenspiel-kette': ['kulisse-spielzimmer'], // MG-038
   'kanu-paddel': ['kulisse-teich'], // MG-039
   'eichhoernchen-schanze': ['kulisse-wald'], // MG-040
+  'maulwurf-beet': ['kulisse-garten'], // MG-041
+  'wasserpistolen-duell': ['kulisse-garten'], // MG-042
+  'ampel-raser': ['kulisse-spielzimmer'], // MG-043
+  farbklatsch: ['kulisse-dachboden'], // MG-044
+  fliegenklatsche: ['kulisse-kueche'], // MG-046
+  'popcorn-topf': ['kulisse-kueche'], // MG-047
+  'eulen-starren': ['kulisse-wald'], // MG-048
+  tierfoto: ['kulisse-teich'], // MG-049
+  'heisse-kartoffel': ['kulisse-wald'], // MG-050
 };
 
 /**

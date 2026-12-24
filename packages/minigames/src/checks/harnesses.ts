@@ -107,6 +107,24 @@ import { KANU_BOT_ADAPTER, KANU_INTRUDERS } from '../kanu-paddel/bot.ts';
 import { KANU_PADDEL_INFO } from '../kanu-paddel/info.ts';
 import { SCHANZE_BOT_ADAPTER, SCHANZE_INTRUDERS } from '../eichhoernchen-schanze/bot.ts';
 import { EICHHOERNCHEN_SCHANZE_INFO } from '../eichhoernchen-schanze/info.ts';
+import { BEET_BOT_ADAPTER, BEET_INTRUDERS } from '../maulwurf-beet/bot.ts';
+import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
+import { DUELL_BOT_ADAPTER, DUELL_INTRUDERS } from '../wasserpistolen-duell/bot.ts';
+import { WASSERPISTOLEN_DUELL_INFO } from '../wasserpistolen-duell/info.ts';
+import { AMPEL_BOT_ADAPTER, AMPEL_INTRUDERS } from '../ampel-raser/bot.ts';
+import { AMPEL_RASER_INFO } from '../ampel-raser/info.ts';
+import { KLECKS_BOT_ADAPTER, KLECKS_INTRUDERS } from '../farbklatsch/bot.ts';
+import { FARBKLATSCH_INFO } from '../farbklatsch/info.ts';
+import { FLIEGEN_BOT_ADAPTER, FLIEGEN_INTRUDERS } from '../fliegenklatsche/bot.ts';
+import { FLIEGENKLATSCHE_INFO } from '../fliegenklatsche/info.ts';
+import { POPCORN_BOT_ADAPTER, POPCORN_INTRUDERS } from '../popcorn-topf/bot.ts';
+import { POPCORN_TOPF_INFO } from '../popcorn-topf/info.ts';
+import { EULEN_BOT_ADAPTER, EULEN_INTRUDERS } from '../eulen-starren/bot.ts';
+import { EULEN_STARREN_INFO } from '../eulen-starren/info.ts';
+import { FOTO_BOT_ADAPTER, FOTO_INTRUDERS } from '../tierfoto/bot.ts';
+import { TIERFOTO_INFO } from '../tierfoto/info.ts';
+import { KARTOFFEL_BOT_ADAPTER, KARTOFFEL_INTRUDERS } from '../heisse-kartoffel/bot.ts';
+import { HEISSE_KARTOFFEL_INFO } from '../heisse-kartoffel/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
 import {
@@ -567,5 +585,50 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: EICHHOERNCHEN_SCHANZE_INFO,
     adapter: SCHANZE_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (zu früher Absprung)'), ...SCHANZE_INTRUDERS],
+  }),
+  [MAULWURF_BEET_INFO.id]: kitHarness({
+    info: MAULWURF_BEET_INFO,
+    adapter: BEET_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (haut blind)'), ...BEET_INTRUDERS],
+  }),
+  [WASSERPISTOLEN_DUELL_INFO.id]: kitHarness({
+    info: WASSERPISTOLEN_DUELL_INFO,
+    adapter: DUELL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (nur Tropfen)'), ...DUELL_INTRUDERS],
+  }),
+  [AMPEL_RASER_INFO.id]: kitHarness({
+    info: AMPEL_RASER_INFO,
+    adapter: AMPEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (stottert)'), ...AMPEL_INTRUDERS],
+  }),
+  [FARBKLATSCH_INFO.id]: kitHarness({
+    info: FARBKLATSCH_INFO,
+    adapter: KLECKS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (A und B zugleich)'), ...KLECKS_INTRUDERS],
+  }),
+  [FLIEGENKLATSCHE_INFO.id]: kitHarness({
+    info: FLIEGENKLATSCHE_INFO,
+    adapter: FLIEGEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (haut ständig)'), ...FLIEGEN_INTRUDERS],
+  }),
+  [POPCORN_TOPF_INFO.id]: kitHarness({
+    info: POPCORN_TOPF_INFO,
+    adapter: POPCORN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Deckel klappert)'), ...POPCORN_INTRUDERS],
+  }),
+  [EULEN_STARREN_INFO.id]: kitHarness({
+    info: EULEN_STARREN_INFO,
+    adapter: EULEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (blinzelt ständig)'), ...EULEN_INTRUDERS],
+  }),
+  [TIERFOTO_INFO.id]: kitHarness({
+    info: TIERFOTO_INFO,
+    adapter: FOTO_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (Film sofort leer)'), ...FOTO_INTRUDERS],
+  }),
+  [HEISSE_KARTOFFEL_INFO.id]: kitHarness({
+    info: HEISSE_KARTOFFEL_INFO,
+    adapter: KARTOFFEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (verbrennt sich)'), ...KARTOFFEL_INTRUDERS],
   }),
 };

@@ -1107,3 +1107,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | TR6 | Frosch-Chor am iPhone | A zwei Schläge halten klappt; langes Halten öffnet kein Kontextmenü | | Video |
 | TR7 | iPad-Zone: Raupen-Metronom, Kanu-Paddel | Links und rechts in beiden Zonen gleichzeitig bedienbar | | Video |
 | TR8 | Mac-App mit `--autostart --minispiele=specht-trommel,frosch-chor,schlangen-seilspringen,waescheleine,raupen-metronom,zwoelf-uhr-stopp,glockenspiel-kette,kanu-paddel,eichhoernchen-schanze --bild=/tmp/tr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/tr-mg-*-play.png` |
+
+## 58. Welle 5 „Reflex & Reaktion“: neun neue Minispiele (für CHAOS-98)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-98 · **Experiment:** EXP-055
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, ein Bot mit 100 ms Verspätung je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: echte Verzögerung von iPhone und Fernseher, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RR1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Maulwurf-Beet, Wasserpistolen-Duell, Ampel-Raser, Farbklatsch, Fliegenklatsche, Popcorn-Topf, Eulen-Starren, Tierfoto, Heiße Kartoffel) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| RR2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Maulwurf-Beet, Fliegenklatsche und Kuckucks-Klatsche | | Notiz |
+| RR3 | Maulwurf-Beet und Fliegenklatsche, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung; ein Schlag, der am Bildschirm trifft, zählt auch | | Notiz, RTT aus der Messanzeige |
+| RR4 | Tierfoto am Fernseher mit und ohne Spielmodus und an der Apple TV | Nach zwei Fotos sitzt das Tier dort im Bild, wo man ausgelöst hat | | Notiz |
+| RR5 | Farbklatsch und Ampel-Raser mit einer Person mit Farbsehschwäche, sonst in Graustufen | Kleckse sind über Zeichen und Tropfenzahl, die Ampel über die Lage der Lampen zu erkennen | | Notiz |
+| RR6 | Ampel-Raser, Popcorn-Topf am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
+| RR7 | iPad-Zone: Farbklatsch, Maulwurf-Beet | In beiden Zonen gleichzeitig bedienbar | | Video |
+| RR8 | Mac-App mit `--autostart --minispiele=maulwurf-beet,wasserpistolen-duell,ampel-raser,farbklatsch,fliegenklatsche,popcorn-topf,eulen-starren,tierfoto,heisse-kartoffel --bild=/tmp/rr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rr-mg-*-play.png` |

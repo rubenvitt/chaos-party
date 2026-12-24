@@ -46,6 +46,11 @@ export class NodePool<T extends Toggleable, K = number> {
     this.free.push(item);
   }
 
+  /** Gibt alles zurück, was nicht (mehr) in `live` steht (CHAOS-98). */
+  retain(live: ReadonlySet<K>): void {
+    for (const key of [...this.used.keys()]) if (!live.has(key)) this.release(key);
+  }
+
   releaseAll(): void {
     for (const key of [...this.used.keys()]) this.release(key);
   }

@@ -60,6 +60,15 @@ import { zwoelfUhrStopp } from './zwoelf-uhr-stopp/index.ts';
 import { glockenspielKette } from './glockenspiel-kette/index.ts';
 import { kanuPaddel } from './kanu-paddel/index.ts';
 import { eichhoernchenSchanze } from './eichhoernchen-schanze/index.ts';
+import { maulwurfBeet } from './maulwurf-beet/index.ts';
+import { wasserpistolenDuell } from './wasserpistolen-duell/index.ts';
+import { ampelRaser } from './ampel-raser/index.ts';
+import { farbklatsch } from './farbklatsch/index.ts';
+import { fliegenklatsche } from './fliegenklatsche/index.ts';
+import { popcornTopf } from './popcorn-topf/index.ts';
+import { eulenStarren } from './eulen-starren/index.ts';
+import { tierfoto } from './tierfoto/index.ts';
+import { heisseKartoffel } from './heisse-kartoffel/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -116,6 +125,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   glockenspielKette,
   kanuPaddel,
   eichhoernchenSchanze,
+  maulwurfBeet,
+  wasserpistolenDuell,
+  ampelRaser,
+  farbklatsch,
+  fliegenklatsche,
+  popcornTopf,
+  eulenStarren,
+  tierfoto,
+  heisseKartoffel,
   pumpDuell,
   pumpSolo,
   pumpRiese,

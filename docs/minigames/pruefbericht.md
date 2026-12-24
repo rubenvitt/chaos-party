@@ -59,6 +59,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | glockenspiel-kette | 200 | 9 % | 5 % | 15,0 | 2 % | 74 % | 0,00 (Dauerdrücken (wildes Läuten)) | 1,3 |
 | kanu-paddel | 200 | 0 % | 2 % | 10,6 | 8 % | 69 % | 0,69 (Sturer Wechsel ohne Lenken) | 2,5 |
 | eichhoernchen-schanze | 200 | 3 % | 7 % | 10,7 | 3 % | 93 % | 0,00 (Dauerdrücken (zu früher Absprung)) | 0,8 |
+| maulwurf-beet | 200 | 18 % | 8 % | 1,6 | 6 % | 41 % | 0,01 (Dauerdrücken (haut blind)) | 1,4 |
+| wasserpistolen-duell | 200 | 16 % | 10 % | 4,5 | 5 % | 75 % | 0,38 (Spritzt bei jedem Wort) | 1,0 |
+| ampel-raser | 200 | 0 % | 3 % | 5,2 | 10 % | 37 % | 0,11 (Brav (fährt nur bei Grün)) | 1,4 |
+| farbklatsch | 200 | 19 % | 11 % | 5,2 | 7 % | 69 % | 0,00 (Dauerdrücken (A und B zugleich)) | 0,8 |
+| fliegenklatsche | 200 | 8 % | 16 % | 4,6 | 8 % | 95 % | 0,41 (Dauerdrücken (haut ständig)) | 3,4 |
+| popcorn-topf | 200 | 7 % | 9 % | 10,1 | 8 % | 85 % | 0,00 (Dauerdrücken (Deckel klappert)) | 2,6 |
+| eulen-starren | 200 | 7 % | 14 % | 1,4 | 17 % | 44 % | 0,38 (Stur (blinzelt nie)) | 1,1 |
+| tierfoto | 200 | 2 % | 18 % | 3,5 | 17 % | 39 % | 0,65 (Knipser (sobald im Rahmen)) | 1,0 |
+| heisse-kartoffel | 200 | 7 % | 23 % | 5,0 | 12 % | 38 % | 1,39 (Gierig (wartet auf Stufe 5)) | 1,2 |
 
 ## Ergebnis je Spiel
 
@@ -111,6 +120,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **glockenspiel-kette:** besteht
 - **kanu-paddel:** besteht
 - **eichhoernchen-schanze:** besteht
+- **maulwurf-beet:** besteht
+- **wasserpistolen-duell:** besteht
+- **ampel-raser:** besteht
+- **farbklatsch:** besteht
+- **fliegenklatsche:** besteht
+- **popcorn-topf:** besteht
+- **eulen-starren:** besteht
+- **tierfoto:** besteht
+- **heisse-kartoffel:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -223,6 +241,29 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | kanu-paddel | Sturer Wechsel ohne Lenken | 0,69 |
 | eichhoernchen-schanze | Dauerdrücken (zu früher Absprung) | 0,00 |
 | eichhoernchen-schanze | Springt immer an der Kante | 0,00 |
+| maulwurf-beet | Dauerdrücken (haut blind) | 0,01 |
+| maulwurf-beet | Goldgierig (haut nur Gold) | 0,00 |
+| wasserpistolen-duell | Dauerdrücken (nur Tropfen) | 0,00 |
+| wasserpistolen-duell | Spritzt bei jedem Wort | 0,38 |
+| wasserpistolen-duell | Pumpt erst bei „LOS“ | 0,00 |
+| ampel-raser | Dauerdrücken (stottert) | 0,00 |
+| ampel-raser | Vollgas (bremst nie) | 0,04 |
+| ampel-raser | Brav (fährt nur bei Grün) | 0,11 |
+| farbklatsch | Dauerdrücken (A und B zugleich) | 0,00 |
+| farbklatsch | Neinsager (drückt immer B) | 0,00 |
+| fliegenklatsche | Dauerdrücken (haut ständig) | 0,41 |
+| fliegenklatsche | Trampel (schleicht nie) | 0,00 |
+| popcorn-topf | Dauerdrücken (Deckel klappert) | 0,00 |
+| popcorn-topf | Immer offen | 0,00 |
+| popcorn-topf | Angsthase (sichert sofort) | 0,00 |
+| eulen-starren | Dauerdrücken (blinzelt ständig) | 0,00 |
+| eulen-starren | Stur (blinzelt nie) | 0,38 |
+| eulen-starren | Vorsichtig (blinzelt früh) | 0,02 |
+| tierfoto | Dauerdrücken (Film sofort leer) | 0,00 |
+| tierfoto | Knipser (sobald im Rahmen) | 0,65 |
+| heisse-kartoffel | Dauerdrücken (verbrennt sich) | 1,04 |
+| heisse-kartoffel | Sofort weg damit | 1,36 |
+| heisse-kartoffel | Gierig (wartet auf Stufe 5) | 1,39 |
 
 ## Vielfalts-Steckbriefe
 
@@ -277,3 +318,12 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | glockenspiel-kette | reagieren | meiste | strecke | verfolger | A | FFA | ruhig | spielzimmer | kuckucks-klatsche | 3 / 7 |
 | kanu-paddel | rennen | zuerst | strecke | verfolger | AB | FFA | hektisch | teich | beeren-rally | 3 / 7 |
 | eichhoernchen-schanze | timen | meiste | bahnen | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |
+| maulwurf-beet | zielen | ueberleben | eigenbereiche | draufsicht | SA | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
+| wasserpistolen-duell | pumpen | meiste | eckig | fest | A | FFA | ruhig | garten | kuckucks-klatsche | 3 / 7 |
+| ampel-raser | fahren | zuerst | bahnen | verfolger | A | FFA | wechselnd | spielzimmer | magnet-maeuse | 3 / 7 |
+| farbklatsch | reagieren | genau | frei | fest | AB | FFA | hektisch | dachboden | teppich-zieher | 3 / 7 |
+| fliegenklatsche | zielen | meiste | rund | fest | SA | FFA | wechselnd | kueche | sockenregen | 3 / 7 |
+| popcorn-topf | sammeln | meiste | frei | schraeg | A | FFA | wechselnd | kueche | pudding-gerangel | 3 / 7 |
+| eulen-starren | zocken | meiste | buehne | seite | A | FFA | ruhig | wald | kuckucks-klatsche | 3 / 7 |
+| tierfoto | zielen | genau | strecke | seite | A | FFA | hektisch | teich | seifenblasen-platzer | 3 / 7 |
+| heisse-kartoffel | zocken | meiste | rund | fest | A | FFA | hektisch | wald | sockenregen | 3 / 7 |
