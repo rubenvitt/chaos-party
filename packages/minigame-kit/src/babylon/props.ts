@@ -5,6 +5,7 @@
  */
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { buildParts, type PropPart } from './parts.ts';
+import { NodePool } from './pool.ts';
 import { PROP_PARTS, type PropPartsId } from './propParts.ts';
 import type { MinigameStage, PropFallbackParts, StageProp } from './stage.ts';
 
@@ -91,4 +92,19 @@ function place(node: TransformNode, options: PropOptions): void {
   node.position.set(options.x ?? 0, options.y ?? 0, options.z ?? 0);
   if (options.turn !== undefined) node.rotation.y = options.turn;
   if (options.scale !== undefined) node.scaling.setAll(options.scale);
+}
+
+/**
+ * Vorrat gleicher eigener Requisiten der Rolle `role`: `warm` Stück entstehen schon beim Aufbau,
+ * damit im Lauf nichts ruckelt. Schlüssel im Vorrat ist die Nummer aus der Logik.
+ */
+export async function propPool(
+  stage: MinigameStage,
+  role: string,
+  parts: readonly PropPart[],
+  warm: number,
+): Promise<NodePool<TransformNode>> {
+  const pool = new NodePool(() => buildProp(stage, role, parts, stage.count));
+  await pool.warm(stage, warm);
+  return pool;
 }

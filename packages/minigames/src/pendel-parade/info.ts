@@ -1,0 +1,24 @@
+import type { MinigameInfo } from '@chaos-party/minigame-sdk';
+
+/**
+ * Pendel-Parade (MG-013, CHAOS-95): Über einen schmalen Steg pendeln, an fünf schweren Pendeln
+ * vorbei. Kniff: Ein Pendel bleibt plötzlich oben hängen und schwingt in einem anderen Takt weiter.
+ */
+export const PENDEL_PARADE_INFO: MinigameInfo = {
+  id: 'pendel-parade',
+  category: 'arcade',
+  title: 'Pendel-Parade',
+  tagline: 'Hin und her über den Steg!',
+  instructions: [
+    'Lauf links und rechts zwischen den Ufern hin und her.',
+    'Jedes Pendel hinter dir zählt 1, jedes Ufer 3 Punkte.',
+    'Blinkt ein Pendel, wechselt es gleich den Takt!',
+  ],
+  controls: { joystick: 'Laufen', a: null, b: null },
+  durationMs: 35_000,
+  physics: false,
+  scoring: 'higher',
+  scoreUnit: 'Punkte',
+  family: 'ausweichen-ueberleben',
+  ipadZone: true,
+};

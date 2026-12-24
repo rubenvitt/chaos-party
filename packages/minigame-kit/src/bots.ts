@@ -20,7 +20,7 @@ import {
   type MinigameRng,
   type Slot,
 } from '@chaos-party/minigame-sdk';
-import type { Point } from './geometry.ts';
+import { insideBounds, type Bounds, type Point } from './geometry.ts';
 import { LeadTracker } from './scoreboard.ts';
 
 export interface BotProfile {
@@ -165,6 +165,18 @@ export function stickTo(
   const [dx, dz] = [to.x - from.x, to.z - from.z];
   if (Math.hypot(dx, dz) <= stopAt) return { x: 0, y: 0 };
   return noisyStick(Math.atan2(dz, dx), profile, rng);
+}
+
+/**
+ * Punkte, zu denen ein Bot ausweichen kann: der eigene Platz zuerst, dann `directions` Punkte im
+ * Abstand `step` ringsum, soweit sie in `bounds` liegen. Wie sicher ein Punkt ist, weiß das Spiel.
+ */
+export function spotsAround(at: Point, step: number, bounds: Bounds, directions = 12): Point[] {
+  const ring = Array.from({ length: directions }, (_, index) => {
+    const angle = (index / directions) * Math.PI * 2;
+    return { x: at.x + Math.cos(angle) * step, z: at.z + Math.sin(angle) * step };
+  });
+  return [{ x: at.x, z: at.z }, ...ring.filter(({ x, z }) => insideBounds(x, z, bounds))];
 }
 
 /**

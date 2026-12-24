@@ -407,3 +407,42 @@ export function stepLane(walker: LaneWalker, dt: number, speed: number, halfX: n
   walker.x = Math.max(-halfX, Math.min(halfX, x));
   if (isLaneMoving(walker)) walker.facing = walker.stickX > 0 ? 1 : -1;
 }
+
+// ---------------------------------------------------------------------------
+// Springen (Familie „Ausweichen & Überleben“, CHAOS-95)
+// ---------------------------------------------------------------------------
+
+/** Sprungzustand einer Figur (`NO_HOP` als Anfang), auf der Spielzeit-Achse. */
+export interface HopState {
+  hopAt: number;
+  hopUntil: number;
+  hopReadyAt: number;
+}
+
+export const NO_HOP: Readonly<HopState> = { hopAt: -1, hopUntil: 0, hopReadyAt: 0 };
+
+export interface HopRules {
+  /** Zeit in der Luft und Pause nach der Landung, in s. */
+  readonly airS: number;
+  readonly restS: number;
+}
+
+export function isHopping(hop: HopState, now: number): boolean {
+  return now < hop.hopUntil;
+}
+
+/** Springt ab, wenn die Figur steht und die Pause vorbei ist; liefert, ob es geklappt hat. */
+export function tryHop(hop: HopState, now: number, rules: HopRules): boolean {
+  if (now < hop.hopReadyAt) return false;
+  hop.hopAt = now;
+  hop.hopUntil = now + rules.airS;
+  hop.hopReadyAt = hop.hopUntil + rules.restS;
+  return true;
+}
+
+/** Höhe über dem Boden (Parabel mit Scheitel `apex`), 0 am Boden. */
+export function hopHeight(hop: HopState, now: number, apex: number): number {
+  if (!isHopping(hop, now)) return 0;
+  const p = Math.max(0, (now - hop.hopAt) / (hop.hopUntil - hop.hopAt));
+  return 4 * apex * p * (1 - p);
+}

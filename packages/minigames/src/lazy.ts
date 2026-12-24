@@ -43,6 +43,15 @@ import { SEIFENBLASEN_PLATZER_INFO } from './seifenblasen-platzer/info.ts';
 import { GOLDFISCH_TEICH_INFO } from './goldfisch-teich/info.ts';
 import { STERNSCHNUPPEN_INFO } from './sternschnuppen/info.ts';
 import { KIRSCHBAUM_RUETTELN_INFO } from './kirschbaum-ruetteln/info.ts';
+import { KEGELKUGEL_ALLEE_INFO } from './kegelkugel-allee/info.ts';
+import { PENDEL_PARADE_INFO } from './pendel-parade/info.ts';
+import { IGEL_KREUZUNG_INFO } from './igel-kreuzung/info.ts';
+import { PFANNKUCHEN_WENDE_INFO } from './pfannkuchen-wende/info.ts';
+import { BODEN_IST_BREI_INFO } from './boden-ist-brei/info.ts';
+import { GEWITTERWOLKE_INFO } from './gewitterwolke/info.ts';
+import { SAUGROBOTER_SOG_INFO } from './saugroboter-sog/info.ts';
+import { EISZAPFEN_TAUWETTER_INFO } from './eiszapfen-tauwetter/info.ts';
+import { TORTENSCHLEUDER_INFO } from './tortenschleuder/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -118,6 +127,31 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   [
     KIRSCHBAUM_RUETTELN_INFO.id,
     () => import('./kirschbaum-ruetteln/index.ts').then((m) => m.kirschbaumRuetteln),
+  ],
+  // Familien-Welle 2 (CHAOS-95).
+  [
+    KEGELKUGEL_ALLEE_INFO.id,
+    () => import('./kegelkugel-allee/index.ts').then((m) => m.kegelkugelAllee),
+  ],
+  [PENDEL_PARADE_INFO.id, () => import('./pendel-parade/index.ts').then((m) => m.pendelParade)],
+  [IGEL_KREUZUNG_INFO.id, () => import('./igel-kreuzung/index.ts').then((m) => m.igelKreuzung)],
+  [
+    PFANNKUCHEN_WENDE_INFO.id,
+    () => import('./pfannkuchen-wende/index.ts').then((m) => m.pfannkuchenWende),
+  ],
+  [BODEN_IST_BREI_INFO.id, () => import('./boden-ist-brei/index.ts').then((m) => m.bodenIstBrei)],
+  [GEWITTERWOLKE_INFO.id, () => import('./gewitterwolke/index.ts').then((m) => m.gewitterwolke)],
+  [
+    SAUGROBOTER_SOG_INFO.id,
+    () => import('./saugroboter-sog/index.ts').then((m) => m.saugroboterSog),
+  ],
+  [
+    EISZAPFEN_TAUWETTER_INFO.id,
+    () => import('./eiszapfen-tauwetter/index.ts').then((m) => m.eiszapfenTauwetter),
+  ],
+  [
+    TORTENSCHLEUDER_INFO.id,
+    () => import('./tortenschleuder/index.ts').then((m) => m.tortenschleuder),
   ],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],

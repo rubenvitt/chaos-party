@@ -16,6 +16,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 1 „Fangen & Sammeln“** (CHAOS-94, 2026-12-23): MG-002 … MG-007, MG-009, MG-010 und MG-201 sind in der Rotation. MG-008 war schon vorher verworfen (Dublette, ersetzt durch MG-201). Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-046.
 
+**Welle 2 „Ausweichen & Überleben“** (CHAOS-95, 2026-12-24): MG-012 … MG-020 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze der Familie einen Endstatus. Geschärfte Regeln und Zahlen: EXP-050.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -39,15 +41,15 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
 | MG-011 ★ | Rasensprenger-Rodeo | Ar | S | Rasensprenger drehen sich, wer nass wird, verliert ein Herz. | Nasse rutschen nach. In den letzten Sekunden drehen sich alle Sprenger gleichzeitig. · **Rotation** (`rasensprenger-rodeo`, CHAOS-91, EXP-042) |
-| MG-012 | Kegelkugel-Allee | Ar | SA | Riesige Kugeln rollen über eine Bahn. | A springt über kleine Kugeln; große muss man umlaufen. |
-| MG-013 | Pendel-Parade | Ar | S | Schwere Pendel schwingen über eine schmale Plattform. | Die Pendel werden schneller und wechseln plötzlich den Takt. |
-| MG-014 | Igel-Kreuzung | Ar | SA | Rollende Igel kreuzen das Feld. | A rollt dich selbst ein: unverwundbar, aber du kullerst ungesteuert weiter. |
-| MG-015 | Pfannkuchen-Wende | Ph | SA | Ihr steht in einer Riesenpfanne, die Pfannkuchen wendet. | Beim Wenden springen (A), sonst landet man unter dem Pfannkuchen. |
-| MG-016 | Der Boden ist Brei | Ar | SA | Der Boden wird zu heißem Grießbrei, nur Kissen sind sicher. | Kissen sinken ein, wenn zu viele darauf stehen. |
-| MG-017 | Gewitterwolke | Hy | SA | Eine Gewitterwolke folgt der Person in Führung. | Wer getroffen wird, lädt sich auf und darf mit A einen Blitz an eine andere weiterleiten. |
-| MG-018 | Saugroboter-Sog | Ph | S | Ein Saugroboter zieht alles zu sich. | Gegen den Sog anlaufen; wenn er satt ist, pustet er alles in die Gegenrichtung. |
-| MG-019 | Eiszapfen-Tauwetter | Ar | S | Eiszapfen fallen von der Höhlendecke, Schatten warnen. | Liegende Zapfen bleiben als Hindernis und machen die Arena immer enger. |
-| MG-020 | Tortenschleuder | Ar | SA | Ein Clown-Roboter wirft Torten. | A hebt einen Deckel (hält 3 Torten). Abgewehrte Torten prallen zur Nachbarin. |
+| MG-012 | Kegelkugel-Allee | Ar | SA | Bowlingkugeln rollen die Bahn herunter auf euch zu; wer steht, sammelt Punkte. | A springt über kleine Kugeln und gibt Extrapunkte; große muss man umlaufen. Umgekegelt kostet ein Herz. · **Rotation** (`kegelkugel-allee`, CHAOS-95, EXP-050) |
+| MG-013 | Pendel-Parade | Ar | S | Fünf Pendel schwingen über einen Steg zwischen zwei Ufern; hin und her laufen zählt. | Ein Pendel blinkt, hält oben an und schwingt in neuem Takt weiter. Wer getroffen wird, beginnt am letzten Ufer neu. · **Rotation** (`pendel-parade`, CHAOS-95, EXP-050) |
+| MG-014 | Igel-Kreuzung | Ar | SA | Igel mit Äpfeln rollen auf fünf Wegen über das Feld; stoßt ihnen die Äpfel ab. | A rollt dich selbst ein: unverwundbar, aber du kullerst ungesteuert. Mehrere Äpfel je Rolle zählen 1, 2, 3. · **Rotation** (`igel-kreuzung`, CHAOS-95, EXP-050) |
+| MG-015 | Pfannkuchen-Wende | Ph | SA | Ihr steht in einer Riesenpfanne, die kippt und den Pfannkuchen wendet. | Beim Wenden springen (A), je genauer, desto mehr Punkte. Manchmal täuscht die Pfanne nur an. · **Rotation** (`pfannkuchen-wende`, CHAOS-95, EXP-050) |
+| MG-016 | Der Boden ist Brei | Ar | SA | Ebbe und Flut aus heißem Brei: In der Flut sind nur Kissen sicher. | Kleine Kissen tragen 1, große 2, überladene sinken. Bei Ebbe locken Zuckerwürfel weg vom Kissen. · **Rotation** (`boden-ist-brei`, CHAOS-95, EXP-050) |
+| MG-017 | Gewitterwolke | Hy | SA | Sonnenstrahlen sammeln; eine Gewitterwolke verfolgt die Führung. | Wer getroffen wird, verliert 3 Punkte, ist aufgeladen und klaut mit A der nächsten Figur bis zu 3. · **Rotation** (`gewitterwolke`, CHAOS-95, EXP-050) |
+| MG-018 | Saugroboter-Sog | Ph | S | Murmeln schnappen, bevor der Saugroboter sie frisst. | Gegen den Sog anlaufen; ist er satt, pustet er alle Murmeln wieder heraus. · **Rotation** (`saugroboter-sog`, CHAOS-95, EXP-050) |
+| MG-019 | Eiszapfen-Tauwetter | Ar | S | Eiszapfen fallen von der Höhlendecke, Schatten warnen; Kristalle bringen Punkte. | Zapfen bleiben stecken und machen die Höhle enger, bis der älteste wegtaut. · **Rotation** (`eiszapfen-tauwetter`, CHAOS-95, EXP-050) |
+| MG-020 | Tortenschleuder | Ar | SA | Ein Clown-Roboter wirft Torten; A halten hebt einen Deckel (hält 3 Torten). | Der Stick zielt den Abpraller auf andere. Erst im letzten Moment gehoben, kostet er keine Delle. · **Rotation** (`tortenschleuder`, CHAOS-95, EXP-050) |
 | MG-202 | Hängematten-Sturm | Ph | A | Ein Mähroboter fährt unter vier Hängematten durch; A zieht den Po hoch. | Jedes Hochziehen bringt die Matte ins Schaukeln. Wer zu oft zieht, schwingt nach unten in den Mäher. |
 
 ## 3. Rempeln & Runterschubsen (FFA)
