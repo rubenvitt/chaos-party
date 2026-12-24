@@ -3108,6 +3108,31 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 
 **Offen für Playtest (CHAOS-185):** Merkt man den Stil am Tisch, oder bleibt „KI · Saboteur“ nur ein Etikett? Ist der Saboteur lustig oder nervig?
 
+## EXP-049: Eiswürfel-Sumo – warum „schwer“ nicht besser war als „mittel“ (2026-12-23, CHAOS-250)
+
+**Ausgangslage:** Ein Bot auf „schwer“ kam gegen drei mittlere nur auf Ø Platz 2,75, ein mittlerer auf 2,54 (EXP-045).
+
+**Hypothese aus der Aufgabe:** „Schwer“ ist am schmelzenden Rand zu offensiv.
+
+**Messung** (echtes Modul, ein Platz gegen drei mittlere, Seeds 1–120, je Partie):
+
+| Bot | Ø Platz | Rauswürfe | Stürze | davon ohne fremden Rempler |
+| --- | ---: | ---: | ---: | ---: |
+| mittel, vorher | 2,58 | 2,08 | 2,88 | 0,72 |
+| schwer, vorher | 2,76 | 2,90 | 3,94 | **1,88** |
+| mittel, nachher | 2,65 | 1,93 | 2,13 | 0,07 |
+| schwer, nachher | 1,95 | 3,53 | 2,14 | 0,01 |
+
+**Ursache:** Die Hypothese stimmt nicht. Fast alle Eigenstürze folgten auf einen Rempler, bei dem Rempler oder Ziel nach der Rückkehr noch in der Luft war (Fall aus 2,2 m). Ein Rempler trifft nur unter 1 m Höhenunterschied; sonst fehlt der Rückstoß und der Antritt trägt über die Kante. „Schwer“ entscheidet öfter neu (alle 6 statt 15 Schritte) und rempelt lieber, also passierte ihm das häufiger. Der Bot sah die Höhe nicht.
+
+**Varianten:** (A) seltener rempeln: Ø Platz 2,24, macht „schwer“ aber zahm. (B) Landepunkt des Antritts prüfen: je nach Weite 2,20 bis 2,87, verhindert auch gute Rempler. (C) nur auf gleicher Höhe rempeln: 1,95.
+
+**Ergebnis mit C** (`EXPERIMENTS=skill GAMES=eiswuerfel-sumo`, Ø Platz und Anteil erster Plätze): leicht 3,21 (9 %), mittel 2,56 (21 %), schwer 2,01 (44 %); Können-Wirkung `low` 0,91, `high` 0,91 (vorher 0,74 / −0,16). Fairness mit 200 Seeds: Profi 28 → 39 %, Neuling 8 → 5 %, Dauerrempler 1,06 → 0,55. Ganze Partien (2000 Seeds, eine KI gegen drei typische Menschen): leicht 6,5 %, mittel 23,9 %, schwer 46,0 %, dynamisch 21,6 %; ein schwacher Mensch gegen drei leichte 25,0 %, ein typischer gegen drei schwere 7,9 %. Alle Zielwerte aus EXP-045 halten.
+
+**Entscheidung:** **C behalten.** Die Regel gilt für alle Bots, die auf Gefahren achten (mittel und schwer); „leicht“ macht den Fehler weiter.
+
+**Grenze:** Bot gegen Bot, kein Spaß-Beweis. Ob „schwer“ sich am Tisch fordernd, aber fair anfühlt, klärt der Playtest (CHAOS-185).
+
 ## EXP-045: KI-Stärken austarieren – Zielwerte, „dynamisch“, Aufholhilfe (2026-12-23, CHAOS-183)
 
 **Hypothese / gewünschtes Spielerlebnis:** Gegen „mittel“ gewinnt ein typischer Mensch etwa so oft wie gegen Menschen. „Leicht“ ist für Neulinge schlagbar, ohne wie ein Statist zu wirken; „schwer“ fordert Geübte und ist nicht unfehlbar. „Dynamisch“ liegt für jede Spielstärke näher an einer fairen Partie als jede feste Stufe.
@@ -3140,7 +3165,7 @@ Diagnose (DoorLogic, 200 Seeds): Im Ausgang stehen die beiden starken Bots in **
 | Drei Türen | 2,71 (21 %) | 2,52 (25 %) | 2,25 (34 %) |
 | Schnellfeuer | 3,85 (0 %) | 2,46 (24 %) | 1,11 (91 %) |
 
-In Eiswürfel-Sumo ist „schwer“ nicht besser als „mittel“; das ist ein eigener Befund für eine Folgeaufgabe. Überall sonst steigt die Platzierung mit der Stärke. Am stärksten wirkt Können in Schnellfeuer, weil dort fünf Mikro-Spiele zusammenzählen. Bis zu dieser Aufgabe stand die KI in Schnellfeuer still, weil dem Modul der Bot-Anschluss fehlte (gefunden und behoben mit CHAOS-184).
+In Eiswürfel-Sumo ist „schwer“ nicht besser als „mittel“; das ist ein eigener Befund für eine Folgeaufgabe (behoben mit CHAOS-250, EXP-049). Überall sonst steigt die Platzierung mit der Stärke. Am stärksten wirkt Können in Schnellfeuer, weil dort fünf Mikro-Spiele zusammenzählen. Bis zu dieser Aufgabe stand die KI in Schnellfeuer still, weil dem Modul der Bot-Anschluss fehlte (gefunden und behoben mit CHAOS-184).
 
 **Ergebnis 2: Partien vor der Anpassung** (1500 Seeds, noch ohne Schnellfeuer, Siegquote einer KI gegen drei schwache / typische / starke Menschen): leicht 19,7 / 5,7 / 1,9 %, mittel 42,9 / 23,1 / 8,5 %, schwer 52,5 / 40,3 / 22,6 %, dynamisch 33,2 / 18,7 / 10,1 %. Mittel und schwer trafen die Ziele, leicht lag am unteren Rand. Schuld war das Brett: „leicht“ ließ Trophäen liegen und lief an ihnen vorbei.
 

@@ -2,7 +2,8 @@
  * Bot für Eiswürfel-Sumo (Muster `pudding-gerangel/bot.ts`): sieht Figuren, ihr Rutschen, den
  * Würfel und den nassen Rand. Rettet sich zur Mitte, wenn er samt Schwung der Kante zu nah
  * kommt, stellt sich zwischen Gegner und Mitte und rempelt nach außen. Wer aufpasst (`aware`),
- * achtet auf den nassen Rand und rempelt nur mit Eis im Rücken (Rückstoß).
+ * achtet auf den nassen Rand und rempelt nur mit Eis im Rücken (Rückstoß) und auf gleicher Höhe:
+ * Wer nach einem Sturz noch in der Luft ist, trifft nicht und schießt über die Kante (CHAOS-250).
  * Eindringlinge: Dauerrempler, Mittelsteher.
  */
 import {
@@ -15,7 +16,13 @@ import {
 } from '@chaos-party/minigame-kit';
 import type { MinigameBotDriver, MinigameBotOptions, MinigameRng } from '@chaos-party/minigame-sdk';
 
-export type SumoBotPawn = PawnBotView;
+export interface SumoBotPawn extends PawnBotView {
+  /** Höhe der Füße über dem Eis: Zurückgekehrte fallen aus 2,2 m herunter. */
+  readonly y: number;
+}
+
+/** Bis zu diesem Höhenunterschied rempelt ein Bot (`bonkPawns` trifft unter 1 m). */
+const LEVEL_Y = 0.9;
 
 /** Halbe Kante jetzt und nach dem angekündigten Schmelzen (nasser Rand). */
 export interface SumoBotView {
@@ -53,7 +60,8 @@ export function sumoDecision(
     // Rückstoß: Hinter mir muss Eis sein, sonst rutsche ich selbst hinein.
     const back = 1 / Math.max(best, 1e-3);
     const behind = Math.max(Math.abs(me.x - dx * back), Math.abs(me.z - dz * back));
-    const safe = !skill.aware || behind < half;
+    const level = Math.abs(target.y - me.y) < LEVEL_Y;
+    const safe = !skill.aware || (level && behind < half);
     if (strategy === 'dauer' || (safe && rng.next() < skill.dashChance)) {
       return { ...aim(dx, dz, skill.noise, rng), dash: true };
     }
