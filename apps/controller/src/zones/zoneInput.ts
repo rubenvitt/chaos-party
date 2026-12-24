@@ -98,6 +98,7 @@ export function zoneControlsInput(
     ...(lobby !== undefined && { lobby }),
     ...(introReady !== 'timer' && { introReady }),
     ...(vote && { vote: true as const }),
+    ...(context.board?.duel && { duel: true as const }),
     ...(secret && {
       secret: { options: secret.options.map((option) => option.id), tappable: secret.tappable },
     }),

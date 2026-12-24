@@ -18,6 +18,7 @@ import {
   getBoard,
   playedMinigames,
   step,
+  toPublicView,
   upcomingMinigame,
   viewClock,
   type BoardDefinition,
@@ -109,14 +110,30 @@ export interface BoardGameSettings {
 export const MORE_REACTION_TIME_MS = 5000;
 
 /**
+ * Ansage des Münzklau-Duells mit „Mehr Zeit zum Reagieren“ (CHAOS-262): länger, damit alle das
+ * Handy bereit haben. Die Drückphase bleibt gleich lang für beide.
+ */
+export const MORE_DUEL_INTRO_MS = 4000;
+
+/**
  * Regeln einer Partie mit der Lobby-Einstellung „Mehr Zeit zum Reagieren“. Ohne sie bleiben
  * die Regeln unverändert; mit ihr wird das Fenster mindestens `MORE_REACTION_TIME_MS` lang
- * (ein längeres aus eigenen Regeln bleibt).
+ * (ein längeres aus eigenen Regeln bleibt), die Ansage des Münzklau-Duells ebenso
+ * (`MORE_DUEL_INTRO_MS`).
  */
 export function rulesForGame(rules: RuleSet, moreReactionTime: boolean): RuleSet {
   if (!moreReactionTime) return rules;
+  const duel = rules.items.stealDuel;
   return {
     ...rules,
+    ...(duel
+      ? {
+          items: {
+            ...rules.items,
+            stealDuel: { ...duel, introMs: Math.max(duel.introMs, MORE_DUEL_INTRO_MS) },
+          },
+        }
+      : {}),
     pacing: {
       ...rules.pacing,
       reactionWindowMs: Math.max(rules.pacing.reactionWindowMs, MORE_REACTION_TIME_MS),
@@ -230,6 +247,11 @@ export class BoardGame {
   private eventCount = 0;
   /** Sichtbarer Stand der letzten `board`-Nachricht (ohne Restzeiten). */
   private lastViewKey = '';
+  /**
+   * Angezeigte Drücker des Münzklau-Duells (CHAOS-262): nur je Server-Takt nachgezogen, damit
+   * schnelles Drücken nicht bei jedem Tipp Nachrichten an Host und beide Controller auslöst.
+   */
+  private duelPresses = { attacker: 0, target: 0 };
   /** Hinweis des laufenden Abschnitts vom Host (CHAOS-231), an seinen Lauf gebunden. */
   private cueValue: {
     readonly minigameId: string;
@@ -304,6 +326,9 @@ export class BoardGame {
     const result = step(this.stateValue, command);
     if (!result.ok) return { ok: false, error: result.error };
     this.stateValue = result.state;
+    if (command.type !== 'duel' || result.state.duel?.result !== undefined) {
+      this.duelPresses = result.state.duel?.presses ?? { attacker: 0, target: 0 };
+    }
     for (const event of result.events) {
       if (event.type === 'round-ended') this.adaptDynamicLevels();
       this.pending.push(toWireEvent(event));
@@ -420,6 +445,7 @@ export class BoardGame {
     // In der Pause stehen alle Restzeiten auf dem Stand des Pausenbeginns.
     const now = viewClock(state, time);
     const nextMinigame = upcomingMinigame(state);
+    const duel = this.duelAt(now);
     return {
       boardId: state.boardId,
       gamePhase: state.phase,
@@ -485,6 +511,7 @@ export class BoardGame {
               : {}),
           }
         : null,
+      ...(duel ? { duel } : {}),
       paused: state.paused,
       endedEarly: state.endedEarly,
       // CHAOS-225: nur Vorlade-Hinweis, der Host zeigt das Spiel erst in der Anleitung.
@@ -675,8 +702,49 @@ export class BoardGame {
     return wirePrompt(prompt, viewClock(this.stateValue, now));
   }
 
+  /** Münzklau-Duell mit Restzeiten und angezeigten Drückern (CHAOS-262) oder `undefined`. */
+  private duelAt(time: number): NonNullable<BoardView['duel']> | undefined {
+    const { duel, ...rest } = this.stateValue;
+    if (!duel) return undefined;
+    const shown = toPublicView(
+      { ...rest, duel: { ...duel, presses: this.duelPresses } },
+      time,
+    ).duel;
+    return shown && { ...shown, presses: { ...shown.presses } };
+  }
+
+  /** Eingabe eines Slots im Münzklau-Duell: angebotene Knöpfe; `null` = nicht beteiligt. */
+  duelActions(slot: Slot): ('button-a' | 'button-b')[] | null {
+    const { duel, paused, players } = this.stateValue;
+    if (!duel || (slot !== duel.attacker && slot !== duel.target)) return null;
+    if (duel.result !== undefined || paused) return [];
+    const shield =
+      slot === duel.target &&
+      players.some((player) => player.slot === slot && player.items.includes('shield'));
+    return shield ? ['button-a', 'button-b'] : ['button-a'];
+  }
+
+  /** Duell aus Sicht einer beteiligten Person (CHAOS-262). */
+  private duelFor(slot: Slot, now: number): ControllerBoardInfo['duel'] {
+    const duel = this.duelAt(now);
+    if (!duel || (slot !== duel.attacker && slot !== duel.target)) return undefined;
+    const { attacker, target, presses, ...common } = duel;
+    const role = slot === attacker ? 'attacker' : 'target';
+    const other = role === 'attacker' ? target : attacker;
+    return {
+      ...common,
+      role,
+      opponent: {
+        slot: other,
+        name: this.stateValue.players.find((player) => player.slot === other)?.name ?? '?',
+      },
+      presses: presses[role],
+      opponentPresses: presses[role === 'attacker' ? 'target' : 'attacker'],
+    };
+  }
+
   /** Eigener Stand für die Controller-Kopfzeile. */
-  infoFor(slot: Slot): ControllerBoardInfo | undefined {
+  infoFor(slot: Slot, now: number): ControllerBoardInfo | undefined {
     const state = this.stateValue;
     const player = state.players.find((candidate) => candidate.slot === slot);
     if (!player) return undefined;
@@ -691,6 +759,7 @@ export class BoardGame {
       state.activeSlot === null
         ? undefined
         : state.players.find((candidate) => candidate.slot === state.activeSlot);
+    const duel = this.duelFor(slot, now);
     return {
       gamePhase: state.phase,
       round: state.round,
@@ -703,6 +772,7 @@ export class BoardGame {
       character: this.characterOf(slot),
       minigameWins: player.minigameWins,
       ...(tailwind === undefined ? {} : { tailwind }),
+      ...(duel === undefined ? {} : { duel }),
       ...(active === undefined
         ? {}
         : {
@@ -722,6 +792,11 @@ export class BoardGame {
   }
 }
 
+/** Duell ohne Restzeiten; `running` bleibt, damit der Start der Drückphase eine Änderung ist. */
+export function withoutDuelTimes(duel: { startsInMs: number }): object {
+  return { ...duel, startsInMs: null, remainingMs: null, running: duel.startsInMs === 0 };
+}
+
 /** Vergleichsschlüssel eines `view` ohne Restzeiten. */
 function viewKey(view: BoardView): string {
   return JSON.stringify({
@@ -729,6 +804,7 @@ function viewKey(view: BoardView): string {
     remainingMs: null,
     prompt: view.prompt ? { ...view.prompt, remainingMs: null } : null,
     minigame: view.minigame ? { ...view.minigame, elapsedMs: null } : null,
+    duel: view.duel ? withoutDuelTimes(view.duel) : null,
   });
 }
 

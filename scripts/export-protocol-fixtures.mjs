@@ -237,6 +237,47 @@ const serverToController = {
     },
     board: board({ gamePhase: 'reaction-window', activeSlot: 2 }),
   }),
+  // Münzklau-Duell (v4-Nachtrag CHAOS-262): Opfer mit Schild drückt, danach Ergebnis des Diebs.
+  'context-board-duel': context({
+    phase: 'board',
+    layout: 'joystick-buttons',
+    actions: ['button-a', 'button-b'],
+    board: board({
+      gamePhase: 'reaction-window',
+      activeSlot: 2,
+      duel: {
+        role: 'target',
+        opponent: { slot: 2, name: 'Orange' },
+        presses: 11,
+        opponentPresses: 14,
+        stake: 6,
+        amount: 4,
+        startsInMs: 0,
+        remainingMs: 1800,
+        playMs: 4000,
+      },
+    }),
+  }),
+  'context-board-duel-result': context({
+    phase: 'board',
+    layout: 'board',
+    actions: [],
+    board: board({
+      gamePhase: 'reaction-window',
+      duel: {
+        role: 'attacker',
+        opponent: { slot: 3, name: 'Grün' },
+        presses: 21,
+        opponentPresses: 17,
+        stake: 6,
+        amount: 4,
+        startsInMs: 0,
+        remainingMs: 0,
+        playMs: 4000,
+        result: 'mash',
+      },
+    }),
+  }),
   'context-board-paused': context({
     phase: 'board',
     layout: 'board',

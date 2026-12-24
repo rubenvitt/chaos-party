@@ -288,6 +288,32 @@ struct ControllerBoardInfo: Codable, Equatable, Sendable {
     var tailwind: Int?
     /// Name and seat kind of `activeSlot` (v4 addendum CHAOS-239); `nil` with older servers.
     var activeSeat: ActiveSeat?
+    /// Mash duel for stolen coins, only for thief and victim (v4 addendum CHAOS-262); `nil` = none.
+    var duel: ControllerDuelInfo?
+}
+
+/// `ControllerDuelInfoSchema` (v4 addendum CHAOS-262): the duel from the own point of view.
+struct ControllerDuelInfo: Codable, Equatable, Sendable {
+    /// `attacker` steals, `target` defends; unknown values decode as-is.
+    var role: String
+    var opponent: DuelOpponent
+    var presses: Int
+    var opponentPresses: Int
+    /// At most this many coins are at stake.
+    var stake: Int
+    /// Coins that change hands with the current presses, or did.
+    var amount: Int
+    /// Until tapping starts (0 = running) and until it ends (0 = over), in ms when sent.
+    var startsInMs: Int
+    var remainingMs: Int
+    var playMs: Int
+    /// `mash` or `shield` once decided; `nil` = still running.
+    var result: String?
+}
+
+struct DuelOpponent: Codable, Equatable, Sendable {
+    var slot: Int
+    var name: String
 }
 
 /// `ControllerBoardInfo.activeSeat` (CHAOS-239): who is on turn, for „Schraubi (KI) ist dran“.

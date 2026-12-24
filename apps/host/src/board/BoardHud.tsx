@@ -18,6 +18,7 @@ import { waitsForReady } from '../minigame/readiness.ts';
 import { lookMood } from '../nature/settings.ts';
 import type { ConnectionStatus } from '../net/hostConnection.ts';
 import type { HudMessage, HudSnapshot, MinigameSummary } from './director.ts';
+import { duelShare, duelText, type HudDuel } from './duel.ts';
 import { CoinIcon, ItemIcon, TrophyIcon } from './icons.tsx';
 import {
   bannerText,
@@ -246,6 +247,53 @@ function TailwindCard({ view }: { readonly view: BoardView }) {
   );
 }
 
+/**
+ * Münzklau-Duell (CHAOS-262): Wer gegen wen, Tauziehen aus den gezählten Drückern und Restzeit.
+ * Links der Dieb, rechts das Opfer; steht oben mittig, damit beide Figuren sichtbar bleiben.
+ */
+function DuelCard({ view, duel }: { readonly view: BoardView; readonly duel: HudDuel }) {
+  const { title, lead } = duelText(duel, view);
+  const side = (slot: SlotNumber, role: string, presses: number) => (
+    <div className="board-duel-side" style={colorStyle(slot)}>
+      <PlayerDot slot={slot} />
+      <span className="board-duel-name">{playerName(view, slot)}</span>
+      <span className="board-duel-role">{role}</span>
+      <span className="board-duel-presses">{duel.stage === 'intro' ? '–' : presses}</span>
+    </div>
+  );
+  return (
+    <section
+      className="board-duel"
+      data-testid="board-duel"
+      data-stage={duel.stage}
+      data-by={duel.by ?? 'none'}
+      style={
+        {
+          '--duel-share': duelShare(duel),
+          '--duel-attacker': PLAYER_SLOTS[duel.attacker].color,
+          '--duel-target': PLAYER_SLOTS[duel.target].color,
+        } as CSSProperties
+      }
+    >
+      <h2 className="board-duel-title">{title}</h2>
+      <div className="board-duel-row">
+        {side(duel.attacker, 'klaut', duel.presses.attacker)}
+        <span className="board-duel-seconds" data-testid="board-duel-seconds">
+          {duel.seconds ?? '·'}
+        </span>
+        {side(duel.target, 'hält fest', duel.presses.target)}
+      </div>
+      <div className="board-duel-tug" aria-hidden="true">
+        <span className="board-duel-tug-attacker" />
+      </div>
+      <p className="board-duel-lead">
+        <CoinIcon size={28} />
+        {lead}
+      </p>
+    </section>
+  );
+}
+
 /** DOM-Overlay über dem Brett. `pointer-events: none` wie der Arena-HUD (C5). */
 export function BoardHud({ hud, boardName, connection }: BoardHudProps) {
   const { view } = hud;
@@ -302,6 +350,7 @@ export function BoardHud({ hud, boardName, connection }: BoardHudProps) {
           </div>
         )}
         {view && <StatusLine view={view} seconds={hud.promptSeconds} />}
+        {view && hud.duel && <DuelCard view={view} duel={hud.duel} />}
         {view && <TailwindCard view={view} />}
         {!view && <div className="hud-status">Warte auf das Spielbrett …</div>}
       </div>

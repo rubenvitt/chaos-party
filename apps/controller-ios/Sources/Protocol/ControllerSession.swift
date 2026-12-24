@@ -105,11 +105,24 @@ struct ActivePrompt: Equatable, Sendable {
 
     /// Bar fill 0…1, `nil` without deadline.
     func fraction(at now: ContinuousClock.Instant) -> Double? {
-        guard let deadline else { return nil }
-        guard let totalMs, totalMs > 0 else { return 0 }
-        let left = max(0, Double((deadline - now) / .milliseconds(1)))
-        return min(1, left / Double(totalMs))
+        countdownFraction(deadline: deadline, totalMs: totalMs, at: now)
     }
+}
+
+/// Bar fill 0…1 of a countdown, `nil` without deadline (prompts and the mash duel).
+func countdownFraction(deadline: ContinuousClock.Instant?, totalMs: Int?, at now: ContinuousClock.Instant) -> Double? {
+    guard let deadline else { return nil }
+    guard let totalMs, totalMs > 0 else { return 0 }
+    let left = max(0, Double((deadline - now) / .milliseconds(1)))
+    return min(1, left / Double(totalMs))
+}
+
+/// Local deadlines of the mash duel (CHAOS-262, `DuelTimer` in `board/duel.ts`). Display only.
+struct DuelTimer: Equatable, Sendable {
+    var startsAt: ContinuousClock.Instant
+    var endsAt: ContinuousClock.Instant
+    /// Longest announcement seen, keeps the full bar length.
+    var introMs: Int
 }
 
 /// Last `context` of a slot (replaces the previous one completely).
@@ -121,6 +134,8 @@ struct SlotContext: Equatable, Sendable {
     var board: ControllerBoardInfo?
     var minigame: ControllerMinigameInfo?
     var lobby: ControllerLobbyInfo?
+    /// Deadlines of `board.duel` (CHAOS-262).
+    var duelTimer: DuelTimer?
 }
 
 /// A sent, unanswered `choose`: locks the buttons of that prompt.
@@ -198,7 +213,7 @@ enum LinkView: Equatable, Sendable {
 
 /// What a slot shows. Priority: pause, then final results, then layout.
 enum SlotScreen: Equatable, Sendable {
-    case wait, lobby, lobbyBasic, play, pause, final, minigame, board
+    case wait, lobby, lobbyBasic, play, pause, final, minigame, duel, board
 }
 
 extension ControllerState {
@@ -228,6 +243,7 @@ extension ControllerState {
         }
         if context.board?.paused == true { return .pause }
         if context.board?.gamePhase == .gameResults && context.layout == .board { return .final }
+        if context.board?.duel != nil { return .duel }
         switch context.layout {
         case .joystickButtons: return .play
         case .board: return context.minigame != nil ? .minigame : .board
@@ -457,6 +473,18 @@ extension ControllerState {
                     ], remainingMs: nil),
                 deadline: nil, totalMs: nil),
             board: board(.chooseTarget)))
+
+    /// CHAOS-262: victim with a shield while the duel runs.
+    static let duelSample: ControllerState = {
+        var info = board(.reactionWindow, activeSlot: 2)
+        info.duel = ControllerDuelInfo(
+            role: "target", opponent: DuelOpponent(slot: 2, name: "Orange"), presses: 11, opponentPresses: 14,
+            stake: 6, amount: 4, startsInMs: 0, remainingMs: 4_000, playMs: 4_000)
+        return online(
+            SlotContext(
+                phase: .board, layout: .joystickButtons, actions: [.buttonA, .buttonB], board: info,
+                duelTimer: DuelTimer(startsAt: .now, endsAt: .now + .seconds(4), introMs: 2_000)))
+    }()
 
     static let minigameIntroSample = online(
         SlotContext(

@@ -8,7 +8,7 @@ import {
   countdownFraction,
   remainingAt,
   secondsLeft,
-  type ActivePrompt,
+  type PromptClock,
 } from '../board/countdown.ts';
 import { ITEM_INFO } from '../board/items.ts';
 import type { ChoiceView } from '../board/prompt.ts';
@@ -92,17 +92,20 @@ export function ChoiceFace({ choice }: { choice: ChoiceView }) {
  * `requestAnimationFrame` direkt im DOM, ohne React-Rendern pro Bild. Ohne Frist: nichts.
  * `data-remaining-ms` hilft Tests, die Zeit abzulesen.
  */
-export function CountdownBar({ prompt, big = false }: { prompt: ActivePrompt; big?: boolean }) {
+export function CountdownBar({ prompt, big = false }: { prompt: PromptClock; big?: boolean }) {
+  // Einzelne Felder: Beim Münzklau-Duell entsteht das Objekt bei jedem Rendern neu.
+  const { deadlineAt, totalMs } = prompt;
   const rootRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let frame = 0;
+    const clock = { deadlineAt, totalMs };
     const tick = () => {
       const now = performance.now();
-      const left = remainingAt(prompt, now) ?? 0;
-      const fraction = countdownFraction(prompt, now) ?? 0;
+      const left = remainingAt(clock, now) ?? 0;
+      const fraction = countdownFraction(clock, now) ?? 0;
       if (fillRef.current) fillRef.current.style.transform = `scaleX(${String(fraction)})`;
       if (textRef.current) textRef.current.textContent = String(secondsLeft(left));
       if (rootRef.current) {
@@ -115,9 +118,9 @@ export function CountdownBar({ prompt, big = false }: { prompt: ActivePrompt; bi
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [prompt]);
+  }, [deadlineAt, totalMs]);
 
-  if (prompt.deadlineAt === null) return null;
+  if (deadlineAt === null) return null;
   return (
     <div
       ref={rootRef}

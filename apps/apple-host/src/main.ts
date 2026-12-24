@@ -17,7 +17,9 @@ import {
   DEFAULT_BOARD,
   DEFAULT_RULES,
   RAPID_FIRE_RULE,
+  STEAL_DUEL_RULE,
   getBoard,
+  withStealDuel,
   withTailwind,
 } from '@chaos-party/game-core';
 import { getMinigameModule } from '@chaos-party/minigames';
@@ -48,6 +50,7 @@ import {
 } from '../../server/src/ratings.ts';
 import { galleryRows, votesText } from '../../host/src/lobby/gallery.ts';
 import { RAPID_FIRE_CHOICES, parseRapidFire } from '../../server/src/rapidFire.ts';
+import { parseStealDuel, STEAL_DUEL_CHOICES } from '../../server/src/stealDuel.ts';
 import { eventText, playerName } from '../../host/src/board/texts.ts';
 import {
   connectHost,
@@ -256,7 +259,16 @@ function create(env: HostEnv): ChaosHostInstance {
     rapidFireParsed === undefined || rapidFireValue === undefined || rapidFireValue === ''
       ? 'an'
       : rapidFireValue;
-  const baseRules = env.tailwind === true ? withTailwind() : DEFAULT_RULES;
+  // Münzklau-Duell wie `MUENZKLAU_DUELL` am PC (CHAOS-262): unbekannt = Standard mit Hinweis.
+  const stealDuelParsed = parseStealDuel(env.stealDuel);
+  if (stealDuelParsed === undefined) {
+    log(
+      `Münzklau-Duell=${env.stealDuel ?? ''} ignoriert (erlaubt: ${STEAL_DUEL_CHOICES.join(', ')}), Standard an`,
+    );
+  }
+  const tailwindRules = env.tailwind === true ? withTailwind() : DEFAULT_RULES;
+  const baseRules =
+    stealDuelParsed === null ? tailwindRules : withStealDuel(STEAL_DUEL_RULE, tailwindRules);
 
   // `joinUrl` bewusst nicht an die Session: zods URL-Prüfung braucht `URL`, das JSC fehlt. Der
   // QR-Code kommt ohnehin von Swift (`renderState().lobby.joinUrl`).
@@ -288,6 +300,7 @@ function create(env: HostEnv): ChaosHostInstance {
 
   if (env.tailwind === true) log('Regel Rückenwind an');
   if (env.rapidFire !== undefined) log(`Schnellfeuer ${rapidFireChoice}`);
+  if (stealDuelParsed === null) log('Münzklau-Duell aus');
 
   // --- Verbindungen ---------------------------------------------------------------------------
   /** Host-Sockets im Prozess; negative IDs kollidieren nie mit denen von Swift. */

@@ -83,6 +83,7 @@ import {
   createBoardAiPolicy,
   PLACEHOLDER_AI_POLICY,
   safeOption,
+  type AiDuelState,
   type AiPending,
   type AiPolicyFactory,
   type AiPromptRequest,
@@ -94,6 +95,7 @@ import {
   catalogMinigame,
   DEFAULT_GAME_SETTINGS,
   rulesForGame,
+  withoutDuelTimes,
   type BoardGamePlayer,
   type BoardGameSettings,
 } from './game.ts';
@@ -355,8 +357,12 @@ const MAX_AI_STEPS = 8;
 
 /** Ein Prompt-Kontext ändert sich nur bei neuer Entscheidung, nicht mit der Restzeit. */
 function contextKey(context: SlotContext): string {
-  const { prompt, ...rest } = context;
-  return JSON.stringify({ ...rest, promptId: prompt?.id ?? null });
+  const { prompt, board, ...rest } = context;
+  return JSON.stringify({
+    ...rest,
+    board: board?.duel ? { ...board, duel: withoutDuelTimes(board.duel) } : board,
+    promptId: prompt?.id ?? null,
+  });
 }
 
 export class Session {
@@ -427,6 +433,8 @@ export class Session {
   private aiPolicy: AiSeatPolicy = PLACEHOLDER_AI_POLICY;
   /** Geplante Antwort je KI-Platz (Denkpause läuft). */
   private readonly aiPending = new Map<SlotNumber, AiPending>();
+  /** Drücker der KI-Sitze im laufenden Münzklau-Duell (CHAOS-262); überdauert eine Pause. */
+  private readonly aiDuels = new Map<SlotNumber, AiDuelState>();
   /** Abgewiesene KI-Antworten (Diagnose). */
   private aiRejected = 0;
 
@@ -1095,6 +1103,7 @@ export class Session {
       this.reject(conn, 'paused', 'Spiel ist pausiert', seq);
       return;
     }
+    if (this.duelInput(conn, player, message, now)) return;
     if (message.type === 'pick') {
       const check = this.game?.checkPick(player.slot, message.option) ?? 'none';
       if (check === 'invalid') {
@@ -1122,6 +1131,30 @@ export class Session {
       return;
     }
     this.send(this.hostId, createMessage('input', { intent: toIntent(message), at: now }));
+  }
+
+  /**
+   * Knöpfe im Münzklau-Duell (CHAOS-262) wertet der Server selbst aus. Wer nach dem Ende noch
+   * weiterdrückt, bekommt keinen Fehler. `true` = Nachricht ist erledigt.
+   */
+  private duelInput(conn: Connection, player: Player, message: InputMessage, now: number): boolean {
+    if (message.type !== 'press' && message.type !== 'release') return false;
+    const actions = this.game?.duelActions(player.slot) ?? null;
+    if (!this.game || actions === null) return false;
+    if (!conn.seq.accept(message.seq)) {
+      this.reject(conn, 'stale-seq', 'Veraltete Sequenznummer', message.seq);
+      return true;
+    }
+    if (message.type === 'press' && actions.includes(actionOf(message) as 'button-a')) {
+      // Zu spät (Frist zwischen zwei Takten abgelaufen) ist kein Fehler: Ergebnis ist unterwegs.
+      this.game.apply({
+        type: 'duel',
+        slot: player.slot,
+        action: message.button === 'a' ? 'mash' : 'shield',
+        at: now,
+      });
+    }
+    return true;
   }
 
   /**
@@ -1547,6 +1580,7 @@ export class Session {
     const game = this.game;
     if (this.phaseValue !== 'board' || !game || this.aiHalted(game)) {
       this.aiPending.clear();
+      if (!game?.paused) this.aiDuels.clear();
       return;
     }
     for (let step = 0; step < MAX_AI_STEPS; step++) {
@@ -1571,6 +1605,7 @@ export class Session {
     const now = this.now();
     const slot = player.slot;
     const strength = player.strength ?? 'mittel';
+    this.driveAiDuel(game, player, now);
     const context = this.boardContextFor(slot);
     const prompt = context.actions.includes('choose') ? context.prompt : undefined;
     const round = game.state.minigame?.round;
@@ -1614,6 +1649,48 @@ export class Session {
         : { key, dueAt: now, option: fallback, fallback: true, done: false },
     );
     return false;
+  }
+
+  /** KI-Sitz im Münzklau-Duell (CHAOS-262): fällige Drücker bzw. den Schild anwenden. */
+  private driveAiDuel(game: BoardGame, player: Player, now: number): void {
+    const { slot } = player;
+    const duel = game.state.duel;
+    const actions = game.duelActions(slot);
+    if (!duel || actions === null || actions.length === 0) {
+      this.aiDuels.delete(slot);
+      return;
+    }
+    let plan = this.aiDuels.get(slot);
+    if (!plan) {
+      const personality = game.aiPersonality(slot);
+      const introMs = Math.max(0, duel.startsAt - now);
+      const planned = this.aiPolicy.duel?.({
+        slot,
+        strength: player.strength ?? 'mittel',
+        strengthLevel: game.aiStrengthLevel(slot),
+        ...(personality === undefined ? {} : { personality }),
+        role: slot === duel.attacker ? 'attacker' : 'target',
+        hasShield: actions.includes('button-b'),
+        introMs,
+        playMs: duel.endsAt - duel.startsAt,
+      });
+      const shieldAtMs = planned?.shieldAtMs ?? null;
+      plan = {
+        mashAt: planned?.mashAtMs.map((t) => t - introMs) ?? [],
+        shieldAt: shieldAtMs === null ? null : shieldAtMs - introMs,
+        next: 0,
+      };
+      this.aiDuels.set(slot, plan);
+    }
+    const elapsed = now - duel.startsAt;
+    if (plan.shieldAt !== null && plan.shieldAt <= elapsed) {
+      game.apply({ type: 'duel', slot, action: 'shield', at: now });
+      return;
+    }
+    while ((plan.mashAt[plan.next] ?? Infinity) <= elapsed) {
+      plan.next += 1;
+      game.apply({ type: 'duel', slot, action: 'mash', at: now });
+    }
   }
 
   private planAi(
@@ -1888,7 +1965,7 @@ export class Session {
    */
   private boardContextFor(slot: SlotNumber): SlotContext {
     const game = this.game;
-    const board = game?.infoFor(slot);
+    const board = game?.infoFor(slot, this.now());
     if (!game || !board) return WAIT_CONTEXT;
     const minigame = game.minigameFor(slot);
     // Pause (ADR-015): nichts anbieten; Stand und Minispiel-Info bleiben sichtbar.
@@ -1914,6 +1991,11 @@ export class Session {
       // CHAOS-214: In der Anleitung „Bereit“ anbieten, bis dieser Slot gedrückt hat.
       const actions: SlotContext['actions'] = game.awaitsReady(slot) ? ['ready'] : [];
       return { layout: 'board', actions, board, minigame };
+    }
+    const duelActions = game.duelActions(slot);
+    if (duelActions !== null && duelActions.length > 0) {
+      // CHAOS-262: A = drücken, B = Schild. Ältere Controller zeigen dafür ihre Knöpfe A und B.
+      return { layout: 'joystick-buttons', actions: duelActions, board };
     }
     const prompt = game.promptFor(slot, this.now());
     return prompt

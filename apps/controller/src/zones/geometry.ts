@@ -376,6 +376,22 @@ export interface ZoneControlsInput {
    * über Stick und Knöpfen; `tappable` = Wahl offen, sonst nur sichtbar (`inert`).
    */
   readonly secret?: { readonly options: readonly string[]; readonly tappable: boolean };
+  /** Nur Münzklau-Duell (CHAOS-262): Platz für die Duell-Karte über den Knöpfen. */
+  readonly duel?: true;
+}
+
+/** Höhe der Duell-Karte (Titel, Zeile, Tauziehen, Balken) unter der Plakette. */
+export const DUEL_CARD_HEIGHT = 132;
+
+/** Karte des Münzklau-Duells in einer Zone; `full` = Ergebnis ohne Knöpfe. */
+export function duelZoneFrame(local: Size, full: boolean): Rect {
+  const height = Math.max(0, local.height - BADGE_STRIP - ZONE_PADDING);
+  return {
+    x: ZONE_PADDING,
+    y: BADGE_STRIP,
+    width: Math.max(0, local.width - 2 * ZONE_PADDING),
+    height: full ? height : Math.min(DUEL_CARD_HEIGHT, height),
+  };
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -404,13 +420,18 @@ function circle(center: Point, diameter: number): Rect {
  * Knöpfe ohne Joystick: einer groß in der Mitte, zwei gleich groß nebeneinander (breite
  * Fläche) oder übereinander (hohe Fläche). Trefferflächen überlappen nicht.
  */
-function bigButtons(area: Rect, buttons: readonly Button[]): ControlGeometry[] {
+function bigButtons(
+  area: Rect,
+  buttons: readonly Button[],
+  /** Anteil der kürzeren Seite für einen einzelnen Knopf. */
+  fill = 0.62,
+): ControlGeometry[] {
   const kindOf = (button: Button): ControlKind => (button === 'a' ? 'button-a' : 'button-b');
   const c = rectCenter(area);
   if (buttons.length === 1) {
     const [only] = buttons;
     if (!only) return [];
-    const d = clamp(Math.min(area.width, area.height) * 0.62, 88, MAX_BIG_BUTTON);
+    const d = clamp(Math.min(area.width, area.height) * fill, 88, MAX_BIG_BUTTON);
     return [control(kindOf(only), circle(c, d), HIT_SLOP)];
   }
   const gap = 24 + 2 * HIT_SLOP;
@@ -509,6 +530,11 @@ export function layoutZoneControls(local: Size, input: ZoneControlsInput): Contr
     area = { ...area, y: area.y + used, height: Math.max(0, area.height - used) };
   }
 
+  if (input.duel) {
+    const used = DUEL_CARD_HEIGHT + HIT_SLOP;
+    area = { ...area, y: area.y + used, height: Math.max(0, area.height - used) };
+  }
+
   const buttons = (['a', 'b'] as const satisfies readonly Button[]).filter((button) =>
     input.actions.includes(button === 'a' ? 'button-a' : 'button-b'),
   );
@@ -543,7 +569,8 @@ export function layoutZoneControls(local: Size, input: ZoneControlsInput): Contr
   if (buttons.length > 0 && !canMove) {
     // Ohne Joystick (Minispiel, CHAOS-33): Knöpfe größer und mittig, nebeneinander bzw.
     // in hohen Zonen übereinander – A links bzw. unten (Daumenruhe).
-    result.push(...bigButtons(buttonArea, buttons));
+    // Münzklau-Duell: Die Karte nimmt Höhe weg, der Drück-Knopf füllt den Rest.
+    result.push(...bigButtons(buttonArea, buttons, input.duel ? 0.9 : undefined));
   } else if (buttons.length > 0) {
     const d = buttonDiameters(buttonArea);
     if (buttons.length === 1) {

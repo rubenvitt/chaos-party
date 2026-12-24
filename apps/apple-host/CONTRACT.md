@@ -25,6 +25,7 @@ interface HostEnv {
   saveRatings?(json: string): void;                  // nach jeder Stimme der ganze neue Dateiinhalt (CHAOS-220)
   ratingsUnreadable?(reason: string): void;          // `ratings` unlesbar: Swift legt die Datei beiseite (CHAOS-220)
   rapidFire?: string;                                // Schnellfeuer: an|aus|ereignis|halbzeit|finale (CHAOS-232, wie SCHNELLFEUER am PC)
+  stealDuel?: string;                                // Münzklau als Drück-Duell: an|aus (CHAOS-262, wie MUENZKLAU_DUELL am PC)
   storage?: { getItem(key: string): string | null;   // überdauert Neustarts (CHAOS-216); Swift: UserDefaults,
               setItem(key: string, value: string): void }; // Schlüssel mit Präfix „js.“
 }
@@ -100,7 +101,10 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
                     "players": [{ "slot": 1, "name": "Anna", "color": "#0072B2", "coins": 12, "trophies": 1,
                                   "items": [{ "id": "shield", "name": "Schild" }], "connected": true, "active": false,
                                   "ai"?: "KI · Fuchs" }],  // CHAOS-182: KI-Abzeichen, fehlt bei Menschen
-                    "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] } },
+                    "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] },
+                    "duel": null | { "stage": "intro" | "mash" | "result", "title": "Tippt, tippt, tippt!", "lead": "In Gefahr: 4 von 6 Münzen",
+                                     "attacker": { "slot": 2, "name": "Ben", "presses": 14 }, "target": { "slot": 1, "name": "Anna", "presses": 11 },
+                                     "share": 0.56, "seconds": 2 | null } },  // Münzklau-Duell (CHAOS-262): share = Anteil des Diebs am Tauziehen
     "camera": { "pos": [3.9, 26.7, -14.3], "target": [3.9, 0, 2.4] },  // Pose der Kamera-Regie (camera.ts), Swift setzt sie
     "markers": [{ "slot": 2, "x": 0.91, "y": 0.42, "angle": 0.21, "opacity": 1 }],  // Randmarker (edgeMarkers.ts, CHAOS-210): Anteile der 3D-Fläche, Winkel im Uhrzeigersinn
     "trophySpaces": ["s12"], "traps": [{ "spaceId": "s15", "owner": 2 }],

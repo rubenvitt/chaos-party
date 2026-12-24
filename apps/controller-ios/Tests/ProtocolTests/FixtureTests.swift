@@ -121,6 +121,21 @@ private func jsonObject(_ data: Data) throws -> NSDictionary {
         #expect(full.`repeat` == nil)
     }
 
+    /// v4 addendum (CHAOS-262): optional `duel` for thief and victim.
+    @Test func duelIsDecoded() throws {
+        func duel(_ name: String) throws -> ControllerDuelInfo? {
+            guard case .context(let context) = try ServerMessage.decode(try Fixtures.text("server-to-controller", name))
+            else { return nil }
+            return context.board?.duel
+        }
+        let running = try #require(try duel("context-board-duel.json"))
+        #expect(running.role == "target" && running.opponent == DuelOpponent(slot: 2, name: "Orange"))
+        #expect(running.startsInMs == 0 && running.result == nil)
+        let done = try #require(try duel("context-board-duel-result.json"))
+        #expect(done.role == "attacker" && done.result == "mash" && done.amount == 4)
+        #expect(try duel("context-board-waiting.json") == nil)
+    }
+
     /// v4 addendum (CHAOS-239): optional `activeSeat` (name and kind of the seat on turn).
     @Test func activeSeatIsDecoded() throws {
         func board(_ name: String) throws -> ControllerBoardInfo? {

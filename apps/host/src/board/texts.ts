@@ -4,14 +4,14 @@
  * Der Host rechnet keine Regeln: Alle Zahlen kommen aus `BoardView`/`BoardEvent`.
  */
 import { avalancheAt, avalancheWarning, getBoard, isIce } from '@chaos-party/game-core';
-import {
-  PLAYER_SLOTS,
-  type BoardEvent,
-  type BoardEventKindName,
-  type BoardView,
-  type ItemKindName,
-  type SlotNumber,
+import type {
+  BoardEvent,
+  BoardEventKindName,
+  BoardView,
+  ItemKindName,
+  SlotNumber,
 } from '@chaos-party/protocol';
+import { coins, playerName } from './names.ts';
 
 export type MessageTone = 'good' | 'bad' | 'neutral' | 'gold';
 
@@ -38,14 +38,7 @@ const BOARD_EVENT_NAMES: Readonly<Record<BoardEventKindName, string>> = {
   'rapid-fire': 'Schnellfeuer',
 };
 
-/** Name eines Spielers: aus dem Spielstand, sonst Farbname des Slots. */
-export function playerName(view: BoardView | null, slot: SlotNumber): string {
-  return view?.players.find((p) => p.slot === slot)?.name ?? PLAYER_SLOTS[slot].label;
-}
-
-function coins(amount: number): string {
-  return amount === 1 ? '1 Münze' : `${amount} Münzen`;
-}
+export { playerName };
 
 /**
  * Rutschpartie auf Eis (CHAOS-198): ein `moved` derselben Figur direkt nach ihrem Lauf
@@ -270,6 +263,14 @@ export function eventText(
       }
       return null;
     case 'coins-stolen':
+      // Münzklau-Duell (CHAOS-262): nichts erwischt, weil das Opfer festgehalten hat.
+      if (event.amount === 0 && previous?.type === 'duel-resolved') {
+        return {
+          text: `${name(event.from)} wehrt ${name(event.to)} ab!`,
+          slot: event.from,
+          tone: 'good',
+        };
+      }
       return event.amount > 0
         ? {
             text: `${name(event.to)} klaut ${name(event.from)} ${coins(event.amount)}!`,
@@ -313,6 +314,8 @@ export function eventText(
     case 'turn-started':
     case 'turn-ended':
     case 'reaction-opened':
+    case 'duel-opened':
+    case 'duel-resolved':
       return null;
   }
 }

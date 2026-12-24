@@ -217,7 +217,8 @@
           "ai": "KI · Fuchs"
         }
       ],
-      "tailwind": null
+      "tailwind": null,
+      "duel": null
     },
     "camera": {
       "pos": [

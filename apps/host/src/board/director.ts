@@ -28,6 +28,7 @@ import type {
   SlotNumber,
 } from '@chaos-party/protocol';
 import { hopAt, planEvent, POPUP_MS, type MoveStyle, type PopupSpec } from './animation.ts';
+import { hudDuel, sameHudDuel, type DuelResolvedEvent, type HudDuel } from './duel.ts';
 import { eventNotice, eventText, isIceSlide, type EventText, type NoticeText } from './texts.ts';
 
 export interface FrameHop {
@@ -124,6 +125,8 @@ export interface HudSnapshot {
   /** Ganze Restsekunden der laufenden automatischen Phase (z. B. Minispiel) oder `null`. */
   readonly phaseSeconds: number | null;
   readonly minigame: MinigameSummary | null;
+  /** Münzklau-Duell (CHAOS-262) oder `null`. */
+  readonly duel: HudDuel | null;
   readonly animating: boolean;
 }
 
@@ -288,6 +291,8 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
   /** Zuletzt gestartetes Ereignis (Rutschpartie und Seilbahn erkennen, CHAOS-198/226). */
   let lastStarted: BoardEvent | null = null;
   let minigame: MinigameSummary | null = null;
+  /** Ausgang des Münzklau-Duells, bis der neue Stand übernommen ist (CHAOS-262). */
+  let duelResolved: DuelResolvedEvent | null = null;
   let nextId = 1;
   let received = 0;
   let eventsProcessed = 0;
@@ -302,6 +307,7 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     promptSeconds: null,
     phaseSeconds: null,
     minigame: null,
+    duel: null,
     animating: false,
   };
   let hudVersion = -1;
@@ -315,6 +321,7 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
     pawnSpaces.clear();
     for (const player of view.players) pawnSpaces.set(player.slot, player.spaceId);
     coinOverride.clear();
+    duelResolved = null;
     // Minispiel-Zusammenfassung gilt bis zum Ende der Minispiel-Phasen.
     if (!view.gamePhase.startsWith('minigame')) minigame = null;
     version++;
@@ -402,6 +409,10 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
         break;
       case 'minigame-results':
         minigame = { ranking: event.ranking, rewards: minigame?.rewards ?? {} };
+        version++;
+        break;
+      case 'duel-resolved':
+        duelResolved = event;
         version++;
         break;
       default:
@@ -536,10 +547,18 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       ? secondsLeft(committed.view.remainingMs, committed.receivedAt, committed.view.paused)
       : null;
     const animating = isAnimating();
+    const duel = committed
+      ? hudDuel(
+          committed.view.duel,
+          committed.view.paused ? 0 : now - committed.receivedAt,
+          duelResolved,
+        )
+      : null;
     if (
       hudVersion === version &&
       hud.promptSeconds === promptSeconds &&
       hud.phaseSeconds === phaseSeconds &&
+      sameHudDuel(hud.duel, duel) &&
       hud.animating === animating
     ) {
       return;
@@ -562,6 +581,7 @@ export function createBoardDirector(options: DirectorOptions = {}): BoardDirecto
       promptSeconds,
       phaseSeconds,
       minigame,
+      duel,
       animating,
     };
     hudVersion = version;

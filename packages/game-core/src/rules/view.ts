@@ -2,6 +2,7 @@
  * Öffentliche Sicht auf den Spielstand (ohne `internal`, ohne Standardoption und absolute
  * Fristen). Form passt zu `BoardViewSchema` im Protokoll; Fristen werden zu Restzeiten.
  */
+import { duelLoss } from './duel.ts';
 import type {
   GamePhase,
   ItemKind,
@@ -14,6 +15,7 @@ import type {
   PromptOption,
   RankingEntry,
   Slot,
+  StealDuelState,
   GameState,
 } from '../types.ts';
 
@@ -56,8 +58,26 @@ export interface PublicGameView {
   readonly stepMs: number;
   readonly ranking: readonly RankingEntry[] | null;
   readonly minigame: PublicMinigame | null;
+  /** Münzklau-Duell (CHAOS-262); fehlt = keins. */
+  readonly duel?: PublicDuel;
   readonly paused: boolean;
   readonly endedEarly: boolean;
+}
+
+/** Münzklau-Duell mit Restzeiten statt absoluter Zeiten. */
+export interface PublicDuel {
+  readonly attacker: Slot;
+  readonly target: Slot;
+  readonly stake: number;
+  readonly presses: { readonly attacker: number; readonly target: number };
+  /** So viele Münzen wechseln beim jetzigen Stand bzw. haben gewechselt. */
+  readonly amount: number;
+  /** Bis zum Beginn der Drückphase (0 = läuft) und bis zu ihrem Ende (0 = vorbei). */
+  readonly startsInMs: number;
+  readonly remainingMs: number;
+  readonly playMs: number;
+  /** Entschieden durch Drücken oder Schild; fehlt = läuft noch. */
+  readonly result?: 'mash' | 'shield';
 }
 
 /** Minispiel der Runde für den Host (M3): Kennung, Seed, gelaufene Spielzeit, Ergebnis. */
@@ -158,8 +178,24 @@ export function toPublicView(state: GameState, now: number = state.now): PublicG
             : null,
         }
       : null,
+    ...(state.duel ? { duel: publicDuel(state, state.duel, at) } : {}),
     paused: state.paused,
     endedEarly: state.endedEarly,
+  };
+}
+
+function publicDuel(state: GameState, duel: StealDuelState, at: number): PublicDuel {
+  const leadFactor = state.config.rules.items.stealDuel?.leadFactor ?? 0;
+  return {
+    attacker: duel.attacker,
+    target: duel.target,
+    stake: duel.stake,
+    presses: { ...duel.presses },
+    amount: duel.result?.amount ?? duelLoss(duel.stake, duel.presses, leadFactor),
+    startsInMs: Math.max(0, Math.ceil(duel.startsAt - at)),
+    remainingMs: Math.max(0, Math.ceil(duel.endsAt - at)),
+    playMs: duel.endsAt - duel.startsAt,
+    ...(duel.result ? { result: duel.result.by } : {}),
   };
 }
 

@@ -1394,6 +1394,122 @@ body,
   animation: board-pop 260ms ease-out;
 }
 
+/* Münzklau-Duell (CHAOS-262): Tauziehen zwischen Dieb (links) und Opfer (rechts) */
+.board-duel {
+  width: min(640px, 100%);
+  padding: 12px 24px 14px;
+  border: 5px solid #1b1530;
+  border-radius: 30px;
+  background: #fff6d6;
+  box-shadow: 0 9px 0 #1b1530;
+  color: #1b1530;
+  text-align: center;
+  animation: board-pop 260ms ease-out;
+}
+
+.board-duel-title {
+  margin: 0 0 6px;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.board-duel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.board-duel-side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'dot name presses'
+    'dot role presses';
+  align-items: center;
+  column-gap: 10px;
+  text-align: left;
+}
+
+.board-duel-side .player-dot {
+  grid-area: dot;
+  width: 40px;
+  height: 40px;
+}
+
+.board-duel-name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-duel-role {
+  grid-area: role;
+  font-size: 19px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+
+.board-duel-presses {
+  grid-area: presses;
+  min-width: 2ch;
+  font-size: 40px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.board-duel-seconds {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 4px solid #1b1530;
+  border-radius: 50%;
+  background: #ffe24a;
+  font-size: 38px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-duel[data-stage='result'] .board-duel-seconds {
+  visibility: hidden;
+}
+
+.board-duel-tug {
+  position: relative;
+  height: 26px;
+  margin-top: 10px;
+  border: 4px solid #1b1530;
+  border-radius: 999px;
+  background: var(--duel-target);
+  overflow: hidden;
+}
+
+.board-duel-tug-attacker {
+  position: absolute;
+  inset: 0;
+  border-right: 5px solid #1b1530;
+  background: var(--duel-attacker);
+  transform: translateX(calc((var(--duel-share) - 1) * 100%));
+  transition: transform 100ms linear;
+}
+
+.board-duel-lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
 .board-tailwind-title {
   margin: 2px 0 4px;
   font-size: 48px;
@@ -1477,6 +1593,7 @@ body,
   .board-notice,
   .board-message,
   .board-overlay-card,
+  .board-duel,
   .board-tailwind {
     animation: none;
   }

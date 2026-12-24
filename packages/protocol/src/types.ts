@@ -3,6 +3,7 @@ import type { z } from 'zod';
 import type {
   ACTIONS,
   BOARD_EVENT_KINDS,
+  BoardDuelSchema,
   BoardEventSchema,
   BoardMessageSchema,
   BoardPlayerSchema,
@@ -29,6 +30,7 @@ import type {
   ClientMessageSchema,
   COIN_REASONS,
   ControllerBoardInfoSchema,
+  ControllerDuelInfoSchema,
   ControllerMinigameInfoSchema,
   ContextMessageSchema,
   ControllerMessageSchema,
@@ -156,6 +158,8 @@ export type ContextMessage = z.infer<typeof ContextMessageSchema>;
 export type PromptOptionInfo = z.infer<typeof PromptOptionSchema>;
 export type PromptInfo = z.infer<typeof PromptSchema>;
 export type ControllerBoardInfo = z.infer<typeof ControllerBoardInfoSchema>;
+/** v4-Nachtrag (CHAOS-262): Münzklau-Duell aus Sicht einer beteiligten Person. */
+export type ControllerDuelInfo = z.infer<typeof ControllerDuelInfoSchema>;
 export type ControllerMinigameInfo = z.infer<typeof ControllerMinigameInfoSchema>;
 export type ControllerMinigameTeam = z.infer<typeof ControllerMinigameTeamSchema>;
 export type MinigameTeamsInfo = z.infer<typeof MinigameTeamsSchema>;
@@ -183,6 +187,8 @@ export type InputMessage = z.infer<typeof InputMessageSchema>;
 export type BoardPlayer = z.infer<typeof BoardPlayerSchema>;
 export type RankingEntryInfo = z.infer<typeof RankingEntrySchema>;
 export type BoardView = z.infer<typeof BoardViewSchema>;
+/** v4-Nachtrag (CHAOS-262): Münzklau-Duell für den Host. */
+export type BoardDuel = z.infer<typeof BoardDuelSchema>;
 export type BoardEvent = z.infer<typeof BoardEventSchema>;
 export type BoardMessage = z.infer<typeof BoardMessageSchema>;
 export type MinigameRewardInfo = z.infer<typeof MinigameRewardSchema>;

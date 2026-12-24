@@ -182,7 +182,7 @@ private struct PromptPanel: View {
                 .font(.title.bold())
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            if prompt.deadline != nil { CountdownBar(prompt: prompt, big: reaction) }
+            if prompt.deadline != nil { CountdownBar(deadline: prompt.deadline, totalMs: prompt.totalMs, big: reaction) }
             VStack(spacing: 12) {
                 ForEach(layout.main, id: \.id) { choice in
                     ChoiceButton(choice: choice, tint: tint, main: true, chosen: locked && chosen == choice.id, onTouchDown: reaction) {
@@ -310,15 +310,16 @@ private struct ChoiceButton: View {
 }
 
 /// Countdown bar, display only – the server decides the deadline (`CountdownBar`).
-private struct CountdownBar: View {
-    let prompt: ActivePrompt
+struct CountdownBar: View {
+    let deadline: ContinuousClock.Instant?
+    let totalMs: Int?
     let big: Bool
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
             let now = ContinuousClock.now
-            let fraction = prompt.fraction(at: now) ?? 0
-            let leftMs = prompt.deadline.map { max(0, ($0 - now) / .milliseconds(1)) } ?? 0
+            let fraction = countdownFraction(deadline: deadline, totalMs: totalMs, at: now) ?? 0
+            let leftMs = deadline.map { max(0, ($0 - now) / .milliseconds(1)) } ?? 0
             let seconds = Int((leftMs / 1000).rounded(.up))
             let urgent = fraction < 0.34
             HStack(spacing: 12) {

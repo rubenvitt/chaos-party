@@ -18,6 +18,8 @@ import {
   boardAiStyleParams,
   boardAiStrengthValue,
   createBoardAiSeat,
+  planBoardDuel,
+  type BoardAiDuelPlan,
   type BoardAiSeat,
   type BoardDefinition,
   type GameState,
@@ -71,11 +73,25 @@ export interface AiDecision {
   readonly delayMs: number;
 }
 
+/** Münzklau-Duell aus Sicht eines KI-Sitzes (CHAOS-262). */
+export interface AiDuelRequest {
+  readonly slot: SlotNumber;
+  readonly strength: AiStrength;
+  readonly strengthLevel?: number | undefined;
+  readonly personality?: AiPersonality | undefined;
+  readonly role: 'attacker' | 'target';
+  readonly hasShield: boolean;
+  readonly introMs: number;
+  readonly playMs: number;
+}
+
 /** Entscheidungslogik der KI-Sitze. Muss deterministisch sein (ADR-020 §8). */
 export interface AiSeatPolicy {
   decide(request: AiPromptRequest): AiDecision;
   /** Denkpause bis „Bereit“ in der Minispiel-Anleitung (CHAOS-214). */
   readyDelayMs(slot: SlotNumber, strength: AiStrength, strengthLevel?: number): number;
+  /** Eingaben im Münzklau-Duell (CHAOS-262), einmal je Duell gefragt; fehlt = drückt nicht. */
+  duel?(request: AiDuelRequest): BoardAiDuelPlan;
 }
 
 /** Erzeugt die Politik einer Partie aus ihrem Seed (Ströme beginnen je Partie neu). */
@@ -110,6 +126,11 @@ export function createBoardAiPolicy(gameSeed: number): AiSeatPolicy {
       }),
     readyDelayMs: (slot, strength, level) =>
       boardAiReadyDelay(seatOf(slot), paramsOf(strength, level)),
+    duel: ({ slot, strength, strengthLevel, personality, ...input }) =>
+      planBoardDuel(seatOf(slot), {
+        ...input,
+        params: paramsOf(strength, strengthLevel, personality),
+      }),
   };
 }
 
@@ -138,6 +159,14 @@ export const PLACEHOLDER_AI_POLICY: AiSeatPolicy = {
   }),
   readyDelayMs: () => PLACEHOLDER_READY_MS,
 };
+
+/** Plan eines KI-Sitzes für das laufende Duell; Zeiten relativ zum Beginn der Drückphase. */
+export interface AiDuelState {
+  readonly mashAt: readonly number[];
+  readonly shieldAt: number | null;
+  /** Nächster Drücker in `mashAt`. */
+  next: number;
+}
 
 /** Geplante Antwort eines KI-Sitzes (Server-intern). */
 export interface AiPending {

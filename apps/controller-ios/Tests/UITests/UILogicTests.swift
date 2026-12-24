@@ -332,6 +332,23 @@ import Testing
         #expect(WaitingText.otherTurn(slot: 3, board: board, players: players) == "Ben ist dran")
     }
 
+    @Test func duelTextsFollowRoleAndOutcome() throws {
+        #expect(ControllerState.duelSample.slotScreen(1) == .duel)
+        var duel = try #require(ControllerState.duelSample.contexts[1]?.board?.duel)
+        #expect(DuelModel(duel).title == "Halt fest!" && DuelModel(duel).lead == "In Gefahr: 4 von 6 Münzen")
+        #expect(DuelModel(duel).good == nil && abs(DuelModel(duel).share - 0.44) < 0.001)
+        #expect(DuelModel.label(.a, role: duel.role) == "Festhalten!" && DuelModel.label(.b, role: duel.role) == "Schild!")
+        duel.startsInMs = 1_500
+        #expect(DuelModel(duel).stage == .intro && DuelModel(duel).title == "Orange will klauen!")
+        duel.startsInMs = 0
+        duel.result = "mash"
+        #expect(DuelModel(duel).title == "4 Münzen weg!" && DuelModel(duel).lead == "2 Münzen hast du gerettet.")
+        duel.role = "attacker"
+        #expect(DuelModel(duel).title == "4 Münzen geklaut!" && DuelModel(duel).good == true)
+        duel.amount = 0
+        #expect(DuelModel(duel).title == "Nichts erwischt!" && DuelModel(duel).good == false)
+    }
+
     @Test func readyLobbyShowsReadyHint() throws {
         let context = try #require(ControllerState.lobbyReadySample.contexts[1])
         let model = try #require(LobbyModel(context: context, pending: nil))

@@ -1141,3 +1141,19 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | PK6 | Mühlrad-Mehl, Marshmallow-Feuer, Heißluft-Korridor, Wasserbomben-Füllen am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
 | PK7 | Kurbelradio, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | PK8 | Mac-App mit `--autostart --minispiele=luftmatratze,kurbelradio,muehlrad-mehl,marshmallow-feuer,ruebenziehen,schaumschlaeger,zaehneputz-wette,heissluft-korridor,wasserbomben,kreisel-kampf --bild=/tmp/pk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/pk-mg-*-play.png` |
+
+## 60. Münzklau als Drück-Duell (für CHAOS-262)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-262 · **Experiment:** EXP-057 · **Entscheidung:** ADR-025
+
+Automatisch geprüft (Linux): Regeln, KI in beiden Rollen, Duell über den echten Server, Anzeige am PC-Host, am iPhone (hoch und quer) und in 2 und 4 iPad-Zonen mit simulierten Fingern. **Nicht** geprüft: echte Daumen, echte Verzögerung, die Swift-Ansichten im Bild (Mac, Apple TV, iPhone-App).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| MK1 | Zu zweit: Münzklau einsetzen, beide drücken | Beide verstehen in der Ansage, was zu tun ist, und lachen eher, als sich zu ärgern | | Notiz |
+| MK2 | iPhone im Browser: 4 s schnell mit einem Daumen, dann mit zwei Daumen tippen | Jeder Tipp zählt, kein Zoom, keine Textauswahl, der Finger rutscht nicht auf B | | Video |
+| MK3 | Dasselbe in der iPhone-App | wie MK2 | | Video |
+| MK4 | Geteiltes iPad, 2 und 4 Zonen: Dieb und Opfer drücken gleichzeitig | In beiden Zonen zählt jeder Tipp, niemand stößt an die Hand der Nachbarin | | Video |
+| MK5 | Opfer mit Schild drückt B, einmal in der Ansage, einmal mittendrin | Das Duell endet sofort, nichts ist weg | | Notiz |
+| MK6 | Ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| MK7 | Mac-App und Apple TV: Münzklau gegen KI | Duell-Karte lesbar vom Sofa, der Balken läuft flüssig, beide Figuren sind im Bild | | Foto |

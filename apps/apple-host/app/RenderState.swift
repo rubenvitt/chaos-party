@@ -200,6 +200,26 @@ struct RenderState: Decodable, Equatable {
         var status: Status?
         var players: [HudPlayer]?
         var tailwind: Tailwind?
+        /// Mash duel for stolen coins (CHAOS-262); nil when none is running.
+        var duel: Duel?
+
+        struct Duel: Decodable, Equatable {
+            /// intro, mash, result
+            var stage: String
+            var title: String
+            var lead: String
+            var attacker: Side
+            var target: Side
+            /// Thief's share of the tug bar, 0…1.
+            var share: Double
+            var seconds: Int?
+
+            struct Side: Decodable, Equatable {
+                var slot: Int
+                var name: String
+                var presses: Int
+            }
+        }
 
         struct Status: Decodable, Equatable {
             var slot: Int

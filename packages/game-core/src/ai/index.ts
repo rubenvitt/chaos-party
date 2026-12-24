@@ -22,6 +22,7 @@ export {
   nextDynamicStrength,
   type DynamicStanding,
 } from './dynamic.ts';
+export { mashTimes, planBoardDuel, type BoardAiDuelInput, type BoardAiDuelPlan } from './duel.ts';
 export {
   AI_DEADLINE_MARGIN_MS,
   AI_STREAM_PURPOSES,

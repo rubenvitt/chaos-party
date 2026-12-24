@@ -7,6 +7,7 @@ import type { ItemKind, Slot } from '../types.ts';
 import { sabotageAmount, transferCoins } from './economy.ts';
 import { activePlayer, playerOf, type Ctx } from './internal.ts';
 import { openRollPrompt, openTargetPrompt } from './prompts.ts';
+import { openDuel } from './duel.ts';
 import { openReaction } from './reaction.ts';
 
 /** Feste Reihenfolge für gewichtete Züge (Determinismus unabhängig von Objekt-Reihenfolge). */
@@ -46,13 +47,15 @@ export function useItemFromRoll(ctx: Ctx, item: ItemKind, t: number): void {
   }
 }
 
-/** Münzklau auf `target`: Item weg, dann Reaktionsfenster des Ziels. */
+/** Münzklau auf `target`: Item weg, dann Duell (CHAOS-262) bzw. Reaktionsfenster des Ziels. */
 export function useCoinSteal(ctx: Ctx, target: Slot, t: number): void {
   const player = activePlayer(ctx);
   removeItem(player.items, 'coin-steal');
   ctx.d.internal.itemUsed = true;
   ctx.events.push({ type: 'item-used', slot: player.slot, item: 'coin-steal', target });
-  openReaction(ctx, player.slot, target, 'coin-steal', t);
+  const duel = ctx.rules.items.stealDuel;
+  if (duel) openDuel(ctx, duel, player.slot, target, t);
+  else openReaction(ctx, player.slot, target, 'coin-steal', t);
 }
 
 /**

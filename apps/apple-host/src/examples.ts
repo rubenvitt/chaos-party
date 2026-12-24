@@ -119,6 +119,7 @@ const HUD: Hud = {
     },
   ],
   tailwind: null,
+  duel: null,
 };
 
 const BOARD: BoardState = {
@@ -253,6 +254,15 @@ const BOARD_EVENTS: BoardState = {
     tailwind: {
       lead: 'Wer bei den Trophäen hinten liegt, bekommt Münzen.',
       rows: [{ slot: 2, name: 'Ben', amount: '+4 Münzen' }],
+    },
+    duel: {
+      stage: 'mash',
+      title: 'Tippt, tippt, tippt!',
+      lead: 'In Gefahr: 4 von 6 Münzen',
+      attacker: { slot: 2, name: 'Ben', presses: 14 },
+      target: { slot: 1, name: 'Anna', presses: 11 },
+      share: 0.56,
+      seconds: 2,
     },
   },
   sounds: [
