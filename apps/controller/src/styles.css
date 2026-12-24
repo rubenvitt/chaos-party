@@ -1639,22 +1639,33 @@ button {
 .slot[data-own-turn='true'],
 .zone[data-own-turn='true'] {
   --turn-glow: color-mix(in srgb, var(--player) 75%, white);
+  isolation: isolate;
+  box-shadow: inset 0 0 0 9px var(--turn-glow);
+}
+
+/* Leuchten als eigene Ebene: animiert nur die Deckkraft (schont Akku und Bildrate). */
+.slot[data-own-turn='true']::before,
+.zone[data-own-turn='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   box-shadow:
-    inset 0 0 0 9px var(--turn-glow),
-    inset 0 0 70px 14px color-mix(in srgb, var(--player) 70%, transparent);
+    inset 0 0 0 9px #fff,
+    inset 0 0 90px 26px color-mix(in srgb, var(--player) 85%, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+  will-change: opacity;
   animation: own-turn-glow 1.1s ease-in-out infinite alternate;
 }
 
 @keyframes own-turn-glow {
   from {
-    box-shadow:
-      inset 0 0 0 9px var(--turn-glow),
-      inset 0 0 70px 14px color-mix(in srgb, var(--player) 70%, transparent);
+    opacity: 0.45;
   }
   to {
-    box-shadow:
-      inset 0 0 0 9px #fff,
-      inset 0 0 110px 34px color-mix(in srgb, var(--player) 85%, transparent);
+    opacity: 1;
   }
 }
 
@@ -1777,8 +1788,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot[data-own-turn='true'],
-  .zone[data-own-turn='true'],
+  .slot[data-own-turn='true']::before,
+  .zone[data-own-turn='true']::before,
   .choice-main .tone-roll:not(:disabled),
   .choice-main.tone-roll:not([data-disabled='true']),
   [data-nudge] .tone-roll .choice-icon {

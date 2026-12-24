@@ -266,6 +266,8 @@ export function BoardHud({ hud, boardName, connection }: BoardHudProps) {
     >
       {view?.activeSlot != null && (
         <div
+          // Neuer Zug = neues Element: Das Leuchten startet von vorn.
+          key={`${String(view.round)}:${String(view.activeSlot)}`}
           className="board-turn-frame"
           data-testid="board-turn-frame"
           data-slot={view.activeSlot}
