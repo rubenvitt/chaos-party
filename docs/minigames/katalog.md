@@ -22,6 +22,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 4 „Timing & Rhythmus“** (CHAOS-97, 2026-12-24): MG-031, MG-032 und MG-034 … MG-040 sind in der Rotation (MG-033 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 4 einen Endstatus. Geschärfte Regeln, Zahlen und die Absicherung gegen langsame Leitungen: EXP-054.
 
+**Welle 5 „Reflex & Reaktion“** (CHAOS-98, 2026-12-24): MG-041 … MG-044 und MG-046 … MG-050 sind in der Rotation (MG-045 seit CHAOS-91), keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 5 einen Endstatus. In keinem Spiel gewinnt allein der schnellste Finger. Geschärfte Regeln und Zahlen: EXP-055.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -92,16 +94,16 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-041 | Maulwurf-Beet | Ar | SA | Maulwürfe tauchen im eigenen Beet auf: draufhauen. | Goldene Maulwürfe wandern ins Nachbarbeet weiter. |
-| MG-042 | Wasserpistolen-Duell | Ar | A | Bei „Los!“ als Erstes spritzen. | Fehlstart = selbst nass. Die Fahne zeigt manchmal „Lasso!“ statt „Los!“. |
-| MG-043 | Ampel-Raser | Ar | A | Grün: A halten und fahren. Rot: loslassen. | Gelb blinkt unterschiedlich lange. Wer bei Rot fährt, muss zurück. |
-| MG-044 | Farbklatsch | Ar | AB | Eine Farbe erscheint: deine Farbe A, fremde B. | Farbe und Schriftzug widersprechen sich absichtlich. |
+| MG-041 | Maulwurf-Beet | Ar | SA | Maulwürfe tauchen im eigenen Beet auf: Loch wählen und draufhauen, bevor sie ein Radieschen klauen. | Wer einen Helm trägt, braucht zwei Schläge. Der goldene Maulwurf flieht nach jedem Treffer ins Nachbarbeet; der dritte Treffer bringt die Beute. · **Rotation** (`maulwurf-beet`, CHAOS-98, EXP-055) |
+| MG-042 | Wasserpistolen-Duell | Ar | A | Druck pumpen und bei „LOS!“ spritzen. | Es zählt der stärkste Strahl, nicht der schnellste Finger. Die Fahne zeigt auch falsche Wörter: Wer dann spritzt, ist bis zum Rundenende nass. · **Rotation** (`wasserpistolen-duell`, CHAOS-98, EXP-055) |
+| MG-043 | Ampel-Raser | Ar | A | Grün: A halten und fahren. Rot: loslassen. | Bei Gelb fährt man schneller, aber Gelb dauert unterschiedlich lang. Wer bei Rot fährt, wird geblitzt und zurückgesetzt. · **Rotation** (`ampel-raser`, CHAOS-98, EXP-055) |
+| MG-044 | Farbklatsch | Ar | AB | Ein Farbklecks erscheint: eigene Farbe A, fremde B. | Farbe und Schriftzug widersprechen sich absichtlich. Zum Schluss zählt statt der Farbe das Schild. · **Rotation** (`farbklatsch`, CHAOS-98, EXP-055) |
 | MG-045 ★ | Schnapp den Käse | Ar | A | Käse aus der Mausefalle schnappen, bevor sie zuschnappt. | Die Falle zuckt (Finte). Erwischt = Pfote gezwickt, 1 s Pause. · **Rotation** (`schnapp-den-kaese`, CHAOS-91, EXP-042) |
-| MG-046 | Fliegenklatsche | Ar | SA | Fliegen landen auf dem Kuchen, mit der Klatsche zielen. | Wespen nicht treffen: Stich = langsamer. |
-| MG-047 | Popcorn-Topf | Ar | A | Popcorn poppt, A schnappt das Korn über deinem Kopf. | Verbrannte Körner kosten Punkte. |
-| MG-048 | Eulen-Starren | Ar | A | Nur drücken, wenn die Glühbirne angeht. | Die Ablenkungen werden immer lauter und bunter. |
-| MG-049 | Tierfoto | Ar | A | Tiere flitzen durchs Bild; auslösen, wenn deins im Rahmen ist. | Punkte nach Zentrierung; Fotobomber-Tiere verderben das Bild. |
-| MG-050 | Heiße Kartoffel | Hy | A | Eine heiße Kartoffel wandert reihum; A gibt sie weiter. | Weitergeben geht nur, wenn sie glüht. Wer sie beim Piep hält, verliert. |
+| MG-046 | Fliegenklatsche | Ar | SA | Fliegen landen auf dem Kuchen, anschleichen und zuschlagen. | Je länger eine Fliege frisst, desto mehr ist sie wert (1, 2, 4). Wer rennt, verscheucht sie. Wespen stechen und machen langsam. · **Rotation** (`fliegenklatsche`, CHAOS-98, EXP-055) |
+| MG-047 | Popcorn-Topf | Ar | A | A halten öffnet den Korb, loslassen sichert das Popcorn. | Ein Kohlestück verdirbt alles Ungesicherte. Wer sechs oder mehr auf einmal sichert, bekommt 3 extra. · **Rotation** (`popcorn-topf`, CHAOS-98, EXP-055) |
+| MG-048 | Eulen-Starren | Ar | A | Nicht blinzeln, bis die Glühbirne angeht. | Die Augen trocknen aus, rechtzeitig blinzeln muss man selbst. Disco, Laterne und Mond sehen der Birne immer ähnlicher. · **Rotation** (`eulen-starren`, CHAOS-98, EXP-055) |
+| MG-049 | Tierfoto | Ar | A | Tiere flitzen durchs Bild; auslösen, wenn deins in der Bildmitte ist. | Nur sechs Fotos: Das Gelungene abwarten lohnt sich. Fotobomber-Tiere verderben das Bild. · **Rotation** (`tierfoto`, CHAOS-98, EXP-055) |
+| MG-050 | Heiße Kartoffel | Hy | A | Heiße Kartoffeln wandern reihum; A gibt sie weiter. | Je länger man hält, desto mehr Punkte gibt das Weitergeben. Wann sie platzt, weiß niemand; das kostet 6. · **Rotation** (`heisse-kartoffel`, CHAOS-98, EXP-055) |
 | MG-205 | Tischtuch-Ruck | Ph | A | Auf „Ruck!“ reißt A das Tischtuch unter dem Geschirr weg. | Je schneller die Reaktion, desto weniger fällt herunter. Stehen gebliebenes Geschirr bleibt für den nächsten Ruck, und der Kellner stellt jedes Mal mehr dazu. |
 
 ## 6. Pumpen, Kurbeln, Dosieren (FFA)

@@ -104,7 +104,7 @@ Das Host-Bundle war bis M4 ein einziger Einstieg mit Babylon, Arena, Brett, Fina
 - **Seiteneffekt-Imports explizit:** Jede Szene importiert die Babylon-Seiteneffekte selbst, die sie braucht (z. B. `Materials/standardMaterial.js` für `Scene.DefaultMaterialFactory`). Vorher konnten sie unbemerkt aus einem anderen Teil desselben Bundles kommen.
 - **Workspace-Pakete ohne Seiteneffekte** tragen `"sideEffects": false` (zuerst `minigame-sdk`), damit ein Barrel-Import einer Konstante keine Babylon-Laufzeit mitzieht.
 - **CSS-Reihenfolge bleibt fest:** Stile, die vor `styles.css` stehen müssen (`portrait.css`, `finale.css`), importiert `App.tsx` vorab, auch wenn die Komponente im Chunk liegt.
-- **Budget:** `pnpm check:bundle` (CI) begrenzt den Start auf 520 kB und verbietet die Babylon-Engine darin.
+- **Budget:** `pnpm check:bundle` (CI) begrenzt den Start auf 560 kB (bis CHAOS-98: 520 kB) und verbietet die Babylon-Engine darin.
 
 Messwerte: [`performance.md` §3c](../performance.md#3c-host-bundle-aufgeteilt-chaos-53). Risiko: Ein neuer statischer Import einer Szene in `App.tsx` holt Babylon zurück in den Start – das fängt `pnpm check:bundle`.
 

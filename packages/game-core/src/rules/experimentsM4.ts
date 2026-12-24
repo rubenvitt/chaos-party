@@ -90,6 +90,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'glockenspiel-kette', playMs: 42_000, scoring: 'higher' },
   { id: 'kanu-paddel', playMs: 45_000, scoring: 'higher' },
   { id: 'eichhoernchen-schanze', playMs: 36_000, scoring: 'higher' },
+  // Familien-Welle 5 (CHAOS-98)
+  { id: 'maulwurf-beet', playMs: 35_000, scoring: 'higher' },
+  { id: 'wasserpistolen-duell', playMs: 40_000, scoring: 'higher' },
+  { id: 'ampel-raser', playMs: 45_000, scoring: 'higher' },
+  { id: 'farbklatsch', playMs: 35_000, scoring: 'higher' },
+  { id: 'fliegenklatsche', playMs: 35_000, scoring: 'higher' },
+  { id: 'popcorn-topf', playMs: 35_000, scoring: 'higher' },
+  { id: 'eulen-starren', playMs: 40_000, scoring: 'higher' },
+  { id: 'tierfoto', playMs: 40_000, scoring: 'higher' },
+  { id: 'heisse-kartoffel', playMs: 40_000, scoring: 'higher' },
 ];
 
 /**

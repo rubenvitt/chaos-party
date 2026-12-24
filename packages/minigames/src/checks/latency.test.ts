@@ -1,5 +1,5 @@
 /**
- * Eingabelatenz in Takt-Spielen (CHAOS-97, ADR-010): Drei gleich starke Bots, einer davon mit
+ * Eingabelatenz in Takt- und Reaktionsspielen (CHAOS-97, CHAOS-98, ADR-010): Drei gleich starke Bots, einer davon mit
  * 100 ms langsamerer Leitung. Mit Ausgleich (`LagTrim`) bleibt er im Rennen, ohne nicht. Das
  * beweist nichts über echte Geräte; die misst die Gerätecheckliste.
  */
@@ -14,6 +14,24 @@ import type { MinigameInfo } from '@chaos-party/minigame-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SCHANZE_BOT_ADAPTER } from '../eichhoernchen-schanze/bot.ts';
 import { EICHHOERNCHEN_SCHANZE_INFO } from '../eichhoernchen-schanze/info.ts';
+import { BEET_BOT_ADAPTER } from '../maulwurf-beet/bot.ts';
+import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
+import { DUELL_BOT_ADAPTER } from '../wasserpistolen-duell/bot.ts';
+import { WASSERPISTOLEN_DUELL_INFO } from '../wasserpistolen-duell/info.ts';
+import { AMPEL_BOT_ADAPTER } from '../ampel-raser/bot.ts';
+import { AMPEL_RASER_INFO } from '../ampel-raser/info.ts';
+import { KLECKS_BOT_ADAPTER } from '../farbklatsch/bot.ts';
+import { FARBKLATSCH_INFO } from '../farbklatsch/info.ts';
+import { FLIEGEN_BOT_ADAPTER } from '../fliegenklatsche/bot.ts';
+import { FLIEGENKLATSCHE_INFO } from '../fliegenklatsche/info.ts';
+import { POPCORN_BOT_ADAPTER } from '../popcorn-topf/bot.ts';
+import { POPCORN_TOPF_INFO } from '../popcorn-topf/info.ts';
+import { EULEN_BOT_ADAPTER } from '../eulen-starren/bot.ts';
+import { EULEN_STARREN_INFO } from '../eulen-starren/info.ts';
+import { KARTOFFEL_BOT_ADAPTER } from '../heisse-kartoffel/bot.ts';
+import { HEISSE_KARTOFFEL_INFO } from '../heisse-kartoffel/info.ts';
+import { FOTO_BOT_ADAPTER } from '../tierfoto/bot.ts';
+import { TIERFOTO_INFO } from '../tierfoto/info.ts';
 import { FROSCH_BOT_ADAPTER } from '../frosch-chor/bot.ts';
 import { FROSCH_CHOR_INFO } from '../frosch-chor/info.ts';
 import { GLOCKEN_BOT_ADAPTER } from '../glockenspiel-kette/bot.ts';
@@ -79,9 +97,19 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Glockenspiel-Kette', () => slowSeatFactor(GLOCKENSPIEL_KETTE_INFO, GLOCKEN_BOT_ADAPTER)],
   ['Kanu-Paddel', () => slowSeatFactor(KANU_PADDEL_INFO, KANU_BOT_ADAPTER)],
   ['Eichhörnchen-Schanze', () => slowSeatFactor(EICHHOERNCHEN_SCHANZE_INFO, SCHANZE_BOT_ADAPTER)],
+  // Welle 5: Nur Tierfoto braucht den Ausgleich, die übrigen haben Fenster statt Zeitpunkte.
+  ['Tierfoto', () => slowSeatFactor(TIERFOTO_INFO, FOTO_BOT_ADAPTER)],
+  ['Maulwurf-Beet', () => slowSeatFactor(MAULWURF_BEET_INFO, BEET_BOT_ADAPTER)],
+  ['Wasserpistolen-Duell', () => slowSeatFactor(WASSERPISTOLEN_DUELL_INFO, DUELL_BOT_ADAPTER)],
+  ['Ampel-Raser', () => slowSeatFactor(AMPEL_RASER_INFO, AMPEL_BOT_ADAPTER)],
+  ['Farbklatsch', () => slowSeatFactor(FARBKLATSCH_INFO, KLECKS_BOT_ADAPTER)],
+  ['Fliegenklatsche', () => slowSeatFactor(FLIEGENKLATSCHE_INFO, FLIEGEN_BOT_ADAPTER)],
+  ['Popcorn-Topf', () => slowSeatFactor(POPCORN_TOPF_INFO, POPCORN_BOT_ADAPTER)],
+  ['Eulen-Starren', () => slowSeatFactor(EULEN_STARREN_INFO, EULEN_BOT_ADAPTER)],
+  ['Heiße Kartoffel', () => slowSeatFactor(HEISSE_KARTOFFEL_INFO, KARTOFFEL_BOT_ADAPTER)],
 ];
 
-describe('Eingabelatenz in Takt-Spielen', () => {
+describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it.each(GAMES)('%s: 100 ms langsamere Leitung bleibt im Rennen', (_name, factor) => {

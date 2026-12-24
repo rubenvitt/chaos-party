@@ -70,6 +70,15 @@ import { ZWOELF_UHR_STOPP_INFO } from './zwoelf-uhr-stopp/info.ts';
 import { GLOCKENSPIEL_KETTE_INFO } from './glockenspiel-kette/info.ts';
 import { KANU_PADDEL_INFO } from './kanu-paddel/info.ts';
 import { EICHHOERNCHEN_SCHANZE_INFO } from './eichhoernchen-schanze/info.ts';
+import { MAULWURF_BEET_INFO } from './maulwurf-beet/info.ts';
+import { WASSERPISTOLEN_DUELL_INFO } from './wasserpistolen-duell/info.ts';
+import { AMPEL_RASER_INFO } from './ampel-raser/info.ts';
+import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
+import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
+import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
+import { EULEN_STARREN_INFO } from './eulen-starren/info.ts';
+import { TIERFOTO_INFO } from './tierfoto/info.ts';
+import { HEISSE_KARTOFFEL_INFO } from './heisse-kartoffel/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -214,6 +223,25 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   [
     EICHHOERNCHEN_SCHANZE_INFO.id,
     () => import('./eichhoernchen-schanze/index.ts').then((m) => m.eichhoernchenSchanze),
+  ],
+  // Familien-Welle 5 (CHAOS-98).
+  [MAULWURF_BEET_INFO.id, () => import('./maulwurf-beet/index.ts').then((m) => m.maulwurfBeet)],
+  [
+    WASSERPISTOLEN_DUELL_INFO.id,
+    () => import('./wasserpistolen-duell/index.ts').then((m) => m.wasserpistolenDuell),
+  ],
+  [AMPEL_RASER_INFO.id, () => import('./ampel-raser/index.ts').then((m) => m.ampelRaser)],
+  [FARBKLATSCH_INFO.id, () => import('./farbklatsch/index.ts').then((m) => m.farbklatsch)],
+  [
+    FLIEGENKLATSCHE_INFO.id,
+    () => import('./fliegenklatsche/index.ts').then((m) => m.fliegenklatsche),
+  ],
+  [POPCORN_TOPF_INFO.id, () => import('./popcorn-topf/index.ts').then((m) => m.popcornTopf)],
+  [EULEN_STARREN_INFO.id, () => import('./eulen-starren/index.ts').then((m) => m.eulenStarren)],
+  [TIERFOTO_INFO.id, () => import('./tierfoto/index.ts').then((m) => m.tierfoto)],
+  [
+    HEISSE_KARTOFFEL_INFO.id,
+    () => import('./heisse-kartoffel/index.ts').then((m) => m.heisseKartoffel),
   ],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],

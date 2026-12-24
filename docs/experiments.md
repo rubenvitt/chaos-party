@@ -3502,3 +3502,63 @@ Ein Rest bleibt: Bis der Ausgleich gelernt hat, sind die ersten Drücke schon ge
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 104–160 ms, am langsamsten Raupen-Metronom (160 ms) und Kanu-Paddel (155 ms). Das liegt im Bereich der Welle 3 (106–187 ms, EXP-053, anderer Lauf). Draw Calls 194–331, am meisten Kanu-Paddel und Eichhörnchen-Schanze. Feste Grafikstufe `niedrig` nicht gesondert gemessen. Bildrate auf echter GPU: offen (Gerätecheckliste §57).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 49 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §57).
+
+## EXP-055: Familien-Welle 5 „Reflex & Reaktion“ – neun Minispiele (2026-12-24, CHAOS-98)
+
+**Hypothese / gewünschtes Spielerlebnis:** Schnell reagieren macht Spaß, solange nicht allein der schnellste Finger gewinnt (EXP-005, EXP-016). Jedes Spiel verbindet das Reagieren mit einer eigenen Frage: welches Loch zuerst, wie viel Druck, noch bei Gelb fahren, Farbe oder Schild, fressen lassen oder zuschlagen, jetzt sichern oder weiter sammeln, wann blinzeln, auf das bessere Bild warten, wie lange festhalten.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Für die Leitung: Nachfristen und breitere Fenster, in Tierfoto der Ausgleich je Platz (`LagTrim`).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 40 Seeds), Siegfaktor eines um 100 ms verzögerten Bots (150 Seeds), Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 49 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-041 Maulwurf-Beet | 18 % | 8 % | 1,6 | 6 % | 41 % | 0,01 (Dauerdrücken (haut blind)) | 0,97 / 0,91 | 505 |
+| MG-042 Wasserpistolen-Duell | 16 % | 10 % | 4,5 | 5 % | 75 % | 0,38 (Spritzt bei jedem Wort) | 0,93 / 0,79 | 474 |
+| MG-043 Ampel-Raser | 0 % | 3 % | 5,2 | 10 % | 37 % | 0,11 (Brav (fährt nur bei Grün)) | 0,72 / 0,75 | 457 |
+| MG-044 Farbklatsch | 19 % | 11 % | 5,2 | 7 % | 69 % | 0,00 (Dauerdrücken (A und B zugleich)) | 0,97 / 0,72 | 439 |
+| MG-046 Fliegenklatsche | 8 % | 16 % | 4,6 | 8 % | 95 % | 0,41 (Dauerdrücken (haut ständig)) | 0,97 / 0,75 | 554 |
+| MG-047 Popcorn-Topf | 7 % | 9 % | 10,1 | 8 % | 85 % | 0,00 (Dauerdrücken (Deckel klappert)) | 1,00 / 0,85 | 490 |
+| MG-048 Eulen-Starren | 7 % | 14 % | 1,4 | 17 % | 44 % | 0,38 (Stur (blinzelt nie)) | 0,68 / 0,68 | 468 |
+| MG-049 Tierfoto | 2 % | 18 % | 3,5 | 17 % | 39 % | 0,65 (Knipser (sobald im Rahmen)) | 0,80 / 0,68 | 502 |
+| MG-050 Heiße Kartoffel | 7 % | 23 % | 5,0 | 12 % | 38 % | 1,39 (Gierig (wartet auf Stufe 5)) | 0,81 / 0,75 | 518 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | Siegfaktor |
+| --- | --- |
+| Maulwurf-Beet | 0,49 |
+| Wasserpistolen-Duell | 0,91 |
+| Ampel-Raser | 0,82 |
+| Farbklatsch | 1,01 |
+| Fliegenklatsche | 0,44 |
+| Popcorn-Topf | 1,20 |
+| Eulen-Starren | 0,91 |
+| Tierfoto | 0,91 |
+| Heiße Kartoffel | 1,03 |
+
+`checks/latency.test.ts` hält mindestens 0,4 je Spiel fest. Fliegenklatsche und Maulwurf-Beet liegen nur knapp darüber: Dort zielt man mit dem Stick, und die Verspätung trifft Zielen und Schlagen zugleich.
+
+**Verworfene Fassungen** (Siegfaktor 1,00 = fair, Grenze 1,50):
+- **Ampel-Raser:** Nur ein Blitz je Rotphase: Wer einfach immer Gas gab, gewann. Gewählt: Der Blitzer löst wieder aus, solange man bei Rot fährt.
+- **Wasserpistolen-Duell:** Wer bei jedem Wort spritzte, war zu stark. Gewählt: Nach einem falschen Wort ist man bis zum Rundenende nass.
+- **Tierfoto:** Wer sofort auslöste, war zu stark. Gewählt: sechs Fotos, größere Tempo-Unterschiede, steilere Wertung nach Bildmitte.
+- **Heiße Kartoffel:** Gleichmäßig steigende Punkte belohnten sofortiges Weitergeben. Gewählt: 1, 2, 4, 6, 8. Danach lag das sture Warten auf Stufe 5 bei 1,54; Zündzeit 5 bis 11 s statt 5 bis 12 s und 6 statt 5 Punkte Strafe bringen es auf 1,39.
+- **Eulen-Starren:** Austrocknen im Takt der Birne ließ kaum Führungswechsel zu, und wer nie drückte, schlug manchmal eine KI. Gewählt: eigener Rhythmus je Eule, trockene Augen tränen länger.
+- **Maulwurf-Beet, Fliegenklatsche, Popcorn-Topf:** Mit 100 ms Verspätung zunächst unter 0,4. Gewählt: 150 ms Nachfrist, kürzerer Schlag, und zwei fast gleichzeitige Treffer auf dieselbe Fliege zählen für beide.
+
+**Abweichungen von der Skizze:** Im Wasserpistolen-Duell zählt der Druck statt der ersten Reaktion. Im Ampel-Raser lockt Gelb mit mehr Tempo. Der Popcorn-Korb wird geöffnet und gesichert statt nur zugeschnappt. Eulen-Starren ist ein Starrwettbewerb, bei dem man rechtzeitig selbst blinzeln muss. Der goldene Maulwurf flieht erst nach einem Treffer ins Nachbarbeet. Tierfoto hat nur sechs Bilder. Die heiße Kartoffel lässt sich immer weitergeben, langes Halten bringt mehr, und wer sie beim Platzen hält, verliert Punkte statt der Runde.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die neun Spiele verschieden an? Lacht man über die falschen Wörter oder ärgert man sich? Kommt man bei Farbklatsch nach dem Regelwechsel wieder hinein? Ist die Kartoffel spannend oder nur Glück? Hat man in Maulwurf-Beet und Fliegenklatsche das Gefühl, dass Treffer zählen?
+
+**Grenze der Messung:** Bots haben eine eingestellte Reaktionszeit und lassen sich von Finten nur nach Wahrscheinlichkeit täuschen. Ob Menschen auf Disco und „LASSO!“ hereinfallen, zeigt erst der Spieltest. Der Profi-Bot gewinnt Fliegenklatsche in 95 % der Partien. Die Verspätung ist simuliert.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 108–186 ms, am langsamsten Popcorn-Topf. Das liegt im Bereich der Wellen 3 und 4 (104–187 ms, andere Läufe). Draw Calls 183–356, am meisten Maulwurf-Beet. Feste Grafikstufe `niedrig` nicht gesondert gemessen. Bildrate auf echter GPU: offen (Gerätecheckliste §58).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 58 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §58).

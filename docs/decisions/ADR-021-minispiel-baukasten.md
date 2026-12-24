@@ -323,3 +323,34 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Eichhörnchen-Schanze | 504 |
 
 Ø 468, Ziel ≤ 500. Kanu-Paddel (Strömung, Strudel, Heckwelle) und Eichhörnchen-Schanze (Anlauf, Flug, Wertung) liegen drei und vier Zeilen darüber.
+
+## Nachtrag 9 (2026-12-24, CHAOS-98): Bausteine aus Welle 5
+
+**Anlass.** Die Familie „Reflex & Reaktion“ verführt zum Fingerrennen, und das gewinnt die schnellere Leitung (EXP-005, EXP-016). Mehrere Skizzen brauchen außerdem Zeichen mit Finten und viele kleine, wiederverwendete Teile.
+
+| Baustein | Was er übernimmt |
+| --- | --- |
+| `SignalPlan` (`signal.ts`) | Runden aus Finten und einem echten Zeichen am Schluss, nie zweimal dieselbe Finte hintereinander, wenn es eine andere gibt |
+| `Deck` (`signal.ts`) | Gemischter Stapel, der sich neu mischt; ausgewogener als einzelnes Würfeln |
+| `SIGNAL_GRACE_S` (`signal.ts`) | Nachfrist von 150 ms, wenn ein Zeichen gerade verschwunden ist |
+| `NodePool.retain` (`babylon/pool.ts`) | Legt alle Knoten zurück, deren Schlüssel nicht mehr lebt |
+
+**Nachfrist statt Ausgleich.** `LagTrim` (Nachtrag 8) hilft bei einem genauen Zeitpunkt. In dieser Welle gibt es ihn nur in Tierfoto. In den übrigen acht Spielen stehen die Zeichen lange genug, und kurze Nachfristen fangen den Rest ab.
+
+**Pools groß genug anlegen.** Ein zu kleiner `NodePool` legt mitten im Spiel neue Meshes an. Das fällt im Browser kaum auf, muss auf dem Apple-Host aber nachgeladen werden; `apps/apple-host/test/stage.test.ts` schlägt dann an (im Popcorn-Topf passiert).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Maulwurf-Beet | 505 |
+| Wasserpistolen-Duell | 474 |
+| Ampel-Raser | 457 |
+| Farbklatsch | 439 |
+| Fliegenklatsche | 554 |
+| Popcorn-Topf | 490 |
+| Eulen-Starren | 468 |
+| Tierfoto | 502 |
+| Heiße Kartoffel | 518 |
+
+Ø 490, Ziel ≤ 500. Darüber liegen Fliegenklatsche (Anschleichen, Wespen, Kuchenstücke), Heiße Kartoffel, Maulwurf-Beet und knapp Tierfoto; die Mehrzeilen stecken im Spiel selbst.

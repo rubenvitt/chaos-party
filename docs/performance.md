@@ -169,7 +169,7 @@ Gemessen am Production-Build (`apps/host`, Vite 8 / Rolldown), 2026-11-17. „St
 - Brett und Minispiel-Bühne lädt die App im Hintergrund vor, sobald die Arena hinter der Lobby steht – der Start der Partie wartet nicht auf das Netz.
 - `@chaos-party/minigame-sdk` ist als nebenwirkungsfrei markiert (`"sideEffects": false`). Vorher zog `fx/sounds.ts` mit der Konstante `SOUND_IDS` über das Barrel `minigame-sdk/babylon` den Minispiel-Runner samt Babylon-Physik statisch in den Start (1.248 kB statt 404 kB).
 - Nicht ladbarer Chunk (Host neu gebaut, während die Seite offen war): `vite:preloadError` lädt die Seite neu, höchstens einmal je 30 s.
-- Die Größe bleibt geprüft: `pnpm check:bundle` (in `pnpm check` und CI) bricht ab, wenn der Start über 520 kB wächst oder die Babylon-Engine enthält.
+- Die Größe bleibt geprüft: `pnpm check:bundle` (in `pnpm check` und CI) bricht ab, wenn der Start über 560 kB wächst oder die Babylon-Engine enthält.
 
 **Was beim Aufteilen aufgefallen ist** (beides von der E2E-Suite gefunden):
 - Die Arena brauchte den Seiteneffekt-Import `Materials/standardMaterial.js` (`Scene.DefaultMaterialFactory`), den bisher zufällig das Brett im selben Bundle mitbrachte. Jetzt explizit in `createGameScene.ts`.

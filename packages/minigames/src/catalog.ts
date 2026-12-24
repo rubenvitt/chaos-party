@@ -64,6 +64,15 @@ import { ZWOELF_UHR_STOPP_INFO } from './zwoelf-uhr-stopp/info.ts';
 import { GLOCKENSPIEL_KETTE_INFO } from './glockenspiel-kette/info.ts';
 import { KANU_PADDEL_INFO } from './kanu-paddel/info.ts';
 import { EICHHOERNCHEN_SCHANZE_INFO } from './eichhoernchen-schanze/info.ts';
+import { MAULWURF_BEET_INFO } from './maulwurf-beet/info.ts';
+import { WASSERPISTOLEN_DUELL_INFO } from './wasserpistolen-duell/info.ts';
+import { AMPEL_RASER_INFO } from './ampel-raser/info.ts';
+import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
+import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
+import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
+import { EULEN_STARREN_INFO } from './eulen-starren/info.ts';
+import { TIERFOTO_INFO } from './tierfoto/info.ts';
+import { HEISSE_KARTOFFEL_INFO } from './heisse-kartoffel/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -127,6 +136,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   GLOCKENSPIEL_KETTE_INFO,
   KANU_PADDEL_INFO,
   EICHHOERNCHEN_SCHANZE_INFO,
+  // Familien-Welle 5 „Reflex & Reaktion“ (CHAOS-98).
+  MAULWURF_BEET_INFO,
+  WASSERPISTOLEN_DUELL_INFO,
+  AMPEL_RASER_INFO,
+  FARBKLATSCH_INFO,
+  FLIEGENKLATSCHE_INFO,
+  POPCORN_TOPF_INFO,
+  EULEN_STARREN_INFO,
+  TIERFOTO_INFO,
+  HEISSE_KARTOFFEL_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -194,6 +213,16 @@ export const ROTATION: readonly string[] = [
   GLOCKENSPIEL_KETTE_INFO.id,
   KANU_PADDEL_INFO.id,
   EICHHOERNCHEN_SCHANZE_INFO.id,
+  // Familien-Welle 5 „Reflex & Reaktion“ (CHAOS-98)
+  MAULWURF_BEET_INFO.id,
+  WASSERPISTOLEN_DUELL_INFO.id,
+  AMPEL_RASER_INFO.id,
+  FARBKLATSCH_INFO.id,
+  FLIEGENKLATSCHE_INFO.id,
+  POPCORN_TOPF_INFO.id,
+  EULEN_STARREN_INFO.id,
+  TIERFOTO_INFO.id,
+  HEISSE_KARTOFFEL_INFO.id,
 ];
 
 /**
