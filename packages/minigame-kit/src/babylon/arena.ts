@@ -224,6 +224,7 @@ export async function buildArena(
       palette.floor,
     );
     lid.position.y = top + 0.01;
+    if (options.kulisse) await placeKulisse(stage, layout, options.ort);
     return { root, tiles, palette };
   }
   switch (spec.form) {

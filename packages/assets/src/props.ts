@@ -220,6 +220,17 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'vogel-melodie': ['kulisse-wald'], // MG-094
   schattenraten: ['kulisse-dachboden'], // MG-097
   einkaufsliste: ['kulisse-kueche'], // MG-093
+  schatzgrube: ['kulisse-wald'], // MG-102
+  grillmeister: ['kulisse-garten'], // MG-103
+  'kuehlschrank-glueck': ['kulisse-kueche'], // MG-104
+  'ballon-ballast': ['kulisse-teich'], // MG-105
+  'henne-im-schlaf': ['kulisse-garten'], // MG-106
+  'klippen-bremse': ['kulisse-kueche'], // MG-107
+  'brunnen-eimer': ['kulisse-wald'], // MG-108
+  'pinata-poker': ['kulisse-garten'], // MG-109
+  nussknacker: ['kulisse-dachboden'], // MG-110
+  wackelsteg: ['kulisse-teich'], // MG-212
+  knopfkante: ['kulisse-dachboden'], // MG-213
 };
 
 /**

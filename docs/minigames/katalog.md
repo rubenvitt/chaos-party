@@ -8,7 +8,7 @@ Verworfene Skizzen bleiben mit ✗ und durchgestrichenem Namen stehen, damit Num
 
 Kürzel: Kategorie `Ar` Arcade, `Ph` Physik, `Hy` Hybrid · Bedienung `A`, `AB`, `S` (Stick), `SA`, `SAB` · Spielform `FFA` jeder gegen jeden, `1v3`, `2v2`, `Koop`, `Mikro`.
 
-Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wackelturm, Kuckucks-Klatsche (Rotation), Pump-Parade (Rückfall). Seit CHAOS-79 auch Krümel-Kehraus (Rotation, EXP-023). Kandidaten aus M3: Aufzieh-Takt (in MG-090 aufgegangen, CHAOS-102), Geysir-Gier (Abgleich in CHAOS-104). MG-008 „Laubbläser-Liga“ hatte dieselbe Grundform wie Krümel-Kehraus (Dinge in die eigene Ecke befördern) und ist deshalb verworfen (Nachschub-Runde 1, unten).
+Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wackelturm, Kuckucks-Klatsche (Rotation), Pump-Parade (Rückfall). Seit CHAOS-79 auch Krümel-Kehraus (Rotation, EXP-023). Kandidaten aus M3: Aufzieh-Takt (in MG-090 aufgegangen, CHAOS-102), Geysir-Gier (in MG-104 aufgegangen, CHAOS-104). MG-008 „Laubbläser-Liga“ hatte dieselbe Grundform wie Krümel-Kehraus (Dinge in die eigene Ecke befördern) und ist deshalb verworfen (Nachschub-Runde 1, unten).
 
 **Gemeinsame Prüfungen (CHAOS-84):** Bot-Fairness, Vielfalts-Steckbrief und Screenshots je Spiel der Rotation, Regeln in [`pruefungen.md`](pruefungen.md), Messwerte in [`pruefbericht.md`](pruefbericht.md). Begründete Ausnahmen: keine. Die frühere Wackelturm-Ausnahme (Neuling 32 %, Profi 17 %) war ein Bot-Artefakt und ist mit `CHAOS-215` (EXP-039) entfallen.
 
@@ -33,6 +33,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 **Welle 9 „Rennen & Parcours“** (CHAOS-102, 2026-12-24): MG-081 … MG-090 und die Nachschub-Skizze MG-210 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 9 einen Endstatus. Der M3-Kandidat Aufzieh-Takt ist in MG-090 aufgegangen. Geschärfte Regeln und Zahlen: EXP-060.
 
 **Welle 10 „Gedächtnis & Muster“** (CHAOS-103, 2026-12-24): MG-091 … MG-100 und die Nachschub-Skizze MG-211 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 10 einen Endstatus. Geschärfte Regeln und Zahlen: EXP-061.
+
+**Welle 11 „Zocken & Push-your-luck“** (CHAOS-104, 2026-12-24): MG-102 … MG-110 und die Nachschub-Skizzen MG-212 und MG-213 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 11 einen Endstatus. Der M3-Kandidat Geysir-Gier ist in MG-104 aufgegangen. Geschärfte Regeln und Zahlen: EXP-062.
 
 ---
 
@@ -202,17 +204,17 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
 | MG-101 ★ | Bienenstock-Honig | Hy | AB | A zapft Honig, B bringt ihn in Sicherheit. | Die Bienen werden wütender. Wer gestochen wird, verliert den ungesicherten Honig. · **Rotation** (`bienenstock-honig`, CHAOS-91, EXP-042) |
-| MG-102 | Schatzgrube | Hy | AB | A gräbt tiefer (mehr Schatz), B steigt aus. | Grundwasser steigt; ein Maulwurf klaut aus der tiefsten Grube. |
-| MG-103 | Grillmeister | Hy | SA | Würstchen wenden und rechtzeitig vom Grill nehmen. | Länger = mehr Punkte bis verbrannt. Fertige Würstchen kann man klauen. |
-| MG-104 | Kühlschrank-Glück | Hy | AB | A öffnet die Kühlschranktür: Leckerei oder Schreck. | B hört auf und behält alles. Der Schreck (Gurkenmonster) nimmt die Runde weg. |
-| MG-105 | Ballon-Ballast | Hy | AB | Der Ballon steigt, Punkte je Höhe; A wirft Ballast ab. | Oben zieht ein Gewitter auf; zu hoch = Platzen. B landet sicher. |
-| MG-106 | Henne im Schlaf | Hy | SA | Eier unter einer schlafenden Henne klauen. | Die Henne blinzelt. Erwischt = alle Eier weg. |
-| MG-107 | Klippen-Bremse | Hy | A | Bergab rollen und so spät wie möglich bremsen. | Glatteis-Stellen verlängern den Bremsweg. |
-| MG-108 | Brunnen-Eimer | Hy | AB | A kurbelt den Eimer hoch, B leert ihn. | Der Eimer leckt und das Seil kann reißen, je voller er ist. |
-| MG-109 | Piñata-Poker | Hy | AB | A haut auf die Piñata (Punkt je Treffer), B tritt zurück. | Wer sie zum Platzen bringt, bekommt den Inhalt – manchmal sind es Bienen. |
-| MG-110 | Nussknacker | Hy | AB | A knackt eine Nuss nach der anderen, B hört auf. | Eine Nuss ist ein Kiesel: Zahn wackelt, Runde verloren. |
-| MG-212 | Wackelsteg | Ph | A | Am Steg liegen Kürbisse; A legt einen weiteren auf deinen Steg (Punkt je Kürbis). | Gesichert ist erst, wenn du 3 s nichts drückst – und in dieser Zeit schwingt der Steg weiter. Bricht er, ist alles weg. |
-| MG-213 | Knopfkante | Ph | A | Knöpfe liegen auf dem Nähtisch; A schiebt deinen hinteren Knopf ein Stück vor. Nah an der Kante = viele Punkte. | Dein Knopf schiebt alle davor mit, auch fremde über die Kante. Runtergefallene sind weg. |
+| MG-102 | Schatzgrube | Hy | AB | A gräbt tiefer (mehr Schatz), B klettert raus. Erst oben zählt es. | Grundwasser steigt mal ruhig, mal in angekündigten Schwällen; ein Maulwurf klaut aus der tiefsten Grube. · **Rotation** (`schatzgrube`, CHAOS-104, EXP-062) |
+| MG-103 | Grillmeister | Hy | SA | Würstchen vom Rost schnappen, solange sie braun und nicht verkohlt sind, und zum eigenen Teller tragen. | Die Glut wandert, dort bräunt es schneller. Aus der Hand kann man klauen. Wenden ist entfallen. · **Rotation** (`grillmeister`, CHAOS-104, EXP-062) |
+| MG-104 | Kühlschrank-Glück | Hy | AB | Nachts am Kühlschrank: A bleibt und teilt den Happen mit allen, die bleiben, B geht mit allem ins Bett. | Wer zuerst geht, nimmt die Reste vom Teller. Das Gurkenmonster grummelt einmal, beim zweiten Mal ist die Beute weg. Übernimmt den geteilten Ertrag aus Geysir-Gier. · **Rotation** (`kuehlschrank-glueck`, CHAOS-104, EXP-062) |
+| MG-105 | Ballon-Ballast | Hy | AB | Weiter oben gibt es mehr Sterne; A wirft Ballast ab, B landet und sichert. | Die Gewitterwolke sackt angekündigt ab. Abgeworfene Säcke treffen Ballons darunter. · **Rotation** (`ballon-ballast`, CHAOS-104, EXP-062) |
+| MG-106 | Henne im Schlaf | Hy | SA | Eier unter einer schlafenden Henne klauen und ins eigene Nest tragen. | Jeder laute Schritt weckt sie. Schaut sie hoch, muss man stillstehen; den Lautesten pickt sie trotzdem. Mehrere Eier auf einmal zählen mehr. · **Rotation** (`henne-im-schlaf`, CHAOS-104, EXP-062) |
+| MG-107 | Klippen-Bremse | Hy | A | Mit dem Aufziehauto auf die Tischkante zu und so spät wie möglich bremsen (A halten). | Butter verlängert den Bremsweg, Krümel verkürzen ihn. Unten wartet der Hund. · **Rotation** (`klippen-bremse`, CHAOS-104, EXP-062) |
+| MG-108 | Brunnen-Eimer | Hy | AB | A kurbelt den Eimer hoch, B kippt Wasser aus. Das erste volle Fass gewinnt. | Je voller, desto mehr zerrt jede Drehung am Seil. Es knarzt, bevor es reißt. Pausen entlasten. · **Rotation** (`brunnen-eimer`, CHAOS-104, EXP-062) |
+| MG-109 | Piñata-Poker | Hy | AB | Schwingt die Piñata zu dir: A haut fest zu, B klopft nur, oder du duckst dich. | Wer sie zum Platzen bringt, bekommt den Inhalt, manchmal sind es Bienen. Was bei Treffern herausfällt, verrät meist, was drin ist. · **Rotation** (`pinata-poker`, CHAOS-104, EXP-062) |
+| MG-110 | Nussknacker | Hy | AB | A knackt eine Nuss nach der anderen, jede ist mehr wert. B sichert. | Ein Etikett zeigt, wie viele Steine in der Schale liegen. Der erste wackelt am Zahn, der zweite kostet alles und beschenkt den Letzten. · **Rotation** (`nussknacker`, CHAOS-104, EXP-062) |
+| MG-212 | Wackelsteg | Ph | A | A rollt einen Kürbis auf deinen Steg. Geerntet wird, wenn du kurz nicht drückst. | Der Steg wippt nach jedem Kürbis nach. Bricht er, ist alles weg, und die Welle trifft die Nachbarn. Eine Ente landet auf dem vollsten Steg. · **Rotation** (`wackelsteg`, CHAOS-104, EXP-062) |
+| MG-213 | Knopfkante | Ph | A | A hält den wandernden Fingerhut an und holt aus, Loslassen schnipst den Knopf Richtung Tischkante. | Ganz hinten zählt am meisten, unten nichts. Fremde Knöpfe lassen sich runterschubsen. Gewertet wird am Rundenende. · **Rotation** (`knopfkante`, CHAOS-104, EXP-062) |
 
 ## 12. Bluff & geheime Wahl (FFA)
 
@@ -412,6 +414,6 @@ Bei Dubletten-Gruppen mit einem Pilot-Spiel (★) bleibt das Pilot-Spiel.
 | MG-143 / MG-145 | Vergleichen, aber Wissen gegen Wahrnehmungstäuschung |
 | MG-086 / MG-087 / MG-133 | Bergab, aber verschiedene Familien und Fahrweisen |
 
-**Abgleich der M3-Kandidaten:** Aufzieh-Takt ist mit MG-090 zusammengelegt (`CHAOS-102`): Aufzieh-Wettlauf übernimmt Schlüssel und Feder, reines Tippen im Takt gibt es schon im Raupen-Metronom (MG-036). Geysir-Gier mit MG-104 bleibt bei `CHAOS-104`.
+**Abgleich der M3-Kandidaten:** Aufzieh-Takt ist mit MG-090 zusammengelegt (`CHAOS-102`): Aufzieh-Wettlauf übernimmt Schlüssel und Feder, reines Tippen im Takt gibt es schon im Raupen-Metronom (MG-036). Geysir-Gier ist mit MG-104 zusammengelegt (`CHAOS-104`): Kühlschrank-Glück übernimmt den Ertrag, den sich alle Gebliebenen teilen. Die dominante Strategie „immer bleiben“ aus EXP-007 gibt es dort nicht mehr (Siegfaktor 0,03).
 
 **Rubens Lieblinge und Streichungen:** Punkt 6 aus `CHAOS-82` (Katalog sichten) ist noch offen; bisher gibt es keine. Sie fließen in die nächste Runde ein.

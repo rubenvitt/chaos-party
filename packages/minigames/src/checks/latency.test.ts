@@ -106,6 +106,26 @@ import { FRESS_BOT_ADAPTER } from '../farbraupe/bot.ts';
 import { FARBRAUPE_INFO } from '../farbraupe/info.ts';
 import { SCHATTEN_BOT_ADAPTER } from '../schattenraten/bot.ts';
 import { SCHATTENRATEN_INFO } from '../schattenraten/info.ts';
+import { GRUBEN_BOT_ADAPTER } from '../schatzgrube/bot.ts';
+import { SCHATZGRUBE_INFO } from '../schatzgrube/info.ts';
+import { GRILL_BOT_ADAPTER } from '../grillmeister/bot.ts';
+import { GRILLMEISTER_INFO } from '../grillmeister/info.ts';
+import { KUEHL_BOT_ADAPTER } from '../kuehlschrank-glueck/bot.ts';
+import { KUEHLSCHRANK_GLUECK_INFO } from '../kuehlschrank-glueck/info.ts';
+import { BALLON_BOT_ADAPTER } from '../ballon-ballast/bot.ts';
+import { BALLON_BALLAST_INFO } from '../ballon-ballast/info.ts';
+import { HENNE_BOT_ADAPTER } from '../henne-im-schlaf/bot.ts';
+import { HENNE_IM_SCHLAF_INFO } from '../henne-im-schlaf/info.ts';
+import { BREMS_BOT_ADAPTER } from '../klippen-bremse/bot.ts';
+import { KLIPPEN_BREMSE_INFO } from '../klippen-bremse/info.ts';
+import { BRUNNEN_BOT_ADAPTER } from '../brunnen-eimer/bot.ts';
+import { BRUNNEN_EIMER_INFO } from '../brunnen-eimer/info.ts';
+import { PINATA_BOT_ADAPTER } from '../pinata-poker/bot.ts';
+import { PINATA_POKER_INFO } from '../pinata-poker/info.ts';
+import { KNOPF_BOT_ADAPTER } from '../knopfkante/bot.ts';
+import { KNOPFKANTE_INFO } from '../knopfkante/info.ts';
+import { STEG_BOT_ADAPTER } from '../wackelsteg/bot.ts';
+import { WACKELSTEG_INFO } from '../wackelsteg/info.ts';
 import { FASS_BOT_ADAPTER } from '../fasslaeufer/bot.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_BOT_ADAPTER } from '../aufzieh-wettlauf/bot.ts';
@@ -234,6 +254,17 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Rezept-Reihenfolge', () => slowSeatFactor(REZEPT_REIHENFOLGE_INFO, REZEPT_BOT_ADAPTER)],
   ['Farbraupe', () => slowSeatFactor(FARBRAUPE_INFO, FRESS_BOT_ADAPTER)],
   ['Schattenraten', () => slowSeatFactor(SCHATTENRATEN_INFO, SCHATTEN_BOT_ADAPTER)],
+  // Welle 11: Flut, Henne und Tischkante sind für alle da, gebremst wird mit der eigenen Leitung.
+  ['Schatzgrube', () => slowSeatFactor(SCHATZGRUBE_INFO, GRUBEN_BOT_ADAPTER)],
+  ['Grillmeister', () => slowSeatFactor(GRILLMEISTER_INFO, GRILL_BOT_ADAPTER)],
+  ['Kühlschrank-Glück', () => slowSeatFactor(KUEHLSCHRANK_GLUECK_INFO, KUEHL_BOT_ADAPTER)],
+  ['Ballon-Ballast', () => slowSeatFactor(BALLON_BALLAST_INFO, BALLON_BOT_ADAPTER)],
+  ['Henne im Schlaf', () => slowSeatFactor(HENNE_IM_SCHLAF_INFO, HENNE_BOT_ADAPTER)],
+  ['Klippen-Bremse', () => slowSeatFactor(KLIPPEN_BREMSE_INFO, BREMS_BOT_ADAPTER)],
+  ['Brunnen-Eimer', () => slowSeatFactor(BRUNNEN_EIMER_INFO, BRUNNEN_BOT_ADAPTER)],
+  ['Piñata-Poker', () => slowSeatFactor(PINATA_POKER_INFO, PINATA_BOT_ADAPTER)],
+  ['Knopfkante', () => slowSeatFactor(KNOPFKANTE_INFO, KNOPF_BOT_ADAPTER)],
+  ['Wackelsteg', () => slowSeatFactor(WACKELSTEG_INFO, STEG_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

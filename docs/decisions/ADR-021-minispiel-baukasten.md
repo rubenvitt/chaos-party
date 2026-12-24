@@ -538,3 +538,35 @@ Dazu in `babylon/props.ts`: `mergedPool`, ein Vorrat wie `propPool`, aber mit ei
 | Murmelbahn-Merken | 565 |
 
 Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Dinge: Acht Tiere, acht Waren oder acht Umrisse brauchen je eine eigene Form, sonst gäbe es nichts zu merken.
+
+## Nachtrag 15 (2026-12-24, CHAOS-104): Bausteine aus Welle 11
+
+**Anlass.** In der Familie „Zocken & Push-your-luck“ sammelt man erst ungesichert und zählt später.
+
+**`RiskBank` mit Punktetafel.** Das Konto aus `bank.ts` nimmt jetzt wahlweise das `Scoreboard` des Spiels an. Gesichertes steht dann sofort auf der Tafel, und kein Spiel führt zwei Stände nebeneinander. Spiele, bei denen eine Fuhre mehr zählt als ihre Stücke (Henne im Schlaf), rechnen die Punkte selbst aus und lassen die Tafel weg.
+
+**Ungesichertes steht in der Punkteliste** mit Pluszeichen, etwa „+6 im Rucksack“. Ohne das Zeichen las sich „51 6 im Rucksack“ wie eine einzige Zahl.
+
+**Zu früh gedrückt gilt trotzdem.** Schatzgrube und Henne im Schlaf merken sich einen Druck, der höchstens 0,2 s vor Ablauf der Pause kommt, und führen ihn gleich danach aus. Das hilft langsamen Leitungen und ungeduldigen Daumen. Es sind drei Zeilen je Spiel, deshalb ist es kein Baustein.
+
+**Kulisse auch an eckigen Inseln.** `buildArena` stellt die Requisiten des Orts jetzt auch hinter Tische (Klippen-Bremse, Knopfkante). Vorher hat die eckige Insel `kulisse` still ignoriert.
+
+**Was kein Baustein wurde.** Wann die Gefahr zuschlägt, wie sie sich ankündigt und was ein Topf wert ist, schreibt jedes Spiel selbst (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Schatzgrube | 566 |
+| Grillmeister | 573 |
+| Kühlschrank-Glück | 626 |
+| Ballon-Ballast | 576 |
+| Henne im Schlaf | 618 |
+| Klippen-Bremse | 497 |
+| Brunnen-Eimer | 456 |
+| Piñata-Poker | 501 |
+| Nussknacker | 454 |
+| Wackelsteg | 495 |
+| Knopfkante | 569 |
+
+Ø 539, Ziel ≤ 500. Deutlich darüber liegen Kühlschrank-Glück und Henne im Schlaf: Beide haben eine eigene große Figur mit mehreren Zuständen (Gurkenmonster, Henne), und beide Bots müssen auch die Mitspieler einschätzen.

@@ -1272,3 +1272,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | GM7 | Wer fehlt? am iPhone und in einer iPad-Zone, einmal mit Stick und A, einmal durch Antippen | Die eigene Wahl steht nur am eigenen Gerät | | Foto |
 | GM8 | Schattenraten und Seerosen-Paare, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | GM9 | Mac-App mit `--autostart --minispiele=huetchen-huhn,spuren-im-schnee,murmelbahn-merken,seerosen-paare,rezept-reihenfolge,farbraupe,leuchtturm-blinken,vogel-melodie,wer-fehlt,schattenraten,einkaufsliste --bild=/tmp/gm`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/gm-mg-*-play.png` |
+
+## 68. Welle 11 „Zocken & Push-your-luck“: elf neue Minispiele (für CHAOS-104)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-104 · **Experiment:** EXP-062
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, zehn Spiele mit 100 ms Verspätung, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus Bot-Partien. **Nicht** geprüft: Lesbarkeit vom Sofa am echten Fernseher, ob Verlieren lustig oder ärgerlich ist, Spaß mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| ZR1 | Lobby „Minispiele ›“: alle elf Spiele nacheinander „Üben“ (Schatzgrube, Grillmeister, Kühlschrank-Glück, Ballon-Ballast, Henne im Schlaf, Klippen-Bremse, Brunnen-Eimer, Piñata-Poker, Nussknacker, Wackelsteg, Knopfkante) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| ZR2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Jeder sichert mal zu früh und verliert mal alles, niemand gibt auf | | Notiz je Spiel |
+| ZR3 | Lautstärke im Raum | Es wird angefeuert und gewarnt („Geh ins Bett!“, „Noch einen!“) | | Video |
+| ZR4 | Fernseher, vom Sofa (etwa 3 m): Schatzgrube, Nussknacker, Knopfkante | Wasserstand, Etikett und Streifen sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| ZR5 | Klippen-Bremse und Knopfkante mit einer iPad-Zone | Halten und Loslassen kommen an, auch wenn andere gleichzeitig drücken | | Video |
+| ZR6 | Henne im Schlaf mit dem Stick | Schleichen (halber Ausschlag) und Rennen lassen sich mit dem Daumen unterscheiden | | Notiz |
+| ZR7 | Grillmeister, Henne im Schlaf und Wackelsteg, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung (im Bot-Test am knappsten) | | Notiz, RTT aus der Messanzeige |
+| ZR8 | Mac-App mit `--autostart --minispiele=schatzgrube,grillmeister,kuehlschrank-glueck,ballon-ballast,henne-im-schlaf,klippen-bremse,brunnen-eimer,pinata-poker,nussknacker,wackelsteg,knopfkante --bild=/tmp/zr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zr-mg-*-play.png` |

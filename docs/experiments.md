@@ -3930,3 +3930,70 @@ Alle elf Spiele bestehen alle Schwellen ohne Ausnahme. Am meisten entscheidet da
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 196 bis 333 Zeichenaufrufe (Median) bei 85 bis 184 ms je Bild. Spuren im Schnee lag zuerst bei 502; seit Tatzen und Tritte je ein einziges Mesh sind (`mergedPool`), sind es 302. Lobby und Podest liefen in diesem Container ebenfalls langsamer als die gespeicherte Vergleichsmessung, das liegt also nicht an den neuen Spielen. Bildrate auf echter GPU: offen (Gerätecheckliste §67).
 
 **Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 110 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Merkzeiten und Spaß (Gerätecheckliste §67).
+
+## EXP-062: Familien-Welle 11 „Zocken & Push-your-luck“ – elf Minispiele (2026-12-24, CHAOS-104)
+
+**Hypothese / gewünschtes Spielerlebnis:** Ein Zock macht Spaß, wenn die Gefahr zu sehen ist, die eigene Gier lustige Folgen hat und die anderen mitfiebern. Weder „immer sofort sichern“ noch „nie sichern“ darf gewinnen, sonst gibt es nichts zu entscheiden.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Für die Gefahr standen drei Formen zur Wahl: reiner Würfelwurf bei jedem Druck, sichtbar steigende Gefahr, und angekündigte Gefahr mit Schrecksekunde. Gewonnen haben die beiden letzten. Beim reinen Würfelwurf entscheidet Glück, und wer verliert, weiß nicht, warum.
+
+**Abgleich mit Geysir-Gier** (M3-Kandidat, EXP-007, CHAOS-79): Dort gewann, wer immer am längsten blieb. Sein Kern, der geteilte Ertrag, steckt jetzt in Kühlschrank-Glück: Wer bleibt, teilt den Happen, wer zuerst geht, nimmt die Reste. „Bleibt immer bis zum Schluss“ kommt dort auf Siegfaktor 0,03, „Geht nach dem ersten Happen“ auf 0,08. Geysir-Gier ist damit in MG-104 aufgegangen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 100 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode, Bilder mitten aus Bot-Partien.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 110 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-102 Schatzgrube | 2 % | 4 % | 14,8 | 16 % | 54 % | 0,00 (Dauerdrücken) | 0,76 / 0,69 | 566 |
+| MG-103 Grillmeister | 5 % | 12 % | 8,9 | 7 % | 67 % | 0,62 (Dauerdrücken) | 1,00 / 0,89 | 573 |
+| MG-104 Kühlschrank-Glück | 7 % | 19 % | 1,2 | 19 % | 36 % | 0,08 (Geht nach dem ersten Happen) | 0,69 / 0,63 | 626 |
+| MG-105 Ballon-Ballast | 2 % | 11 % | 7,4 | 12 % | 38 % | 0,00 (Dauerdrücken) | 0,89 / 0,77 | 576 |
+| MG-106 Henne im Schlaf | 2 % | 12 % | 8,3 | 8 % | 80 % | 0,61 (Rennt immer mit vier Eiern) | 0,99 / 0,80 | 618 |
+| MG-107 Klippen-Bremse | 1 % | 21 % | 1,8 | 11 % | 62 % | 0,21 (Bremst immer an derselben Stelle) | 0,96 / 0,72 | 497 |
+| MG-108 Brunnen-Eimer | 0 % | 6 % | 14,3 | 12 % | 52 % | 0,00 (Dauerdrücken) | 0,93 / 0,78 | 456 |
+| MG-109 Piñata-Poker | 9 % | 35 % | 2,9 | 21 % | 36 % | 0,76 (Dauerdrücken) | 0,78 / 0,65 | 501 |
+| MG-110 Nussknacker | 2 % | 20 % | 6,1 | 19 % | 43 % | 0,95 (Sichert immer nach drei Nüssen) | 0,78 / 0,64 | 454 |
+| MG-212 Wackelsteg | 5 % | 6 % | 10,4 | 10 % | 81 % | 0,00 (Dauerdrücken) | 0,98 / 0,76 | 495 |
+| MG-213 Knopfkante | 7 % | 12 % | 9,5 | 15 % | 40 % | 0,58 (Schnipst immer mit halber Kraft) | 0,82 / 0,57 | 569 |
+
+Alle elf Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Keine dominante Strategie** (Auftrag aus CHAOS-104; Siegfaktor, 1,00 = so gut wie ein normaler Spieler):
+
+| Spiel | Sichert zu früh | Sichert nie oder zu spät |
+| --- | --- | --- |
+| Schatzgrube | klettert nach drei Schichten raus: 0,00 | gräbt bis zum Fels: 0,00 |
+| Kühlschrank-Glück | geht nach dem ersten Happen: 0,08 | bleibt bis zum Schluss: 0,03 |
+| Ballon-Ballast | bleibt tief und landet dauernd: 0,00 | landet erst am Schluss: 0,00 |
+| Henne im Schlaf | rennt für jedes Ei einzeln: 0,01 | rennt immer mit vier Eiern: 0,61 |
+| Klippen-Bremse | bremst sofort: 0,00 | bremst nie: 0,00 |
+| Brunnen-Eimer | holt nur kleine Schlucke: 0,00 | wartet auf randvoll und kurbelt durch: 0,00 |
+| Piñata-Poker | klopft immer nur: 0,41 | haut immer fest zu: 0,76 |
+| Nussknacker | sichert nach jeder Nuss: 0,20 | sichert nie vor dem Ende: 0,05 |
+| Wackelsteg | erntet immer zwei: 0,00 | legt blind fünf: 0,00 |
+| Knopfkante | immer halbe Kraft: 0,58 | immer volle Kraft: 0,01 |
+
+Beim Grillmeister heißt die sture Strategie „klaut nur“ (0,08). Am nächsten an einem normalen Spieler liegt „sichert immer nach drei Nüssen“ im Nussknacker (0,95): Drei ist oft richtig, aber das Etikett sagt, wann nicht.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil): Piñata-Poker 1,10, Kühlschrank-Glück 0,90, Brunnen-Eimer 0,88, Knopfkante 0,87, Ballon-Ballast 0,78, Schatzgrube 0,75, Klippen-Bremse 0,52, Grillmeister 0,44, Henne im Schlaf 0,41, Wackelsteg 0,41. `checks/latency.test.ts` hält mindestens 0,4 fest; die letzten drei liegen knapp darüber und gehören zuerst auf echte Geräte. Der Nussknacker läuft in eigenem Tempo.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Schatzgrube, Henne im Schlaf:** Mit langsamer Leitung war der Sitz fast chancenlos. Ein Druck kurz vor Ablauf der Pause gilt jetzt trotzdem, und die Henne lässt eine Schrecksekunde.
+- **Henne im Schlaf:** Goldene Eier geben auch Vorsichtigen eine Chance auf einen großen Fang.
+- **Brunnen-Eimer:** Die schwere KI verlor öfter gegen die leichte als die mittlere, weil sie auf fast volle Eimer wartete. Sie zieht jetzt früher hoch.
+- **Knopfkante:** Mittlere und leichte KI lagen gleichauf. Neulinge schätzen ihre Kraft jetzt gröber ein.
+- **Nussknacker:** Wer gar nicht mitspielte, bekam geschenkte Nüsse. Beschenkt wird nur noch, wer schon geknackt hat.
+- **Bild:** In der Schatzgrube war das Grundwasser nicht zu sehen, jetzt steigt es sichtbar vor allen Gruben. Die Streifen der Knopfkante lagen unter der Tischplatte. Kürbisse verschmolzen zu Würsten. Teller, Nester, Tisch und Ballons liegen jetzt neben der Punkteliste statt darunter.
+
+**Abweichungen von der Skizze:** Beim Grillmeister wendet man nicht, das Bräunen und Klauen reicht. Der Brunnen-Eimer leckt nicht, B kippt stattdessen Wasser aus. Beim Kühlschrank wählen alle gleichzeitig, statt dass jeder seine eigene Tür öffnet. Die Knopfkante schnipst, statt Knöpfe zu schieben. Aus der Klippe ist eine Tischkante geworden und aus dem Glatteis Butter.
+
+**Subjektive Fragen an den Spieltest:** Wann schreit der Raum „Geh doch endlich ins Bett!“? Ist ein verlorener Topf lustig oder frustriert er Kinder? Glaubt man den Hinweisen der Piñata? Versteht man das Etikett der Nussschale ohne Erklärung?
+
+**Grenze der Messung:** Bots rechnen Risiken nüchtern aus. Ob Menschen aus Trotz weitermachen, wenn jemand zuruft, zeigt erst der Spieltest.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 193 bis 337 Zeichenaufrufe (Median) bei 94 bis 160 ms je Bild. Lobby und Podest liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung, und einer der elf Wechsel zurück zum Brett (nach dem Grillmeister) hielt 1,4 s an; die übrigen lagen bei einem Bild (rund 175 ms). Die Ursache dieses Ausreißers ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §68).
+
+**Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 121 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Nervenkitzel und Tempo (Gerätecheckliste §68).

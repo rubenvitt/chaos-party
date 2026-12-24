@@ -120,6 +120,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wer-fehlt | 200 | 5 % | 21 % | 1,1 | 15 % | 66 % | 0,65 (Dauerdrücken) | 0,9 |
 | schattenraten | 200 | 10 % | 15 % | 1,0 | 6 % | 71 % | 1,06 (Dauerdrücken) | 2,9 |
 | einkaufsliste | 200 | 11 % | 15 % | 3,8 | 4 % | 86 % | 0,00 (Rafft alles aus einer Kiste und zahlt) | 3,3 |
+| schatzgrube | 200 | 2 % | 4 % | 14,8 | 16 % | 54 % | 0,00 (Dauerdrücken) | 1,5 |
+| grillmeister | 200 | 5 % | 12 % | 8,9 | 7 % | 67 % | 0,62 (Dauerdrücken) | 4,5 |
+| kuehlschrank-glueck | 200 | 7 % | 19 % | 1,2 | 19 % | 36 % | 0,08 (Geht nach dem ersten Happen) | 1,1 |
+| ballon-ballast | 200 | 2 % | 11 % | 7,4 | 12 % | 38 % | 0,00 (Dauerdrücken) | 2,1 |
+| henne-im-schlaf | 200 | 2 % | 12 % | 8,3 | 8 % | 80 % | 0,61 (Rennt immer mit vier Eiern) | 5,7 |
+| klippen-bremse | 200 | 1 % | 21 % | 1,8 | 11 % | 62 % | 0,21 (Bremst immer an derselben Stelle) | 1,8 |
+| brunnen-eimer | 200 | 0 % | 6 % | 14,3 | 12 % | 52 % | 0,00 (Dauerdrücken) | 1,2 |
+| pinata-poker | 200 | 9 % | 35 % | 2,9 | 21 % | 36 % | 0,76 (Dauerdrücken) | 1,0 |
+| nussknacker | 200 | 2 % | 20 % | 6,1 | 19 % | 43 % | 0,95 (Sichert immer nach drei Nüssen) | 1,4 |
+| wackelsteg | 200 | 5 % | 6 % | 10,4 | 10 % | 81 % | 0,00 (Dauerdrücken) | 1,3 |
+| knopfkante | 200 | 7 % | 12 % | 9,5 | 15 % | 40 % | 0,58 (Schnipst immer mit halber Kraft) | 8,4 |
 
 ## Ergebnis je Spiel
 
@@ -233,6 +244,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **wer-fehlt:** besteht
 - **schattenraten:** besteht
 - **einkaufsliste:** besteht
+- **schatzgrube:** besteht
+- **grillmeister:** besteht
+- **kuehlschrank-glueck:** besteht
+- **ballon-ballast:** besteht
+- **henne-im-schlaf:** besteht
+- **klippen-bremse:** besteht
+- **brunnen-eimer:** besteht
+- **pinata-poker:** besteht
+- **nussknacker:** besteht
+- **wackelsteg:** besteht
+- **knopfkante:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -515,6 +537,42 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schattenraten | Leuchtet immer der führenden Lampe nach | 0,06 |
 | einkaufsliste | Dauerdrücken | 0,00 |
 | einkaufsliste | Rafft alles aus einer Kiste und zahlt | 0,00 |
+| schatzgrube | Dauerdrücken | 0,00 |
+| schatzgrube | Klettert nach drei Schichten raus | 0,00 |
+| schatzgrube | Gräbt immer bis zum Fels | 0,00 |
+| grillmeister | Dauerdrücken | 0,62 |
+| grillmeister | Klaut nur aus fremden Händen | 0,08 |
+| kuehlschrank-glueck | Dauerdrücken | 0,00 |
+| kuehlschrank-glueck | Bleibt immer bis zum Schluss | 0,03 |
+| kuehlschrank-glueck | Geht nach dem ersten Happen | 0,08 |
+| ballon-ballast | Dauerdrücken | 0,00 |
+| ballon-ballast | Bleibt tief und landet dauernd | 0,00 |
+| ballon-ballast | Steigt ganz hoch und landet erst am Schluss | 0,00 |
+| henne-im-schlaf | Dauerdrücken | 0,14 |
+| henne-im-schlaf | Rennt für jedes Ei einzeln | 0,01 |
+| henne-im-schlaf | Rennt immer mit vier Eiern | 0,61 |
+| klippen-bremse | Dauerdrücken | 0,00 |
+| klippen-bremse | Bremst sofort und bleibt stehen | 0,00 |
+| klippen-bremse | Bremst nie | 0,00 |
+| klippen-bremse | Bremst immer an derselben Stelle | 0,21 |
+| brunnen-eimer | Dauerdrücken | 0,00 |
+| brunnen-eimer | Kurbelt ohne Pause | 0,00 |
+| brunnen-eimer | Holt nur kleine Schlucke | 0,00 |
+| brunnen-eimer | Wartet auf randvoll und kurbelt durch | 0,00 |
+| pinata-poker | Dauerdrücken | 0,76 |
+| pinata-poker | Haut immer fest zu | 0,76 |
+| pinata-poker | Klopft immer nur | 0,41 |
+| pinata-poker | Haut nur frische Piñatas | 0,68 |
+| nussknacker | Dauerdrücken | 0,00 |
+| nussknacker | Sichert nach jeder Nuss | 0,20 |
+| nussknacker | Sichert nie vor dem Ende | 0,05 |
+| nussknacker | Sichert immer nach drei Nüssen | 0,95 |
+| wackelsteg | Dauerdrücken | 0,00 |
+| wackelsteg | Erntet immer nur zwei Kürbisse | 0,00 |
+| wackelsteg | Legt blind fünf Kürbisse | 0,00 |
+| knopfkante | Dauerdrücken | 0,03 |
+| knopfkante | Schnipst immer mit voller Kraft | 0,01 |
+| knopfkante | Schnipst immer mit halber Kraft | 0,58 |
 
 ## Vielfalts-Steckbriefe
 
@@ -630,3 +688,14 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wer-fehlt | merken | genau | frei | schraeg | SA | FFA | ruhig | spielzimmer | wackelturm | 3 / 7 |
 | schattenraten | zielen | genau | frei | fest | S | FFA | wechselnd | dachboden | pendel-parade | 3 / 7 |
 | einkaufsliste | merken | genau | eckig | draufsicht | SAB | FFA | hektisch | kueche | kruemel-kehraus | 3 / 7 |
+| schatzgrube | zocken | ueberleben | eigenbereiche | seite | AB | FFA | wechselnd | wald | bienenstock-honig | 3 / 7 |
+| grillmeister | sammeln | genau | rund | draufsicht | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| kuehlschrank-glueck | waehlen | mehrheit | buehne | fest | AB | FFA | wechselnd | kueche | kuckucks-klatsche | 3 / 7 |
+| ballon-ballast | dosieren | meiste | strecke | seite | AB | FFA | wechselnd | teich | nussregen-netz | 3 / 7 |
+| henne-im-schlaf | zocken | ueberleben | rund | draufsicht | SA | FFA | ruhig | garten | rasensprenger-rodeo | 3 / 7 |
+| klippen-bremse | fahren | genau | insel | schraeg | A | FFA | ruhig | kueche | toaster-timing | 3 / 7 |
+| brunnen-eimer | kurbeln | zuerst | eigenbereiche | fest | AB | FFA | wechselnd | wald | kirschbaum-ruetteln | 3 / 7 |
+| pinata-poker | zocken | letzter | rund | seite | AB | FFA | ruhig | garten | bienenstock-honig | 3 / 7 |
+| nussknacker | schaetzen | ueberleben | buehne | schraeg | AB | FFA | hektisch | dachboden | eiszapfen-tauwetter | 3 / 7 |
+| wackelsteg | stapeln | ueberleben | strecke | schraeg | A | FFA | ruhig | teich | wackelturm | 3 / 7 |
+| knopfkante | zielen | genau | eckig | draufsicht | A | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |

@@ -152,6 +152,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'wer-fehlt', playMs: 56_600, scoring: 'higher' },
   { id: 'schattenraten', playMs: 48_900, scoring: 'higher' },
   { id: 'einkaufsliste', playMs: 60_000, scoring: 'higher' },
+  { id: 'schatzgrube', playMs: 50_000, scoring: 'higher' },
+  { id: 'grillmeister', playMs: 50_000, scoring: 'higher' },
+  { id: 'kuehlschrank-glueck', playMs: 54_000, scoring: 'higher' },
+  { id: 'ballon-ballast', playMs: 48_000, scoring: 'higher' },
+  { id: 'henne-im-schlaf', playMs: 50_000, scoring: 'higher' },
+  { id: 'klippen-bremse', playMs: 42_000, scoring: 'higher' },
+  { id: 'brunnen-eimer', playMs: 50_000, scoring: 'higher' },
+  { id: 'pinata-poker', playMs: 48_000, scoring: 'higher' },
+  { id: 'nussknacker', playMs: 45_000, scoring: 'higher' },
+  { id: 'wackelsteg', playMs: 50_000, scoring: 'higher' },
+  { id: 'knopfkante', playMs: 48_000, scoring: 'higher' },
 ];
 
 /**
