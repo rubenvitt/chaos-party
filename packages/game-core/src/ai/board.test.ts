@@ -10,6 +10,7 @@ import { DEFAULT_RULES } from '../rules/defaults.ts';
 import { step } from '../rules/machine.ts';
 import {
   BRACE_OPTION,
+  CONTINUE_OPTION,
   BUY_OPTION,
   CANCEL_OPTION,
   itemOption,
@@ -120,6 +121,8 @@ function legacyDecide(
       return legacyChoosePath(ids, state, board, policy, rng);
     case 'trophy':
       return policy.buyTrophies ? BUY_OPTION : SKIP_OPTION;
+    case 'continue':
+      return CONTINUE_OPTION;
     case 'reaction':
       return ids.includes(SHIELD_OPTION) ? SHIELD_OPTION : BRACE_OPTION;
   }

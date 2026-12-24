@@ -23,6 +23,8 @@ export type SlotScreen =
   | 'final'
   /** Minispiel-Anleitung oder -Ergebnis. */
   | 'minigame'
+  /** Münzklau-Duell auf dem Brett (CHAOS-262): eigene Rolle als Dieb oder Opfer. */
+  | 'duel'
   /** Brettphase: eigene Entscheidung oder wer dran ist. */
   | 'board';
 
@@ -34,6 +36,7 @@ export function describeSlotScreen(context: SlotContext | undefined): SlotScreen
   }
   if (context.board?.paused === true) return 'pause';
   if (context.board?.gamePhase === 'game-results' && context.layout === 'board') return 'final';
+  if (context.board?.duel !== undefined) return 'duel';
   switch (context.layout) {
     case 'joystick-buttons':
       return 'play';

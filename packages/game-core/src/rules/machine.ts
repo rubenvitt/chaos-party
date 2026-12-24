@@ -25,6 +25,7 @@ import {
   sabotageGrows,
   sabotageLevel,
 } from './economy.ts';
+import { duelMash, openDuelOf, resolveDuel, shiftDuel } from './duel.ts';
 import {
   closeDraft,
   openDraft,
@@ -41,6 +42,7 @@ import {
   BUY_OPTION,
   CANCEL_OPTION,
   graceDeadline,
+  openContinuePrompt,
   openRollPrompt,
   ROLL_OPTION,
   slotOption,
@@ -144,6 +146,10 @@ function assertConfig(config: GameConfig): void {
     if (!Number.isInteger(count) || count < 0) {
       throw new RangeError(`items.${key} muss eine ganze Zahl ≥ 0 sein`);
     }
+  }
+  const stealDuel = rules.items.stealDuel;
+  if (stealDuel && !(stealDuel.introMs >= 0 && stealDuel.playMs > 0 && stealDuel.leadFactor >= 0)) {
+    throw new RangeError('items.stealDuel: introMs und leadFactor ≥ 0, playMs > 0 erwartet');
   }
   if (!Number.isInteger(rules.items.sabotageGrowthRounds) || rules.items.sabotageGrowthRounds < 0) {
     throw new RangeError('items.sabotageGrowthRounds muss eine ganze Zahl ≥ 0 sein');
@@ -254,6 +260,7 @@ function startTurn(ctx: Ctx, t: number): void {
   d.internal.diceCount = 1;
   d.internal.move = null;
   d.internal.reaction = null;
+  d.duel = null;
   ctx.events.push({ type: 'turn-started', slot, round: d.round });
   schedule(ctx, 'turn-start', t, ctx.rules.pacing.turnStartMs);
 }
@@ -344,6 +351,8 @@ function finishGame(ctx: Ctx, endedEarly = false): void {
   d.internal.promptBaseDeadline = null;
   d.internal.move = null;
   d.internal.reaction = null;
+  d.duel = null;
+  delete d.internal.duel;
   d.paused = false;
   d.pausedAt = null;
   d.endedEarly = endedEarly;
@@ -367,6 +376,7 @@ function shiftDeadlines(ctx: Ctx, delta: number): void {
   if (d.minigame && d.minigame.playStartedAt !== null) {
     d.minigame = { ...d.minigame, playStartedAt: d.minigame.playStartedAt + delta };
   }
+  shiftDuel(ctx, delta);
 }
 
 /** Geplanter Zeitpunkt `t` einer automatischen Phase ist erreicht. */
@@ -380,14 +390,25 @@ function resume(ctx: Ctx, t: number): void {
     case 'move':
       if (resumeMovement(ctx, t)) enterSpaceEvent(ctx, t);
       return;
-    case 'space-event':
-      endTurn(ctx, t);
+    case 'space-event': {
+      // CHAOS-261: Der Zug endet erst mit „Weiter“ (oder nach der Frist).
+      const timeoutMs = pacing.continueTimeoutMs ?? 0;
+      if (timeoutMs > 0) openContinuePrompt(ctx, t, timeoutMs);
+      else endTurn(ctx, t);
       return;
-    case 'reaction-window':
-      // Anzeige des Reaktionsergebnisses vorbei: Angreifer würfelt weiter.
+    }
+    case 'reaction-window': {
+      const duel = openDuelOf(ctx);
+      if (duel) {
+        resolveDuel(ctx, duel, 'mash', t);
+        return;
+      }
+      // Anzeige des Ergebnisses vorbei: Angreifer würfelt weiter.
       d.internal.reaction = null;
+      d.duel = null;
       openRollPrompt(ctx, t);
       return;
+    }
     case 'turn-end':
       afterTurn(ctx, t);
       return;
@@ -447,6 +468,9 @@ function applyOption(ctx: Ctx, option: string, t: number): void {
     case 'reaction':
       resolveReaction(ctx, option, t);
       return;
+    case 'continue':
+      endTurn(ctx, t);
+      return;
   }
 }
 
@@ -455,12 +479,15 @@ function expirePrompt(ctx: Ctx, t: number): void {
   const prompt = ctx.d.prompt;
   if (!prompt) return;
   const connected = playerOf(ctx, prompt.slot).connected;
-  ctx.events.push({
-    type: 'player-auto',
-    slot: prompt.slot,
-    option: prompt.defaultOption,
-    reason: connected ? 'timeout' : 'disconnected',
-  });
+  // „Weiter“ (CHAOS-261) entscheidet nichts: läuft still ab, ohne Meldung am Bildschirm.
+  if (prompt.kind !== 'continue') {
+    ctx.events.push({
+      type: 'player-auto',
+      slot: prompt.slot,
+      option: prompt.defaultOption,
+      reason: connected ? 'timeout' : 'disconnected',
+    });
+  }
   applyOption(ctx, prompt.defaultOption, t);
 }
 
@@ -602,6 +629,26 @@ export function step(state: GameState, command: GameCommand): StepResult {
         return fail(state, 'invalid-option', `Option ${command.option} steht nicht zur Wahl`);
       }
       applyOption(ctx, command.option, at);
+      break;
+    }
+    case 'duel': {
+      if (!d.players.some((p) => p.slot === command.slot)) {
+        return fail(state, 'unknown-player', `Slot ${String(command.slot)} spielt nicht mit`);
+      }
+      if (d.paused) return fail(state, 'paused', 'Partie ist pausiert');
+      const duel = openDuelOf(ctx);
+      if (!duel) return fail(state, 'wrong-phase', 'Kein Münzklau-Duell offen');
+      if (command.slot !== duel.attacker && command.slot !== duel.target) {
+        return fail(state, 'not-your-turn', `Spieler ${String(command.slot)} ist nicht im Duell`);
+      }
+      if (command.action === 'mash') {
+        duelMash(ctx, duel, command.slot, at);
+        break;
+      }
+      if (command.slot !== duel.target || !playerOf(ctx, duel.target).items.includes('shield')) {
+        return fail(state, 'invalid-option', 'Schild steht nicht zur Wahl');
+      }
+      resolveDuel(ctx, duel, 'shield', at);
       break;
     }
     case 'minigame-ready': {

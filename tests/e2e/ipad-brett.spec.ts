@@ -100,6 +100,17 @@ test('zwei Zonen mit verschiedenen Prompts und eigenem Stand', async ({ page }, 
   await expect(page).toHaveScreenshot('ipad-brett.png', { mask: screenshotMask(page) });
 });
 
+test('Zugbeginn: nur die Zone am Zug leuchtet und meldet sich (CHAOS-261)', async ({ page }) => {
+  await page.goto(`/?code=${VALID_CODE}&seats=2`);
+  await expect(zone(page, 2)).toHaveAttribute('data-layout', 'lobby');
+  fake.sendBoard(1, boardInfo({ gamePhase: 'turn-start', activeSlot: 1 }));
+  fake.sendBoard(2, boardInfo({ gamePhase: 'turn-start', activeSlot: 1 }));
+  await expect(zone(page, 1)).toHaveAttribute('data-own-turn', 'true');
+  await expect(zone(page, 1).getByTestId('turn-flare')).toHaveCount(1);
+  await expect(zone(page, 2)).toHaveAttribute('data-own-turn', 'false');
+  await expect(zone(page, 2).getByTestId('turn-flare')).toHaveCount(0);
+});
+
 test('gleichzeitige Finger in zwei Zonen wählen je für den richtigen Slot', async ({ page }) => {
   await joinTwoPrompts(page);
   const touch = await TouchScreen.create(page);
@@ -109,6 +120,9 @@ test('gleichzeitige Finger in zwei Zonen wählen je für den richtigen Slot', as
   await touch.down(2, await centerOf(choiceIn(page, 2, 'roll')));
   await expect(choiceIn(page, 1, 's20')).toHaveAttribute('data-pressed', 'true');
   await expect(choiceIn(page, 2, 'roll')).toHaveAttribute('data-pressed', 'true');
+  // Wer den Würfel hält, schüttelt ihn; geworfen wird erst beim Loslassen (CHAOS-263).
+  await expect.poll(() => fake.ofType('shake').at(-1)?.power ?? 0).toBeGreaterThan(0);
+  expect(fake.ofType('shake').every((m) => m.slot === 2)).toBe(true);
   expect(chooses()).toEqual([]);
   await touch.upAll();
 

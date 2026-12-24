@@ -1,4 +1,10 @@
-import { DEFAULT_RULES, withTailwind, type RuleSet } from '@chaos-party/game-core';
+import {
+  DEFAULT_RULES,
+  withCalmPace,
+  withStealDuel,
+  withTailwind,
+  type RuleSet,
+} from '@chaos-party/game-core';
 import { existsSync } from 'node:fs';
 import { homedir, networkInterfaces } from 'node:os';
 import { join } from 'node:path';
@@ -6,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { boardChoices, isBoardChoice } from './boardChoice.ts';
 import { generateJoinCode } from './ids.ts';
 import { RAPID_FIRE_CHOICES, parseRapidFire } from './rapidFire.ts';
+import { parseStealDuel, STEAL_DUEL_CHOICES } from './stealDuel.ts';
 import { createFileRatingStore } from './ratingsFile.ts';
 import { resolveJoinTarget } from './network.ts';
 import { checkLocalhost } from './selfCheck.ts';
@@ -21,8 +28,11 @@ import { formatStartupLines, renderTerminalQr } from './startup.ts';
  * - `ROUNDS`: Runden des Brettspiels (Standard 10, EXP-011), `SEED`: fester Seed (reproduzierbar)
  * - `RUECKENWIND=1`: Rückenwind-Münzen für Zurückliegende einschalten (CHAOS-125, EXP-022;
  *   Standard aus bis zum Playtest)
+ * - `TEMPO=zuegig`: kurze Pausen ohne „Weiter“ am Zugende (Standard: ruhiges Tempo, CHAOS-261)
  * - `SCHNELLFEUER`: Schnellfeuer-Runde (CHAOS-90, EXP-041): `an` (Standard: Ereignis
  *   „Schnellfeuer!“, sonst im Finale), `aus`, oder nur `ereignis` | `halbzeit` | `finale`
+ * - `MUENZKLAU_DUELL`: `an` (Standard: Münzklau als Drück-Duell, CHAOS-262) oder `aus`
+ *   (früheres Reaktionsfenster mit „Festhalten!“)
  * - `BRETT`: Brett-Wahl zu Beginn, eine Brett-ID (`wackelwald`) oder `zufall` (CHAOS-197);
  *   in der Lobby umstellbar
  * - `STIMMEN_DATEI`: Datei der Daumen-Stimmen nach Minispielen (CHAOS-87), Standard
@@ -53,7 +63,10 @@ const rounds = parseIntegerEnv('ROUNDS', 1, 20);
 const seed = parseIntegerEnv('SEED', 0, 2 ** 31 - 1);
 const tailwind = process.env.RUECKENWIND?.trim() === '1';
 const rapidFire = parseRapidFireEnv();
-const rules = withRapidFireRule(tailwind ? withTailwind() : DEFAULT_RULES);
+const stealDuel = parseStealDuelEnv();
+const calm = process.env.TEMPO?.trim().toLowerCase() !== 'zuegig';
+const baseRules = tailwind ? withTailwind() : DEFAULT_RULES;
+const rules = withStealDuelRule(withRapidFireRule(calm ? withCalmPace(baseRules) : baseRules));
 const boardId = parseBoardEnv();
 const ratingsFileEnv = process.env.STIMMEN_DATEI?.trim();
 const ratingsFile =
@@ -81,7 +94,7 @@ const server = createChaosServer({
     }
     // Seed ausgeben: Mit SEED=<Wert> lässt sich dieselbe Partie nachstellen (M2).
     console.log(
-      `Brettspiel gestartet: ${String(info.slots.length)} Spieler, ${String(info.rounds)} Runden, Brett ${info.boardId}, Seed ${String(info.seed)}${tailwind ? ', Rückenwind an' : ''}${rapidFire ? `, Schnellfeuer ${rapidFire.trigger}` : ', Schnellfeuer aus'}`,
+      `Brettspiel gestartet: ${String(info.slots.length)} Spieler, ${String(info.rounds)} Runden, Brett ${info.boardId}, Seed ${String(info.seed)}${tailwind ? ', Rückenwind an' : ''}${rapidFire ? `, Schnellfeuer ${rapidFire.trigger}` : ', Schnellfeuer aus'}${stealDuel ? '' : ', Münzklau-Duell aus'}`,
     );
   },
 });
@@ -131,6 +144,20 @@ function parseRapidFireEnv() {
 
 function withRapidFireRule(base: RuleSet): RuleSet {
   return rapidFire ? { ...base, rapidFire } : base;
+}
+
+function parseStealDuelEnv() {
+  const raw = process.env.MUENZKLAU_DUELL;
+  const parsed = parseStealDuel(raw);
+  if (parsed !== undefined) return parsed;
+  console.warn(
+    `  ⚠ MUENZKLAU_DUELL=${raw ?? ''} ignoriert (erlaubt: ${STEAL_DUEL_CHOICES.join(', ')}).`,
+  );
+  return parseStealDuel('an') ?? null;
+}
+
+function withStealDuelRule(base: RuleSet): RuleSet {
+  return stealDuel ? withStealDuel(stealDuel, base) : base;
 }
 
 function parseBoardEnv(): string | undefined {

@@ -78,18 +78,22 @@ struct BoardHudView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
+            if let active = hud.players?.first(where: { $0.active == true }) {
+                TurnFrame(color: slotColor(hud, active.slot))
+            }
             title.padding(.leading, 36).padding(.top, 26)
             VStack(spacing: 16) {
                 if let notice = board.notice { NoticeView(notice: notice) }
                 if let banner = hud.banner {
-                    Outlined(text: banner, size: 66, stroke: 3)
-                        .padding(.horizontal, 50).padding(.vertical, 14)
+                    Outlined(text: banner, size: 92, stroke: 4)
+                        .padding(.horizontal, 64).padding(.vertical, 18)
                         .background(Capsule().fill(slotColor(hud, hud.bannerSlot)))
                         .overlay(Capsule().stroke(ink, lineWidth: 7))
                         .background(Capsule().fill(ink).offset(y: 10))
                         .transition(.scale(scale: 0.7).combined(with: .opacity))
                 }
                 if let status = hud.status { StatusLine(hud: hud, status: status) }
+                if let duel = hud.duel { DuelCard(hud: hud, duel: duel) }
                 if let tailwind = hud.tailwind { TailwindCard(hud: hud, tailwind: tailwind).padding(.top, 30) }
             }
             .frame(maxWidth: 1100)
@@ -211,14 +215,35 @@ private struct PlayerDot: View {
     }
 }
 
+/// Leuchtender Bildrahmen in der Farbe der Person am Zug (CHAOS-261), wie `.board-turn-frame` am PC.
+private struct TurnFrame: View {
+    let color: Color
+
+    var body: some View {
+        ZStack {
+            Rectangle().strokeBorder(color, lineWidth: 40).blur(radius: 26).opacity(0.8)
+            Rectangle().strokeBorder(color, lineWidth: 15)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
 private struct StatusLine: View {
     let hud: RenderState.Hud
     let status: RenderState.Hud.Status
 
+    /// „…, du bist dran: würfeln!“ steht groß auf der Spielerfarbe (CHAOS-261).
+    private var loud: Bool { status.kind == "roll" }
+
     var body: some View {
         HStack(spacing: 16) {
-            PlayerDot(color: slotColor(hud, status.slot), slot: status.slot, size: 44)
-            Text(status.text).font(rounded(42, .heavy))
+            PlayerDot(color: slotColor(hud, status.slot), slot: status.slot, size: loud ? 56 : 44)
+            if loud {
+                Outlined(text: status.text, size: 54, stroke: 3)
+            } else {
+                Text(status.text).font(rounded(42, .heavy))
+            }
             if let detail = status.detail { Text(detail).font(rounded(32, .bold)).foregroundStyle(ink.opacity(0.7)) }
             if let countdown = status.countdown {
                 Text(countdown).font(rounded(42, .black).monospacedDigit()).foregroundStyle(Color(red: 0.84, green: 0.37, blue: 0))
@@ -226,7 +251,7 @@ private struct StatusLine: View {
         }
         .foregroundStyle(ink)
         .padding(.leading, 18).padding(.trailing, 33).padding(.vertical, 14)
-        .background(RoundedRectangle(cornerRadius: 33).fill(.white))
+        .background(RoundedRectangle(cornerRadius: 33).fill(loud ? slotColor(hud, status.slot) : .white))
         .overlay(RoundedRectangle(cornerRadius: 33).stroke(ink, lineWidth: 6))
         .background(RoundedRectangle(cornerRadius: 33).fill(ink).offset(y: 8))
     }
@@ -294,6 +319,60 @@ private struct TailwindCard: View {
         .background(RoundedRectangle(cornerRadius: 36).fill(.white))
         .overlay(RoundedRectangle(cornerRadius: 36).stroke(ink, lineWidth: 6))
         .background(RoundedRectangle(cornerRadius: 36).fill(ink).offset(y: 9))
+    }
+}
+
+/// Münzklau-Duell (CHAOS-262) wie `DuelCard` im PC-HUD: Dieb links, Opfer rechts, Tauziehen und Restzeit.
+private struct DuelCard: View {
+    let hud: RenderState.Hud
+    let duel: RenderState.Hud.Duel
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Text(duel.title).font(rounded(60, .black)).lineLimit(1).minimumScaleFactor(0.6)
+            HStack(spacing: 18) {
+                side(duel.attacker, role: "klaut")
+                Text(duel.seconds.map(String.init) ?? "").font(rounded(56, .black).monospacedDigit())
+                    .frame(width: 96, height: 96)
+                    .background(Circle().fill(Color(red: 1, green: 0.886, blue: 0.29)))
+                    .overlay(Circle().stroke(ink, lineWidth: 6))
+                    .opacity(duel.seconds == nil ? 0 : 1)
+                side(duel.target, role: "hält fest")
+            }
+            GeometryReader { area in
+                ZStack(alignment: .leading) {
+                    Rectangle().fill(slotColor(hud, duel.target.slot))
+                    Rectangle().fill(slotColor(hud, duel.attacker.slot)).frame(width: area.size.width * duel.share)
+                    Rectangle().fill(ink).frame(width: 7).offset(x: area.size.width * duel.share - 3.5)
+                }
+            }
+            .frame(height: 36)
+            .clipShape(Capsule())
+            .overlay(Capsule().stroke(ink, lineWidth: 6))
+            HStack(spacing: 12) {
+                CoinIcon(size: 40)
+                Text(duel.lead).font(rounded(38, .heavy)).lineLimit(1).minimumScaleFactor(0.6)
+            }
+        }
+        .foregroundStyle(ink)
+        .padding(.horizontal, 36).padding(.vertical, 20)
+        .frame(width: 960)
+        .background(RoundedRectangle(cornerRadius: 42).fill(Color(red: 1, green: 0.965, blue: 0.84)))
+        .overlay(RoundedRectangle(cornerRadius: 42).stroke(ink, lineWidth: 7))
+        .background(RoundedRectangle(cornerRadius: 42).fill(ink).offset(y: 12))
+    }
+
+    private func side(_ side: RenderState.Hud.Duel.Side, role: String) -> some View {
+        HStack(spacing: 14) {
+            PlayerDot(color: slotColor(hud, side.slot), slot: side.slot, size: 58)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(side.name).font(rounded(38, .black)).lineLimit(1).minimumScaleFactor(0.6)
+                Text(role).font(rounded(28, .bold)).foregroundStyle(ink.opacity(0.7))
+            }
+            Spacer(minLength: 4)
+            Text(duel.stage == "intro" ? "–" : "\(side.presses)").font(rounded(58, .black).monospacedDigit())
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 

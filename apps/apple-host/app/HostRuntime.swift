@@ -166,6 +166,10 @@ final class HostRuntime: ObservableObject {
             env.setValue(rapidFire, forProperty: "rapidFire")
             hostLog("Startparameter: Schnellfeuer \(rapidFire)")
         }
+        if let stealDuel = launchStealDuel(CommandLine.arguments, environment: ProcessInfo.processInfo.environment) {
+            env.setValue(stealDuel, forProperty: "stealDuel")
+            hostLog("Startparameter: Münzklau-Duell \(stealDuel)")
+        }
         if let minigames = launchMinigames(CommandLine.arguments) {
             env.setValue(minigames, forProperty: "debugMinigames")
             hostLog("Startparameter: nur Minispiele \(minigames.joined(separator: ", "))")

@@ -28,7 +28,7 @@ Die Beschreibung nennt das Rezept (Rückfall); welche Aufnahme spielt, steht in 
 
 | ID       | Beschreibung                                         |
 | -------- | ---------------------------------------------------- |
-| `tick`   | Kurzes Holzklötzchen-Tick (Countdown)                |
+| `tick`   | Holzklötzchen-Tick (Countdown, Würfel klappert)      |
 | `go`     | Aufsteigender Dreiklang „Los!“                       |
 | `hit`    | Dumpfer Treffer: Rauschstoß mit tiefem Plopp         |
 | `bump`   | Gummi-„Boing“ beim Zusammenstoßen                    |

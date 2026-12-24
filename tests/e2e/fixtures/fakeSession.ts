@@ -119,6 +119,14 @@ export const PROMPTS = {
     ],
     remainingMs,
   }),
+  continue: (id: number, slot: SlotNumber = 1): PromptInfo => ({
+    id,
+    slot,
+    kind: 'continue',
+    title: '+3 Münzen',
+    options: [{ id: 'continue', label: 'Weiter' }],
+    remainingMs: 15_000,
+  }),
 } as const;
 
 export class FakeSession {
@@ -364,7 +372,7 @@ export class FakeSession {
 
   /**
    * Brettphase für einen Slot: Stand und optional eine offene Entscheidung (dann mit
-   * Aktion `choose`). Wechselt die Sitzung in Phase `board`.
+   * Aktion `choose`, beim Würfeln auch `shake`). Wechselt die Sitzung in Phase `board`.
    */
   sendBoard(slot: SlotNumber, board: ControllerBoardInfo, prompt?: PromptInfo) {
     this.phase = 'board';
@@ -372,7 +380,7 @@ export class FakeSession {
       slot,
       phase: 'board',
       layout: 'board',
-      actions: prompt ? ['choose'] : [],
+      actions: !prompt ? [] : prompt.kind === 'roll' ? ['choose', 'shake'] : ['choose'],
       board,
       ...(prompt && { prompt }),
     });

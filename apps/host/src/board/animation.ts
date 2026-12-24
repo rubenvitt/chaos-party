@@ -126,7 +126,13 @@ export function planEvent(event: BoardEvent, stepMs: number, style: MoveStyle = 
         ),
       };
     case 'coins-stolen':
-      return { durationMs: 900, popup: popup('steal', event.from, 'Geklaut!', 'bad') };
+      return {
+        durationMs: 900,
+        popup:
+          event.amount > 0
+            ? popup('steal', event.from, 'Geklaut!', 'bad')
+            : popup('shield', event.from, 'Nichts!', 'neutral'),
+      };
     case 'item-gained':
       return { durationMs: 900, popup: popup('item', event.slot, ITEM_NAMES[event.item], 'good') };
     case 'item-used':
@@ -170,6 +176,8 @@ export function planEvent(event: BoardEvent, stepMs: number, style: MoveStyle = 
     case 'turn-started':
     case 'path-chosen':
     case 'reaction-opened':
+    case 'duel-opened':
+    case 'duel-resolved':
     case 'player-auto':
     case 'turn-ended':
     case 'minigame-started':

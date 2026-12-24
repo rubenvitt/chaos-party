@@ -23,8 +23,18 @@ export type WaitingView =
       readonly name: string;
       readonly ai: boolean;
     }
-  /** Ich bin dran, aber gerade ohne Entscheidung (Würfel rollt, Figur läuft). */
-  | { readonly kind: 'own-turn'; readonly slot: SlotNumber }
+  /**
+   * Ich bin dran, aber gerade ohne Entscheidung. `ready` = der Wurf kommt gleich; `rolled` =
+   * gewürfelte Augen, solange die Figur läuft (CHAOS-261), sonst `null`.
+   */
+  | {
+      readonly kind: 'own-turn';
+      readonly slot: SlotNumber;
+      readonly ready: boolean;
+      readonly rolled: number | null;
+      /** Der Würfel fliegt noch (CHAOS-263); die Zahl kommt, sobald er liegt. */
+      readonly rolling: boolean;
+    }
   | { readonly kind: 'minigame' }
   /** Endstand; `place` fehlt, wenn der Server ihn (noch) nicht mitschickt. */
   | { readonly kind: 'results'; readonly place: number | null }
@@ -59,7 +69,15 @@ export function describeWaiting(
   }
   const active = board.activeSlot;
   if (active === null) return { kind: 'watch' };
-  if (active === ownSlot) return { kind: 'own-turn', slot: active };
+  if (active === ownSlot) {
+    return {
+      kind: 'own-turn',
+      slot: active,
+      ready: board.gamePhase === 'turn-start',
+      rolled: board.gamePhase === 'move' ? (board.rolled ?? null) : null,
+      rolling: board.gamePhase === 'move' && board.rolled === undefined,
+    };
+  }
   // CHAOS-239: Neuere Server nennen Name und Platzart des Platzes am Zug.
   const seat = board.activeSeat;
   return {
@@ -73,6 +91,21 @@ export function describeWaiting(
 /** „Schraubi ist dran“ bzw. bei KI „Schraubi (KI) ist dran“ (ADR-020 §7, CHAOS-239). */
 export function otherTurnHeadline(view: { readonly name: string; readonly ai: boolean }): string {
   return view.ai ? `${view.name} (${AI_BADGE}) ist dran` : `${view.name} ist dran`;
+}
+
+/** „Du bist dran!“, „Der Würfel rollt!“ oder „5 gewürfelt!“. */
+export function ownTurnHeadline(view: {
+  readonly rolled: number | null;
+  readonly rolling: boolean;
+}): string {
+  if (view.rolling) return 'Der Würfel rollt!';
+  return view.rolled === null ? 'Du bist dran!' : `${String(view.rolled)} gewürfelt!`;
+}
+
+/** Zeile unter „Du bist dran!“ bzw. „5 gewürfelt!“ (CHAOS-261). */
+export function ownTurnLead(view: { readonly ready: boolean; readonly rolled: number | null }) {
+  if (view.rolled !== null) return 'Deine Figur läuft. Schau auf den großen Bildschirm!';
+  return view.ready ? 'Gleich darfst du würfeln!' : LOOK_AT_SCREEN;
 }
 
 /** „Runde 2/5“; vor der ersten Runde „Runde 1/5“. */

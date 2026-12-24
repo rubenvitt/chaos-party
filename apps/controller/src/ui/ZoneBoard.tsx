@@ -1,3 +1,5 @@
+import { TurnFlare } from './turn.tsx';
+import { useTurnSignals } from './useTurnSignals.ts';
 import {
   memo,
   useCallback,
@@ -20,8 +22,10 @@ import {
   type Vote,
 } from '@chaos-party/protocol';
 import { alertPromptId } from '../board/alertTone.ts';
+import { describeDuel, duelAlertId } from '../board/duel.ts';
 import { chooseIntent, choiceById, describePrompt, isLocked, ownPrompt } from '../board/prompt.ts';
 import { describeWaiting } from '../board/status.ts';
+import { createShakeLoop, type ShakeLoop } from '../input/shake.ts';
 import { createMoveSender, type MoveSender } from '../input/moveSender.ts';
 import {
   describeLobby,
@@ -46,6 +50,7 @@ import { describeSlotScreen } from '../state/screen.ts';
 import {
   BADGE_STRIP,
   boardZoneFrames,
+  duelZoneFrame,
   buildZones,
   lobbyZoneFrames,
   MAX_ZONES,
@@ -71,8 +76,12 @@ import { routeTouchEvent, TOUCH_EVENT_TYPES } from '../zones/touchRouter.ts';
 import { contextKey, zoneControlsInput } from '../zones/zoneInput.ts';
 import { createZoneTracker, type ZoneEffect, type ZoneTracker } from '../zones/zoneTracker.ts';
 import { ChoiceFace, CountdownBar, ReactionBuzz, StatusBar, WaitingCard } from './board.tsx';
+import { RollHint } from './RollButton.tsx';
+import { showShake } from './showShake.ts';
+import { shakeVibration, vibrate } from './vibrate.ts';
 import { CharacterPortrait } from './CharacterPortrait.tsx';
 import { readableTextColor, slotColorVars } from './color.ts';
+import { DuelCard } from './duel.tsx';
 import { FinalCard, PauseCard } from './final.tsx';
 import { CharacterFace, LobbyHead, ReadyBadge } from './lobby.tsx';
 import { cardData, ownerStyle } from './lobbyCard.ts';
@@ -313,6 +322,34 @@ export function ZoneBoard({
     return map;
   }, [seated, send]);
 
+  /** Würfel schütteln je Zone (CHAOS-263), wie `RollButton` am iPhone. */
+  const shakers = useRef<ReadonlyMap<SlotNumber, ShakeLoop>>(new Map());
+  useEffect(() => {
+    const map = new Map<SlotNumber, ShakeLoop>();
+    for (const { slot } of seated) {
+      map.set(
+        slot,
+        createShakeLoop({
+          send: (power) => {
+            send({ type: 'shake', slot, power });
+          },
+          onPower: (power) => {
+            const button = boardRef.current?.querySelector<HTMLElement>(
+              `[data-zone-slot="${String(slot)}"] [data-shake-button]`,
+            );
+            showShake(button ?? null, power);
+            const pulse = shakeVibration(power);
+            if (pulse) vibrate(pulse);
+          },
+        }),
+      );
+    }
+    shakers.current = map;
+    return () => {
+      for (const loop of map.values()) loop.cancel();
+    };
+  }, [seated, send]);
+
   // Neueste Werte für Ereignis-Handler (vor dem setZones-Effekt aktualisiert).
   const latest = useRef({ contexts, choices, movers, send, zones });
   useLayoutEffect(() => {
@@ -337,6 +374,14 @@ export function ZoneBoard({
           case 'release':
             sendIntent({ type: effect.type, slot: effect.slot, button: effect.button });
             break;
+          case 'shake': {
+            const loop = shakers.current.get(effect.slot);
+            if (effect.stage === 'press') loop?.press(effect.point);
+            else if (effect.stage === 'move') loop?.move(effect.point);
+            else if (effect.stage === 'cancel') loop?.cancel();
+            else loop?.release();
+            break;
+          }
           case 'secret':
             // Geheime Wahl antippen (CHAOS-244), nur solange der Server `pick` anbietet.
             if (!ctxs[effect.slot]?.actions.includes('pick')) break;
@@ -518,6 +563,7 @@ const Zone = memo(function Zone({
 }: ZoneProps) {
   const layout = context?.layout ?? 'wait';
   const screen = describeSlotScreen(context);
+  const turn = useTurnSignals(context, player.slot, pending);
   const style = {
     ...rectStyle(zone.rect),
     '--player': player.color,
@@ -546,6 +592,7 @@ const Zone = memo(function Zone({
           siblings.filter((s) => s.slot !== player.slot),
         )
       : null;
+  const duel = screen === 'duel' ? describeDuel(context) : null;
   const seats = lobby ? describeSeats(context?.lobby, player.slot) : null;
   const badge = (
     <header className="player-badge zone-badge" data-testid="player-badge">
@@ -575,7 +622,13 @@ const Zone = memo(function Zone({
       data-minigame-stage={minigame?.stage ?? 'none'}
       data-rotation={zone.rotation}
       // Angriff auf diese Zone (CHAOS-122): Rahmen pulsiert, damit der Ton einen Adressaten hat.
-      data-alert={alertPromptId(context, player.slot) === null ? 'none' : 'reaction'}
+      data-alert={
+        alertPromptId(context, player.slot) === null && duelAlertId(context) === null
+          ? 'none'
+          : 'reaction'
+      }
+      data-own-turn={turn.turnKey === null ? 'false' : 'true'}
+      data-nudge={turn.nudges}
     >
       <div className="zone-content" style={contentStyle}>
         {play && play.title !== null ? (
@@ -604,6 +657,17 @@ const Zone = memo(function Zone({
         )}
 
         {lobby && <ZoneLobby zone={zone} view={lobby} seats={seats} />}
+
+        {duel && context && (
+          <div
+            className="zone-duel"
+            data-testid="duel-panel"
+            data-stage={duel.stage}
+            style={rectStyle(duelZoneFrame(zone.local, duel.stage === 'result'))}
+          >
+            <DuelCard view={duel} context={context} compact />
+          </div>
+        )}
 
         {screen === 'lobby-basic' &&
           (ready ? (
@@ -708,6 +772,8 @@ const Zone = memo(function Zone({
             vote={vote}
           />
         )}
+
+        <TurnFlare turnKey={turn.turnKey} slot={player.slot} />
 
         {feedback && (
           <span
@@ -989,9 +1055,10 @@ function ZoneBoardContent({
           {choices.map(({ control, choice }) => (
             <div
               key={control.kind}
-              className={`choice-button ${extraIds.has(choice.id) ? 'choice-extra' : 'choice-main'} tone-${choice.tone} zone-choice`}
+              className={`choice-button ${extraIds.has(choice.id) ? 'choice-extra' : 'choice-main'} tone-${choice.tone} zone-choice${control.shake ? ' roll-button' : ''}`}
               data-testid={`choice-${choice.id}`}
               data-role="choice"
+              data-shake-button={control.shake}
               data-control={control.kind}
               data-option={choice.id}
               data-pressed="false"
@@ -1003,7 +1070,7 @@ function ZoneBoardContent({
                   CSSProperties | undefined),
               }}
             >
-              <ChoiceFace choice={choice} />
+              <ChoiceFace choice={choice} hint={control.shake && <RollHint />} />
             </div>
           ))}
         </div>

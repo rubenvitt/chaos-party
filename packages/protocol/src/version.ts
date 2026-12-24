@@ -80,6 +80,18 @@
  * Eingabe-Intent `pick`. Der Server bietet `pick` nur an, solange die Wahl offen ist. Controller
  * ohne den Nachtrag wählen weiter mit Stick und A; Controller mit ihm senden `pick` nur, wenn
  * der Server es anbietet.
+ * v4-Nachtrag (CHAOS-261, additiv, ohne Versionssprung): Prompt-Art `continue` („Weiter“ am
+ * Zugende, eine Option `continue`) und `ControllerBoardInfo.rolled` (optional, Augensumme des
+ * laufenden Zugs). Native Controller ohne den Nachtrag zeigen „Weiter“ als einfache Knopfliste.
+ * v4-Nachtrag (CHAOS-262, additiv, ohne Versionssprung): Münzklau-Duell – `BoardView.duel`,
+ * `ControllerBoardInfo.duel` (beide optional) und die Ereignisse `duel-opened`/`duel-resolved`.
+ * Gedrückt wird mit der vorhandenen Nachricht `press` (`a` = Drücken, `b` = Schild) in der
+ * Brettphase; der Kontext bietet dafür `joystick-buttons` mit `button-a`/`button-b` an. Controller
+ * ohne den Nachtrag zeigen die Knöpfe A und B ohne Beschriftung und spielen trotzdem mit.
+ * v4-Nachtrag (CHAOS-263, additiv, ohne Versionssprung): Aktion `shake` beim offenen Wurf und
+ * Controller-Nachricht `shake` (`power` 0…1), weitergereicht als Eingabe-Intent `shake`. Reine
+ * Anzeige am Host; gewürfelt wird weiter mit `choose`. `ControllerBoardInfo.rolled` kommt erst,
+ * wenn die Figur losläuft, damit das Handy die Zahl nicht vor dem Würfel verrät.
  */
 export const PROTOCOL_VERSION = 4;
 

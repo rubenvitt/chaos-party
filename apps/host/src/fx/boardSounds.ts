@@ -11,6 +11,11 @@ export interface SoundCue {
   readonly options?: PlayOptions;
 }
 
+/** Ein Schlag des Würfels beim Schütteln (CHAOS-263): lauter und heller, je kräftiger. */
+export function rattleSound(power: number): SoundCue {
+  return { name: 'tick', options: { volume: 0.25 + 0.35 * power, pitch: 0.8 + 0.3 * power } };
+}
+
 export function boardEventSound(event: BoardEvent): SoundCue | null {
   switch (event.type) {
     case 'turn-started':
@@ -39,6 +44,9 @@ export function boardEventSound(event: BoardEvent): SoundCue | null {
       return event.result === 'brace'
         ? { name: 'bump' }
         : { name: 'buzz', options: { volume: 0.6 } };
+    case 'duel-opened':
+      // Ansage des Münzklau-Duells (CHAOS-262): Achtung, gleich drücken.
+      return { name: 'turn', options: { pitch: 1.3 } };
     case 'trophy-bought':
       return { name: 'trophy' };
     case 'item-gained':
@@ -61,6 +69,7 @@ export function boardEventSound(event: BoardEvent): SoundCue | null {
     case 'trophy-moved':
     case 'board-event':
     case 'reaction-opened':
+    case 'duel-resolved':
     case 'player-auto':
     case 'turn-ended':
     case 'minigame-started':

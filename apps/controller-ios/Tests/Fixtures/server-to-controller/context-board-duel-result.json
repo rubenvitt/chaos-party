@@ -1,0 +1,38 @@
+{
+  "v": 4,
+  "type": "context",
+  "slot": 1,
+  "phase": "board",
+  "layout": "board",
+  "actions": [],
+  "board": {
+    "gamePhase": "reaction-window",
+    "round": 2,
+    "rounds": 5,
+    "coins": 12,
+    "trophies": 1,
+    "items": [
+      "double-dice",
+      "shield"
+    ],
+    "activeSlot": 1,
+    "paused": false,
+    "character": "cactus",
+    "minigameWins": 1,
+    "duel": {
+      "role": "attacker",
+      "opponent": {
+        "slot": 3,
+        "name": "Grün"
+      },
+      "presses": 21,
+      "opponentPresses": 17,
+      "stake": 6,
+      "amount": 4,
+      "startsInMs": 0,
+      "remainingMs": 0,
+      "playMs": 4000,
+      "result": "mash"
+    }
+  }
+}

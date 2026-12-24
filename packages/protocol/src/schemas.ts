@@ -62,7 +62,15 @@ export const GAME_PHASES = [
   'game-results',
 ] as const;
 export const ITEM_KINDS = ['double-dice', 'coin-steal', 'trap', 'shield'] as const;
-export const PROMPT_KINDS = ['roll', 'target', 'path', 'trophy', 'reaction'] as const;
+export const PROMPT_KINDS = [
+  'roll',
+  'target',
+  'path',
+  'trophy',
+  'reaction',
+  // v4-Nachtrag (CHAOS-261): Zug beenden („Weiter“).
+  'continue',
+] as const;
 export const BOARD_EVENT_KINDS = [
   'coin-rain',
   'gust',
@@ -119,6 +127,8 @@ export const ACTIONS = [
   'rate',
   /** v4-Nachtrag (CHAOS-244): Option der geheimen Wahl antippen (`pick`). */
   'pick',
+  /** v4-Nachtrag (CHAOS-263): Würfel schütteln, solange der Wurf offen ist (`shake`). */
+  'shake',
 ] as const;
 /** Bildschirmaufbau eines Controller-Slots. `board` = Brettphase (Status + ggf. Prompt). */
 export const LAYOUTS = ['wait', 'lobby', 'joystick-buttons', 'board'] as const;
@@ -535,6 +545,16 @@ export const PickIntentSchema = z.strictObject({
   option: MinigameSecretOptionIdSchema,
 });
 
+/** v4-Nachtrag (CHAOS-263): So kräftig wird der Würfel gerade geschüttelt, 0 = Ruhe … 1 = wild. */
+export const ShakePowerSchema = z.number().min(0).max(1);
+
+/** v4-Nachtrag (CHAOS-263): Würfel schütteln, nur Anzeige am Host. Den Wurf löst `choose` aus. */
+export const ShakeIntentSchema = z.strictObject({
+  type: z.literal('shake'),
+  ...slotSeq,
+  power: ShakePowerSchema,
+});
+
 /** Spieleingaben, die der Server nach Prüfung an den Host weiterreicht. */
 export const InputIntentSchema = z.discriminatedUnion('type', [
   MoveIntentSchema,
@@ -543,6 +563,7 @@ export const InputIntentSchema = z.discriminatedUnion('type', [
   GestureIntentSchema,
   ReactionIntentSchema,
   PickIntentSchema,
+  ShakeIntentSchema,
 ]);
 
 // ---------------------------------------------------------------------------
@@ -646,6 +667,17 @@ export const PickMessageSchema = z.strictObject({
 });
 
 /**
+ * Würfel schütteln (v4-Nachtrag CHAOS-263): Stärke beim Halten des Würfelknopfs, höchstens etwa
+ * 12 je Sekunde. Nur senden, solange der Kontext `shake` anbietet. Verändert die Augenzahl nicht.
+ */
+export const ShakeMessageSchema = z.strictObject({
+  v: VersionSchema,
+  type: z.literal('shake'),
+  ...slotSeq,
+  power: ShakePowerSchema,
+});
+
+/**
  * Daumen hoch/runter zum gerade beendeten Minispiel (v4-Nachtrag CHAOS-87). Freiwillig und nur,
  * solange der Kontext `rate` anbietet (Ergebnisanzeige). Erneut senden ändert die Stimme.
  * `minigameId` und `round` benennen den Lauf; passen sie nicht, antwortet der Server mit
@@ -691,6 +723,7 @@ const controllerMessageOptions = [
   GestureMessageSchema,
   ReactionMessageSchema,
   PickMessageSchema,
+  ShakeMessageSchema,
   ChooseMessageSchema,
   PickCharacterMessageSchema,
   RateMessageSchema,
@@ -916,6 +949,39 @@ export const PromptSchema = z.strictObject({
   remainingMs: z.int().nonnegative().nullable(),
 });
 
+/** Zeiten und Ausgang eines Münzklau-Duells (v4-Nachtrag CHAOS-262), Restzeiten beim Senden. */
+const duelFields = {
+  /** So viele Münzen stehen höchstens auf dem Spiel. */
+  stake: z.int().positive(),
+  /** So viele Münzen wechseln beim jetzigen Stand bzw. haben gewechselt. */
+  amount: CountSchema,
+  /** Bis zum Beginn der Drückphase (ms, 0 = läuft) und bis zu ihrem Ende (0 = vorbei). */
+  startsInMs: CountSchema,
+  remainingMs: CountSchema,
+  playMs: z.int().positive(),
+  /** Ausgang: durch Drücken oder Schild entschieden; fehlt = läuft noch. */
+  result: z.enum(['mash', 'shield']).optional(),
+};
+
+/** Münzklau-Duell für den Host (v4-Nachtrag CHAOS-262). */
+export const BoardDuelSchema = z.strictObject({
+  attacker: SlotSchema,
+  target: SlotSchema,
+  presses: z.strictObject({ attacker: CountSchema, target: CountSchema }),
+  ...duelFields,
+});
+
+/** Münzklau-Duell aus Sicht einer beteiligten Person (v4-Nachtrag CHAOS-262). */
+export const ControllerDuelInfoSchema = z.strictObject({
+  /** `attacker` klaut, `target` wehrt ab. */
+  role: z.enum(['attacker', 'target']),
+  opponent: z.strictObject({ slot: SlotSchema, name: PlayerLabelSchema }),
+  /** Gezählte Drücker: eigene und die der Gegenseite. */
+  presses: CountSchema,
+  opponentPresses: CountSchema,
+  ...duelFields,
+});
+
 /** Persönlicher Stand eines Slots für die Controller-Anzeige in der Brettphase. */
 export const ControllerBoardInfoSchema = z.strictObject({
   gamePhase: GamePhaseSchema,
@@ -954,6 +1020,17 @@ export const ControllerBoardInfoSchema = z.strictObject({
       kind: SeatKindSchema,
     })
     .optional(),
+  /**
+   * v4-Nachtrag (CHAOS-261, optional): Augensumme des Wurfs in diesem Zug, damit der Controller
+   * „5 gewürfelt!“ zeigt. Fehlt vor dem Wurf und außerhalb eines Zugs.
+   */
+  rolled: CountSchema.optional(),
+  /**
+   * v4-Nachtrag (CHAOS-262, optional): Münzklau-Duell, nur für Dieb und Opfer. Solange es läuft,
+   * bietet der Kontext `joystick-buttons` mit `button-a` (Drücken) und beim Opfer mit Schild
+   * `button-b` (Schild) an.
+   */
+  duel: ControllerDuelInfoSchema.optional(),
 });
 
 /** Ein belegter Platz in `ControllerLobbyInfo.seats` (v4-Nachtrag CHAOS-179). */
@@ -1335,6 +1412,8 @@ export const BoardViewSchema = z.strictObject({
    * Münzen; nach dem Ergebnis geht es zurück in die Lobby). Fehlt = `false`.
    */
   practice: z.boolean().optional(),
+  /** v4-Nachtrag (CHAOS-262, optional): Münzklau-Duell in `reaction-window`; fehlt = keins. */
+  duel: BoardDuelSchema.optional(),
   /** v4: Partie pausiert; Restzeiten stehen still (`remainingMs`, `prompt`, Minispiel). */
   paused: z.boolean(),
   /** v4: Partie wurde vorzeitig beendet (nur in `game-results` `true`). */
@@ -1407,6 +1486,25 @@ export const BoardEventSchema = z.discriminatedUnion('type', [
     type: z.literal('reaction-resolved'),
     ...slotField,
     result: z.enum(['shield', 'brace', 'timeout']),
+  }),
+  /** v4-Nachtrag (CHAOS-262, additiv): Münzklau-Duell beginnt mit `introMs` Ansage. */
+  z.strictObject({
+    type: z.literal('duel-opened'),
+    attacker: SlotSchema,
+    target: SlotSchema,
+    stake: z.int().positive(),
+    introMs: CountSchema,
+    playMs: z.int().positive(),
+  }),
+  /** v4-Nachtrag (CHAOS-262, additiv): entschieden; es folgt `coins-stolen` bzw. `item-used`. */
+  z.strictObject({
+    type: z.literal('duel-resolved'),
+    attacker: SlotSchema,
+    target: SlotSchema,
+    stake: z.int().positive(),
+    presses: z.strictObject({ attacker: CountSchema, target: CountSchema }),
+    by: z.enum(['mash', 'shield']),
+    amount: CountSchema,
   }),
   z.strictObject({
     type: z.literal('coins-stolen'),

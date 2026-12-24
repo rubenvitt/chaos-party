@@ -104,6 +104,8 @@ struct RenderState: Decodable, Equatable {
         var notice: Notice?
         // Board direction from the shared director (CHAOS-143): what the scene and HUD show this frame.
         var popups: [Popup]?
+        /// Dice beside the active pawn (CHAOS-263, `dice.ts`): hovering, shaken, thrown or resting; mostly empty.
+        var dice: [Die]?
         var ticker: [TickerEntry]?
         var hud: Hud?
         /// Camera pose from the shared direction (`camera.ts`, CHAOS-194), already eased; Babylon coordinates (flip x).
@@ -163,6 +165,15 @@ struct RenderState: Decodable, Equatable {
         var angle: Float
     }
 
+    /// One die: centre relative to the field anchor and quaternion (x, y, z, w), both in Babylon coordinates (flip x).
+    struct Die: Decodable, Equatable {
+        var id: Int
+        var spaceId: String
+        var offset: [Float]
+        var rot: [Float]
+        var scale: Float
+    }
+
     struct Trap: Decodable, Equatable {
         var spaceId: String
         var owner: Int
@@ -208,6 +219,26 @@ struct RenderState: Decodable, Equatable {
         var status: Status?
         var players: [HudPlayer]?
         var tailwind: Tailwind?
+        /// Mash duel for stolen coins (CHAOS-262); nil when none is running.
+        var duel: Duel?
+
+        struct Duel: Decodable, Equatable {
+            /// intro, mash, result
+            var stage: String
+            var title: String
+            var lead: String
+            var attacker: Side
+            var target: Side
+            /// Thief's share of the tug bar, 0…1.
+            var share: Double
+            var seconds: Int?
+
+            struct Side: Decodable, Equatable {
+                var slot: Int
+                var name: String
+                var presses: Int
+            }
+        }
 
         struct Status: Decodable, Equatable {
             var slot: Int

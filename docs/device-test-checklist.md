@@ -1159,7 +1159,55 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | ZW7 | Tomaten-Torwand, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | ZW8 | Mac-App mit `--autostart --minispiele=dosen-roboter,schneeball-fort,giesskannen-garten,frisbee-hund,kaktus-darts,tomaten-torwand,angel-auswurf,papierflieger-post,kirschkern-spucken,wuerstchenkanone --bild=/tmp/zw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zw-mg-*-play.png` |
 
-## 61. Musik und neue Klänge (für CHAOS-260)
+## 61. Eigener Zug deutlich, Tempo ruhig (für CHAOS-261)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-261
+
+Automatisch geprüft (Linux): Regeln, Fristen, ganze Partien mit und ohne KI am Server, Anzeige und Signale in Chromium (iPhone hoch/quer, iPad). **Nicht** geprüft: Hörbarkeit, Vibration und Haptik auf echten Geräten, Eindruck am Fernseher, ob das Tempo mit Menschen passt.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| ZG1 | iPhone im Browser und native App, Blick auf den Fernseher, eigener Zug beginnt | Man merkt es sofort am Handy (Farbe, Ton bzw. Haptik) | | Notiz |
+| ZG2 | 10 s nicht würfeln | Erinnerung meldet sich, nervt aber nicht | | Notiz |
+| ZG3 | Eine Runde zu viert spielen | Alle können folgen; der Zug endet erst mit „Weiter“; niemand findet es zäh | | Notiz |
+| ZG4 | Am Zugende nicht tippen | Nach 15 s geht es weiter | | Notiz |
+| ZG5 | Geteiltes iPad mit vier Zonen | Nur die Zone am Zug leuchtet; der Ton ist klar zuzuordnen | | Video |
+| ZG6 | PC, Mac und Apple TV vom Sofa aus | Der farbige Rahmen zeigt auf einen Blick, wer dran ist, und verdeckt nichts | | Foto |
+| ZG7 | iPhone stumm geschaltet (Browser) | Kein Ton, Einblendung und Rahmen bleiben | | Notiz |
+
+## 62. Münzklau als Drück-Duell (für CHAOS-262)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-262 · **Experiment:** EXP-058 · **Entscheidung:** ADR-025
+
+Automatisch geprüft (Linux): Regeln, KI in beiden Rollen, Duell über den echten Server, Anzeige am PC-Host, am iPhone (hoch und quer) und in 2 und 4 iPad-Zonen mit simulierten Fingern. **Nicht** geprüft: echte Daumen, echte Verzögerung, die Swift-Ansichten im Bild (Mac, Apple TV, iPhone-App).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| MK1 | Zu zweit: Münzklau einsetzen, beide drücken | Beide verstehen in der Ansage, was zu tun ist, und lachen eher, als sich zu ärgern | | Notiz |
+| MK2 | iPhone im Browser: 4 s schnell mit einem Daumen, dann mit zwei Daumen tippen | Jeder Tipp zählt, kein Zoom, keine Textauswahl, der Finger rutscht nicht auf B | | Video |
+| MK3 | Dasselbe in der iPhone-App | wie MK2 | | Video |
+| MK4 | Geteiltes iPad, 2 und 4 Zonen: Dieb und Opfer drücken gleichzeitig | In beiden Zonen zählt jeder Tipp, niemand stößt an die Hand der Nachbarin | | Video |
+| MK5 | Opfer mit Schild drückt B, einmal in der Ansage, einmal mittendrin | Das Duell endet sofort, nichts ist weg | | Notiz |
+| MK6 | Ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| MK7 | Mac-App und Apple TV: Münzklau gegen KI | Duell-Karte lesbar vom Sofa, der Balken läuft flüssig, beide Figuren sind im Bild | | Foto |
+
+## 63. Würfel schütteln und werfen (für CHAOS-263)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-263
+
+Automatisch geprüft (Linux): Kraft und Takt, Weiterleitung am Server, Würfelbewegung und oben liegende Seite, Halten/Wackeln/Loslassen mit simulierten Fingern (iPhone hoch/quer, iPad-Zonen), Bild am PC-Host. **Nicht** geprüft: echte Hände, Bewegungssensor und Haptik der iPhone-App, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| WU1 | iPhone im Browser: Würfelknopf halten, wackeln, loslassen | Der Würfel am Fernseher folgt ohne spürbare Verzögerung, fliegt beim Loslassen und zeigt die Zahl aus der Meldung | | Video |
+| WU2 | Knopf nur kurz antippen | Der Würfel fliegt sofort, niemand muss schütteln | | Notiz |
+| WU3 | iPhone-App: Knopf halten und das ganze iPhone schütteln | Haptik und Würfel werden stärker; das Bild dreht sich dabei nicht ins Querformat, das Handy bleibt sicher in der Hand | | Video |
+| WU4 | Beim Wackeln vom Knopf rutschen, bis an den Bildschirmrand | Der Wurf zählt trotzdem; keine Zurück-Geste, kein Scrollen, kein Zoom | | Video |
+| WU5 | Geteiltes iPad mit zwei und mit vier Zonen | Nur die Zone am Zug schüttelt; der Hinweis im Knopf ist lesbar | | Foto |
+| WU6 | Doppelwürfel einsetzen, dann würfeln | Zwei Würfel schweben, fliegen und liegen nebeneinander | | Foto |
+| WU7 | Mac-App und Apple TV: eine Runde mit KI | Die KI schüttelt kurz und wirft; die obere Seite passt zur Zahl, der Würfel verdeckt keine Figur | | Foto |
+
+## 64. Musik und neue Klänge (für CHAOS-260)
 
 **Stand:** 2026-12-24 · **Aufgabe:** CHAOS-260
 

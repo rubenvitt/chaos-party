@@ -153,6 +153,11 @@ final class LiveControllerSession: ControllerSessionProtocol {
         send(.pick(slot: slot, option: option))
     }
 
+    func shake(slot: Int, power: Double) {
+        guard state.contexts[slot]?.actions.contains(.shake) == true else { return }
+        send(.shake(slot: slot, power: min(1, max(0, power))))
+    }
+
     func dismissNotice(id: Int) {
         dispatch(.noticeDismissed(id: id))
     }

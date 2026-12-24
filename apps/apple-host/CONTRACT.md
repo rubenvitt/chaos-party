@@ -25,6 +25,7 @@ interface HostEnv {
   saveRatings?(json: string): void;                  // nach jeder Stimme der ganze neue Dateiinhalt (CHAOS-220)
   ratingsUnreadable?(reason: string): void;          // `ratings` unlesbar: Swift legt die Datei beiseite (CHAOS-220)
   rapidFire?: string;                                // Schnellfeuer: an|aus|ereignis|halbzeit|finale (CHAOS-232, wie SCHNELLFEUER am PC)
+  stealDuel?: string;                                // Münzklau als Drück-Duell: an|aus (CHAOS-262, wie MUENZKLAU_DUELL am PC)
   storage?: { getItem(key: string): string | null;   // überdauert Neustarts (CHAOS-216); Swift: UserDefaults,
               setItem(key: string, value: string): void }; // Schlüssel mit Präfix „js.“
 }
@@ -94,13 +95,17 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
                  "slot": 1 | null, "spaceId": null | "s05", "text": "+3", "tone": "good" | "bad" | "neutral" | "gold",
                  "progress": 0.3, "stack": 0, "reaction": null | "cheer" | "hit" | "jump" }],
                                                                          // stack: Stapelebene gleichzeitiger Popups über derselben Stelle, je 1,4 entlang Kamera-oben (CHAOS-189)
+    "dice": [{ "id": 0, "spaceId": "s03", "offset": [1.5, 2.1, 0], "rot": [0, 0, 0, 1], "scale": 1 }],  // Würfel (dice.ts, CHAOS-263): Mitte ab Feld-Anker, Quaternion; meist leer
     "ticker": [{ "id": 7, "text": "Anna bekommt 3 Münzen", "slot": 1 | null, "tone": "good" }],   // höchstens 4, je 5 s
     "hud": null | { "boardName": "Wackelwald", "roundText": "Runde 3/10", "banner": null | "Ben ist dran!", "bannerSlot": 2,
                     "status": null | { "slot": 2, "kind": "roll", "text": "Ben darf würfeln …", "detail": null, "countdown": null | "3 … 2 … 1" },
                     "players": [{ "slot": 1, "name": "Anna", "color": "#0072B2", "coins": 12, "trophies": 1,
                                   "items": [{ "id": "shield", "name": "Schild" }], "connected": true, "active": false,
                                   "ai"?: "KI · Fuchs" }],  // CHAOS-182: KI-Abzeichen, fehlt bei Menschen
-                    "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] } },
+                    "tailwind": null | { "lead": "…", "rows": [{ "slot": 2, "name": "Ben", "amount": "+4 Münzen" }] },
+                    "duel": null | { "stage": "intro" | "mash" | "result", "title": "Tippt, tippt, tippt!", "lead": "In Gefahr: 4 von 6 Münzen",
+                                     "attacker": { "slot": 2, "name": "Ben", "presses": 14 }, "target": { "slot": 1, "name": "Anna", "presses": 11 },
+                                     "share": 0.56, "seconds": 2 | null } },  // Münzklau-Duell (CHAOS-262): share = Anteil des Diebs am Tauziehen
     "camera": { "pos": [3.9, 26.7, -14.3], "target": [3.9, 0, 2.4] },  // Pose der Kamera-Regie (camera.ts), Swift setzt sie
     "markers": [{ "slot": 2, "x": 0.91, "y": 0.42, "angle": 0.21, "opacity": 1 }],  // Randmarker (edgeMarkers.ts, CHAOS-210): Anteile der 3D-Fläche, Winkel im Uhrzeigersinn
     "trophySpaces": ["s12"], "traps": [{ "spaceId": "s15", "owner": 2 }],
@@ -172,7 +177,7 @@ Minispiel-Rotation (CHAOS-216, wie der Dialog „Minispiele“ am PC, CHAOS-85):
 ```
 
 - `lobby.settings` (CHAOS-166) ist der Server-Stand der Lobby-Einstellungen für die nächste Partie: Rundenzahl, Vorschläge für die Rundenwahl (aufsteigend) und „Mehr Zeit zum Reagieren“ (CHAOS-124, Reaktionsfenster 5 s statt 3 s). `null` nur, bis die Host-Rolle ihre erste `lobby`-Nachricht hat (in der Praxis schon nach `create`). Ändern über `hostCommand('configure:…')`.
-- **Brett-Regie (CHAOS-143):** `round`, `activeSlot`, `messages` und `notice` folgen dem neuesten Stand (wie bisher). Alles andere zeigt den Stand, den die Regie gerade spielt (`apps/host/src/board/director.ts`, unverändert, in `src/boardDirection.ts`): `pawns` (Lage auf der Hüpf- bzw. Flugbahn, `heading` in Babylon-Konvention, RealityKit: negieren), `popups`, `ticker`, `hud` (Texte aus `texts.ts`, Münzen schon um gespielte Ereignisse aktualisiert), `camera`, `markers` (Randmarker für Figuren außerhalb des Bilds, schon ein- und ausgeblendet; Swift zeichnet sie auf der 3D-Fläche über allem außer Pause), `trophySpaces`, `traps`. Während eines Minispiels steht die Regie; danach holt sie ohne Animation auf.
+- **Brett-Regie (CHAOS-143):** `round`, `activeSlot`, `messages` und `notice` folgen dem neuesten Stand (wie bisher). Alles andere zeigt den Stand, den die Regie gerade spielt (`apps/host/src/board/director.ts`, unverändert, in `src/boardDirection.ts`): `pawns` (Lage auf der Hüpf- bzw. Flugbahn, `heading` in Babylon-Konvention, RealityKit: negieren), `popups`, `dice` (Würfel neben der Figur am Zug: schwebt, folgt dem Schütteln am Controller, fliegt, liegt; Swift setzt nur Lage und Drehung), `ticker`, `hud` (Texte aus `texts.ts`, Münzen schon um gespielte Ereignisse aktualisiert), `camera`, `markers` (Randmarker für Figuren außerhalb des Bilds, schon ein- und ausgeblendet; Swift zeichnet sie auf der 3D-Fläche über allem außer Pause), `trophySpaces`, `traps`. Während eines Minispiels steht die Regie; danach holt sie ohne Animation auf.
 - **KI-Plätze (CHAOS-182, ADR-020 Nachtrag 4):** `lobby.players[].kind`/`strength` zeigen KI-Plätze in der Lobby; Swift bietet „+ KI“ je freiem Platz, Stärke als Wechselknopf und „Entfernen“ (`configure:aiSeat=…`). Ab dem Start trägt jeder Spieler einer KI das optionale Feld `ai` mit dem Abzeichen-Text („KI“ bzw. „KI · Saboteur“): `board.hud.players`, `minigame.scoreboard.scores`, `minigame.readiness.players`, `minigame.teams.groups[].members`, `minigame.results.rows`, `final.cards` und `final.winner.ranking`. Swift zeigt es als Abzeichen (Creme auf Tinte), in Minispiel und Trophäenzählung statt der Figur. Die KI-Plätze spielen Minispiele über die Bots der Laufzeit mit (`bots` aus `botSeatsFromView`).
 - `board.sounds`: Klänge der letzten 1,5 s mit steigender `id` je Partie (neue Partie: ab 1). Swift spielt jede ID einmal und setzt den Zähler in der Lobby zurück. `voices` ist das Rezept aus `apps/host/src/fx/sounds.ts` mit Lautstärke und Tonhöhe angewandt. Seit CHAOS-223 trägt jeder Klang optional `sample` (`{ file, rate, gain }`): die Klang-Datei unter `web-assets/sounds/` (CC0, Wahl wie im Browser-Host über `apps/host/src/fx/samples.ts`), Abspiel-Rate (Tonhöhe samt Streuung) und Lautstärke 0…2. Swift spielt die Datei; fehlt `sample` oder die Datei, spielt es das Rezept.
 - `music` (CHAOS-260): laufende Hintergrundmusik als Zustand, `{ file, gain }` oder `null`. `file` liegt unter `web-assets/music/`, `gain` ist 0…1. Der Kern wählt je Phase (Lobby, Brett, Minispiel, Finale) und Runde über `apps/host/src/fx/music.ts`; in Pause und Anleitung ist sie leiser. Swift schleift das Stück und blendet beim Wechsel über (`app/MusicPlayer.swift`); fehlt die Datei, bleibt es ohne Musik.

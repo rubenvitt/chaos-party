@@ -91,10 +91,16 @@ enum ControllerReducer {
         case .context(let message):
             let previous = state.contexts[message.slot]?.prompt
             let prompt = message.prompt.map { activatePrompt($0, previous: previous, receivedAt: receivedAt) }
-            let context = SlotContext(
+            var context = SlotContext(
                 phase: message.phase, layout: message.layout, actions: message.actions,
                 prompt: prompt, board: message.board, minigame: message.minigame,
                 lobby: message.lobby)
+            if let duel = message.board?.duel {
+                context.duelTimer = DuelTimer(
+                    startsAt: receivedAt + .milliseconds(duel.startsInMs),
+                    endsAt: receivedAt + .milliseconds(duel.remainingMs),
+                    introMs: max(state.contexts[message.slot]?.duelTimer?.introMs ?? 0, duel.startsInMs))
+            }
             state.contexts[message.slot] = context
             if let pending = state.choices[message.slot], prompt?.info.id != pending.promptId {
                 state.choices[message.slot] = nil

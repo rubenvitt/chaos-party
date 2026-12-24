@@ -281,7 +281,7 @@ describe('Status, Banner, Countdown', () => {
     expect(promptDetail(withPrompt('trophy', 2))).toBe('Preis: 20 Münzen');
     expect(promptDetail(withPrompt('path', 2))).toBeNull();
     expect(promptStatus(withPrompt('reaction', 4))).toBe('Rosa kann reagieren!');
-    expect(promptStatus(withPrompt('roll', 3))).toBe('Grün darf würfeln …');
+    expect(promptStatus(withPrompt('roll', 3))).toBe('Grün, du bist dran: würfeln!');
     expect(promptStatus(withPrompt('target', 3))).toBe('Grün wählt ein Ziel …');
     expect(promptStatus({ ...DEMO_VIEW, prompt: null })).toBeNull();
     expect(promptStatus(null)).toBeNull();

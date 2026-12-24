@@ -1,4 +1,11 @@
-import type { CatchUpRules, Pacing, RapidFireRules, RuleSet, TeamRewards } from '../types.ts';
+import type {
+  CatchUpRules,
+  Pacing,
+  RapidFireRules,
+  RuleSet,
+  StealDuelRules,
+  TeamRewards,
+} from '../types.ts';
 
 /**
  * Standardregeln. Festgelegt per Bot-Simulation in CHAOS-24 (`docs/experiments.md`,
@@ -80,6 +87,30 @@ export const ZERO_PACING: Pacing = {
 };
 
 /**
+ * Ruhiges Tempo (CHAOS-261): Ruben fand, dass auf dem Brett zu viel zu schnell von selbst
+ * passiert. Pausen zum Mitlesen, langsamere Schritte, und der Zug endet erst mit „Weiter“.
+ * Wer nicht tippt, hält die Partie höchstens 15 s auf.
+ */
+export const CALM_PACING: Partial<Pacing> = {
+  turnStartMs: 1800,
+  rollMs: 1800,
+  stepMs: 450,
+  spaceEventMs: 2000,
+  continueTimeoutMs: 15_000,
+  turnEndMs: 700,
+  minigameResultsMs: 9000,
+  roundEndMs: 2800,
+};
+
+/**
+ * Regeln mit ruhigem Tempo. Wie beim Schnellfeuer bleibt `DEFAULT_RULES` unverändert (Tests,
+ * Simulation, Experimente); Server und Apple-Host schalten es ein (`TEMPO=zuegig` = aus).
+ */
+export function withCalmPace(base: RuleSet = DEFAULT_RULES): RuleSet {
+  return { ...base, pacing: { ...base.pacing, ...CALM_PACING } };
+}
+
+/**
  * Rückenwind (CHAOS-65/CHAOS-125, EXP-022): 2 Münzen je Trophäe Rückstand, höchstens 6, nach
  * jedem Minispiel außer dem letzten. Standard aus, bis der Playtest entscheidet; der Server
  * schaltet ihn mit `RUECKENWIND=1` ein (`withTailwind`).
@@ -112,6 +143,23 @@ export function withRapidFire(
   base: RuleSet = DEFAULT_RULES,
 ): RuleSet {
   return { ...base, rapidFire: { ...rule } };
+}
+
+/**
+ * Münzklau-Duell (CHAOS-262, EXP-058): 2 s Ansage, 4 s Drücken. Wer die Hälfte mehr drückt
+ * (30 zu 20), räumt fast alles ab, bei Gleichstand ist es wie das frühere „Festhalten!“.
+ */
+export const STEAL_DUEL_RULE: StealDuelRules = { introMs: 2000, playMs: 4000, leadFactor: 2 };
+
+/**
+ * Regeln mit Münzklau-Duell. `DEFAULT_RULES` hat keins (Tests und ältere Experimente bleiben
+ * unverändert); Server und Apple-Host schalten es ein (`MUENZKLAU_DUELL`).
+ */
+export function withStealDuel(
+  rule: StealDuelRules = STEAL_DUEL_RULE,
+  base: RuleSet = DEFAULT_RULES,
+): RuleSet {
+  return { ...base, items: { ...base.items, stealDuel: { ...rule } } };
 }
 
 /** Regeln mit überschriebenen Teilen (flach je Gruppe zusammengeführt). */

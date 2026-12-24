@@ -503,6 +503,11 @@ function stateShot(input: ShotInput, pawnAt: (slot: number) => Point2 | undefine
         break;
     }
   }
+  // Münzklau-Duell (CHAOS-262): Dieb und Opfer im Bild, solange gedrückt wird.
+  if (view.duel) {
+    const shot = fit([pawnAt(view.duel.attacker), pawnAt(view.duel.target)]);
+    if (shot) return shot;
+  }
   return active ? closeShot(active, 'follow') : cachedOverview(board);
 }
 
