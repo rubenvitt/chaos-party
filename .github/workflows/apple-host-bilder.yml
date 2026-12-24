@@ -110,6 +110,11 @@ jobs:
           }
           # Lobby mit drei Figuren und einem freien Platz (`--lobbybild` legt die Oberfläche darüber), dann eine Partie.
           lauf lobby 3 40 --bildtakt=8 --lobbybild="$bilder/lobby-oberflaeche.png"
+          # Brett-HUD in schmalen Fenstern (CHAOS-257): echtes Bildschirmfoto mit SwiftUI und Messzeile.
+          for groesse in 1024x768 1280x720; do
+            (for n in 1 2 3; do sleep 20; screencapture -x "$bilder/fenster-$groesse-$n.png" || true; done) &
+            lauf "hud-$groesse" 4 60 --autostart --diagnose --fenster="$groesse" --ereignisbild="$bilder/ereignis-$groesse"
+          done
           # Mehrere kurze Starts: Fehler beim Laden und Aufwärmen treten nicht jedes Mal auf.
           for i in 1 2 3 4 5 6; do lauf "start-$i" 4 16; done
           lauf partie 4 330 --autostart --runden=3 --bildtakt=15
@@ -130,12 +135,21 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/bilder" || exit 0
           mkdir -p "$RUNNER_TEMP/vorschau"
-          ls ./*.jpg 2>/dev/null | awk '{ zeile[NR] = $0 } END { n = NR > 14 ? 14 : NR; for (i = 0; i < n; i++) print zeile[int(i * NR / n) + 1] }' |
+          ls ./*.jpg 2>/dev/null | grep -v '^./\(fenster\|ereignis\|hud\)-' | awk '{ zeile[NR] = $0 } END { n = NR > 14 ? 14 : NR; for (i = 0; i < n; i++) print zeile[int(i * NR / n) + 1] }' |
             while read -r bild; do
               klein="$RUNNER_TEMP/vorschau/$(basename "$bild")"
               sips -Z 640 -s format jpeg -s formatOptions 60 "$bild" --out "$klein" > /dev/null
               echo "VORSCHAU $(basename "$bild") $(base64 -i "$klein" | tr -d '\n')"
             done
+          # Bilder mit HUD größer, damit die Schrift lesbar bleibt (CHAOS-257).
+          for groesse in 1024x768 1280x720; do
+            { ls ./fenster-"$groesse"-*.jpg; ls ./ereignis-"$groesse"-*.jpg | head -3; } 2>/dev/null |
+              while read -r bild; do
+                klein="$RUNNER_TEMP/vorschau/hud-$(basename "$bild")"
+                sips -Z 1100 -s format jpeg -s formatOptions 50 "$bild" --out "$klein" > /dev/null
+                echo "VORSCHAU $(basename "$klein") $(base64 -i "$klein" | tr -d '\n')"
+              done || true
+          done
 
       - name: Bilder hochladen
         if: always()

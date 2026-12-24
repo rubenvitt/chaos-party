@@ -110,6 +110,9 @@ struct OverlayView: View {
         .foregroundStyle(.white)
     }
 
+    /// Brett oder Minispiel: Unten liegt dort die Spielerleiste.
+    private var inGame: Bool { overlay.phase != "lobby" && overlay.phase != "start" && overlay.finale == nil }
+
     @ViewBuilder private var content: some View {
         ZStack(alignment: .bottomLeading) {
             if overlay.phase == "lobby" || overlay.phase == "start" {
@@ -165,9 +168,29 @@ struct OverlayView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
             }
-            Text(overlay.stats).font(.caption.monospaced()).padding(8).foregroundStyle(.white.opacity(0.8))
+            if Diagnostics.enabled, !overlay.stats.isEmpty { DiagnosticsLine(stats: overlay.stats, inGame: inGame) }
         }
         .foregroundStyle(.white)
+    }
+}
+
+/// `--diagnose` (CHAOS-257): Messzeile mit Bildrate und JS-Zeit im Bild, wie `?debug=1` am PC. Ohne den Parameter steht
+/// sie nur als `HOST-MESSUNG` im Log.
+enum Diagnostics {
+    static let enabled = CommandLine.arguments.contains("--diagnose")
+}
+
+/// In der Partie links auf halber Höhe, je Wert eine Zeile, sonst läge sie hinter der Spielerleiste.
+private struct DiagnosticsLine: View {
+    let stats: String
+    let inGame: Bool
+
+    var body: some View {
+        Text(inGame ? stats.replacingOccurrences(of: " · ", with: "\n") : stats)
+            .font(.caption.monospaced())
+            .padding(8).background(.black.opacity(0.55), in: .rect(cornerRadius: 8)).padding(8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: inGame ? .leading : .bottomLeading)
+            .allowsHitTesting(false)
     }
 }
 

@@ -726,7 +726,7 @@ Automatisch geprüft: Lage, Richtung, Abstand, Verzögerung und Ein-/Ausblenden 
 | RM3 | Zugwechsel quer übers Brett | Marker erscheinen erst nach der Fahrt, kein Aufblitzen | | Video |
 | RM4 | Apple TV (TestFlight): RM1–RM3 | Wie am PC; Bildrate in `HOST-MESSUNG` (Phase `board`) weiter ≥ 30 fps | | Log |
 | RM5 | Mac-App im Vollbild und in einem schmalen Fenster (`--fenster=1024x768` oder von Hand ziehen) | Überall sitzen die Marker am Rand des 3D-Bilds und zeigen zur Figur; Titel, Ticker, Pause-Knopf und Spielerleiste liegen am Fensterrand und überlappen nicht | | Foto |
-| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? | | Kommentar an CHAOS-210 |
+| RM6 | Ruben: Urteil | Helfen die Marker, wo die anderen stehen, oder stören sie? Größe richtig? Stört die Überlagerung mit dem Ereignis-Ticker oben rechts? (bewusst so belassen, EXP-050 Nachtrag, CHAOS-257) | | Kommentar an CHAOS-210 |
 
 ## 37. Brett-Auswahl in der Lobby (für CHAOS-197)
 
