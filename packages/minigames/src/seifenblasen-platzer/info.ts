@@ -10,9 +10,9 @@ export const SEIFENBLASEN_PLATZER_INFO: MinigameInfo = {
   title: 'Seifenblasen-Platzer',
   tagline: 'Pieks deine Blasen, aber nur deine!',
   instructions: [
-    'Ziele mit dem Stick, A piekst. Nur deine Farbe zählt!',
-    'Kleine Blasen 3, mittlere 2, große 1. Gold zählt für alle 5.',
-    'Eine fremde Blase schließt dich kurz ein.',
+    'Ziel mit dem Stick und pieks mit A die Blasen in deiner Farbe.',
+    'Kleine Blasen zählen mehr. Goldene dürfen alle zerplatzen.',
+    'Piekst du eine fremde, steckst du kurz selbst in einer Blase.',
   ],
   controls: { joystick: 'Zielen', a: 'Pieksen', b: null },
   durationMs: 30_000,

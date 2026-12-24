@@ -12,8 +12,8 @@ export const RAUPEN_METRONOM_INFO: MinigameInfo = {
   tagline: 'Links, rechts, Blatt für Blatt. Und dann im Dunkeln!',
   instructions: [
     'Drück im Takt die Seite, auf der dein nächstes Blatt wächst.',
-    'Tiefer Ton heißt links, hoher Ton rechts. Falsch? Du rutschst!',
-    'Nachts hilft nur Hören. Tautropfen holen auf. Zuerst oben!',
+    'Hör hin! Tief heißt links, hoch heißt rechts. Sonst rutschst du.',
+    'Nachts hilft nur noch Hören. Wer zuerst ganz oben ist, gewinnt.',
   ],
   controls: { joystick: null, a: 'Links', b: 'Rechts' },
   durationMs: 45_000,

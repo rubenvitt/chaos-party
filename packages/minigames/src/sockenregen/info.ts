@@ -10,9 +10,9 @@ export const SOCKENREGEN_INFO: MinigameInfo = {
   title: 'Sockenregen',
   tagline: 'Waschmaschine Wumms spuckt Socken. Fang sie alle!',
   instructions: [
-    'Lauf unter die Schatten und fang die Socken. Gold zählt 3.',
-    'Roter Kreis = Bügeleisen! Wer drin steht, wird geplättet.',
-    'A = Hechtsprung, wenn es knapp wird.',
+    'Lauf zu den Schatten und fang die Socken, am liebsten goldene.',
+    'Ist es knapp, hechte mit A hinterher.',
+    'Bei roten Kreisen nichts wie weg, da kommt ein Bügeleisen!',
   ],
   controls: { joystick: 'Laufen', a: 'Hechtsprung', b: null },
   durationMs: 30_000,

@@ -11,9 +11,9 @@ export const EICHHOERNCHEN_SCHANZE_INFO: MinigameInfo = {
   title: 'Eichhörnchen-Schanze',
   tagline: 'Absprung, Flug, Landung. Haltung bitte!',
   instructions: [
-    'A springt ab, sobald dein Eichhörnchen am Fähnchen ist.',
-    'Der Wind schiebt das Fähnchen. Mehr Rückenwind, mehr Meter!',
-    'Zweites A genau bei der Landung gibt Haltungsmeter dazu.',
+    'Drück A, sobald dein Eichhörnchen am Fähnchen vorbeisaust.',
+    'Schau vorher auf den Wind, er schiebt das Fähnchen hin und her.',
+    'Drückst du genau beim Landen noch mal A, gibt es Extrameter.',
   ],
   controls: { joystick: null, a: 'Springen', b: null },
   durationMs: 36_000,

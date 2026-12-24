@@ -11,9 +11,9 @@ export const BADEWANNEN_WELLEN_INFO: MinigameInfo = {
   title: 'Badewannen-Wellen',
   tagline: 'Rette deine Enten vor dem Strudel!',
   instructions: [
-    'A = Bauchklatscher: Die Welle färbt Enten in deiner Farbe.',
-    'Dann zieht der Strudel. Jede Ente, die übrig bleibt, zählt!',
-    'Je länger du wartest, desto größer wird deine Welle.',
+    'Mit A platschst du ins Wasser und färbst Enten in deiner Farbe.',
+    'Je länger du damit wartest, desto größer wird deine Welle.',
+    'Dann kommt der Strudel. Nur Enten, die übrig bleiben, zählen.',
   ],
   controls: { joystick: 'Paddeln', a: 'Bauchklatscher', b: null },
   durationMs: 41_000,

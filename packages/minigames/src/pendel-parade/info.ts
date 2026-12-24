@@ -10,9 +10,9 @@ export const PENDEL_PARADE_INFO: MinigameInfo = {
   title: 'Pendel-Parade',
   tagline: 'Hin und her über den Steg!',
   instructions: [
-    'Lauf links und rechts zwischen den Ufern hin und her.',
-    'Jedes Pendel hinter dir zählt 1, jedes Ufer 3 Punkte.',
-    'Blinkt ein Pendel, wechselt es gleich den Takt!',
+    'Lauf immer wieder von einem Ufer zum anderen.',
+    'Jedes Pendel, an dem du vorbeikommst, zählt. Ufer zählen mehr.',
+    'Blinkt ein Pendel, schwingt es gleich in einem anderen Takt.',
   ],
   controls: { joystick: 'Laufen', a: null, b: null },
   durationMs: 35_000,

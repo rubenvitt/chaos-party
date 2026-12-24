@@ -11,9 +11,9 @@ export const KIRSCHBAUM_RUETTELN_INFO: MinigameInfo = {
   title: 'Kirschbaum-Rütteln',
   tagline: 'Rüttel am Ast und halt deine Schüssel gerade!',
   instructions: [
-    'A rüttelt deinen Ast: Reife Kirschen kullern den Hang runter.',
-    'B halten: Schüssel breit hinhalten. Sie fängt viel mehr!',
-    'Aber sie kippt dabei. Rechtzeitig loslassen, sonst schwappt sie.',
+    'Rüttel mit A an deinem Ast, dann kullern reife Kirschen los.',
+    'Halt B, um die Schüssel breit zu machen. So fängst du viel mehr.',
+    'Dabei kippt sie langsam. Lass los, bevor alles rausschwappt!',
   ],
   controls: { joystick: null, a: 'Rütteln', b: 'Breit fangen' },
   durationMs: 35_000,

@@ -10,9 +10,9 @@ export const ZWOELF_UHR_STOPP_INFO: MinigameInfo = {
   title: 'Zwölf-Uhr-Stopp',
   tagline: 'Stopp deinen Zeiger auf der Zwölf. Früh oder frech?',
   instructions: [
-    'Dein Zeiger dreht drei Runden. Stopp ihn genau auf der Zwölf!',
-    'Runde 1 zählt bis 4, Runde 2 bis 7, Runde 3 bis 10 Punkte.',
-    'Jede Runde ist schneller. Gar nicht gestoppt? Null Punkte!',
+    'Dein Zeiger dreht drei Runden. Stopp ihn mit A auf der Zwölf!',
+    'Jede Runde wird schneller, bringt dafür aber mehr Punkte.',
+    'Trau dich ruhig. Aber wer gar nicht stoppt, bekommt nichts.',
   ],
   controls: { joystick: null, a: 'Stopp!', b: null },
   durationMs: 45_000,

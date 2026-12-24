@@ -11,9 +11,9 @@ export const HEISSE_KARTOFFEL_INFO: MinigameInfo = {
   title: 'Heiße Kartoffel',
   tagline: 'Behalten macht reich. Oder rußig.',
   instructions: [
-    'A gibt die Kartoffel weiter, aber nur, während sie glüht.',
-    'Je heißer sie ist, desto mehr Punkte bringt das Weitergeben.',
-    'Platzt sie bei dir, verlierst du 6. Keiner weiß, wann!',
+    'Du hast die Kartoffel? Wirf sie mit A weiter, wenn sie glüht.',
+    'Je heißer sie beim Weitergeben ist, desto mehr Punkte gibt es.',
+    'Warte aber nicht zu lange. Platzt sie bei dir, wird es teuer!',
   ],
   controls: { joystick: null, a: 'Weitergeben', b: null },
   durationMs: 40_000,

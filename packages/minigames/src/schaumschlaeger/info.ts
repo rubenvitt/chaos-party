@@ -10,9 +10,9 @@ export const SCHAUMSCHLAEGER_INFO: MinigameInfo = {
   title: 'Schaumschläger',
   tagline: 'Hoch hinaus, aber bitte nicht zu den Nachbarn!',
   instructions: [
-    'Stick im Kreis: Schaum steigt. Pause: Er sackt langsam ab.',
-    'Klingelt es, zählt gleich die Höhe. Ab 85: 6 extra.',
-    'Über 100 kippt er nach rechts in die nächste Schüssel!',
+    'Dreh den Stick im Kreis, dann wächst dein Schaum.',
+    'Klingelt es, wird gleich gemessen. Dann sollte er hoch stehen!',
+    'Übertreibst du es, kippt alles in die Schüssel rechts von dir.',
   ],
   controls: { joystick: 'Schlagen', a: null, b: null },
   durationMs: 40_000,

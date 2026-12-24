@@ -9,11 +9,11 @@ export const SCHNELLFEUER_INFO: MinigameInfo = {
   id: 'schnellfeuer',
   category: 'arcade',
   title: 'Schnellfeuer!',
-  tagline: 'Fünf Mikro-Spiele am Stück – das Bildwort sagt, was zu tun ist.',
+  tagline: 'Fünf winzige Spiele am Stück. Bloß nicht blinzeln!',
   instructions: [
-    'Fünf Mikro-Spiele, je ein paar Sekunden.',
-    'Vor jedem steht groß ein Bildwort: genau das tun!',
-    'Jeder Platz bringt Punkte, alle fünf zählen.',
+    'Gleich kommen fünf winzige Spiele direkt hintereinander.',
+    'Vor jedem steht groß ein Wort. Mach einfach, was da steht!',
+    'Du musst nicht immer gewinnen, jeder gute Platz bringt Punkte.',
   ],
   controls: { joystick: 'Zielen', a: 'Los!', b: null },
   // = `CHAIN_MAX_MS` (`chain.ts`), als Zahl: Steckbriefe laden keinen Code (CHAOS-258).

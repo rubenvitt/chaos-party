@@ -12,8 +12,8 @@ export const KANU_PADDEL_INFO: MinigameInfo = {
   tagline: 'Links, rechts, links, ... Strudel! Links, links, links!',
   instructions: [
     'Paddel abwechselnd links und rechts, schön gleichmäßig.',
-    'Hektisch platschen bremst. Ruhige Schläge geben Fahrt.',
-    'Strudel drehen dich: Paddel auf der Seite, zu der du abdriftest.',
+    'Hektik bremst dich. Mit ruhigen Schlägen bist du zuerst im Ziel.',
+    'Dreht dich ein Strudel, paddel dort, wohin du abdriftest.',
   ],
   controls: { joystick: null, a: 'Links', b: 'Rechts' },
   durationMs: 45_000,

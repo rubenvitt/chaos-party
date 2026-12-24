@@ -11,9 +11,9 @@ export const BIENENSTOCK_HONIG_INFO: MinigameInfo = {
   title: 'Bienenstock-Honig',
   tagline: 'Zapf Honig, bevor die Bienen dich stechen!',
   instructions: [
-    'Am meisten Honig im Glas gewinnt: A zapft, B sichert ins Glas.',
-    'Zapf länger für mehr Honig, aber die Bienen werden wütend.',
-    'Fliegt eine Biene zu dir: schnell sichern, sonst ist alles weg!',
+    'Mit A zapfst du Honig, mit B bringst du ihn ins sichere Glas.',
+    'Nimm ruhig viel, aber die Bienen werden davon immer wütender.',
+    'Fliegt eine auf dich zu? Schnell sichern, sonst ist alles weg!',
   ],
   controls: { joystick: null, a: 'Zapfen', b: 'Sichern' },
   durationMs: 25_000,
