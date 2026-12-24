@@ -1153,5 +1153,5 @@ Automatisch geprüft: Wahl je Phase und Runde, Überblenden, Dateien vorhanden, 
 | MU1 | Ganze Partie am Fernseher (Apple TV) mit Ton | Lobby, Brett, Minispiele und Finale haben eigene Musik, Wechsel ohne Knacken, nichts nervt nach zehn Runden | | Notiz je Stück |
 | MU2 | Dabei auf die Klänge achten | Klänge bleiben über der Musik gut hörbar, besonders „Du bist dran“ | | Notiz |
 | MU3 | Pause, dann weiter; Anleitung vor einem Minispiel | Musik wird leiser und danach wieder normal | | Notiz |
-| MU4 | Ein Stück bis zum Ende laufen lassen (Lobby, über zwei Minuten) | Die Schleife fällt nicht störend auf | | Notiz |
+| MU4 | Ein Stück bis zum Ende laufen lassen (Lobby, 107 s) | Beim Wiederholen gibt es eine kurze Senke (1,5 s Ausblendung), sie stört nicht | | Notiz |
 | MU5 | PC-Host mit `?music=0`, Mac-App mit `--ohne-musik` | Keine Musik, Klänge laufen | | Notiz |

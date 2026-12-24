@@ -230,15 +230,63 @@ async function handleRequest(roots: StaticRoots, req: IncomingMessage, res: Serv
   }
   const { file } = lookup;
 
-  res.writeHead(200, {
+  const { size } = await stat(file);
+  const headers = {
     'Content-Type': MIME_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream',
     'Cache-Control': file.endsWith('index.html') ? 'no-cache' : 'public, max-age=3600',
-  });
+    'Accept-Ranges': 'bytes',
+  };
+  const range = parseRange(req.headers.range, size);
+  if (range === 'unsatisfiable') {
+    send(res, 416, 'text/plain; charset=utf-8', 'Bereich nicht verfügbar', {
+      'Content-Range': `bytes */${String(size)}`,
+    });
+    return;
+  }
+  if (range) {
+    res.writeHead(206, {
+      ...headers,
+      'Content-Range': `bytes ${String(range.start)}-${String(range.end)}/${String(size)}`,
+      'Content-Length': range.end - range.start + 1,
+    });
+  } else {
+    res.writeHead(200, { ...headers, 'Content-Length': size });
+  }
   if (req.method === 'HEAD') {
     res.end();
     return;
   }
-  createReadStream(file).pipe(res);
+  // Der Browser bricht Musik-Abrufe oft mittendrin ab; dann auch die Datei schließen.
+  const stream = createReadStream(file, range ?? {});
+  stream.on('error', (error) => {
+    console.error(error);
+    res.destroy();
+  });
+  res.on('close', () => stream.destroy());
+  stream.pipe(res);
+}
+
+/**
+ * Ein einzelner Byte-Bereich (`bytes=0-1`, `bytes=5-`, `bytes=-3`), Grenzen einschließlich. Safari
+ * spielt `<audio>` nur mit Bereichen (Musik, CHAOS-260). Unbekannte oder mehrere Bereiche
+ * ergeben `null`: dann kommt wie bisher die ganze Datei.
+ */
+function parseRange(
+  header: string | undefined,
+  size: number,
+): { start: number; end: number } | 'unsatisfiable' | null {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header ?? '');
+  if (!match) return null;
+  const [, from = '', to = ''] = match;
+  if (from === '' && to === '') return null;
+  if (from === '') {
+    const length = Math.min(Number(to), size);
+    return length === 0 ? 'unsatisfiable' : { start: size - length, end: size - 1 };
+  }
+  const start = Number(from);
+  if (to !== '' && Number(to) < start) return null;
+  if (start >= size) return 'unsatisfiable';
+  return { start, end: to === '' ? size - 1 : Math.min(Number(to), size - 1) };
 }
 
 type StaticLookup = { kind: 'file'; file: string } | { kind: 'missing' } | { kind: 'forbidden' };
