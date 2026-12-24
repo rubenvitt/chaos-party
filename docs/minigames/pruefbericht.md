@@ -41,6 +41,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | saugroboter-sog | 200 | 5 % | 24 % | 4,6 | 10 % | 67 % | 1,02 (Dauerdrücken (ohne Wirkung)) | 6,6 |
 | eiszapfen-tauwetter | 200 | 13 % | 10 % | 1,5 | 17 % | 35 % | 1,18 (Dauerdrücken (ohne Wirkung)) | 17,4 |
 | tortenschleuder | 200 | 3 % | 25 % | 7,0 | 7 % | 83 % | 0,08 (Einigler (Deckel immer oben)) | 1,6 |
+| wackelfloss | 200 | 17 % | 14 % | 2,5 | 2 % | 81 % | 0,11 (Dauerdrücken (Festkrallen antippen)) | 6,5 |
+| kissenburg | 200 | 7 % | 19 % | 3,4 | 3 % | 72 % | 0,68 (Dauerdrücken (schwache Würfe)) | 3,8 |
+| huepfburg-hoppla | 200 | 4 % | 22 % | 2,4 | 10 % | 32 % | 0,70 (Fluggast (plumpst nie)) | 2,9 |
+| pinguin-kegeln | 200 | 4 % | 14 % | 6,2 | 13 % | 50 % | 1,21 (Flipperkugel (nur Bande zu Bande)) | 8,5 |
+| spieluhr-tanzflaeche | 200 | 6 % | 23 % | 2,8 | 7 % | 47 % | 1,21 (Dauerdrücken (Rempeln)) | 4,9 |
+| melonen-rodeo | 200 | 9 % | 8 % | 6,4 | 13 % | 51 % | 0,84 (Dauerdrücken (Schub)) | 6,1 |
+| wippen-streit | 200 | 5 % | 23 % | 4,4 | 11 % | 54 % | 0,87 (Dauerdrücken (Schubsen)) | 2,9 |
+| teppich-zieher | 200 | 4 % | 13 % | 3,9 | 12 % | 66 % | 1,35 (Brav (zieht nie)) | 6,4 |
+| badewannen-wellen | 200 | 7 % | 30 % | 2,3 | 22 % | 35 % | 0,04 (Dauerdrücken (Bauchklatscher)) | 37,1 |
 
 ## Ergebnis je Spiel
 
@@ -75,6 +84,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **saugroboter-sog:** besteht
 - **eiszapfen-tauwetter:** besteht
 - **tortenschleuder:** besteht
+- **wackelfloss:** besteht
+- **kissenburg:** besteht
+- **huepfburg-hoppla:** besteht
+- **pinguin-kegeln:** besteht
+- **spieluhr-tanzflaeche:** besteht
+- **melonen-rodeo:** besteht
+- **wippen-streit:** besteht
+- **teppich-zieher:** besteht
+- **badewannen-wellen:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -147,6 +165,26 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | eiszapfen-tauwetter | Stillsteher | 0,01 |
 | tortenschleuder | Dauerdrücken (Deckel tippen) | 0,06 |
 | tortenschleuder | Einigler (Deckel immer oben) | 0,08 |
+| wackelfloss | Dauerdrücken (Festkrallen antippen) | 0,11 |
+| wackelfloss | Klammeraffe (krallt sich immer fest) | 0,00 |
+| wackelfloss | Raufbold (rennt nur in andere) | 0,00 |
+| kissenburg | Dauerdrücken (schwache Würfe) | 0,68 |
+| kissenburg | Schlafmütze (Mitte, wirft nie) | 0,00 |
+| huepfburg-hoppla | Dauerdrücken (Plumps) | 0,36 |
+| huepfburg-hoppla | Fluggast (plumpst nie) | 0,70 |
+| pinguin-kegeln | Dauerdrücken (ohne Wirkung) | 1,06 |
+| pinguin-kegeln | Flipperkugel (nur Bande zu Bande) | 1,21 |
+| spieluhr-tanzflaeche | Dauerdrücken (Rempeln) | 1,21 |
+| spieluhr-tanzflaeche | Klammeraffe (immer an der Ballerina) | 0,00 |
+| melonen-rodeo | Dauerdrücken (Schub) | 0,84 |
+| melonen-rodeo | Flüchter (rollt nur davon) | 0,00 |
+| wippen-streit | Dauerdrücken (Schubsen) | 0,87 |
+| wippen-streit | Türsteher (steht in der Mitte) | 0,04 |
+| teppich-zieher | Dauerdrücken (Ziehen antippen) | 0,99 |
+| teppich-zieher | Dauerzieher (zieht pausenlos) | 0,82 |
+| teppich-zieher | Brav (zieht nie) | 1,35 |
+| badewannen-wellen | Dauerdrücken (Bauchklatscher) | 0,04 |
+| badewannen-wellen | Eckensteher (klatscht nur in der Ecke) | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -183,3 +221,12 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | saugroboter-sog | balancieren | meiste | eckig | schraeg | S | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
 | eiszapfen-tauwetter | ausweichen | ueberleben | frei | schraeg | S | FFA | hektisch | bad | matschmaler | 3 / 7 |
 | tortenschleuder | werfen | meiste | eigenbereiche | fest | SA | FFA | hektisch | spielzimmer | sockenregen | 3 / 7 |
+| wackelfloss | balancieren | ueberleben | insel | fest | SA | FFA | wechselnd | teich | pudding-gerangel | 3 / 7 |
+| kissenburg | werfen | letzter | eckig | schraeg | SA | FFA | hektisch | spielzimmer | sockenregen | 3 / 7 |
+| huepfburg-hoppla | timen | zuerst | insel | schraeg | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| pinguin-kegeln | fahren | meiste | eckig | fest | S | FFA | hektisch | teich | kruemel-kehraus | 3 / 7 |
+| spieluhr-tanzflaeche | rempeln | mehrheit | rund | draufsicht | SA | FFA | wechselnd | dachboden | pudding-gerangel | 3 / 7 |
+| melonen-rodeo | rempeln | ueberleben | rund | verfolger | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| wippen-streit | balancieren | meiste | strecke | seite | SA | FFA | ruhig | kueche | nussregen-netz | 3 / 7 |
+| teppich-zieher | reagieren | ueberleben | frei | fest | SA | FFA | ruhig | dachboden | drei-tueren | 3 / 7 |
+| badewannen-wellen | malen | mehrheit | eckig | fest | SA | FFA | wechselnd | bad | matschmaler | 3 / 7 |

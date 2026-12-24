@@ -1074,3 +1074,19 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | AU5 | iPad-Zone: Tortenschleuder, Igel-Kreuzung | Knöpfe und Sticks in beiden Zonen gleichzeitig bedienbar | | Video |
 | AU6 | Mac-App mit `--autostart --minispiele=kegelkugel-allee,pendel-parade,igel-kreuzung,pfannkuchen-wende,boden-ist-brei,gewitterwolke,saugroboter-sog,eiszapfen-tauwetter,tortenschleuder --bild=/tmp/au`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/au-mg-*-play.png` |
 | AU7 | Eiszapfen-Tauwetter und Pendel-Parade am Fernseher | Schatten und blinkende Pendel sind aus 3 m rechtzeitig zu sehen | | Foto |
+
+## 56. Welle 3 „Rempeln & Runterschubsen“: neun neue Minispiele (für CHAOS-96)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-96 · **Experiment:** EXP-053
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, Apple-Darstellungs-Vertrag je Spiel, Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: Spaß und Tempo mit Menschen, echte iPhones/iPads, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RS1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Wackelfloß, Kissenburg, Hüpfburg-Hoppla, Pinguin-Kegeln, Spieluhr-Tanzfläche, Melonen-Rodeo, Wippen-Streit, Teppich-Zieher, Badewannen-Wellen) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| RS2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Wackelfloß, Spieluhr-Tanzfläche und Pudding-Gerangel | | Notiz |
+| RS3 | Kissenburg, Wackelfloß und Teppich-Zieher am iPhone | A lange halten und gleichzeitig lenken klappt; langes Halten öffnet kein Kontextmenü | | Video |
+| RS4 | Hüpfburg-Hoppla zu zweit und zu viert | Man versteht, dass man andere zu den Sternen wirft; der Plumps kommt ohne spürbare Verzögerung | | Video |
+| RS5 | iPad-Zone: Wippen-Streit, Badewannen-Wellen | Knöpfe und Sticks in beiden Zonen gleichzeitig bedienbar | | Video |
+| RS6 | Mac-App mit `--autostart --minispiele=wackelfloss,kissenburg,huepfburg-hoppla,pinguin-kegeln,spieluhr-tanzflaeche,melonen-rodeo,wippen-streit,teppich-zieher,badewannen-wellen --bild=/tmp/rs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rs-mg-*-play.png` |
+| RS7 | Teppich-Zieher und Spieluhr-Tanzfläche am Fernseher | Wackelnder Teppich und stockende Musik sind aus 3 m rechtzeitig zu erkennen | | Foto |

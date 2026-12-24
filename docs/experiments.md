@@ -3397,3 +3397,47 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 95–190 ms gegen 120 ms bei Sockenregen im selben Lauf. Am langsamsten sind Tortenschleuder (190 ms) und Eiszapfen-Tauwetter (175 ms). Igel-Kreuzung hatte 510 Draw Calls; größere, dafür weniger Stacheln und weniger Laub brachten 383. Eiszapfen-Tauwetter sank mit einer durchgehenden Eisplatte von 378 auf 321. Die übrigen liegen bei 205–330. Bildrate auf echter GPU: offen (Gerätecheckliste §55).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 31 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §55).
+
+## EXP-053: Familien-Welle 3 „Rempeln & Runterschubsen“ – neun Minispiele (2026-12-24, CHAOS-96)
+
+**Hypothese / gewünschtes Spielerlebnis:** Rempeln macht Spaß, wenn jedes Spiel eine andere Frage stellt: festhalten oder sammeln, ausholen oder ausweichen, wen werfe ich hoch, über welche Bande, wann zur Mitte, reiten oder treten, welches Wippenende, ziehen oder rammen, jetzt oder größere Welle. Pausenloses Drücken soll nirgends die beste Strategie sein (Rubens Auflage, README §5.5).
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Niemand scheidet für die ganze Partie aus: Wer fällt, kommt nach kurzer Auszeit zurück (in Kissenburg zur nächsten kurzen Runde).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 40 Seeds), Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht` je Spiel; Seeds wie in der Vorlage. Die Zeilen der neuen Spiele sind in den bestehenden Prüfbericht eingetragen, die 31 älteren Zeilen sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-021 Wackelfloß | 17 % | 14 % | 2,5 | 2 % | 81 % | 0,11 (Dauerdrücken (Festkrallen antippen)) | 1,00 / 0,91 | 618 |
+| MG-022 Kissenburg | 7 % | 19 % | 3,4 | 3 % | 72 % | 0,68 (Dauerdrücken (schwache Würfe)) | 1,00 / 0,97 | 567 |
+| MG-024 Hüpfburg-Hoppla | 4 % | 22 % | 2,4 | 10 % | 32 % | 0,70 (Fluggast (plumpst nie)) | 0,75 / 0,72 | 555 |
+| MG-025 Pinguin-Kegeln | 4 % | 14 % | 6,2 | 13 % | 50 % | 1,21 (Flipperkugel (nur Bande zu Bande)) | 0,95 / 0,65 | 532 |
+| MG-026 Spieluhr-Tanzfläche | 6 % | 23 % | 2,8 | 7 % | 47 % | 1,21 (Dauerdrücken (Rempeln)) | 0,93 / 0,82 | 529 |
+| MG-027 Melonen-Rodeo | 9 % | 8 % | 6,4 | 13 % | 51 % | 0,84 (Dauerdrücken (Schub)) | 0,91 / 0,78 | 559 |
+| MG-028 Wippen-Streit | 5 % | 23 % | 4,4 | 11 % | 54 % | 0,87 (Dauerdrücken (Schubsen)) | 1,00 / 0,69 | 462 |
+| MG-029 Teppich-Zieher | 4 % | 13 % | 3,9 | 12 % | 66 % | 1,35 (Brav (zieht nie)) | 0,81 / 0,63 | 535 |
+| MG-030 Badewannen-Wellen | 7 % | 30 % | 2,3 | 22 % | 35 % | 0,04 (Dauerdrücken (Bauchklatscher)) | 0,76 / 0,76 | 680 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Verworfene Fassungen** (Siegfaktor 1,00 = fair, Grenze 1,50):
+- **Kissenburg:** Auch angetippte Würfe zählten. Dauertippen kam auf das 3,0-Fache. Gewählt: Nur ausgeholte Würfe zählen, schwache fliegen kürzer.
+- **Pinguin-Kegeln:** Banden ohne Schwungverlust und ein stärkerer Bonus. Bloßes Hin- und Herprallen kam auf 2,66. Gewählt: Bande bremst, Gold 5 und nach einer Bande 10.
+- **Hüpfburg-Hoppla:** Punkte nur für den Fliegenden. Wer nie plumpste, kam auf 1,69 bis 1,94. Gewählt: 1 Punkt auch für den Wurf, 4 für den Rauswurf.
+- **Teppich-Zieher:** Ein Teppich mehr als Personen: 95 % Gleichstände, weil alle stehen blieben. Gewählt: einer weniger.
+- **Wackelfloß:** 2 Punkte je ausgehaltenem Baumstamm: Neulinge gewannen nur 2 % (100 Seeds). Gewählt: 1 Punkt (100 Seeds: 6 %, 200 Seeds: 2 %, damit weiter an der Untergrenze).
+- **Wippen-Streit und Teppich-Zieher, Bots:** Die stärkere KI gewann zu selten (16 Seeds: „mittel“ 0,50, „schwer“ 0,63). Gewählt: Schwache Bots bleiben öfter kurz abgelenkt stehen.
+
+**Abweichungen von der Skizze:** Kissenburg läuft in kurzen Runden, damit niemand lange zuschaut. In der Spieluhr-Tanzfläche gibt es ein Rampenlicht, sonst wäre Danebenstehen am sichersten. In Pinguin-Kegeln stehen echte Kegel auf dem Eis. Auf der Wippe kann man aneinander vorbei, sonst blockiert eine Person den Weg nach oben.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die neun Spiele verschieden an? Versteht man in Hüpfburg-Hoppla, dass man sich gegenseitig hochwirft? Nerven die Federn in Kissenburg? Ist die Wippe zu zweit spannend genug? Merkt man rechtzeitig, dass der eigene Teppich gezogen wird?
+
+**Grenze der Messung:** In Wackelfloß gewinnt der Neuling nur 2 % und der Profi 81 % der Partien; für geübte gegen neue Mitspielende kann das deutlich sein.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 106–187 ms gegen 132 ms bei Sockenregen im selben Lauf. Am langsamsten sind Melonen-Rodeo (187 ms) und Badewannen-Wellen (181 ms). Draw Calls 189–318, am meisten Melonen-Rodeo. Mit fester Grafikstufe `niedrig` (`PERF_QUERY=&qualitaet=niedrig`, die drei langsamsten gegen Sockenregen im selben Lauf): Melonen-Rodeo 405 ms, Teppich-Zieher 530 ms und Badewannen-Wellen 587 ms gegen 367 ms, Draw Calls 222–303. Die absoluten Werte sind hoch, weil der Software-Renderer sonst die Sparstufe `minimal` nimmt. Bildrate auf echter GPU: offen (Gerätecheckliste §56).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 40 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §56).

@@ -259,3 +259,34 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Tortenschleuder | 625 |
 
 Ø 559, Ziel ≤ 500. Überschreitungen stecken im Spiel selbst: Tortenschleuder (Roboter, Deckel mit Dellen, Flugbahnen mit Abprallern), Der Boden ist Brei (Flut, sinkende Kissen), Saugroboter-Sog (Sog und Auspusten), Eiszapfen-Tauwetter (Raster mit Hindernissen) und Gewitterwolke (Wolke und Blitzkette).
+
+## Nachtrag 7 (2026-12-24, CHAOS-96): Bausteine aus Welle 3
+
+**Anlass.** In der Familie „Rempeln & Runterschubsen“ schieben sich Figuren weg, fallen über einen Rand und kommen zurück, und fast immer muss feststehen, wer dafür Punkte bekommt.
+
+| Baustein (`shove.ts`) | Was er übernimmt |
+| --- | --- |
+| `Shover`, `createShover`, `stepShover` | Figur mit Eigenlauf und abklingendem Schwung aus Stößen |
+| `shove`, `blame` | Stoß geben und merken, wer es zuletzt war |
+| `fallOut`, `returners`, `comeBack`, `isOut`, `isSafe`, `fallHeight` | Sturz mit Zurechnung, Auszeit, Rückkehr mit Schonfrist, Fallhöhe fürs Bild |
+| `Puck`, `bouncePucks` | Zusammenstoß runder Körper mit Masse und Abprall; meldet, wer mehr Schwung hatte |
+
+`isOut` gilt, bis das Spiel `comeBack` aufruft, nicht nur bis zum Ende der Auszeit. Sonst fällt eine Figur, die noch jenseits des Rands liegt, im selben Schritt noch einmal und kommt nie zurück (im Bot-Lauf gefunden, durch `shove.test.ts` abgesichert).
+
+**Alle neun ohne Havok.** Stöße sind Kreise in der Ebene, Wippe und Floß ein Winkel aus der Summe der Gewichte. So bleibt der Ablauf je Seed gleich, und die drei Spiele mit der längsten Rechenzeit im Prüfbericht (Krümel-Kehraus, Pudding-Gerangel, Eiswürfel-Sumo) sind genau die mit Havok.
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Wackelfloß | 618 |
+| Kissenburg | 567 |
+| Hüpfburg-Hoppla | 555 |
+| Pinguin-Kegeln | 532 |
+| Spieluhr-Tanzfläche | 529 |
+| Melonen-Rodeo | 559 |
+| Wippen-Streit | 462 |
+| Teppich-Zieher | 535 |
+| Badewannen-Wellen | 680 |
+
+Ø 560, Ziel ≤ 500. Überschreitungen stecken im Spiel selbst: Badewannen-Wellen (Wellen, Enten, Strudel), Wackelfloß (Neigung, Stämme, Fische), Kissenburg (Flugbahnen, Federwolken, Runden) und Melonen-Rodeo (zwei Fortbewegungsarten).

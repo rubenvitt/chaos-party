@@ -42,6 +42,15 @@ import { gewitterwolke } from './gewitterwolke/index.ts';
 import { saugroboterSog } from './saugroboter-sog/index.ts';
 import { eiszapfenTauwetter } from './eiszapfen-tauwetter/index.ts';
 import { tortenschleuder } from './tortenschleuder/index.ts';
+import { wackelfloss } from './wackelfloss/index.ts';
+import { kissenburg } from './kissenburg/index.ts';
+import { huepfburgHoppla } from './huepfburg-hoppla/index.ts';
+import { pinguinKegeln } from './pinguin-kegeln/index.ts';
+import { spieluhrTanzflaeche } from './spieluhr-tanzflaeche/index.ts';
+import { melonenRodeo } from './melonen-rodeo/index.ts';
+import { wippenStreit } from './wippen-streit/index.ts';
+import { teppichZieher } from './teppich-zieher/index.ts';
+import { badewannenWellen } from './badewannen-wellen/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -80,6 +89,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   saugroboterSog,
   eiszapfenTauwetter,
   tortenschleuder,
+  wackelfloss,
+  kissenburg,
+  huepfburgHoppla,
+  pinguinKegeln,
+  spieluhrTanzflaeche,
+  melonenRodeo,
+  wippenStreit,
+  teppichZieher,
+  badewannenWellen,
   pumpDuell,
   pumpSolo,
   pumpRiese,

@@ -70,6 +70,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'saugroboter-sog', playMs: 35_000, scoring: 'higher' },
   { id: 'eiszapfen-tauwetter', playMs: 35_000, scoring: 'higher' },
   { id: 'tortenschleuder', playMs: 35_000, scoring: 'higher' },
+  // Familien-Welle 3 (CHAOS-96)
+  { id: 'wackelfloss', playMs: 35_000, scoring: 'higher' },
+  { id: 'kissenburg', playMs: 40_000, scoring: 'higher' },
+  { id: 'huepfburg-hoppla', playMs: 45_000, scoring: 'higher' },
+  { id: 'pinguin-kegeln', playMs: 35_000, scoring: 'higher' },
+  { id: 'spieluhr-tanzflaeche', playMs: 35_000, scoring: 'higher' },
+  { id: 'melonen-rodeo', playMs: 40_000, scoring: 'higher' },
+  { id: 'wippen-streit', playMs: 35_000, scoring: 'higher' },
+  { id: 'teppich-zieher', playMs: 35_000, scoring: 'higher' },
+  { id: 'badewannen-wellen', playMs: 41_000, scoring: 'higher' },
 ];
 
 /**
