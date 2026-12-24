@@ -169,7 +169,7 @@ Gemessen am Production-Build (`apps/host`, Vite 8 / Rolldown), 2026-11-17. „St
 - Brett und Minispiel-Bühne lädt die App im Hintergrund vor, sobald die Arena hinter der Lobby steht – der Start der Partie wartet nicht auf das Netz.
 - `@chaos-party/minigame-sdk` ist als nebenwirkungsfrei markiert (`"sideEffects": false`). Vorher zog `fx/sounds.ts` mit der Konstante `SOUND_IDS` über das Barrel `minigame-sdk/babylon` den Minispiel-Runner samt Babylon-Physik statisch in den Start (1.248 kB statt 404 kB).
 - Nicht ladbarer Chunk (Host neu gebaut, während die Seite offen war): `vite:preloadError` lädt die Seite neu, höchstens einmal je 30 s.
-- Die Größe bleibt geprüft: `pnpm check:bundle` (in `pnpm check` und CI) bricht ab, wenn der Start über 560 kB wächst oder die Babylon-Engine enthält.
+- Die Größe bleibt geprüft: `pnpm check:bundle` (in `pnpm check` und CI) bricht ab, wenn der Start über 520 kB wächst, die Babylon-Engine oder Minispiel-Texte (CHAOS-258) enthält.
 
 **Was beim Aufteilen aufgefallen ist** (beides von der E2E-Suite gefunden):
 - Die Arena brauchte den Seiteneffekt-Import `Materials/standardMaterial.js` (`Scene.DefaultMaterialFactory`), den bisher zufällig das Brett im selben Bundle mitbrachte. Jetzt explizit in `createGameScene.ts`.
@@ -306,7 +306,16 @@ Mit ~200 Minispielen (CHAOS-80) wüchse die Minispiel-Bühne aus §3c um ≈ 30�
 | Minispiel-Bühne (statische Kette, lädt vorab in der Lobby) | 2.737 kB (gzip 737 kB) mit allen 6 Spielen | **2.568 kB (gzip 694 kB)** ohne Spiel |
 | je Minispiel zusätzlich zur Bühne | – (in der Bühne) | 31–87 kB (gzip 11–22 kB) |
 
-Was mit jedem neuen Spiel im Start bleibt: sein Steckbrief (`info.ts`, ≈ 0,3–0,5 kB) und eine Lade-Zeile. Der Start wächst also nicht mit dem Spiel-Code, die Bühne gar nicht.
+Was mit jedem neuen Spiel im Start bleibt: seit CHAOS-258 nur Kennung und Lade-Zeile (≈ 0,3 kB). Der Start wächst also nicht mit dem Spiel-Code, die Bühne gar nicht.
+
+**Steckbriefe aus dem Start (CHAOS-258, 2026-12-24).** Titel, Anleitungen und Vielfalts-Steckbriefe aller Spiele lagen bis Welle 5 im Start. Jetzt laden sie mit der Minispiel-Galerie (eigener Chunk, gleich nach dem ersten Bild der Lobby) bzw. mit dem ersten Spiel. Dass `schnellfeuer/info.ts` seine Dauer aus `chain.ts` holte, zog zusätzlich die Regeln der Mikro-Spiele mit.
+
+| 62 Spiele (58 in der Rotation) | vorher | nachher |
+|---|---|---|
+| Start (statisch) | 520 kB (gzip 165 kB) | **461 kB (gzip 146 kB)**, 6 Dateien |
+| Katalog-Chunk | im Start, 77 kB | bei Bedarf, 30 kB |
+
+Hochgerechnet auf ~200 Spiele sind es ≈ 500 bis 510 kB; das Budget steht wieder auf 520 kB.
 
 **Warten beim Start eines Minispiels.** Die Marke `minispiel:aufbau` sitzt in der Bühne, also *nach* dem Laden des Spiel-Chunks. Neu ist deshalb die Marke `minispiel:angefragt` auf dem Empfang des Stands, der das Minispiel nennt (`App.tsx`). Die Übergänge zählen ab da; `requestMs` (Anfrage bis Aufbau) steht in `perf-results/partie*.json` unter `transitions`/`transitionList`. Vorher-Lauf = `main` plus nur diese Marke. Perf-Partie, je 5 Wechsel brett → minispiel, SwiftShader, gleicher Rechner:
 

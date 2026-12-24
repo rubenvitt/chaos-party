@@ -3,7 +3,8 @@
 // 1. Start: Was `apps/host/dist/index.html` sofort lädt (Einstiegs-Skript plus alle
 //    `modulepreload`-Dateien), muss klein bleiben und darf keine Babylon-Engine enthalten.
 //    Babylon, Arena, Brett und Minispiele kommen per dynamischem Import
-//    (`apps/host/src/lazyScenes.ts`).
+//    (`apps/host/src/lazyScenes.ts`). Auch Titel und Anleitungen der Minispiele gehören nicht
+//    hinein (CHAOS-258): Sie kommen mit der Galerie bzw. dem Spiel.
 // 2. Minispiele (CHAOS-86): Jedes Minispiel (`packages/minigames/src/<ordner>/index.ts`) ist ein
 //    eigener Chunk, der weder im Start noch in der statischen Kette der Minispiel-Bühne liegt.
 //    Sonst wüchsen Start bzw. Bühne mit jedem neuen Spiel. Grundlage ist das Vite-Manifest
@@ -14,10 +15,10 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 /**
- * Obergrenze Start roh in Bytes (Stand CHAOS-53: ≈ 404 kB, davon React-DOM ≈ 200 kB; CHAOS-98:
- * 520 kB mit 58 Spielen, denn Titel und Anleitungen aller Spiele liegen im Start).
+ * Obergrenze Start roh in Bytes (Stand CHAOS-258: 461 kB mit 62 Spielen, davon React-DOM
+ * ≈ 200 kB). Je Spiel kommen nur Kennung und Lade-Zeile dazu, ≈ 0,3 kB; ~200 Spiele passen.
  */
-const BUDGET_BYTES = 560 * 1024;
+const BUDGET_BYTES = 520 * 1024;
 /**
  * Höchstzahl Dateien im Start (Stand CHAOS-86: 6). Fängt ab, wenn Rolldown je Minispiel eine
  * eigene Datei in den Start legt (z. B. je Steckbrief `info.ts`, siehe `codeSplitting` in
@@ -141,8 +142,19 @@ const games = readdirSync(gamesDir, { withFileTypes: true })
   .map((entry) => entry.name)
   .sort();
 const startSet = new Set(startFiles);
+const startCode = startFiles.map((file) => readFileSync(join(dist, file), 'utf8')).join('\n');
 const gameSizes = [];
 for (const game of games) {
+  // Steckbrief-Text im Start? Gesucht wird der Kurztext, wie er in `info.ts` steht.
+  const info = readFileSync(join(gamesDir, game, 'info.ts'), 'utf8');
+  const tagline = /\btagline:\s*(['"])(.+?)\1,\n/.exec(info)?.[2];
+  if (tagline === undefined) fail(`Minispiel ${game}: kein \`tagline\` in info.ts gefunden.`);
+  else if (startCode.includes(tagline)) {
+    fail(
+      `Steckbrief von ${game} liegt im Start-Bundle: Der Host-Start darf Katalog, Galerie und ` +
+        '`info.ts` nicht statisch importieren (CHAOS-258).',
+    );
+  }
   const key = Object.keys(manifest).find((name) =>
     name.endsWith(`packages/minigames/src/${game}/index.ts`),
   );

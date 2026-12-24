@@ -104,7 +104,7 @@ Das Host-Bundle war bis M4 ein einziger Einstieg mit Babylon, Arena, Brett, Fina
 - **Seiteneffekt-Imports explizit:** Jede Szene importiert die Babylon-Seiteneffekte selbst, die sie braucht (z. B. `Materials/standardMaterial.js` für `Scene.DefaultMaterialFactory`). Vorher konnten sie unbemerkt aus einem anderen Teil desselben Bundles kommen.
 - **Workspace-Pakete ohne Seiteneffekte** tragen `"sideEffects": false` (zuerst `minigame-sdk`), damit ein Barrel-Import einer Konstante keine Babylon-Laufzeit mitzieht.
 - **CSS-Reihenfolge bleibt fest:** Stile, die vor `styles.css` stehen müssen (`portrait.css`, `finale.css`), importiert `App.tsx` vorab, auch wenn die Komponente im Chunk liegt.
-- **Budget:** `pnpm check:bundle` (CI) begrenzt den Start auf 560 kB (bis CHAOS-98: 520 kB) und verbietet die Babylon-Engine darin.
+- **Budget:** `pnpm check:bundle` (CI) begrenzt den Start auf 520 kB und verbietet die Babylon-Engine darin (seit [Nachtrag 3](#nachtrag-3-2026-12-24-chaos-258-steckbriefe-nicht-mehr-im-start) auch Minispiel-Texte).
 
 Messwerte: [`performance.md` §3c](../performance.md#3c-host-bundle-aufgeteilt-chaos-53). Risiko: Ein neuer statischer Import einer Szene in `App.tsx` holt Babylon zurück in den Start – das fängt `pnpm check:bundle`.
 
@@ -121,3 +121,15 @@ Mit dem Minispiel-Ausbau (CHAOS-80, ~200 Spiele) würde die Minispiel-Bühne aus
 - **Assets je Spiel:** Die Minispiele bauen ihre Geometrie im Code; Figuren und Natur-Look teilen sie mit der Bühne. Damit ist der Spiel-Chunk das ganze Asset. Die Requisiten-GLBs aus dem Art-Kit (CHAOS-88) lädt das jeweilige Spiel bei Bedarf in `prepare`, nicht die Bühne vorab (Umsetzung mit der Pilotwelle CHAOS-91).
 
 Messwerte: [`performance.md` §3j](../performance.md#3j-ein-chunk-je-minispiel-chaos-86). Kehrseite: Ein neues Spiel braucht eine Zeile in `lazy.ts` zusätzlich zu `index.ts`; `lazy.test.ts` prüft, dass beide zum Katalog passen.
+
+## Nachtrag 3 (2026-12-24, CHAOS-258): Steckbriefe nicht mehr im Start
+
+Der Start enthielt über den Katalog Titel, Anleitungen und Vielfalts-Steckbriefe aller Spiele und wuchs mit jeder Welle (520 kB bei 58 Rotationsspielen). Gebraucht hat er davon nur „kenne ich diese Kennung?“ und die Zahl der Spiele. Jetzt gilt (ersetzt in Nachtrag 1 und 2 die Aussagen zum Katalog im Start):
+
+- **`@chaos-party/minigames/lazy` ist frei von Steckbriefen.** Die Kennungen stehen dort als Text; `isKnownMinigame` und `MINIGAME_COUNT` leiten sich daraus ab. `lazy.test.ts` gleicht sie mit dem Katalog ab.
+- **Die Galerie der Lobby ist ein eigener Chunk** (`useMinigameGallery`), geladen gleich nach dem ersten Bild der Lobby. Sie bringt den Katalog mit; Titel und Anleitung im Spiel kommen aus `module.info`.
+- **`info.ts` importiert nur Typen.** Sonst zieht die Chunk-Gruppe `minispiel-katalog` den importierten Code samt Abhängigkeiten zu sich, und der Start hängt wieder daran (so geschehen bei `schnellfeuer/info.ts`). `lazy.test.ts` prüft das.
+- **Prüfung:** `pnpm check:bundle` sucht den Kurztext jedes Spiels im gebauten Start und bricht ab, wenn einer darin liegt.
+- **Unverändert:** Server und Apple-Host nutzen `./catalog`, `./gallery` und das synchrone Register wie bisher.
+
+Neues Spiel eintragen: `catalog.ts` (`MINIGAME_INFOS`, `ROTATION`), `index.ts` und `steckbriefe.ts` wie bisher, in `lazy.ts` die Zeile `['<id>', () => import('./<id>/index.ts').then((m) => m.<modul>)]`.

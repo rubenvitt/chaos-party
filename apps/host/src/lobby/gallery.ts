@@ -81,12 +81,3 @@ export function votesText(row: Pick<GalleryRow, 'up' | 'down'>): string {
   if (total === 0) return 'Noch keine Stimmen';
   return total === 1 ? '1 Stimme' : `${String(total)} Stimmen`;
 }
-
-/** Knopf „Minispiele“ ohne Rotation vom Server: nur die Zahl der startbaren Spiele. */
-export function galleryCountSummary(entries: readonly GalleryEntry[] = galleryEntries()): {
-  readonly short: string;
-  readonly long: string;
-} {
-  const text = entries.length === 1 ? '1 Spiel' : `${String(entries.length)} Spiele`;
-  return { short: text, long: text };
-}

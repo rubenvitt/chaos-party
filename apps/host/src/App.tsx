@@ -1,5 +1,4 @@
-import { getMinigameInfo } from '@chaos-party/minigames/catalog';
-import { preloadMinigameModule } from '@chaos-party/minigames/lazy';
+import { isKnownMinigame, preloadMinigameModule } from '@chaos-party/minigames/lazy';
 import {
   lazy,
   Suspense,
@@ -75,8 +74,6 @@ const NO_PLAYERS: readonly HostPlayer[] = [];
  * (CHAOS-152). Maßgeblich ist der
  * neueste Server-Stand (`feed`), nicht der animierte Stand der Regie.
  */
-const isKnownMinigame = (id: string) => getMinigameInfo(id) !== undefined;
-
 // Brett und Minispiel-Bühne als eigene Chunks (CHAOS-53, `lazyScenes.ts`).
 const BoardStage = lazy(() => loadBoardStage().then((m) => ({ default: m.BoardStage })));
 
@@ -99,14 +96,12 @@ export function App({ config }: AppProps) {
   const getFeed = useCallback(() => feed.getSnapshot(), [feed]);
   const latest = useSyncExternalStore(subscribeFeed, getFeed);
   const minigameKey = !local && boardMode ? stageKeyOf(latest.view, isKnownMinigame) : null;
-  const minigameInfo =
-    minigameKey !== null && latest.view?.minigame
-      ? getMinigameInfo(latest.view.minigame.id)
-      : undefined;
+  // Nur die Kennung: Titel und Anleitung bringt das Spiel-Modul mit (CHAOS-258).
+  const minigameId = minigameKey === null ? undefined : latest.view?.minigame?.id;
   const [minigameReady, setMinigameReady] = useState(false);
   // Modul des Minispiels der Runde (eigener Chunk, CHAOS-86) laden, sobald der Stand es nennt;
   // die Bühne hängt erst ein, wenn es da ist (kein Suspense, keine 300-ms-Drossel).
-  const minigameModule = useMinigameModuleStatus(minigameInfo?.id);
+  const minigameModule = useMinigameModuleStatus(minigameId);
   // CHAOS-225: Im letzten Zug der Runde nennt der Stand das nächste Minispiel vorab. Nur im
   // Hintergrund laden, nichts anzeigen – das Spiel bleibt bis zur Anleitung geheim.
   const nextMinigame = local ? undefined : latest.view?.nextMinigame;
@@ -124,7 +119,7 @@ export function App({ config }: AppProps) {
     requestedKey.current = minigameKey;
     markScene('minispiel', 'angefragt', receivedAt);
   }, [minigameKey, receivedAt]);
-  const minigameShown = boardMode && minigameInfo !== undefined && latest.view !== null;
+  const minigameShown = boardMode && minigameId !== undefined && latest.view !== null;
 
   const [physics, setPhysics] = useState<PhysicsStatus>('loading');
   const [sceneReady, setSceneReady] = useState(false);
@@ -452,7 +447,7 @@ export function App({ config }: AppProps) {
   const getResultState = useCallback(() => results.state, [results]);
 
   // Bühne der aktuellen Phase fertig (Szene, Figuren; im Brett auch der erste Stand)?
-  const stageReady = minigameInfo ? minigameReady : boardMode ? boardReady : sceneReady;
+  const stageReady = minigameId !== undefined ? minigameReady : boardMode ? boardReady : sceneReady;
   // Erst dann setzt der Server eine Auto-Pause nach dem Neuladen fort (CHAOS-68).
   const hostReady =
     !local && session.lobby !== null && stageReady && (!boardMode || latest.view !== null);
@@ -473,7 +468,7 @@ export function App({ config }: AppProps) {
       data-scene={stageReady ? 'ready' : 'loading'}
       data-mode={local ? 'local' : 'server'}
       data-phase={phase}
-      data-minigame={minigameInfo?.id}
+      data-minigame={minigameId}
       data-paused={!local && boardMode ? (latest.view?.paused ?? false) : undefined}
     >
       <Suspense fallback={null}>
@@ -515,7 +510,7 @@ export function App({ config }: AppProps) {
           // eslint-disable-next-line react-hooks/static-components
           <MinigameScreenById
             key={minigameKey}
-            minigameId={minigameInfo.id}
+            minigameId={minigameId}
             view={latest.view}
             receivedAt={latest.receivedAt}
             rewards={
