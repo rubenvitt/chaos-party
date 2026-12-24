@@ -642,6 +642,17 @@ const EXPECTED: Record<string, readonly string[]> = {
   'wer-fehlt': ['tier', 'vorhang'],
   schattenraten: ['schatten', 'taschenlampe', 'dachbodending'],
   einkaufsliste: ['regal', 'kasse', 'zettel', 'einkaufskorb'],
+  schatzgrube: ['schacht', 'schatz', 'maulwurf'],
+  grillmeister: ['grillrost', 'wuerstchen', 'glut'],
+  'kuehlschrank-glueck': ['kuehlschrank', 'leckerei', 'gurkenmonster'],
+  'ballon-ballast': ['ballon', 'gewitterwolke', 'sandsack'],
+  'henne-im-schlaf': ['henne', 'nest', 'ei'],
+  'klippen-bremse': ['aufziehauto', 'tischkante', 'hund'],
+  'brunnen-eimer': ['brunnen', 'eimer', 'fass'],
+  'pinata-poker': ['pinata', 'stock', 'baum'],
+  nussknacker: ['schale', 'nuss', 'etikett'],
+  wackelsteg: ['wackelsteg', 'kuerbis', 'ente'],
+  knopfkante: ['fingerhut', 'knopf', 'streifen'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

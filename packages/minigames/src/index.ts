@@ -120,6 +120,17 @@ import { vogelMelodie } from './vogel-melodie/index.ts';
 import { werFehlt } from './wer-fehlt/index.ts';
 import { schattenraten } from './schattenraten/index.ts';
 import { einkaufsliste } from './einkaufsliste/index.ts';
+import { schatzgrube } from './schatzgrube/index.ts';
+import { grillmeister } from './grillmeister/index.ts';
+import { kuehlschrankGlueck } from './kuehlschrank-glueck/index.ts';
+import { ballonBallast } from './ballon-ballast/index.ts';
+import { henneImSchlaf } from './henne-im-schlaf/index.ts';
+import { klippenBremse } from './klippen-bremse/index.ts';
+import { brunnenEimer } from './brunnen-eimer/index.ts';
+import { pinataPoker } from './pinata-poker/index.ts';
+import { nussknacker } from './nussknacker/index.ts';
+import { wackelsteg } from './wackelsteg/index.ts';
+import { knopfkante } from './knopfkante/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -238,6 +249,17 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   werFehlt,
   schattenraten,
   einkaufsliste,
+  schatzgrube,
+  grillmeister,
+  kuehlschrankGlueck,
+  ballonBallast,
+  henneImSchlaf,
+  klippenBremse,
+  brunnenEimer,
+  pinataPoker,
+  nussknacker,
+  wackelsteg,
+  knopfkante,
   pumpDuell,
   pumpSolo,
   pumpRiese,

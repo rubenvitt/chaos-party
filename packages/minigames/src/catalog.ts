@@ -79,6 +79,17 @@ import { VOGEL_MELODIE_INFO } from './vogel-melodie/info.ts';
 import { WER_FEHLT_INFO } from './wer-fehlt/info.ts';
 import { SCHATTENRATEN_INFO } from './schattenraten/info.ts';
 import { EINKAUFSLISTE_INFO } from './einkaufsliste/info.ts';
+import { SCHATZGRUBE_INFO } from './schatzgrube/info.ts';
+import { GRILLMEISTER_INFO } from './grillmeister/info.ts';
+import { KUEHLSCHRANK_GLUECK_INFO } from './kuehlschrank-glueck/info.ts';
+import { BALLON_BALLAST_INFO } from './ballon-ballast/info.ts';
+import { HENNE_IM_SCHLAF_INFO } from './henne-im-schlaf/info.ts';
+import { KLIPPEN_BREMSE_INFO } from './klippen-bremse/info.ts';
+import { BRUNNEN_EIMER_INFO } from './brunnen-eimer/info.ts';
+import { PINATA_POKER_INFO } from './pinata-poker/info.ts';
+import { NUSSKNACKER_INFO } from './nussknacker/info.ts';
+import { WACKELSTEG_INFO } from './wackelsteg/info.ts';
+import { KNOPFKANTE_INFO } from './knopfkante/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -250,6 +261,17 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   WER_FEHLT_INFO,
   SCHATTENRATEN_INFO,
   EINKAUFSLISTE_INFO,
+  SCHATZGRUBE_INFO,
+  GRILLMEISTER_INFO,
+  KUEHLSCHRANK_GLUECK_INFO,
+  BALLON_BALLAST_INFO,
+  HENNE_IM_SCHLAF_INFO,
+  KLIPPEN_BREMSE_INFO,
+  BRUNNEN_EIMER_INFO,
+  PINATA_POKER_INFO,
+  NUSSKNACKER_INFO,
+  WACKELSTEG_INFO,
+  KNOPFKANTE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -379,6 +401,17 @@ export const ROTATION: readonly string[] = [
   WER_FEHLT_INFO.id,
   SCHATTENRATEN_INFO.id,
   EINKAUFSLISTE_INFO.id,
+  SCHATZGRUBE_INFO.id,
+  GRILLMEISTER_INFO.id,
+  KUEHLSCHRANK_GLUECK_INFO.id,
+  BALLON_BALLAST_INFO.id,
+  HENNE_IM_SCHLAF_INFO.id,
+  KLIPPEN_BREMSE_INFO.id,
+  BRUNNEN_EIMER_INFO.id,
+  PINATA_POKER_INFO.id,
+  NUSSKNACKER_INFO.id,
+  WACKELSTEG_INFO.id,
+  KNOPFKANTE_INFO.id,
 ];
 
 /**

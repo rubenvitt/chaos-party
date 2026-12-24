@@ -197,6 +197,17 @@ describe('Sichern/Riskieren-Konto', () => {
     expect(bank.scores(true)[0]?.score).toBe(9);
     expect(bank.add(3, 1)).toBe(0);
   });
+
+  it('schreibt Gesichertes auf die Punktetafel, Geplatztes nicht', () => {
+    const board = new Scoreboard([1, 2]);
+    const bank = new RiskBank([1, 2], board);
+    bank.add(1, 6);
+    expect(board.get(1)).toBe(0);
+    bank.bank(1);
+    bank.add(1, 4);
+    bank.bust(1);
+    expect(board.get(1)).toBe(6);
+  });
 });
 
 describe('Arena-Grundrisse', () => {

@@ -226,6 +226,28 @@ import { SCHATTEN_BOT_ADAPTER, SCHATTEN_INTRUDERS } from '../schattenraten/bot.t
 import { SCHATTENRATEN_INFO } from '../schattenraten/info.ts';
 import { LISTE_BOT_ADAPTER, LISTE_INTRUDERS } from '../einkaufsliste/bot.ts';
 import { EINKAUFSLISTE_INFO } from '../einkaufsliste/info.ts';
+import { GRUBEN_BOT_ADAPTER, GRUBEN_INTRUDERS } from '../schatzgrube/bot.ts';
+import { SCHATZGRUBE_INFO } from '../schatzgrube/info.ts';
+import { GRILL_BOT_ADAPTER, GRILL_INTRUDERS } from '../grillmeister/bot.ts';
+import { GRILLMEISTER_INFO } from '../grillmeister/info.ts';
+import { KUEHL_BOT_ADAPTER, KUEHL_INTRUDERS } from '../kuehlschrank-glueck/bot.ts';
+import { KUEHLSCHRANK_GLUECK_INFO } from '../kuehlschrank-glueck/info.ts';
+import { BALLON_BOT_ADAPTER, BALLON_INTRUDERS } from '../ballon-ballast/bot.ts';
+import { BALLON_BALLAST_INFO } from '../ballon-ballast/info.ts';
+import { HENNE_BOT_ADAPTER, HENNE_INTRUDERS } from '../henne-im-schlaf/bot.ts';
+import { HENNE_IM_SCHLAF_INFO } from '../henne-im-schlaf/info.ts';
+import { BREMS_BOT_ADAPTER, BREMS_INTRUDERS } from '../klippen-bremse/bot.ts';
+import { KLIPPEN_BREMSE_INFO } from '../klippen-bremse/info.ts';
+import { BRUNNEN_BOT_ADAPTER, BRUNNEN_INTRUDERS } from '../brunnen-eimer/bot.ts';
+import { BRUNNEN_EIMER_INFO } from '../brunnen-eimer/info.ts';
+import { PINATA_BOT_ADAPTER, PINATA_INTRUDERS } from '../pinata-poker/bot.ts';
+import { PINATA_POKER_INFO } from '../pinata-poker/info.ts';
+import { KNACKER_BOT_ADAPTER, KNACKER_INTRUDERS } from '../nussknacker/bot.ts';
+import { NUSSKNACKER_INFO } from '../nussknacker/info.ts';
+import { STEG_BOT_ADAPTER, STEG_INTRUDERS } from '../wackelsteg/bot.ts';
+import { WACKELSTEG_INFO } from '../wackelsteg/info.ts';
+import { KNOPF_BOT_ADAPTER, KNOPF_INTRUDERS } from '../knopfkante/bot.ts';
+import { KNOPFKANTE_INFO } from '../knopfkante/info.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
@@ -945,6 +967,61 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: FASSLAEUFER_INFO,
     adapter: FASS_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...FASS_INTRUDERS],
+  }),
+  [SCHATZGRUBE_INFO.id]: kitHarness({
+    info: SCHATZGRUBE_INFO,
+    adapter: GRUBEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...GRUBEN_INTRUDERS],
+  }),
+  [GRILLMEISTER_INFO.id]: kitHarness({
+    info: GRILLMEISTER_INFO,
+    adapter: GRILL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...GRILL_INTRUDERS],
+  }),
+  [KUEHLSCHRANK_GLUECK_INFO.id]: kitHarness({
+    info: KUEHLSCHRANK_GLUECK_INFO,
+    adapter: KUEHL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...KUEHL_INTRUDERS],
+  }),
+  [BALLON_BALLAST_INFO.id]: kitHarness({
+    info: BALLON_BALLAST_INFO,
+    adapter: BALLON_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...BALLON_INTRUDERS],
+  }),
+  [HENNE_IM_SCHLAF_INFO.id]: kitHarness({
+    info: HENNE_IM_SCHLAF_INFO,
+    adapter: HENNE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...HENNE_INTRUDERS],
+  }),
+  [KLIPPEN_BREMSE_INFO.id]: kitHarness({
+    info: KLIPPEN_BREMSE_INFO,
+    adapter: BREMS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...BREMS_INTRUDERS],
+  }),
+  [BRUNNEN_EIMER_INFO.id]: kitHarness({
+    info: BRUNNEN_EIMER_INFO,
+    adapter: BRUNNEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...BRUNNEN_INTRUDERS],
+  }),
+  [PINATA_POKER_INFO.id]: kitHarness({
+    info: PINATA_POKER_INFO,
+    adapter: PINATA_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...PINATA_INTRUDERS],
+  }),
+  [NUSSKNACKER_INFO.id]: kitHarness({
+    info: NUSSKNACKER_INFO,
+    adapter: KNACKER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...KNACKER_INTRUDERS],
+  }),
+  [WACKELSTEG_INFO.id]: kitHarness({
+    info: WACKELSTEG_INFO,
+    adapter: STEG_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...STEG_INTRUDERS],
+  }),
+  [KNOPFKANTE_INFO.id]: kitHarness({
+    info: KNOPFKANTE_INFO,
+    adapter: KNOPF_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...KNOPF_INTRUDERS],
   }),
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,

@@ -5,6 +5,7 @@
  * Topf mitzählt.
  */
 import type { Slot } from '@chaos-party/minigame-sdk';
+import type { Scoreboard } from './scoreboard.ts';
 
 export interface BankAccount {
   /** Gesichert, zählt sicher. */
@@ -21,7 +22,11 @@ export interface BankAccount {
 export class RiskBank {
   private readonly accounts = new Map<Slot, BankAccount>();
 
-  constructor(readonly slots: readonly Slot[]) {
+  /** Mit `board` steht Gesichertes sofort auf der Punktetafel des Spiels (CHAOS-104). */
+  constructor(
+    readonly slots: readonly Slot[],
+    private readonly board?: Scoreboard,
+  ) {
     for (const slot of slots) {
       this.accounts.set(slot, { banked: 0, pot: 0, banks: 0, busts: 0, biggestLoss: 0 });
     }
@@ -47,6 +52,7 @@ export class RiskBank {
     account.banked += amount;
     account.pot = 0;
     account.banks++;
+    this.board?.add(slot, amount);
     return amount;
   }
 
