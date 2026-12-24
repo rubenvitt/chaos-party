@@ -3797,6 +3797,6 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am meisten entscheidet d
 
 **Grenze der Messung:** Bots sehen Schieflage und Schwerpunkt genau, Menschen schätzen sie. Die Verspätung ist simuliert.
 
-**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 114–164 ms, am langsamsten Jonglier-Robo. Draw Calls im Median 189–345, am meisten Steinmännchen und Neige-Labyrinth, unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §64).
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 114–164 ms, am langsamsten Jonglier-Robo. Draw Calls im Median 189–345, am meisten Steinmännchen und Neige-Labyrinth, unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §65).
 
-**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 88 Spiele). Keine weitere Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §64).
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 88 Spiele). Keine weitere Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §65).

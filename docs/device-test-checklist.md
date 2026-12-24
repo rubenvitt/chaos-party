@@ -1207,7 +1207,7 @@ Automatisch geprüft (Linux): Kraft und Takt, Weiterleitung am Server, Würfelbe
 | WU6 | Doppelwürfel einsetzen, dann würfeln | Zwei Würfel schweben, fliegen und liegen nebeneinander | | Foto |
 | WU7 | Mac-App und Apple TV: eine Runde mit KI | Die KI schüttelt kurz und wirft; die obere Seite passt zur Zahl, der Würfel verdeckt keine Figur | | Foto |
 
-## 64. Welle 8 „Balance & Stapeln“: zehn neue Minispiele (für CHAOS-101)
+## 65. Welle 8 „Balance & Stapeln“: zehn neue Minispiele (für CHAOS-101)
 
 **Stand:** 2026-12-24 · **Aufgabe:** CHAOS-101 · **Experiment:** EXP-059
 
