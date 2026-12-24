@@ -208,6 +208,19 @@ export interface TeamRewards {
   readonly koop: readonly number[];
 }
 
+/**
+ * Münzklau-Duell (CHAOS-262): Dieb und Opfer drücken so schnell sie können. Bei Gleichstand
+ * wechselt der halbe Einsatz (abgerundet); `leadFactor` × relativer Vorsprung verschiebt das.
+ */
+export interface StealDuelRules {
+  /** Ansage vor dem Drücken (ms); ein Schild wirkt schon hier. */
+  readonly introMs: number;
+  /** Dauer der Drückphase (ms). */
+  readonly playMs: number;
+  /** 2 = wer 50 % mehr drückt (30 zu 20), bekommt 90 % des Einsatzes. */
+  readonly leadFactor: number;
+}
+
 export interface RuleSet {
   /** Würfelseiten; jede gleich wahrscheinlich (Verteilung per Experiment). */
   readonly diceFaces: readonly number[];
@@ -283,6 +296,11 @@ export interface RuleSet {
      * (CHAOS-51, EXP-019).
      */
     readonly shieldBlocksTrap?: boolean;
+    /**
+     * Münzklau als Drück-Duell (CHAOS-262, EXP-057) statt Reaktionsfenster. Fehlt = das
+     * Reaktionsfenster mit „Festhalten!“ (`pacing.reactionWindowMs`).
+     */
+    readonly stealDuel?: StealDuelRules;
   };
   readonly pacing: Pacing;
   /** Aufholhilfen mit Münzen (CHAOS-65); fehlt = keine. */
@@ -596,6 +614,21 @@ export interface RankingEntry {
   readonly decidedBy: RankingCriterion;
 }
 
+/** Laufendes bzw. gerade entschiedenes Münzklau-Duell (CHAOS-262, öffentlich). */
+export interface StealDuelState {
+  readonly attacker: Slot;
+  readonly target: Slot;
+  /** So viele Münzen stehen höchstens auf dem Spiel (≥ 1, höchstens Bestand des Opfers). */
+  readonly stake: number;
+  /** Gezählte Drücker beider Seiten. */
+  readonly presses: { readonly attacker: number; readonly target: number };
+  /** Beginn und Ende der Drückphase (Server-Uhr, ms). */
+  readonly startsAt: number;
+  readonly endsAt: number;
+  /** Steht fest, sobald das Duell vorbei ist (bis zur Fortsetzung des Zugs sichtbar). */
+  readonly result?: { readonly by: 'mash' | 'shield'; readonly amount: number };
+}
+
 /**
  * Vollständiger, JSON-serialisierbarer Spielzustand. Felder, die nur intern gebraucht
  * werden (Zwischenstand einer Bewegung, RNG), stehen in `internal` und gehen nicht an
@@ -631,6 +664,8 @@ export interface GameState {
   readonly endedEarly: boolean;
   /** Minispiel der aktuellen Runde ab `minigame-intro` bis zum Rundenende, sonst `null`. */
   readonly minigame: MinigameState | null;
+  /** Münzklau-Duell (CHAOS-262) in `reaction-window`; fehlt = keins. */
+  readonly duel?: StealDuelState;
   readonly config: {
     readonly rules: RuleSet;
     readonly seed: number;
@@ -660,6 +695,16 @@ export type GameCommand =
       readonly slot: Slot;
       readonly promptId: number;
       readonly option: string;
+      readonly at: number;
+    }
+  /**
+   * Münzklau-Duell (CHAOS-262): ein Drücker (`mash`, nur Dieb und Opfer) oder der Schild des
+   * Opfers (`shield`). Drücker in der Ansage oder über dem Höchsttempo zählen nicht (kein Fehler).
+   */
+  | {
+      readonly type: 'duel';
+      readonly slot: Slot;
+      readonly action: 'mash' | 'shield';
       readonly at: number;
     }
   /** Zeit vergeht (Server ruft das regelmäßig auf, z. B. alle 100 ms). */
@@ -815,6 +860,25 @@ export type GameEvent =
       readonly type: 'reaction-resolved';
       readonly slot: Slot;
       readonly result: 'shield' | 'brace' | 'timeout';
+    }
+  /** Münzklau-Duell beginnt (CHAOS-262): erst `introMs` Ansage, dann `playMs` Drücken. */
+  | {
+      readonly type: 'duel-opened';
+      readonly attacker: Slot;
+      readonly target: Slot;
+      readonly stake: number;
+      readonly introMs: number;
+      readonly playMs: number;
+    }
+  /** Duell entschieden; danach folgt `coins-stolen` bzw. `item-used` (Schild). */
+  | {
+      readonly type: 'duel-resolved';
+      readonly attacker: Slot;
+      readonly target: Slot;
+      readonly stake: number;
+      readonly presses: { readonly attacker: number; readonly target: number };
+      readonly by: 'mash' | 'shield';
+      readonly amount: number;
     }
   | {
       readonly type: 'coins-stolen';

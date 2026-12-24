@@ -22,6 +22,7 @@ import {
   type Vote,
 } from '@chaos-party/protocol';
 import { alertPromptId } from '../board/alertTone.ts';
+import { describeDuel, duelAlertId } from '../board/duel.ts';
 import { chooseIntent, choiceById, describePrompt, isLocked, ownPrompt } from '../board/prompt.ts';
 import { describeWaiting } from '../board/status.ts';
 import { createMoveSender, type MoveSender } from '../input/moveSender.ts';
@@ -48,6 +49,7 @@ import { describeSlotScreen } from '../state/screen.ts';
 import {
   BADGE_STRIP,
   boardZoneFrames,
+  duelZoneFrame,
   buildZones,
   lobbyZoneFrames,
   MAX_ZONES,
@@ -75,6 +77,7 @@ import { createZoneTracker, type ZoneEffect, type ZoneTracker } from '../zones/z
 import { ChoiceFace, CountdownBar, ReactionBuzz, StatusBar, WaitingCard } from './board.tsx';
 import { CharacterPortrait } from './CharacterPortrait.tsx';
 import { readableTextColor, slotColorVars } from './color.ts';
+import { DuelCard } from './duel.tsx';
 import { FinalCard, PauseCard } from './final.tsx';
 import { CharacterFace, LobbyHead, ReadyBadge } from './lobby.tsx';
 import { cardData, ownerStyle } from './lobbyCard.ts';
@@ -549,6 +552,7 @@ const Zone = memo(function Zone({
           siblings.filter((s) => s.slot !== player.slot),
         )
       : null;
+  const duel = screen === 'duel' ? describeDuel(context) : null;
   const seats = lobby ? describeSeats(context?.lobby, player.slot) : null;
   const badge = (
     <header className="player-badge zone-badge" data-testid="player-badge">
@@ -578,7 +582,11 @@ const Zone = memo(function Zone({
       data-minigame-stage={minigame?.stage ?? 'none'}
       data-rotation={zone.rotation}
       // Angriff auf diese Zone (CHAOS-122): Rahmen pulsiert, damit der Ton einen Adressaten hat.
-      data-alert={alertPromptId(context, player.slot) === null ? 'none' : 'reaction'}
+      data-alert={
+        alertPromptId(context, player.slot) === null && duelAlertId(context) === null
+          ? 'none'
+          : 'reaction'
+      }
       data-own-turn={turn.turnKey === null ? 'false' : 'true'}
       data-nudge={turn.nudges}
     >
@@ -609,6 +617,17 @@ const Zone = memo(function Zone({
         )}
 
         {lobby && <ZoneLobby zone={zone} view={lobby} seats={seats} />}
+
+        {duel && context && (
+          <div
+            className="zone-duel"
+            data-testid="duel-panel"
+            data-stage={duel.stage}
+            style={rectStyle(duelZoneFrame(zone.local, duel.stage === 'result'))}
+          >
+            <DuelCard view={duel} context={context} compact />
+          </div>
+        )}
 
         {screen === 'lobby-basic' &&
           (ready ? (

@@ -1,4 +1,11 @@
-import type { CatchUpRules, Pacing, RapidFireRules, RuleSet, TeamRewards } from '../types.ts';
+import type {
+  CatchUpRules,
+  Pacing,
+  RapidFireRules,
+  RuleSet,
+  StealDuelRules,
+  TeamRewards,
+} from '../types.ts';
 
 /**
  * Standardregeln. Festgelegt per Bot-Simulation in CHAOS-24 (`docs/experiments.md`,
@@ -136,6 +143,23 @@ export function withRapidFire(
   base: RuleSet = DEFAULT_RULES,
 ): RuleSet {
   return { ...base, rapidFire: { ...rule } };
+}
+
+/**
+ * Münzklau-Duell (CHAOS-262, EXP-057): 2 s Ansage, 4 s Drücken. Wer die Hälfte mehr drückt
+ * (30 zu 20), räumt fast alles ab, bei Gleichstand ist es wie das frühere „Festhalten!“.
+ */
+export const STEAL_DUEL_RULE: StealDuelRules = { introMs: 2000, playMs: 4000, leadFactor: 2 };
+
+/**
+ * Regeln mit Münzklau-Duell. `DEFAULT_RULES` hat keins (Tests und ältere Experimente bleiben
+ * unverändert); Server und Apple-Host schalten es ein (`MUENZKLAU_DUELL`).
+ */
+export function withStealDuel(
+  rule: StealDuelRules = STEAL_DUEL_RULE,
+  base: RuleSet = DEFAULT_RULES,
+): RuleSet {
+  return { ...base, items: { ...base.items, stealDuel: { ...rule } } };
 }
 
 /** Regeln mit überschriebenen Teilen (flach je Gruppe zusammengeführt). */

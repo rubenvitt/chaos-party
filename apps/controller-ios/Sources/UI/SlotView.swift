@@ -99,6 +99,10 @@ struct SlotView: View {
             }
         case .final:
             if let board = context?.board { FinalCard(board: board, tint: tint) }
+        case .duel:
+            if let context, let duel = context.board?.duel {
+                DuelPanel(session: session, slot: slot, context: context, duel: duel, tint: tint, landscape: landscape)
+            }
         case .board:
             if let context { BoardPanel(session: session, slot: slot, context: context, tint: tint, landscape: landscape) }
         }

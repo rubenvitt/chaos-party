@@ -24,6 +24,7 @@ import {
   type FramePopup,
   type HudSnapshot,
 } from '../../host/src/board/director.ts';
+import { duelShare, duelText } from '../../host/src/board/duel.ts';
 import { createEdgeMarkers, markersWanted } from '../../host/src/board/edgeMarkers.ts';
 import {
   boardBounds,
@@ -40,6 +41,7 @@ import {
   bannerText,
   countdownText,
   ITEM_NAMES,
+  playerName,
   promptDetail,
   promptStatus,
   roundText,
@@ -161,6 +163,7 @@ export function hudOf(snapshot: HudSnapshot): Hud | null {
   const status = promptStatus(view);
   const prompt = view.prompt;
   const rows = tailwindRows(view);
+  const duel = snapshot.duel;
   return {
     boardName: boardOf(view).name,
     roundText: roundText(view),
@@ -201,6 +204,24 @@ export function hudOf(snapshot: HudSnapshot): Hud | null {
             name: row.name,
             amount: tailwindAmount(row.coins),
           })),
+        }
+      : null,
+    duel: duel
+      ? {
+          stage: duel.stage,
+          ...duelText(duel, view),
+          attacker: {
+            slot: duel.attacker,
+            name: playerName(view, duel.attacker),
+            presses: duel.presses.attacker,
+          },
+          target: {
+            slot: duel.target,
+            name: playerName(view, duel.target),
+            presses: duel.presses.target,
+          },
+          share: round3(duelShare(duel)),
+          seconds: duel.seconds,
         }
       : null,
   };

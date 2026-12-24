@@ -43,6 +43,8 @@ export interface BoardAiParams extends BoardAiChances {
   readonly reactionDelayMs: LogNormalMs;
   /** Denkpause für Würfeln, Weg, Item, Trophäe und Ziel (ADR-020 §6: etwa 0,8–2,5 s). */
   readonly decisionMs: MsRange;
+  /** Drücker je Sekunde im Münzklau-Duell (CHAOS-262, EXP-057); ein Mensch schafft etwa 5–8. */
+  readonly mashRate: number;
   /** Pause bis „Bereit“ in der Minispiel-Anleitung (Lesen der Anleitung). */
   readonly readyMs: MsRange;
   /** Vorliebe beim zufälligen Item-Einsatz (Spielstil, CHAOS-186); fehlt = gleichverteilt. */
@@ -72,6 +74,7 @@ export const BOARD_AI_LEICHT: BoardAiParams = {
   // EXP-004 „abgelenkt“
   reactionDelayMs: { medianMs: 2300, sigma: 0.45, minMs: 800 },
   decisionMs: [1000, 2500],
+  mashRate: 4,
   readyMs: [1500, 3500],
 };
 
@@ -87,6 +90,7 @@ export const BOARD_AI_MITTEL: BoardAiParams = {
   // EXP-004 „typisch“
   reactionDelayMs: { medianMs: 1500, sigma: 0.4, minMs: 600 },
   decisionMs: [900, 2200],
+  mashRate: 5.5,
   readyMs: [1200, 3000],
 };
 
@@ -102,6 +106,7 @@ export const BOARD_AI_SCHWER: BoardAiParams = {
   // EXP-004 „fokussiert“; Untergrenze 500 ms (ADR-020 §4)
   reactionDelayMs: { medianMs: 1100, sigma: 0.3, minMs: 500 },
   decisionMs: [800, 1800],
+  mashRate: 7,
   readyMs: [1000, 2500],
 };
 
@@ -147,6 +152,7 @@ export function boardAiParams(strength: number, weights: BoardAiWeights = {}): B
       minMs: ms((p) => p.reactionDelayMs.minMs),
     },
     decisionMs: [ms((p) => p.decisionMs[0]), ms((p) => p.decisionMs[1])],
+    mashRate: at((p) => p.mashRate),
     readyMs: [ms((p) => p.readyMs[0]), ms((p) => p.readyMs[1])],
   };
 }

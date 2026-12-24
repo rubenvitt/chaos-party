@@ -83,6 +83,11 @@
  * v4-Nachtrag (CHAOS-261, additiv, ohne Versionssprung): Prompt-Art `continue` („Weiter“ am
  * Zugende, eine Option `continue`) und `ControllerBoardInfo.rolled` (optional, Augensumme des
  * laufenden Zugs). Native Controller ohne den Nachtrag zeigen „Weiter“ als einfache Knopfliste.
+ * v4-Nachtrag (CHAOS-262, additiv, ohne Versionssprung): Münzklau-Duell – `BoardView.duel`,
+ * `ControllerBoardInfo.duel` (beide optional) und die Ereignisse `duel-opened`/`duel-resolved`.
+ * Gedrückt wird mit der vorhandenen Nachricht `press` (`a` = Drücken, `b` = Schild) in der
+ * Brettphase; der Kontext bietet dafür `joystick-buttons` mit `button-a`/`button-b` an. Controller
+ * ohne den Nachtrag zeigen die Knöpfe A und B ohne Beschriftung und spielen trotzdem mit.
  */
 export const PROTOCOL_VERSION = 4;
 

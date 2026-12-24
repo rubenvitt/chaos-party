@@ -912,4 +912,68 @@ test.describe('Host-Brett im lokalen Modus (Production-Build)', () => {
     expect(warnings.some((w) => w.includes('WebGPU nicht verfügbar'))).toBe(true);
     expectNoProblems(problems);
   });
+
+  test('zeigt das Münzklau-Duell mit Tauziehen, Restzeit und Ergebnis (CHAOS-262)', async ({
+    page,
+  }) => {
+    const problems = collectProblems(page);
+    await openBoard(page);
+    const start = await demoView(page, 0);
+    const message = (duel: object, events: object[] = []) => ({
+      v: PROTOCOL_VERSION,
+      type: 'board',
+      view: {
+        ...start,
+        gamePhase: 'reaction-window',
+        activeSlot: 2,
+        prompt: null,
+        duel: {
+          attacker: 2,
+          target: 1,
+          presses: { attacker: 14, target: 11 },
+          stake: 6,
+          amount: 4,
+          startsInMs: 0,
+          remainingMs: 2800,
+          playMs: 4000,
+          ...duel,
+        },
+      },
+      events,
+      eventSeq: 0,
+    });
+    await feed(page, message({}));
+    await playUntilIdle(page);
+    const card = page.getByTestId('board-duel');
+    await expect(card).toHaveAttribute('data-stage', 'mash');
+    await expect(card).toContainText('In Gefahr: 4 von 6 Münzen');
+    await expect(page.getByTestId('board-duel-seconds')).toHaveText('3');
+    // Kamera fährt auf Dieb und Opfer.
+    await stepFrames(page, 120);
+    const dir = process.env.DUELL_BELEG;
+    if (dir) {
+      await settleGpu(page);
+      await page.screenshot({ path: `${dir}/host-duell.png`, animations: 'disabled' });
+    }
+    await feed(
+      page,
+      message({ remainingMs: 0, result: 'mash' }, [
+        {
+          type: 'duel-resolved',
+          attacker: 2,
+          target: 1,
+          stake: 6,
+          presses: { attacker: 14, target: 11 },
+          by: 'mash',
+          amount: 4,
+        },
+        { type: 'coins-stolen', from: 1, to: 2, amount: 4 },
+      ]),
+    );
+    await stepFrames(page, 2);
+    await expect(card).toHaveAttribute('data-stage', 'result');
+    await expect(card).toContainText('Orange klaut 4 Münzen!');
+    await expect(card).toContainText('Blau rettet 2 Münzen.');
+    expectNoProblems(problems);
+  });
 });

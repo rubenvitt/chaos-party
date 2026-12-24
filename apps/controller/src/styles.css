@@ -2836,3 +2836,157 @@ button {
     font-size: 18px;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Münzklau-Duell (CHAOS-262): Titel, Tauziehen, Restzeit; darunter der Drück-Knopf
+ * ------------------------------------------------------------------------- */
+
+.duel-header {
+  width: min(100%, 460px);
+}
+
+.duel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.duel-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.duel-lead {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.duel-tug {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--duel-other);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.duel-tug-own {
+  position: absolute;
+  inset: 0;
+  background: var(--player);
+  border-right: 4px solid #fff;
+  transform: translateX(calc((var(--duel-share) - 1) * 100%));
+  transition: transform 100ms linear;
+}
+
+.duel-count {
+  position: relative;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.duel-card[data-outcome='good'] .duel-title {
+  color: var(--mint);
+}
+
+.duel-card[data-outcome='bad'] .duel-title {
+  color: var(--sun);
+}
+
+/* Ansage: Knopf ist schon da, zählt aber erst mit dem Start. */
+.duel-panel[data-stage='intro'] .action-a,
+.zone-duel[data-stage='intro'] ~ .action-a {
+  opacity: 0.55;
+}
+
+/* Ergebnis: Karte in der Mitte, kein Knopf mehr. */
+.play-panel.duel-panel[data-stage='result'] {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'header';
+  align-items: center;
+}
+
+.duel-panel[data-stage='result'] .button-area {
+  display: none;
+}
+
+.duel-panel[data-stage='result'] .duel-title {
+  font-size: 40px;
+}
+
+.zone-duel {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.duel-card[data-compact='true'] {
+  gap: 5px;
+  max-width: 460px;
+}
+
+.duel-card[data-compact='true'] .duel-title {
+  font-size: 24px;
+}
+
+.duel-card[data-compact='true'] .duel-lead {
+  font-size: 16px;
+}
+
+.duel-card[data-compact='true'] .duel-tug {
+  height: 30px;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .slot .duel-header {
+    width: min(100%, 560px);
+    margin-top: 0;
+  }
+
+  .slot .duel-card {
+    gap: 4px;
+  }
+
+  .slot .duel-title {
+    font-size: 24px;
+  }
+
+  .slot .duel-lead {
+    font-size: 16px;
+  }
+
+  .slot .duel-tug {
+    height: 30px;
+  }
+
+  .play-panel.duel-panel[data-stick='false'] .button-area[data-count] .action-button {
+    width: clamp(110px, 48vmin, 190px);
+    height: clamp(110px, 48vmin, 190px);
+  }
+
+  .slot .duel-panel .countdown-big .countdown-track {
+    height: 14px;
+  }
+
+  .slot .duel-panel .countdown-big .countdown-seconds {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-tug-own {
+    transition: none;
+  }
+}

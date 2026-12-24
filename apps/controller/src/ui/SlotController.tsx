@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react';
 import { CHARACTER_NAMES } from '@chaos-party/minigame-sdk';
 import { PLAYER_SLOTS, type CharacterId, type PlayerInfo } from '@chaos-party/protocol';
 import { createMoveSender } from '../input/moveSender.ts';
+import { describeDuel } from '../board/duel.ts';
 import { describeLobby, describeSeats } from '../lobby/view.ts';
 import { describePlay } from '../minigame/view.ts';
 import type { SlotIntent } from '../net/client.ts';
@@ -13,6 +14,7 @@ import { BoardPanel } from './BoardPanel.tsx';
 import { StatusBar } from './board.tsx';
 import { CharacterPortrait } from './CharacterPortrait.tsx';
 import { readableTextColor } from './color.ts';
+import { DuelCard } from './duel.tsx';
 import { FinalCard, PauseCard } from './final.tsx';
 import { Joystick } from './Joystick.tsx';
 import { CharacterLobby } from './lobby.tsx';
@@ -106,6 +108,9 @@ export function SlotController({
       {screen === 'wait' && <WaitPanel />}
       {screen === 'play' && context && (
         <PlayPanel context={context} send={send} slot={player.slot} />
+      )}
+      {screen === 'duel' && context && (
+        <DuelPanel context={context} send={send} slot={player.slot} />
       )}
       {screen === 'minigame' && minigame && (
         <div className="panel minigame-panel" data-testid="minigame-panel">
@@ -234,6 +239,40 @@ function WaitPanel() {
         <i />
       </span>
       <p className="panel-lead ui-text">Schau auf den großen Bildschirm!</p>
+    </div>
+  );
+}
+
+/** Münzklau-Duell (CHAOS-262): Karte oben, darunter ein großer Knopf (Opfer mit Schild: zwei). */
+function DuelPanel({ context, slot, send }: PanelProps) {
+  const view = describeDuel(context);
+  if (!view) return null;
+  const { buttons } = describePlay(context);
+  return (
+    <div
+      className="panel play-panel play-minigame duel-panel"
+      data-testid="duel-panel"
+      data-stick="false"
+      data-stage={view.stage}
+    >
+      <div className="play-header duel-header">
+        <DuelCard view={view} context={context} />
+      </div>
+      <div className="button-area" data-count={buttons.length}>
+        {buttons.map(({ button, label }) => (
+          <ActionButton
+            key={button}
+            button={button}
+            label={label}
+            onPress={() => {
+              send({ type: 'press', slot, button });
+            }}
+            onRelease={() => {
+              send({ type: 'release', slot, button });
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

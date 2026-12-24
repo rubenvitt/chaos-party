@@ -21,6 +21,9 @@ export interface ActivePrompt {
   readonly totalMs: number | null;
 }
 
+/** Nur die Frist: reicht für den Balken (auch beim Münzklau-Duell, CHAOS-262). */
+export type PromptClock = Pick<ActivePrompt, 'deadlineAt' | 'totalMs'>;
+
 /**
  * Prompt aus einem neuen Kontext übernehmen. `previous` ist der bisherige Prompt
  * desselben Slots; bei gleicher ID bleibt die volle Länge erhalten, die Frist wird
@@ -40,13 +43,13 @@ export function activatePrompt(
 }
 
 /** Verbleibende Zeit in ms (nie negativ) oder `null` ohne Frist. */
-export function remainingAt(prompt: ActivePrompt, now: number): number | null {
+export function remainingAt(prompt: PromptClock, now: number): number | null {
   if (prompt.deadlineAt === null) return null;
   return Math.max(0, prompt.deadlineAt - now);
 }
 
 /** Füllstand des Balkens 0…1 (1 = volle Zeit) oder `null` ohne Frist. */
-export function countdownFraction(prompt: ActivePrompt, now: number): number | null {
+export function countdownFraction(prompt: PromptClock, now: number): number | null {
   const left = remainingAt(prompt, now);
   if (left === null) return null;
   const total = prompt.totalMs ?? 0;

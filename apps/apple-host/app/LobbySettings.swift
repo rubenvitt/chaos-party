@@ -397,6 +397,17 @@ func launchRapidFire(_ arguments: [String], environment: [String: String]) -> St
     return value.isEmpty ? nil : value
 }
 
+/// `--muenzklau-duell=<wert>` (`an`, `aus`; ohne Wert `an`) oder die Umgebungsvariable `MUENZKLAU_DUELL`:
+/// Münzklau als Drück-Duell (CHAOS-262), wie `MUENZKLAU_DUELL` am PC-Server. Der Startparameter geht vor der
+/// Umgebungsvariable; `nil` = Standard (an). Geht als `stealDuel` an `HostEnv` (`parseStealDuel`).
+func launchStealDuel(_ arguments: [String], environment: [String: String]) -> String? {
+    if let arg = arguments.last(where: { $0 == "--muenzklau-duell" || $0.hasPrefix("--muenzklau-duell=") }) {
+        return arg == "--muenzklau-duell" ? "an" : String(arg.dropFirst("--muenzklau-duell=".count))
+    }
+    let value = environment["MUENZKLAU_DUELL"]?.trimmingCharacters(in: .whitespaces) ?? ""
+    return value.isEmpty ? nil : value
+}
+
 /// `--minispiele=pump-duell,pump-solo,pump-riese`: nur Test und Vorführung (CHAOS-230). Ersetzt die Rotation der
 /// Partien durch genau diese Minispiele, etwa um die Team-Ansage der Testspiele aus CHAOS-89 am Mac oder auf der
 /// Apple TV zu zeigen (mit `--bild=` auch als Bild). Geht als `debugMinigames` an `HostEnv`; Unbekanntes loggt

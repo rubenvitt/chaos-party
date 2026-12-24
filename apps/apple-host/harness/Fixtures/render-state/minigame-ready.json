@@ -236,7 +236,8 @@
           "active": true
         }
       ],
-      "tailwind": null
+      "tailwind": null,
+      "duel": null
     },
     "camera": {
       "pos": [

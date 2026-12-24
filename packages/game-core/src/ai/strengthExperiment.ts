@@ -85,6 +85,7 @@ export const HUMAN_PROXIES: Readonly<Record<HumanLevel, HumanProxy>> = {
       reactionDelayMs: { medianMs: 2300, sigma: 0.45, minMs: 800 },
       decisionMs: [1500, 4500],
       readyMs: [1500, 4500],
+      mashRate: 4,
     },
   },
   typisch: {
@@ -100,6 +101,7 @@ export const HUMAN_PROXIES: Readonly<Record<HumanLevel, HumanProxy>> = {
       reactionDelayMs: { medianMs: 1500, sigma: 0.4, minMs: 600 },
       decisionMs: [1500, 4500],
       readyMs: [1500, 4500],
+      mashRate: 6,
     },
   },
   stark: {
@@ -115,6 +117,7 @@ export const HUMAN_PROXIES: Readonly<Record<HumanLevel, HumanProxy>> = {
       reactionDelayMs: { medianMs: 1100, sigma: 0.3, minMs: 500 },
       decisionMs: [800, 2500],
       readyMs: [800, 2500],
+      mashRate: 8,
     },
   },
 };
