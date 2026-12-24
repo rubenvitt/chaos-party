@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { StickCrank } from '../../packages/minigame-kit/src/crank.ts';
 import { expect, test } from './fixtures/test.ts';
 import { FakeSession, FAKE_TOKEN, PROTOCOL_VERSION, VALID_CODE } from './fixtures/fakeSession.ts';
 import { centerOf, TouchScreen } from './fixtures/touch.ts';
@@ -336,4 +337,58 @@ test('Code-Eingabe bietet iPhone/iPad an; iPad tritt mit seats 2 bei, Neuladen p
     type: 'reconnect',
     sessionToken: FAKE_TOKEN,
   });
+});
+
+/**
+ * Kurbel-Spiele (CHAOS-99): Alle vier Daumen kreisen gleichzeitig in der kleinsten Zone, die es
+ * gibt. Aus den gesendeten Stick-Stellungen muss die Kurbel des Baukastens die echten
+ * Umdrehungen lesen, mit Vorzeichen, auch wenn der Kreis klein ist oder neben dem Aufsetzpunkt
+ * liegt (der Ring springt zum Daumen, nicht zur Mitte seines Kreises).
+ */
+test('vier Zonen: alle kurbeln gleichzeitig, jede Umdrehung zählt', async ({ page }) => {
+  const touch = await TouchScreen.create(page);
+  await joinAndPlay(page, touch, 4);
+  const TURNS = 3;
+  /** Drehrichtung auf dem Schirm (Drehung der Zone ändert den Drehsinn nicht), Radius, Versatz. */
+  const thumbs = [
+    { slot: 1, way: 1, radius: 30, start: 'mitte' },
+    { slot: 2, way: -1, radius: 30, start: 'mitte' },
+    { slot: 3, way: 1, radius: 18, start: 'rand' },
+    { slot: 4, way: -1, radius: 24, start: 'rand' },
+  ] as const;
+  const circles = [];
+  for (const thumb of thumbs) {
+    const middle = await centerOf(zone(page, thumb.slot).getByTestId('joystick'));
+    const rim = { x: middle.x, y: middle.y - thumb.radius };
+    await touch.down(thumb.slot, thumb.start === 'mitte' ? middle : rim);
+    circles.push({ ...thumb, middle });
+  }
+  const PER_TURN = 16;
+  for (let step = 0; step <= TURNS * PER_TURN; step++) {
+    const targets = new Map(
+      circles.map(({ slot, way, radius, middle }) => {
+        const angle = (step / PER_TURN) * Math.PI * 2 * way;
+        const at = {
+          x: middle.x + Math.sin(angle) * radius,
+          y: middle.y - Math.cos(angle) * radius,
+        };
+        return [slot, at] as const;
+      }),
+    );
+    await touch.moveAll(targets, 1);
+    // Der Controller sendet höchstens 30 Stellungen je Sekunde; so kurbelt man etwa 1,5/s.
+    await page.waitForTimeout(40);
+  }
+  await touch.upAll();
+  await expect.poll(() => lastMove(4)).toMatchObject({ x: 0, y: 0 });
+
+  for (const { slot, way } of thumbs) {
+    const crank = new StickCrank();
+    const moves = fake.ofType('move').filter((move) => move.slot === slot);
+    // Das Loslassen am Ende (Sprung zur Mitte) gehört nicht zum Kurbeln.
+    for (const { x, y } of moves.slice(0, -1)) crank.move(x, y);
+    crank.step(1 / 60);
+    expect(crank.turns * way, `Zone ${String(slot)}`).toBeGreaterThan(TURNS - 0.6);
+    expect(crank.turns * way, `Zone ${String(slot)}`).toBeLessThan(TURNS + 0.4);
+  }
 });

@@ -79,6 +79,16 @@ import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
 import { EULEN_STARREN_INFO } from './eulen-starren/info.ts';
 import { TIERFOTO_INFO } from './tierfoto/info.ts';
 import { HEISSE_KARTOFFEL_INFO } from './heisse-kartoffel/info.ts';
+import { LUFTMATRATZE_INFO } from './luftmatratze/info.ts';
+import { KURBELRADIO_INFO } from './kurbelradio/info.ts';
+import { MUEHLRAD_MEHL_INFO } from './muehlrad-mehl/info.ts';
+import { MARSHMALLOW_FEUER_INFO } from './marshmallow-feuer/info.ts';
+import { RUEBENZIEHEN_INFO } from './ruebenziehen/info.ts';
+import { SCHAUMSCHLAEGER_INFO } from './schaumschlaeger/info.ts';
+import { ZAEHNEPUTZ_WETTE_INFO } from './zaehneputz-wette/info.ts';
+import { HEISSLUFT_KORRIDOR_INFO } from './heissluft-korridor/info.ts';
+import { WASSERBOMBEN_INFO } from './wasserbomben/info.ts';
+import { KREISEL_KAMPF_INFO } from './kreisel-kampf/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 export * from './catalog.ts';
@@ -243,6 +253,28 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
     HEISSE_KARTOFFEL_INFO.id,
     () => import('./heisse-kartoffel/index.ts').then((m) => m.heisseKartoffel),
   ],
+  [LUFTMATRATZE_INFO.id, () => import('./luftmatratze/index.ts').then((m) => m.luftmatratze)],
+  [KURBELRADIO_INFO.id, () => import('./kurbelradio/index.ts').then((m) => m.kurbelradio)],
+  [MUEHLRAD_MEHL_INFO.id, () => import('./muehlrad-mehl/index.ts').then((m) => m.muehlradMehl)],
+  [
+    MARSHMALLOW_FEUER_INFO.id,
+    () => import('./marshmallow-feuer/index.ts').then((m) => m.marshmallowFeuer),
+  ],
+  [RUEBENZIEHEN_INFO.id, () => import('./ruebenziehen/index.ts').then((m) => m.ruebenziehen)],
+  [
+    SCHAUMSCHLAEGER_INFO.id,
+    () => import('./schaumschlaeger/index.ts').then((m) => m.schaumschlaeger),
+  ],
+  [
+    ZAEHNEPUTZ_WETTE_INFO.id,
+    () => import('./zaehneputz-wette/index.ts').then((m) => m.zaehneputzWette),
+  ],
+  [
+    HEISSLUFT_KORRIDOR_INFO.id,
+    () => import('./heissluft-korridor/index.ts').then((m) => m.heissluftKorridor),
+  ],
+  [WASSERBOMBEN_INFO.id, () => import('./wasserbomben/index.ts').then((m) => m.wasserbomben)],
+  [KREISEL_KAMPF_INFO.id, () => import('./kreisel-kampf/index.ts').then((m) => m.kreiselKampf)],
   // Testspiele der Spielformen (CHAOS-89).
   [PUMP_DUELL_INFO.id, () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   [PUMP_SOLO_INFO.id, () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

@@ -73,6 +73,16 @@ import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
 import { EULEN_STARREN_INFO } from './eulen-starren/info.ts';
 import { TIERFOTO_INFO } from './tierfoto/info.ts';
 import { HEISSE_KARTOFFEL_INFO } from './heisse-kartoffel/info.ts';
+import { LUFTMATRATZE_INFO } from './luftmatratze/info.ts';
+import { KURBELRADIO_INFO } from './kurbelradio/info.ts';
+import { MUEHLRAD_MEHL_INFO } from './muehlrad-mehl/info.ts';
+import { MARSHMALLOW_FEUER_INFO } from './marshmallow-feuer/info.ts';
+import { RUEBENZIEHEN_INFO } from './ruebenziehen/info.ts';
+import { SCHAUMSCHLAEGER_INFO } from './schaumschlaeger/info.ts';
+import { ZAEHNEPUTZ_WETTE_INFO } from './zaehneputz-wette/info.ts';
+import { HEISSLUFT_KORRIDOR_INFO } from './heissluft-korridor/info.ts';
+import { WASSERBOMBEN_INFO } from './wasserbomben/info.ts';
+import { KREISEL_KAMPF_INFO } from './kreisel-kampf/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -146,6 +156,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   EULEN_STARREN_INFO,
   TIERFOTO_INFO,
   HEISSE_KARTOFFEL_INFO,
+  LUFTMATRATZE_INFO,
+  KURBELRADIO_INFO,
+  MUEHLRAD_MEHL_INFO,
+  MARSHMALLOW_FEUER_INFO,
+  RUEBENZIEHEN_INFO,
+  SCHAUMSCHLAEGER_INFO,
+  ZAEHNEPUTZ_WETTE_INFO,
+  HEISSLUFT_KORRIDOR_INFO,
+  WASSERBOMBEN_INFO,
+  KREISEL_KAMPF_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -223,6 +243,16 @@ export const ROTATION: readonly string[] = [
   EULEN_STARREN_INFO.id,
   TIERFOTO_INFO.id,
   HEISSE_KARTOFFEL_INFO.id,
+  LUFTMATRATZE_INFO.id,
+  KURBELRADIO_INFO.id,
+  MUEHLRAD_MEHL_INFO.id,
+  MARSHMALLOW_FEUER_INFO.id,
+  RUEBENZIEHEN_INFO.id,
+  SCHAUMSCHLAEGER_INFO.id,
+  ZAEHNEPUTZ_WETTE_INFO.id,
+  HEISSLUFT_KORRIDOR_INFO.id,
+  WASSERBOMBEN_INFO.id,
+  KREISEL_KAMPF_INFO.id,
 ];
 
 /**

@@ -30,6 +30,16 @@ import { EULEN_BOT_ADAPTER } from '../eulen-starren/bot.ts';
 import { EULEN_STARREN_INFO } from '../eulen-starren/info.ts';
 import { KARTOFFEL_BOT_ADAPTER } from '../heisse-kartoffel/bot.ts';
 import { HEISSE_KARTOFFEL_INFO } from '../heisse-kartoffel/info.ts';
+import { RADIO_BOT_ADAPTER } from '../kurbelradio/bot.ts';
+import { KURBELRADIO_INFO } from '../kurbelradio/info.ts';
+import { MATRATZE_BOT_ADAPTER } from '../luftmatratze/bot.ts';
+import { LUFTMATRATZE_INFO } from '../luftmatratze/info.ts';
+import { RUEBEN_BOT_ADAPTER } from '../ruebenziehen/bot.ts';
+import { RUEBENZIEHEN_INFO } from '../ruebenziehen/info.ts';
+import { BOMBEN_BOT_ADAPTER } from '../wasserbomben/bot.ts';
+import { WASSERBOMBEN_INFO } from '../wasserbomben/info.ts';
+import { HEISSLUFT_BOT_ADAPTER } from '../heissluft-korridor/bot.ts';
+import { HEISSLUFT_KORRIDOR_INFO } from '../heissluft-korridor/info.ts';
 import { FOTO_BOT_ADAPTER } from '../tierfoto/bot.ts';
 import { TIERFOTO_INFO } from '../tierfoto/info.ts';
 import { FROSCH_BOT_ADAPTER } from '../frosch-chor/bot.ts';
@@ -107,6 +117,11 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Popcorn-Topf', () => slowSeatFactor(POPCORN_TOPF_INFO, POPCORN_BOT_ADAPTER)],
   ['Eulen-Starren', () => slowSeatFactor(EULEN_STARREN_INFO, EULEN_BOT_ADAPTER)],
   ['Heiße Kartoffel', () => slowSeatFactor(HEISSE_KARTOFFEL_INFO, KARTOFFEL_BOT_ADAPTER)],
+  ['Kurbelradio', () => slowSeatFactor(KURBELRADIO_INFO, RADIO_BOT_ADAPTER)],
+  ['Luftmatratze', () => slowSeatFactor(LUFTMATRATZE_INFO, MATRATZE_BOT_ADAPTER)],
+  ['Rübenziehen', () => slowSeatFactor(RUEBENZIEHEN_INFO, RUEBEN_BOT_ADAPTER)],
+  ['Wasserbomben-Füllen', () => slowSeatFactor(WASSERBOMBEN_INFO, BOMBEN_BOT_ADAPTER)],
+  ['Heißluft-Korridor', () => slowSeatFactor(HEISSLUFT_KORRIDOR_INFO, HEISSLUFT_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

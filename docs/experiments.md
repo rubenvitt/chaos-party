@@ -3564,3 +3564,61 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 108–186 ms, am langsamsten Popcorn-Topf. Das liegt im Bereich der Wellen 3 und 4 (104–187 ms, andere Läufe). Draw Calls 183–356, am meisten Maulwurf-Beet. Feste Grafikstufe `niedrig` nicht gesondert gemessen. Bildrate auf echter GPU: offen (Gerätecheckliste §58).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 58 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §58).
+
+## EXP-056: Familien-Welle 6 „Pumpen, Kurbeln, Dosieren“ – zehn Minispiele (2026-12-24, CHAOS-99)
+
+**Hypothese / gewünschtes Spielerlebnis:** Pumpen und Kurbeln fühlt sich gut an, solange nicht das schnellste Hämmern gewinnt. Jedes Spiel fragt etwas anderes: ganzer Hub oder flicken, welches Tempo, wann zubinden, welche Seite, wann aufhören zu ziehen, wie hoch beim Klingeln, wo putzen, wie viel Gas, wie voll, wie weit aufziehen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Je Spiel tritt mindestens ein Bot an, der nur hämmert, dauerhaft hält oder so schnell wie möglich kurbelt.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei), Siegfaktor eines um 100 ms verzögerten Bots (150 Seeds), Zeilen Spielcode.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 58 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-051 Luftmatratze | 18 % | 3 % | 24,4 | 4 % | 73 % | 0,00 (Dauerdrücken (halbe Hübe)) | 1,00 / 1,00 | 426 |
+| MG-052 Kurbelradio | 4 % | 4 % | 4,0 | 1 % | 81 % | 1,07 (Dauerdrücken (ohne Wirkung)) | 1,00 / 1,00 | 454 |
+| MG-053 Mühlrad-Mehl | 1 % | 9 % | 10,7 | 4 % | 83 % | 0,49 (Gierig (ab 95)) | 1,00 / 0,94 | 480 |
+| MG-054 Marshmallow-Feuer | 9 % | 7 % | 8,9 | 5 % | 93 % | 0,04 (Pustet stur im Takt) | 1,00 / 0,94 | 428 |
+| MG-055 Rübenziehen | 0 % | 4 % | 10,0 | 2 % | 84 % | 0,21 (Zieht sauber, hört nie auf) | 1,00 / 0,94 | 462 |
+| MG-056 Schaumschläger | 5 % | 7 % | 1,2 | 17 % | 35 % | 1,11 (Dauerdrücken (ohne Wirkung)) | 0,81 / 0,63 | 420 |
+| MG-057 Zähneputz-Wette | 6 % | 10 % | 9,0 | 4 % | 82 % | 1,00 (Dauerdrücken (ohne Wirkung)) | 1,00 / 0,88 | 494 |
+| MG-058 Heißluft-Korridor | 2 % | 7 % | 3,7 | 5 % | 47 % | 0,00 (Dauerdrücken (Brenner stottert)) | 1,00 / 0,94 | 454 |
+| MG-059 Wasserbomben-Füllen | 1 % | 11 % | 10,4 | 11 % | 49 % | 0,47 (Wirft blind mit 90 %) | 1,00 / 0,81 | 515 |
+| MG-060 Kreisel-Kampf | 4 % | 23 % | 3,2 | 21 % | 49 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 0,69 / 0,56 | 535 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Beim Kurbelradio gewinnt der Neuling nur 1 % (die Untergrenze 2 % liegt im Vertrauensbereich); das ist das härteste Spiel für Schwächere.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil):
+
+| Spiel | Siegfaktor |
+| --- | --- |
+| Kurbelradio | 0,42 |
+| Luftmatratze | 0,85 |
+| Rübenziehen | 0,82 |
+| Wasserbomben-Füllen | 0,57 |
+| Heißluft-Korridor | 0,55 |
+
+`checks/latency.test.ts` hält mindestens 0,4 je Spiel fest. Das Kurbelradio liegt nur knapp darüber; die übrigen fünf Spiele sind nicht gemessen.
+
+**Verworfene Fassungen** (Siegfaktor 1,00 = fair, Grenze 1,50):
+- **Mühlrad-Mehl:** Lauter kleine Säcke gewannen (3,0). Gewählt: Unter 40 Kilo nimmt der Müller nichts, ab 90 gibt es 25 extra.
+- **Rübenziehen:** Wer nie aufhörte zu ziehen, gewann (2,95). Gewählt: 2 s Sturz und kräftiges Zurückrutschen.
+- **Kreisel-Kampf:** „Zu viel Schwung macht wacklig“ aus der Skizze half nicht, Überdrehen gewann trotzdem (2,9). Gewählt: Über dem Strich klemmt die Schnur und der Schwung ist weg; zurückdrehen geht.
+- **Zähneputz-Wette:** Wer nur Monster jagte, gewann (2,85). Gewählt: Ein Stupser bringt nur 1 Punkt.
+- **Marshmallow-Feuer:** Fast jede zweite Partie endete unentschieden (52 %). Gewählt: Punkte nach Nähe zum idealen Goldton je Seite.
+- **Kurbelradio:** Der Zuschlag für das erste Radio am neuen Sender ging immer an die schnellere Leitung (Siegfaktor 0,02). Gewählt: Wer höchstens 0,2 s später da ist, bekommt ihn auch, und nach dem Wechsel gibt es 1,1 s Zeit zum Umstellen. Außerdem liest der Bot den Zeiger erst ab, wenn die Kurbel eingependelt ist; vorher schaukelte sich eine verspätete Leitung auf.
+- **Wasserbomben-Füllen:** Mit 100 ms Verspätung 0,31. Gewählt: breiterer Spritzer, und der Ballon platzt frühestens knapp über „prall“.
+
+**Abweichungen von der Skizze:** In der Luftmatratze wandert das Leck nicht, sondern wächst, und Flicken macht es dicht. Im Kurbelradio zählt das passende Tempo statt des Ladens. Der Marshmallow hat vier Seiten. Im Kreisel-Kampf klemmt die Schnur, statt dass der Kreisel eiert.
+
+**Subjektive Fragen an den Spieltest:** Fühlen sich die drei Kurbelspiele verschieden an? Merkt man ohne Erklärung, dass Hämmern nichts bringt? Ist das Kurbeln am geteilten iPad angenehm oder anstrengend? Ärgert der überschwappende Schaum oder freut man sich über das Geschenk?
+
+**Grenze der Messung:** Der Bot-Daumen kreist sauberer als ein Mensch. Ob Kurbeln mit echten Daumen in einer kleinen Zone klappt, zeigt erst das Gerät; im Browser ist es mit vier simulierten Fingern zugleich geprüft (`ipad-zonen.spec.ts`). Profi-Bots gewinnen Marshmallow-Feuer in 93 % der Partien. Die Verspätung ist simuliert.
+
+@@PERF@@
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 68 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §59).

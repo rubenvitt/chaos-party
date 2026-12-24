@@ -1124,3 +1124,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | RR6 | Ampel-Raser, Popcorn-Topf am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
 | RR7 | iPad-Zone: Farbklatsch, Maulwurf-Beet | In beiden Zonen gleichzeitig bedienbar | | Video |
 | RR8 | Mac-App mit `--autostart --minispiele=maulwurf-beet,wasserpistolen-duell,ampel-raser,farbklatsch,fliegenklatsche,popcorn-topf,eulen-starren,tierfoto,heisse-kartoffel --bild=/tmp/rr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rr-mg-*-play.png` |
+
+## 59. Welle 6 „Pumpen, Kurbeln, Dosieren“: zehn neue Minispiele (für CHAOS-99)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-99 · **Experiment:** EXP-056
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, fünf Spiele mit 100 ms Verspätung, Kurbeln in vier iPad-Zonen zugleich (Chromium, simulierte Finger), Linux-Bildbaselines (Szene und Anleitung). **Nicht** geprüft: Kurbeln mit echten Daumen, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| PK1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Luftmatratze, Kurbelradio, Mühlrad-Mehl, Marshmallow-Feuer, Rübenziehen, Schaumschläger, Zähneputz-Wette, Heißluft-Korridor, Wasserbomben-Füllen, Kreisel-Kampf) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| PK2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Kurbelradio, Schaumschläger und Kreisel-Kampf | | Notiz |
+| PK3 | iPhone: Kurbelradio, Schaumschläger, Kreisel-Kampf | Kreise in beide Richtungen zählen sauber, der Daumen rutscht nicht aus dem Ring, nach einer Partie tut nichts weh | | Video |
+| PK4 | Geteiltes iPad mit zwei und mit vier Zonen: dieselben drei Spiele | In jeder Zone zählt jede Umdrehung, auch bei kleinen Kreisen; niemand stößt an die Hand der Nachbarin | | Video |
+| PK5 | Luftmatratze und Rübenziehen: eine Person hämmert, eine zieht mit Rhythmus | Der Rhythmus gewinnt klar, und man merkt schnell warum | | Notiz |
+| PK6 | Mühlrad-Mehl, Marshmallow-Feuer, Heißluft-Korridor, Wasserbomben-Füllen am iPhone | A lange halten klappt; kein Kontextmenü, keine Textauswahl | | Video |
+| PK7 | Kurbelradio, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| PK8 | Mac-App mit `--autostart --minispiele=luftmatratze,kurbelradio,muehlrad-mehl,marshmallow-feuer,ruebenziehen,schaumschlaeger,zaehneputz-wette,heissluft-korridor,wasserbomben,kreisel-kampf --bild=/tmp/pk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/pk-mg-*-play.png` |

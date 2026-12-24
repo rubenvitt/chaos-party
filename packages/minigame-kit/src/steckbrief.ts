@@ -19,6 +19,8 @@ export const KERNVERBEN = [
   'timen',
   'reagieren',
   'pumpen',
+  'kurbeln',
+  'dosieren',
   'rennen',
   'merken',
   'zocken',

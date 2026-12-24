@@ -10,6 +10,7 @@ export * from './arena.ts';
 export * from './bank.ts';
 export * from './bots.ts';
 export * from './clock.ts';
+export * from './crank.ts';
 export * from './geometry.ts';
 export * from './hazards.ts';
 export * from './highlights.ts';
