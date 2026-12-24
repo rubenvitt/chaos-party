@@ -456,3 +456,46 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Katzenbrett | 459 |
 
 Ø 552, Ziel ≤ 500. Darüber liegen Tablett-Kellner, Steinmännchen, Vier-Arm-Waage, Neige-Labyrinth, Jonglier-Robo, Spielzeugkran: Sie haben neben dem Balancieren eine zweite Regel (Tische, Wind, Gegengewichte, Löcher, Ente, Laster) mit eigenen Requisiten und einem Bot, der sie versteht.
+
+## Nachtrag 13 (2026-12-24, CHAOS-102): Bausteine aus Welle 9
+
+**Anlass.** Die Familie „Rennen & Parcours“ braucht eine Strecke mit Fortschritt, eine Zielreihenfolge und ein Bild, in dem vier Leute auf einer langen Strecke erkennbar bleiben.
+
+| Baustein | Was er übernimmt |
+| --- | --- |
+| `RaceRules` (`course.ts`) | Fortschritt werten und Zieleinlauf: Nur der Erste bekommt die volle Strecke, alle anderen zählen mit dem Stand beim Zieleinlauf |
+| `gapToLead` (`course.ts`) | Rückstand auf den Ersten, Grundlage für die kleine Aufholhilfe je Spiel |
+| `pullAlong` (`course.ts`) | Zieht mit, wer aus dem Bild fallen würde; geschenkte Meter zählen nicht |
+| `squeeze` (`course.ts`), `LaneView` (`babylon/course.ts`) | Eigene Bahnen: Jede rollt für sich, Abstände sind im Bild gestaucht |
+| `GroupView` (`babylon/course.ts`) | Gemeinsame Strecke: eine Bildmitte für alle, dazu gehört `pullAlong` |
+| `goalArch`, `goalLine`, `showAt` (`babylon/course.ts`) | Zielbogen, Ziellinie, Streckenteile nur im sichtbaren Bereich |
+
+**Kamera für vier auf einer Strecke.** Drei Lösungen, je nach Spiel:
+
+| Lösung | Wann | Spiele |
+| --- | --- | --- |
+| Eigene Bahnen mit gestauchten Abständen (`LaneView`) | Man stört sich nicht auf der Strecke | Schneckenrennen, Wasserrutsche, Aufzieh-Wettlauf, Fassläufer |
+| Mitfahrende Sicht mit Mitziehen (`GroupView`) | Alle teilen sich Weg und Hindernisse | Kletterbaum, Klopapier-Abhang |
+| Pendeln oder Rundkurs in einem stehenden Bild | Die Strecke lässt sich falten | Bach-Hüpfen, Rolltreppen-Chaos, Ameisenstraße, Gartenparcours, Krebsgang |
+
+Ein geteiltes Bild mit vier Kameras ist verworfen: Es viertelt die Fläche am Fernseher und vervielfacht die Zeichenaufrufe. Die Babylon-Kamera bleibt überall stehen, bewegt wird die Strecke. So gilt dieselbe Lösung ohne Änderung im Apple-Host.
+
+**Was kein Baustein wurde.** Wie man vorankommt und was einen aufhält, rechnet jedes Spiel selbst (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Schneckenrennen | 484 |
+| Bach-Hüpfen | 568 |
+| Rolltreppen-Chaos | 481 |
+| Kletterbaum | 582 |
+| Ameisenstraße | 528 |
+| Klopapier-Abhang | 528 |
+| Wasserrutsche | 502 |
+| Gartenparcours | 554 |
+| Krebsgang | 509 |
+| Aufzieh-Wettlauf | 554 |
+| Fassläufer | 480 |
+
+Ø 525, Ziel ≤ 500. Deutlich darüber liegen Bach-Hüpfen, Kletterbaum, Ameisenstraße, Klopapier-Abhang, Gartenparcours, Aufzieh-Wettlauf: Sie haben neben dem Rennen eine zweite Regel (Schildkröten, Nüsse, Bau, Papier, Rechen, Hügel) mit eigenen Requisiten und einem Bot, der sie versteht.

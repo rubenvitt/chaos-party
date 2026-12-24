@@ -6,6 +6,7 @@
 export * from './arena.ts';
 export * from './badges.ts';
 export * from './camera.ts';
+export * from './course.ts';
 export * from './crosshair.ts';
 export * from './figures.ts';
 export * from './pawn.ts';

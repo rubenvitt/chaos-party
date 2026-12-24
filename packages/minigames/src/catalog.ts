@@ -67,6 +67,7 @@ import { EICHHOERNCHEN_SCHANZE_INFO } from './eichhoernchen-schanze/info.ts';
 import { MAULWURF_BEET_INFO } from './maulwurf-beet/info.ts';
 import { WASSERPISTOLEN_DUELL_INFO } from './wasserpistolen-duell/info.ts';
 import { AMPEL_RASER_INFO } from './ampel-raser/info.ts';
+import { FASSLAEUFER_INFO } from './fasslaeufer/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -103,6 +104,16 @@ import { JONGLIER_ROBO_INFO } from './jonglier-robo/info.ts';
 import { STELZENLAUF_INFO } from './stelzenlauf/info.ts';
 import { SPIELZEUGKRAN_INFO } from './spielzeugkran/info.ts';
 import { KATZENBRETT_INFO } from './katzenbrett/info.ts';
+import { SCHNECKENRENNEN_INFO } from './schneckenrennen/info.ts';
+import { BACH_HUEPFEN_INFO } from './bach-huepfen/info.ts';
+import { ROLLTREPPEN_CHAOS_INFO } from './rolltreppen-chaos/info.ts';
+import { KLETTERBAUM_INFO } from './kletterbaum/info.ts';
+import { AMEISENSTRASSE_INFO } from './ameisenstrasse/info.ts';
+import { KLOPAPIER_ABHANG_INFO } from './klopapier-abhang/info.ts';
+import { WASSERRUTSCHE_INFO } from './wasserrutsche/info.ts';
+import { GARTENPARCOURS_INFO } from './gartenparcours/info.ts';
+import { KREBSGANG_INFO } from './krebsgang/info.ts';
+import { AUFZIEH_WETTLAUF_INFO } from './aufzieh-wettlauf/info.ts';
 import { WACKELTURM_INFO } from './wackelturm/info.ts';
 
 /** Vielfalts-Steckbriefe (ADR-021): rein, auch für Server und Rotation (CHAOS-85). */
@@ -206,6 +217,17 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   STELZENLAUF_INFO,
   SPIELZEUGKRAN_INFO,
   KATZENBRETT_INFO,
+  SCHNECKENRENNEN_INFO,
+  BACH_HUEPFEN_INFO,
+  ROLLTREPPEN_CHAOS_INFO,
+  KLETTERBAUM_INFO,
+  AMEISENSTRASSE_INFO,
+  KLOPAPIER_ABHANG_INFO,
+  WASSERRUTSCHE_INFO,
+  GARTENPARCOURS_INFO,
+  KREBSGANG_INFO,
+  AUFZIEH_WETTLAUF_INFO,
+  FASSLAEUFER_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -313,6 +335,17 @@ export const ROTATION: readonly string[] = [
   STELZENLAUF_INFO.id,
   SPIELZEUGKRAN_INFO.id,
   KATZENBRETT_INFO.id,
+  SCHNECKENRENNEN_INFO.id,
+  BACH_HUEPFEN_INFO.id,
+  ROLLTREPPEN_CHAOS_INFO.id,
+  KLETTERBAUM_INFO.id,
+  AMEISENSTRASSE_INFO.id,
+  KLOPAPIER_ABHANG_INFO.id,
+  WASSERRUTSCHE_INFO.id,
+  GARTENPARCOURS_INFO.id,
+  KREBSGANG_INFO.id,
+  AUFZIEH_WETTLAUF_INFO.id,
+  FASSLAEUFER_INFO.id,
 ];
 
 /**

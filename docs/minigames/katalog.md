@@ -8,7 +8,7 @@ Verworfene Skizzen bleiben mit ✗ und durchgestrichenem Namen stehen, damit Num
 
 Kürzel: Kategorie `Ar` Arcade, `Ph` Physik, `Hy` Hybrid · Bedienung `A`, `AB`, `S` (Stick), `SA`, `SAB` · Spielform `FFA` jeder gegen jeden, `1v3`, `2v2`, `Koop`, `Mikro`.
 
-Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wackelturm, Kuckucks-Klatsche (Rotation), Pump-Parade (Rückfall). Seit CHAOS-79 auch Krümel-Kehraus (Rotation, EXP-023). Kandidaten aus M3: Aufzieh-Takt (Abgleich mit MG-090 in CHAOS-102), Geysir-Gier (Abgleich in CHAOS-104). MG-008 „Laubbläser-Liga“ hatte dieselbe Grundform wie Krümel-Kehraus (Dinge in die eigene Ecke befördern) und ist deshalb verworfen (Nachschub-Runde 1, unten).
+Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wackelturm, Kuckucks-Klatsche (Rotation), Pump-Parade (Rückfall). Seit CHAOS-79 auch Krümel-Kehraus (Rotation, EXP-023). Kandidaten aus M3: Aufzieh-Takt (in MG-090 aufgegangen, CHAOS-102), Geysir-Gier (Abgleich in CHAOS-104). MG-008 „Laubbläser-Liga“ hatte dieselbe Grundform wie Krümel-Kehraus (Dinge in die eigene Ecke befördern) und ist deshalb verworfen (Nachschub-Runde 1, unten).
 
 **Gemeinsame Prüfungen (CHAOS-84):** Bot-Fairness, Vielfalts-Steckbrief und Screenshots je Spiel der Rotation, Regeln in [`pruefungen.md`](pruefungen.md), Messwerte in [`pruefbericht.md`](pruefbericht.md). Begründete Ausnahmen: keine. Die frühere Wackelturm-Ausnahme (Neuling 32 %, Profi 17 %) war ein Bot-Artefakt und ist mit `CHAOS-215` (EXP-039) entfallen.
 
@@ -29,6 +29,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 **Welle 7 „Zielen & Werfen“** (CHAOS-100, 2026-12-24): MG-061 … MG-070 sind alle in der Rotation, keine Skizze verworfen. Vier Zielkreuze auf einem Fleck bleiben am Fernseher lesbar, weil jedes Schild in eine eigene Ecke zeigt. Geschärfte Regeln und Zahlen: EXP-057.
 
 **Welle 8 „Balance & Stapeln“** (CHAOS-101, 2026-12-24): MG-071 … MG-074, MG-076 … MG-080 und die Ersatzskizze MG-209 sind in der Rotation. MG-075 war schon vorher als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 8 einen Endstatus. Jedes Spiel wackelt anders, und man sieht immer, wohin es gleich kippt. Geschärfte Regeln und Zahlen: EXP-059.
+
+**Welle 9 „Rennen & Parcours“** (CHAOS-102, 2026-12-24): MG-081 … MG-090 und die Nachschub-Skizze MG-210 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 9 einen Endstatus. Der M3-Kandidat Aufzieh-Takt ist in MG-090 aufgegangen. Geschärfte Regeln und Zahlen: EXP-060.
 
 ---
 
@@ -165,17 +167,17 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-081 | Schneckenrennen | Ar | AB | A kriecht vorwärts, B zieht ins Haus ein. | Vögel picken nach Schnecken außerhalb des Hauses. |
-| MG-082 | Bach-Hüpfen | Ar | SA | Über Steine durch den Bach hüpfen. | Manche Steine sind Schildkröten und tauchen ab. |
-| MG-083 | Rolltreppen-Chaos | Ar | S | Im Kaufhaus mit Rolltreppen nach oben. | Die Rolltreppen wechseln ohne Vorwarnung die Richtung. |
-| MG-084 | Kletterbaum | Hy | SA | Einen Baum hochklettern, Äste wählen. | Eichhörnchen werfen Nüsse; dünne Äste brechen, dicke sind Umwege. |
-| MG-085 | Ameisenstraße | Ar | S | Winzige Figuren laufen zwischen Ameisen. | Ameisen tragen dich ein Stück mit – manchmal in die falsche Richtung. |
-| MG-086 | Klopapier-Abhang | Ph | S | Eine Klopapierrolle bergab rollen und abwickeln. | Die Rolle wird kleiner und dabei schneller. |
-| MG-087 | Wasserrutsche | Ph | S | Rutschenrennen mit Kurven und Röhren. | Abkürzungen über Spritzer, wer zu schnell ist, fliegt raus. |
-| MG-088 | Gartenparcours | Ar | SA | Parcours über Schlauch, Hecke und Beet. | Wer auf einen Rechen tritt, bekommt den Stiel ins Gesicht. |
-| MG-089 | Krebsgang | Ar | S | Krebse laufen nur seitwärts zum Ziel. | Wellen spülen alle ein Stück zurück. |
-| MG-090 | Aufzieh-Wettlauf | Hy | AB | B zieht die Figur auf (sie steht), A lässt los. | Aufziehen und Laufen schließen sich aus. Überdrehen = Feder springt. |
-| MG-210 | Fassläufer | Ph | AB | Rennen auf rollenden Regentonnen den Hang hinunter. A läuft auf dem Fass (bremst), B springt aufs nächste Fass. | Ohne Laufen rollt das Fass schneller, als du stehen kannst. Wer zu spät springt, landet im Bach. |
+| MG-081 | Schneckenrennen | Ar | AB | A kriecht vorwärts, B zieht ins Haus ein. | Der Schatten eines Vogels zieht sich zusammen. Je knapper du einziehst, desto weiter kullert dein Haus. Manche Vögel drehen wieder ab. · **Rotation** (`schneckenrennen`, CHAOS-102, EXP-060) |
+| MG-082 | Bach-Hüpfen | Ar | SA | Über Steine durch den Bach hüpfen. | Schildkröten tragen nur kurz, tauchen ab und kommen woanders hoch. Auf jedem Stein ist nur für einen Platz. · **Rotation** (`bach-huepfen`, CHAOS-102, EXP-060) |
+| MG-083 | Rolltreppen-Chaos | Ar | S | Im Kaufhaus mit Rolltreppen nach oben. | Die Rolltreppen mischen ihre Richtungen neu und blinken kurz vorher. Oben geht es an der Rutschstange zurück, und alles beginnt von vorn. · **Rotation** (`rolltreppen-chaos`, CHAOS-102, EXP-060) |
+| MG-084 | Kletterbaum | Hy | SA | Einen Baum hochklettern, Äste wählen. | Klettern kostet Kraft, Äste geben sie zurück. Dünne brechen nach einer Weile, vor Nüssen hilft nur Festhalten. · **Rotation** (`kletterbaum`, CHAOS-102, EXP-060) |
+| MG-085 | Ameisenstraße | Ar | S | Winzige Figuren laufen zwischen Ameisen. | Wer in ihre Richtung läuft, fährt auf einer Ameise mit. Die mit Beere bringt dich in den Bau. · **Rotation** (`ameisenstrasse`, CHAOS-102, EXP-060) |
+| MG-086 | Klopapier-Abhang | Ph | S | Eine Klopapierrolle bergab rollen und abwickeln. | Weniger Papier heißt schneller, aber dünne Rollen stolpern über Kiesel. Auf fremden Bahnen wickelst du neues Papier auf. · **Rotation** (`klopapier-abhang`, CHAOS-102, EXP-060) |
+| MG-087 | Wasserrutsche | Ph | S | Rutschenrennen mit Kurven und Röhren. | Im Liegen bist du schnell und fliegst in scharfen Kurven raus. Spritzwasser am Rand gibt Schwung. · **Rotation** (`wasserrutsche`, CHAOS-102, EXP-060) |
+| MG-088 | Gartenparcours | Ar | SA | Parcours über Schlauch, Hecke und Beet. | Rechen schlagen zurück und liegen danach woanders, mit jeder Runde werden es mehr. In der Luft bist du langsamer. · **Rotation** (`gartenparcours`, CHAOS-102, EXP-060) |
+| MG-089 | Krebsgang | Ar | S | Krebse laufen nur seitwärts zum Ziel. | Der Krebs läuft immer quer zum Stick. Wellen spülen alle weg, die sich nicht eingraben. · **Rotation** (`krebsgang`, CHAOS-102, EXP-060) |
+| MG-090 | Aufzieh-Wettlauf | Hy | AB | B zieht die Figur auf (sie steht), A lässt los. | Fester aufgezogen kommt weiter, aber die Feder bricht jedes Mal an einer anderen Stelle. Am Hang rollst du ohne Schwung zurück. Mit dem M3-Kandidaten Aufzieh-Takt zusammengelegt. · **Rotation** (`aufzieh-wettlauf`, CHAOS-102, EXP-060) |
+| MG-210 | Fassläufer | Ph | A | Rennen auf rollenden Regentonnen den Bach hinunter. A läuft auf dem Fass und bremst es. | Die Tonne wird von allein immer schneller. In Reichweite der nächsten Tonne wird der Schritt zum Sprung, und je knapper, desto mehr Schwung bleibt. · **Rotation** (`fasslaeufer`, CHAOS-102, EXP-060) |
 
 ## 10. Gedächtnis & Muster (FFA)
 
@@ -408,6 +410,6 @@ Bei Dubletten-Gruppen mit einem Pilot-Spiel (★) bleibt das Pilot-Spiel.
 | MG-143 / MG-145 | Vergleichen, aber Wissen gegen Wahrnehmungstäuschung |
 | MG-086 / MG-087 / MG-133 | Bergab, aber verschiedene Familien und Fahrweisen |
 
-Die Abgleiche der M3-Kandidaten (Aufzieh-Takt mit MG-090, Geysir-Gier mit MG-104) bleiben bei ihren Wellen (`CHAOS-102`, `CHAOS-104`).
+**Abgleich der M3-Kandidaten:** Aufzieh-Takt ist mit MG-090 zusammengelegt (`CHAOS-102`): Aufzieh-Wettlauf übernimmt Schlüssel und Feder, reines Tippen im Takt gibt es schon im Raupen-Metronom (MG-036). Geysir-Gier mit MG-104 bleibt bei `CHAOS-104`.
 
 **Rubens Lieblinge und Streichungen:** Punkt 6 aus `CHAOS-82` (Katalog sichten) ist noch offen; bisher gibt es keine. Sie fließen in die nächste Runde ein.

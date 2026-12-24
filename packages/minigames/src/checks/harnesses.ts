@@ -184,6 +184,28 @@ import { KRAN_BOT_ADAPTER, KRAN_INTRUDERS } from '../spielzeugkran/bot.ts';
 import { SPIELZEUGKRAN_INFO } from '../spielzeugkran/info.ts';
 import { KATZEN_BOT_ADAPTER, KATZEN_INTRUDERS } from '../katzenbrett/bot.ts';
 import { KATZENBRETT_INFO } from '../katzenbrett/info.ts';
+import { SCHNECKEN_BOT_ADAPTER, SCHNECKEN_INTRUDERS } from '../schneckenrennen/bot.ts';
+import { SCHNECKENRENNEN_INFO } from '../schneckenrennen/info.ts';
+import { BACH_BOT_ADAPTER, BACH_INTRUDERS } from '../bach-huepfen/bot.ts';
+import { BACH_HUEPFEN_INFO } from '../bach-huepfen/info.ts';
+import { ROLL_BOT_ADAPTER, ROLL_INTRUDERS } from '../rolltreppen-chaos/bot.ts';
+import { ROLLTREPPEN_CHAOS_INFO } from '../rolltreppen-chaos/info.ts';
+import { KLETTER_BOT_ADAPTER, KLETTER_INTRUDERS } from '../kletterbaum/bot.ts';
+import { KLETTERBAUM_INFO } from '../kletterbaum/info.ts';
+import { AMEISEN_BOT_ADAPTER, AMEISEN_INTRUDERS } from '../ameisenstrasse/bot.ts';
+import { AMEISENSTRASSE_INFO } from '../ameisenstrasse/info.ts';
+import { KLO_BOT_ADAPTER, KLO_INTRUDERS } from '../klopapier-abhang/bot.ts';
+import { KLOPAPIER_ABHANG_INFO } from '../klopapier-abhang/info.ts';
+import { RUTSCH_BOT_ADAPTER, RUTSCH_INTRUDERS } from '../wasserrutsche/bot.ts';
+import { WASSERRUTSCHE_INFO } from '../wasserrutsche/info.ts';
+import { PARCOURS_BOT_ADAPTER, PARCOURS_INTRUDERS } from '../gartenparcours/bot.ts';
+import { GARTENPARCOURS_INFO } from '../gartenparcours/info.ts';
+import { KREBS_BOT_ADAPTER, KREBS_INTRUDERS } from '../krebsgang/bot.ts';
+import { KREBSGANG_INFO } from '../krebsgang/info.ts';
+import { AUFZIEH_BOT_ADAPTER, AUFZIEH_INTRUDERS } from '../aufzieh-wettlauf/bot.ts';
+import { FASS_BOT_ADAPTER, FASS_INTRUDERS } from '../fasslaeufer/bot.ts';
+import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
+import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
 import { WACKELTURM_INFO } from '../wackelturm/info.ts';
 import { BOT_PROFILES, type BotProfile, type PlayerCount } from '../prototypes/arcade/common.ts';
@@ -843,5 +865,63 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: KATZENBRETT_INFO,
     adapter: KATZEN_BOT_ADAPTER,
     intruders: [dauerDruecker(['a', 'b'], 'Dauerdrücken (tippt nur kurz)'), ...KATZEN_INTRUDERS],
+  }),
+  [SCHNECKENRENNEN_INFO.id]: kitHarness({
+    info: SCHNECKENRENNEN_INFO,
+    adapter: SCHNECKEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (kriecht stur)'), ...SCHNECKEN_INTRUDERS],
+  }),
+  [BACH_HUEPFEN_INFO.id]: kitHarness({
+    info: BACH_HUEPFEN_INFO,
+    adapter: BACH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (springt geradeaus)'), ...BACH_INTRUDERS],
+  }),
+  [ROLLTREPPEN_CHAOS_INFO.id]: kitHarness({
+    info: ROLLTREPPEN_CHAOS_INFO,
+    adapter: ROLL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...ROLL_INTRUDERS],
+  }),
+  [KLETTERBAUM_INFO.id]: kitHarness({
+    info: KLETTERBAUM_INFO,
+    adapter: KLETTER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (klammert sich fest)'), ...KLETTER_INTRUDERS],
+  }),
+  [AMEISENSTRASSE_INFO.id]: kitHarness({
+    info: AMEISENSTRASSE_INFO,
+    adapter: AMEISEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...AMEISEN_INTRUDERS],
+  }),
+  [KLOPAPIER_ABHANG_INFO.id]: kitHarness({
+    info: KLOPAPIER_ABHANG_INFO,
+    adapter: KLO_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KLO_INTRUDERS],
+  }),
+  [WASSERRUTSCHE_INFO.id]: kitHarness({
+    info: WASSERRUTSCHE_INFO,
+    adapter: RUTSCH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...RUTSCH_INTRUDERS],
+  }),
+  [GARTENPARCOURS_INFO.id]: kitHarness({
+    info: GARTENPARCOURS_INFO,
+    adapter: PARCOURS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (hüpft im Stand)'), ...PARCOURS_INTRUDERS],
+  }),
+  [KREBSGANG_INFO.id]: kitHarness({
+    info: KREBSGANG_INFO,
+    adapter: KREBS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...KREBS_INTRUDERS],
+  }),
+  [AUFZIEH_WETTLAUF_INFO.id]: kitHarness({
+    info: AUFZIEH_WETTLAUF_INFO,
+    adapter: AUFZIEH_BOT_ADAPTER,
+    intruders: [
+      dauerDruecker(['a', 'b'], 'Dauerdrücken (zieht nur kurz auf)'),
+      ...AUFZIEH_INTRUDERS,
+    ],
+  }),
+  [FASSLAEUFER_INFO.id]: kitHarness({
+    info: FASSLAEUFER_INFO,
+    adapter: FASS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...FASS_INTRUDERS],
   }),
 };

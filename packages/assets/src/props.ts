@@ -201,6 +201,17 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   stelzenlauf: ['kulisse-garten'], // MG-079
   spielzeugkran: ['kulisse-spielzimmer'], // MG-080
   katzenbrett: ['kulisse-teich'], // MG-209
+  schneckenrennen: ['kulisse-garten'], // MG-081
+  'bach-huepfen': ['kulisse-teich'], // MG-082
+  'rolltreppen-chaos': ['kulisse-spielzimmer'], // MG-083
+  kletterbaum: ['kulisse-wald'], // MG-084
+  ameisenstrasse: ['kulisse-garten'], // MG-085
+  'klopapier-abhang': ['kulisse-bad'], // MG-086
+  wasserrutsche: ['kulisse-bad'], // MG-087
+  gartenparcours: ['kulisse-garten'], // MG-088
+  krebsgang: ['kulisse-teich'], // MG-089
+  'aufzieh-wettlauf': ['kulisse-spielzimmer'], // MG-090
+  fasslaeufer: ['kulisse-teich'], // MG-210
 };
 
 /**

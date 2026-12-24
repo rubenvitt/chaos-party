@@ -1237,3 +1237,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | BS6 | Vier-Arm-Waage und Spielzeugkran zu viert | Man merkt, wer den Turm oder die Schale zum Kippen gebracht hat; es wird gelacht, nicht gestritten | | Notiz |
 | BS7 | Jonglier-Robo, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | BS8 | Mac-App mit `--autostart --minispiele=tablett-kellner,steinmaennchen,seiltanz,kartenhaus,vier-arm-waage,neige-labyrinth,jonglier-robo,stelzenlauf,spielzeugkran,katzenbrett --bild=/tmp/bs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/bs-mg-*-play.png` |
+
+## 66. Welle 9 „Rennen & Parcours“: elf neue Minispiele (für CHAOS-102)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-102 · **Experiment:** EXP-060
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, alle elf Spiele mit 100 ms Verspätung, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus Bot-Partien. **Nicht** geprüft: Lesbarkeit vom Sofa am echten Fernseher, Gefühl der Steuerung mit echten Daumen, Spaß und Tempo mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RP1 | Lobby „Minispiele ›“: alle elf Spiele nacheinander „Üben“ (Schneckenrennen, Bach-Hüpfen, Rolltreppen-Chaos, Kletterbaum, Ameisenstraße, Klopapier-Abhang, Wasserrutsche, Gartenparcours, Krebsgang, Aufzieh-Wettlauf, Fassläufer) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| RP2 | Abbruchkriterium README §5.5 | Die Spiele fühlen sich verschieden an, besonders Klopapier-Abhang gegen Wasserrutsche und Aufzieh-Wettlauf gegen Fassläufer | | Notiz |
+| RP3 | Fernseher, vom Sofa (etwa 3 m), zu viert: Ameisenstraße, Rolltreppen-Chaos und Bach-Hüpfen | Jede Person findet sofort die eigene Figur und das eigene Ziel | | Foto, Notiz |
+| RP4 | Spiele mit mitfahrender Sicht: Schneckenrennen, Kletterbaum, Klopapier-Abhang, Wasserrutsche, Aufzieh-Wettlauf, Fassläufer | Man merkt, wie schnell man ist und wer führt; niemandem wird schwindlig | | Notiz |
+| RP5 | Krebsgang am iPhone, ohne Erklärung | Nach einer Strecke läuft man absichtlich seitwärts, vorher wird gelacht | | Video |
+| RP6 | Wasserrutsche und Klopapier-Abhang, geteiltes iPad mit vier Zonen | Der Stick lässt sich weich führen, kleine Bewegungen kommen an | | Video |
+| RP7 | Bach-Hüpfen und Fassläufer, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| RP8 | Mac-App mit `--autostart --minispiele=schneckenrennen,bach-huepfen,rolltreppen-chaos,kletterbaum,ameisenstrasse,klopapier-abhang,wasserrutsche,gartenparcours,krebsgang,aufzieh-wettlauf,fasslaeufer --bild=/tmp/rp`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rp-mg-*-play.png` |
