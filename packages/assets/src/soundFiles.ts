@@ -78,6 +78,16 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         duration: 0.211,
         peakDb: -7.4,
       },
+      {
+        file: 'bump-4.mp3',
+        duration: 0.36,
+        peakDb: -7.1,
+      },
+      {
+        file: 'bump-5.mp3',
+        duration: 0.33,
+        peakDb: -0.8,
+      },
     ],
   },
   coin: {
@@ -94,6 +104,16 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         duration: 0.144,
         peakDb: -8,
       },
+      {
+        file: 'coin-3.mp3',
+        duration: 0.274,
+        peakDb: -1,
+      },
+      {
+        file: 'coin-4.mp3',
+        duration: 0.164,
+        peakDb: -2.5,
+      },
     ],
   },
   score: {
@@ -102,13 +122,18 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'score-1.mp3',
-        duration: 0.29,
-        peakDb: -7.7,
+        duration: 0.492,
+        peakDb: -1,
       },
       {
         file: 'score-2.mp3',
-        duration: 0.322,
-        peakDb: -3.9,
+        duration: 0.473,
+        peakDb: -0.9,
+      },
+      {
+        file: 'score-3.mp3',
+        duration: 0.473,
+        peakDb: -1,
       },
     ],
   },
@@ -137,6 +162,16 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         duration: 0.66,
         peakDb: -1.1,
       },
+      {
+        file: 'splash-3.mp3',
+        duration: 1.331,
+        peakDb: -0.7,
+      },
+      {
+        file: 'splash-4.mp3',
+        duration: 1.2,
+        peakDb: -0.7,
+      },
     ],
   },
   whoosh: {
@@ -158,6 +193,16 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         duration: 0.169,
         peakDb: -1.8,
       },
+      {
+        file: 'whoosh-4.mp3',
+        duration: 0.319,
+        peakDb: -1.8,
+      },
+      {
+        file: 'whoosh-5.mp3',
+        duration: 0.244,
+        peakDb: -2.5,
+      },
     ],
   },
   pop: {
@@ -174,6 +219,21 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         duration: 0.133,
         peakDb: -6,
       },
+      {
+        file: 'pop-3.mp3',
+        duration: 0.277,
+        peakDb: -1,
+      },
+      {
+        file: 'pop-4.mp3',
+        duration: 0.206,
+        peakDb: -1,
+      },
+      {
+        file: 'pop-5.mp3',
+        duration: 0.14,
+        peakDb: -2.3,
+      },
     ],
   },
   buzz: {
@@ -182,8 +242,8 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'buzz-1.mp3',
-        duration: 0.244,
-        peakDb: -3.9,
+        duration: 0.503,
+        peakDb: -3.8,
       },
     ],
   },
@@ -195,6 +255,16 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
         file: 'cheer-1.mp3',
         duration: 1.91,
         peakDb: -6.9,
+      },
+      {
+        file: 'cheer-2.mp3',
+        duration: 1.796,
+        peakDb: -7.8,
+      },
+      {
+        file: 'cheer-3.mp3',
+        duration: 1.846,
+        peakDb: -4.8,
       },
     ],
   },
@@ -225,8 +295,13 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'lose-1.mp3',
-        duration: 0.837,
-        peakDb: -8.2,
+        duration: 1.072,
+        peakDb: -7.5,
+      },
+      {
+        file: 'lose-2.mp3',
+        duration: 0.952,
+        peakDb: -7.5,
       },
     ],
   },
@@ -236,7 +311,7 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'dice-1.mp3',
-        duration: 0.602,
+        duration: 0.601,
         peakDb: -1,
       },
       {
@@ -246,7 +321,17 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
       },
       {
         file: 'dice-3.mp3',
-        duration: 0.576,
+        duration: 0.575,
+        peakDb: -1,
+      },
+      {
+        file: 'dice-4.mp3',
+        duration: 0.379,
+        peakDb: -1,
+      },
+      {
+        file: 'dice-5.mp3',
+        duration: 0.645,
         peakDb: -1,
       },
     ],
@@ -284,7 +369,7 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'steal-1.mp3',
-        duration: 0.421,
+        duration: 0.424,
         peakDb: -0.9,
       },
     ],
@@ -306,8 +391,8 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'shield-1.mp3',
-        duration: 0.692,
-        peakDb: -1.3,
+        duration: 0.973,
+        peakDb: -5.2,
       },
     ],
   },
@@ -323,13 +408,13 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     ],
   },
   turn: {
-    gain: 0.55,
+    gain: 0.8,
     jitter: 0,
     files: [
       {
         file: 'turn-1.mp3',
-        duration: 0.557,
-        peakDb: -4.6,
+        duration: 0.909,
+        peakDb: -3.8,
       },
     ],
   },
@@ -340,7 +425,7 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
       {
         file: 'minigame-start-1.mp3',
         duration: 0.949,
-        peakDb: -7.1,
+        peakDb: -7.2,
       },
     ],
   },
@@ -350,8 +435,8 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'pause-1.mp3',
-        duration: 0.404,
-        peakDb: -3.9,
+        duration: 0.69,
+        peakDb: -6,
       },
     ],
   },
@@ -361,8 +446,8 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
     files: [
       {
         file: 'resume-1.mp3',
-        duration: 0.403,
-        peakDb: -3.8,
+        duration: 0.684,
+        peakDb: -5.1,
       },
     ],
   },
