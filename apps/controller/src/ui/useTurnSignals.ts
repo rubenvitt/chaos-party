@@ -18,6 +18,9 @@ import { useAlertTone } from './alertToneContext.ts';
 
 function vibrate(pattern: readonly number[]) {
   try {
+    // Vor der ersten Berührung verbietet Chrome Vibration und meldet einen Konsolenfehler.
+    const activation = (navigator as Partial<Pick<Navigator, 'userActivation'>>).userActivation;
+    if (activation?.hasBeenActive === false) return;
     const run = (navigator as Partial<Pick<Navigator, 'vibrate'>>).vibrate;
     run?.call(navigator, [...pattern]);
   } catch {

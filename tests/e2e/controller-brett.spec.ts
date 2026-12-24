@@ -218,6 +218,8 @@ test('Eigener Zug: Signal, Leuchtrahmen, Würfelzahl und „Weiter“ (CHAOS-261
   await expect(slot(page)).toHaveAttribute('data-own-turn', 'false');
   await expect(page.getByTestId('turn-flare')).toHaveCount(0);
   expect(await vibrations()).toEqual([]);
+  // Vibration gibt es erst nach einer ersten Berührung der Seite (Regel des Browsers).
+  await page.getByTestId('board-waiting').tap();
 
   // Zugbeginn: Einblendung, Rahmen und Vibration, bevor gewürfelt werden kann.
   fake.sendBoard(1, boardInfo({ gamePhase: 'turn-start', activeSlot: 1 }));

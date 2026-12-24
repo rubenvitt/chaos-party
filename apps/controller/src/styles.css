@@ -1733,7 +1733,7 @@ button {
 @keyframes turn-flare {
   0% {
     opacity: 0;
-    transform: scale(1.12);
+    transform: scale(0.88);
   }
   12%,
   65% {
