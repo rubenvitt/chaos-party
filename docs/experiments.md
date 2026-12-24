@@ -3867,3 +3867,66 @@ Alle elf Spiele bestehen alle Schwellen ohne Ausnahme. Gleichstände gibt es nic
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 208 bis 368 Zeichenaufrufe (Median) bei 96 bis 174 ms je Bild. Bildrate auf echter GPU: offen (Gerätecheckliste §66).
 
 **Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 99 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Tempo und Spaß (Gerätecheckliste §66).
+
+## EXP-061: Familien-Welle 10 „Gedächtnis & Muster“ – elf Minispiele (2026-12-24, CHAOS-103)
+
+**Hypothese / gewünschtes Spielerlebnis:** Ein Gedächtnisspiel macht am Fernseher Spaß, wenn alle dasselbe sehen, das Vergessen lustige Folgen hat und niemand warten muss, bis die anderen fertig sind. Merken allein ist zu still: Jedes Spiel braucht einen Grund, die anderen im Blick zu behalten.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Für die Antwort standen drei Formen zur Wahl: der Reihe nach, wer zuerst drückt, und alle gleichzeitig verdeckt. Gewonnen hat das gemeinsame Fenster: Es gibt keine Wartezeit, und die schnellere Leitung bringt nichts (`RecallRounds`, ADR-021 Nachtrag 14).
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (zwei gegen zwei, 100 Seeds), Siegfaktor eines um 100 ms verzögerten Bots, Zeilen Spielcode, Bilder mitten aus Bot-Partien.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel; Seeds wie in der Vorlage. Die Messzeilen der 99 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-091 Hütchen-Huhn | 5 % | 23 % | 1,2 | 19 % | 34 % | 1,07 (Dauerdrücken) | 0,67 / 0,67 | 580 |
+| MG-092 Spuren im Schnee | 0 % | 9 % | 3,6 | 4 % | 77 % | 0,98 (Dauerdrücken) | 0,98 / 0,95 | 554 |
+| MG-093 Einkaufsliste | 11 % | 15 % | 3,8 | 4 % | 86 % | 0,00 (Rafft alles aus einer Kiste und zahlt) | 0,89 / 0,94 | 595 |
+| MG-094 Vogel-Melodie | 11 % | 32 % | 1,1 | 20 % | 52 % | 0,95 (Dauerdrücken) | 0,87 / 0,67 | 579 |
+| MG-095 Wer fehlt? | 5 % | 21 % | 1,1 | 15 % | 66 % | 0,65 (Dauerdrücken) | 0,94 / 0,69 | 641 |
+| MG-096 Seerosen-Paare | 0 % | 27 % | 1,9 | 14 % | 40 % | 0,90 (Dauerdrücken) | 0,85 / 0,64 | 662 |
+| MG-097 Schattenraten | 10 % | 15 % | 1,0 | 6 % | 71 % | 1,06 (Dauerdrücken) | 0,94 / 0,81 | 596 |
+| MG-098 Rezept-Reihenfolge | 17 % | 36 % | 1,8 | 7 % | 59 % | 0,23 (Dauerdrücken) | 0,97 / 0,80 | 603 |
+| MG-099 Farbraupe | 5 % | 42 % | 4,5 | 3 % | 85 % | 0,08 (Frisst nur fremde Enden) | 0,99 / 0,93 | 654 |
+| MG-100 Leuchtturm-Blinken | 6 % | 34 % | 1,1 | 20 % | 56 % | 0,75 (Dauerdrücken) | 0,87 / 0,75 | 589 |
+| MG-211 Murmelbahn-Merken | 7 % | 19 % | 3,3 | 16 % | 30 % | 0,14 (Dauerdrücken) | 0,79 / 0,63 | 565 |
+
+Alle elf Spiele bestehen alle Schwellen ohne Ausnahme. Am meisten entscheidet das Können in Einkaufsliste und Farbraupe, am wenigsten bei Murmelbahn-Merken und Hütchen-Huhn: Dort stoßen sich Murmeln in fremde Rinnen, hier treffen sich alle am Goldei und teilen.
+
+**Langsame Leitung** (drei gleich starke Bots, einer 100 ms verspätet; Siegfaktor des Langsamen, 1,00 = kein Nachteil): Murmelbahn-Merken 1,08, Farbraupe 0,72, Rezept-Reihenfolge 0,71, Schattenraten 0,59, Seerosen-Paare 0,58. `checks/latency.test.ts` hält mindestens 0,4 fest. Die übrigen sechs fragen in einem gemeinsamen Zeitfenster oder in eigenem Tempo ab.
+
+**Störaktionen, damit es nicht still wird** (Auftrag aus CHAOS-103):
+
+| Spiel | Womit man sich ins Gehege kommt |
+| --- | --- |
+| Hütchen-Huhn | Am selben Topf teilt man die Beute, ein Ei ist faul |
+| Spuren im Schnee | Ein fehlerfreies Stück lässt es bei den anderen schneien |
+| Einkaufsliste | Man schmuggelt anderen Ware in den Korb |
+| Vogel-Melodie | Ein Kuckuck ruft falsch dazwischen, die Katze rupft die schlechteste Stimme |
+| Wer fehlt? | Falsche Antworten beschenken alle, die es wussten |
+| Seerosen-Paare | Was andere aufdecken, darf man selbst als Paar nehmen; der Frosch vertauscht Rosen |
+| Schattenraten | Abgucken geht, kostet aber beide die Hälfte |
+| Rezept-Reihenfolge | Eine falsche Zutat spritzt die Nachbarn voll |
+| Farbraupe | Man knabbert anderen das Ende ab |
+| Leuchtturm-Blinken | Jeder Fehler macht für alle Nebel |
+| Murmelbahn-Merken | Murmeln stoßen sich in andere Rinnen |
+
+**Nachgestellt nach Messung oder Bild:**
+- **Spuren im Schnee:** Der Profi gewann 97 % der Partien. Jetzt hüpfen alle gleich schnell, und der Letzte bekommt an der Hütte einen Schlitten.
+- **Leuchtturm-Blinken:** Mit genau drei gefragten Zeichen endeten 83 % der Partien unentschieden. Jetzt entscheidet jeder selbst, wie viele Zeichen er wagt; der erste Fehler beendet die Fahrt.
+- **Farbraupe:** Bots, die eine Farbe vergessen hatten, fraßen dieselbe falsche immer wieder. Sie merken sich jetzt, was falsch war.
+- **Hütchen-Huhn, Vogel-Melodie, Wer fehlt?, Schattenraten, Leuchtturm-Blinken:** Mit gleich viel wert bleibenden Runden stand der Sieg zu früh fest (0,3 bis 0,9 Führungswechsel). Die letzten Runden zählen jetzt mehr, und das Spiel sagt es an.
+- **Bild:** Die Punkteliste oben links verdeckte Tafeln, Leuchtturm und Regal. Alles Wichtige steht jetzt rechts davon. Weiße Eier auf weißem Zettel waren unsichtbar, sie sind jetzt braun. Zettel im Laden legen sich nebeneinander statt übereinander.
+
+**Abweichungen von der Skizze:** Beim Leuchtturm gibt man nicht ein, sondern beliebig viele nächste Zeichen. Hütchen-Huhn, Spuren im Schnee und Seerosen-Paare kommen ganz ohne Knopf aus. Beim Schattenraten wählt man nicht einmal, sondern leuchtet: Wer früh richtig liegt, sammelt länger.
+
+**Subjektive Fragen an den Spieltest:** Sind die Zeiten zum Merken für Kinder und Großeltern lang genug? Ärgert oder freut man sich über Schmuggelware? Schaut man beim Schattenraten wirklich ab? Welche Runde ist die erste, in der alle etwas vergessen?
+
+**Grenze der Messung:** Wie viel ein Bot behält, ist eine Annahme (`recallChance`: Profis etwa sieben Dinge, Neulinge gut vier). Ob Menschen ähnlich viel behalten, zeigt erst der Spieltest.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 196 bis 333 Zeichenaufrufe (Median) bei 85 bis 184 ms je Bild. Spuren im Schnee lag zuerst bei 502; seit Tatzen und Tritte je ein einziges Mesh sind (`mergedPool`), sind es 302. Lobby und Podest liefen in diesem Container ebenfalls langsamer als die gespeicherte Vergleichsmessung, das liegt also nicht an den neuen Spielen. Bildrate auf echter GPU: offen (Gerätecheckliste §67).
+
+**Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 110 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Merkzeiten und Spaß (Gerätecheckliste §67).

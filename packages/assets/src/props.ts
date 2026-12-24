@@ -212,6 +212,14 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   krebsgang: ['kulisse-teich'], // MG-089
   'aufzieh-wettlauf': ['kulisse-spielzimmer'], // MG-090
   fasslaeufer: ['kulisse-teich'], // MG-210
+  'huetchen-huhn': ['kulisse-garten'], // MG-091
+  'spuren-im-schnee': ['kulisse-wald'], // MG-092
+  'murmelbahn-merken': ['kulisse-spielzimmer'], // MG-211
+  'seerosen-paare': ['kulisse-teich'], // MG-096
+  'leuchtturm-blinken': ['kulisse-bad'], // MG-100
+  'vogel-melodie': ['kulisse-wald'], // MG-094
+  schattenraten: ['kulisse-dachboden'], // MG-097
+  einkaufsliste: ['kulisse-kueche'], // MG-093
 };
 
 /**

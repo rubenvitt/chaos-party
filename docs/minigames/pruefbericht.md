@@ -109,6 +109,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | krebsgang | 200 | 0 % | 2 % | 9,1 | 4 % | 75 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 8,2 |
 | aufzieh-wettlauf | 200 | 0 % | 5 % | 11,2 | 12 % | 59 % | 0,21 (Zieht immer sehr fest auf) | 1,9 |
 | fasslaeufer | 200 | 0 % | 0 % | 16,5 | 14 % | 62 % | 0,11 (Bremst nie, springt beim ersten Grün) | 3,4 |
+| huetchen-huhn | 200 | 5 % | 23 % | 1,2 | 19 % | 34 % | 1,07 (Dauerdrücken) | 5,1 |
+| spuren-im-schnee | 200 | 0 % | 9 % | 3,6 | 4 % | 77 % | 0,98 (Dauerdrücken) | 1,4 |
+| murmelbahn-merken | 200 | 7 % | 19 % | 3,3 | 16 % | 30 % | 0,14 (Dauerdrücken) | 1,2 |
+| seerosen-paare | 200 | 0 % | 27 % | 1,9 | 14 % | 40 % | 0,90 (Dauerdrücken) | 5,0 |
+| rezept-reihenfolge | 200 | 17 % | 36 % | 1,8 | 7 % | 59 % | 0,23 (Dauerdrücken) | 1,4 |
+| farbraupe | 200 | 5 % | 42 % | 4,5 | 3 % | 85 % | 0,08 (Frisst nur fremde Enden) | 5,4 |
+| leuchtturm-blinken | 200 | 6 % | 34 % | 1,1 | 20 % | 56 % | 0,75 (Dauerdrücken) | 1,2 |
+| vogel-melodie | 200 | 11 % | 32 % | 1,1 | 20 % | 52 % | 0,95 (Dauerdrücken) | 0,9 |
+| wer-fehlt | 200 | 5 % | 21 % | 1,1 | 15 % | 66 % | 0,65 (Dauerdrücken) | 0,9 |
+| schattenraten | 200 | 10 % | 15 % | 1,0 | 6 % | 71 % | 1,06 (Dauerdrücken) | 2,9 |
+| einkaufsliste | 200 | 11 % | 15 % | 3,8 | 4 % | 86 % | 0,00 (Rafft alles aus einer Kiste und zahlt) | 3,3 |
 
 ## Ergebnis je Spiel
 
@@ -211,6 +222,17 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **krebsgang:** besteht
 - **aufzieh-wettlauf:** besteht
 - **fasslaeufer:** besteht
+- **huetchen-huhn:** besteht
+- **spuren-im-schnee:** besteht
+- **murmelbahn-merken:** besteht
+- **seerosen-paare:** besteht
+- **rezept-reihenfolge:** besteht
+- **farbraupe:** besteht
+- **leuchtturm-blinken:** besteht
+- **vogel-melodie:** besteht
+- **wer-fehlt:** besteht
+- **schattenraten:** besteht
+- **einkaufsliste:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -470,6 +492,29 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | fasslaeufer | Dauerdrücken (ohne Wirkung) | 0,00 |
 | fasslaeufer | Tippt stur zweimal je Sekunde | 0,00 |
 | fasslaeufer | Bremst nie, springt beim ersten Grün | 0,11 |
+| huetchen-huhn | Dauerdrücken | 1,07 |
+| huetchen-huhn | Läuft immer zum Topf in der Mitte | 0,25 |
+| huetchen-huhn | Läuft dem Stärksten hinterher | 0,17 |
+| spuren-im-schnee | Dauerdrücken | 0,98 |
+| spuren-im-schnee | Schaut nicht hin und rät jeden Tritt | 0,11 |
+| murmelbahn-merken | Dauerdrücken | 0,14 |
+| murmelbahn-merken | Drückt immer nur links | 0,11 |
+| seerosen-paare | Dauerdrücken | 0,90 |
+| seerosen-paare | Deckt der Reihe nach alles auf | 0,85 |
+| rezept-reihenfolge | Dauerdrücken | 0,23 |
+| rezept-reihenfolge | Wirft immer dieselbe Zutat | 0,00 |
+| farbraupe | Dauerdrücken | 0,02 |
+| farbraupe | Frisst nur fremde Enden | 0,08 |
+| leuchtturm-blinken | Dauerdrücken | 0,75 |
+| leuchtturm-blinken | Blinkt immer nur kurz | 0,38 |
+| vogel-melodie | Dauerdrücken | 0,95 |
+| vogel-melodie | Rührt den Stick wild im Kreis | 0,04 |
+| wer-fehlt | Dauerdrücken | 0,65 |
+| wer-fehlt | Tippt sofort nach oben | 0,46 |
+| schattenraten | Dauerdrücken | 1,06 |
+| schattenraten | Leuchtet immer der führenden Lampe nach | 0,06 |
+| einkaufsliste | Dauerdrücken | 0,00 |
+| einkaufsliste | Rafft alles aus einer Kiste und zahlt | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -574,3 +619,14 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | krebsgang | rennen | zuerst | eckig | fest | S | FFA | wechselnd | teich | beeren-rally | 3 / 7 |
 | aufzieh-wettlauf | zocken | zuerst | bahnen | schraeg | AB | FFA | hektisch | spielzimmer | bienenstock-honig | 3 / 7 |
 | fasslaeufer | balancieren | zuerst | bahnen | fest | A | FFA | hektisch | teich | kirschbaum-ruetteln | 3 / 7 |
+| huetchen-huhn | merken | genau | buehne | schraeg | S | FFA | wechselnd | garten | pfannkuchen-wende | 3 / 7 |
+| spuren-im-schnee | merken | zuerst | bahnen | draufsicht | S | FFA | wechselnd | wald | rasensprenger-rodeo | 3 / 7 |
+| murmelbahn-merken | merken | meiste | frei | seite | AB | FFA | hektisch | spielzimmer | nussregen-netz | 3 / 7 |
+| seerosen-paare | merken | zuerst | eckig | schraeg | S | FFA | ruhig | teich | saugroboter-sog | 3 / 7 |
+| rezept-reihenfolge | merken | zuerst | rund | schraeg | A | FFA | hektisch | kueche | sockenregen | 3 / 7 |
+| farbraupe | merken | zuerst | frei | draufsicht | SA | FFA | hektisch | garten | kruemel-kehraus | 3 / 7 |
+| leuchtturm-blinken | merken | zuerst | bahnen | verfolger | AB | FFA | ruhig | bad | specht-trommel | 3 / 7 |
+| vogel-melodie | merken | ueberleben | buehne | seite | S | FFA | ruhig | wald | specht-trommel | 3 / 7 |
+| wer-fehlt | merken | genau | frei | schraeg | SA | FFA | ruhig | spielzimmer | wackelturm | 3 / 7 |
+| schattenraten | zielen | genau | frei | fest | S | FFA | wechselnd | dachboden | pendel-parade | 3 / 7 |
+| einkaufsliste | merken | genau | eckig | draufsicht | SAB | FFA | hektisch | kueche | kruemel-kehraus | 3 / 7 |

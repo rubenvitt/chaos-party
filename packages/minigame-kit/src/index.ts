@@ -19,6 +19,7 @@ export * from './hazards.ts';
 export * from './highlights.ts';
 export * from './movement.ts';
 export * from './raster.ts';
+export * from './recall.ts';
 export * from './rules.ts';
 export * from './scoreboard.ts';
 export * from './secret.ts';

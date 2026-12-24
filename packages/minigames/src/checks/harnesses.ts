@@ -204,6 +204,28 @@ import { KREBS_BOT_ADAPTER, KREBS_INTRUDERS } from '../krebsgang/bot.ts';
 import { KREBSGANG_INFO } from '../krebsgang/info.ts';
 import { AUFZIEH_BOT_ADAPTER, AUFZIEH_INTRUDERS } from '../aufzieh-wettlauf/bot.ts';
 import { FASS_BOT_ADAPTER, FASS_INTRUDERS } from '../fasslaeufer/bot.ts';
+import { HUHN_BOT_ADAPTER, HUHN_INTRUDERS } from '../huetchen-huhn/bot.ts';
+import { HUETCHEN_HUHN_INFO } from '../huetchen-huhn/info.ts';
+import { SPUREN_BOT_ADAPTER, SPUREN_INTRUDERS } from '../spuren-im-schnee/bot.ts';
+import { SPUREN_IM_SCHNEE_INFO } from '../spuren-im-schnee/info.ts';
+import { MURMEL_BOT_ADAPTER, MURMEL_INTRUDERS } from '../murmelbahn-merken/bot.ts';
+import { MURMELBAHN_MERKEN_INFO } from '../murmelbahn-merken/info.ts';
+import { ROSEN_BOT_ADAPTER, ROSEN_INTRUDERS } from '../seerosen-paare/bot.ts';
+import { SEEROSEN_PAARE_INFO } from '../seerosen-paare/info.ts';
+import { REZEPT_BOT_ADAPTER, REZEPT_INTRUDERS } from '../rezept-reihenfolge/bot.ts';
+import { REZEPT_REIHENFOLGE_INFO } from '../rezept-reihenfolge/info.ts';
+import { FRESS_BOT_ADAPTER, FRESS_INTRUDERS } from '../farbraupe/bot.ts';
+import { FARBRAUPE_INFO } from '../farbraupe/info.ts';
+import { TURM_BOT_ADAPTER, TURM_INTRUDERS } from '../leuchtturm-blinken/bot.ts';
+import { LEUCHTTURM_BLINKEN_INFO } from '../leuchtturm-blinken/info.ts';
+import { VOGEL_BOT_ADAPTER, VOGEL_INTRUDERS } from '../vogel-melodie/bot.ts';
+import { VOGEL_MELODIE_INFO } from '../vogel-melodie/info.ts';
+import { FEHLT_BOT_ADAPTER, FEHLT_INTRUDERS } from '../wer-fehlt/bot.ts';
+import { WER_FEHLT_INFO } from '../wer-fehlt/info.ts';
+import { SCHATTEN_BOT_ADAPTER, SCHATTEN_INTRUDERS } from '../schattenraten/bot.ts';
+import { SCHATTENRATEN_INFO } from '../schattenraten/info.ts';
+import { LISTE_BOT_ADAPTER, LISTE_INTRUDERS } from '../einkaufsliste/bot.ts';
+import { EINKAUFSLISTE_INFO } from '../einkaufsliste/info.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
@@ -923,5 +945,60 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: FASSLAEUFER_INFO,
     adapter: FASS_BOT_ADAPTER,
     intruders: [dauerDruecker(['a'], 'Dauerdrücken (ohne Wirkung)'), ...FASS_INTRUDERS],
+  }),
+  [EINKAUFSLISTE_INFO.id]: kitHarness({
+    info: EINKAUFSLISTE_INFO,
+    adapter: LISTE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...LISTE_INTRUDERS],
+  }),
+  [SCHATTENRATEN_INFO.id]: kitHarness({
+    info: SCHATTENRATEN_INFO,
+    adapter: SCHATTEN_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...SCHATTEN_INTRUDERS],
+  }),
+  [WER_FEHLT_INFO.id]: kitHarness({
+    info: WER_FEHLT_INFO,
+    adapter: FEHLT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...FEHLT_INTRUDERS],
+  }),
+  [VOGEL_MELODIE_INFO.id]: kitHarness({
+    info: VOGEL_MELODIE_INFO,
+    adapter: VOGEL_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...VOGEL_INTRUDERS],
+  }),
+  [LEUCHTTURM_BLINKEN_INFO.id]: kitHarness({
+    info: LEUCHTTURM_BLINKEN_INFO,
+    adapter: TURM_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...TURM_INTRUDERS],
+  }),
+  [FARBRAUPE_INFO.id]: kitHarness({
+    info: FARBRAUPE_INFO,
+    adapter: FRESS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...FRESS_INTRUDERS],
+  }),
+  [REZEPT_REIHENFOLGE_INFO.id]: kitHarness({
+    info: REZEPT_REIHENFOLGE_INFO,
+    adapter: REZEPT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...REZEPT_INTRUDERS],
+  }),
+  [SEEROSEN_PAARE_INFO.id]: kitHarness({
+    info: SEEROSEN_PAARE_INFO,
+    adapter: ROSEN_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...ROSEN_INTRUDERS],
+  }),
+  [MURMELBAHN_MERKEN_INFO.id]: kitHarness({
+    info: MURMELBAHN_MERKEN_INFO,
+    adapter: MURMEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...MURMEL_INTRUDERS],
+  }),
+  [SPUREN_IM_SCHNEE_INFO.id]: kitHarness({
+    info: SPUREN_IM_SCHNEE_INFO,
+    adapter: SPUREN_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...SPUREN_INTRUDERS],
+  }),
+  [HUETCHEN_HUHN_INFO.id]: kitHarness({
+    info: HUETCHEN_HUHN_INFO,
+    adapter: HUHN_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...HUHN_INTRUDERS],
   }),
 };

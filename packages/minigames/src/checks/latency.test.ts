@@ -96,6 +96,16 @@ import { PARCOURS_BOT_ADAPTER } from '../gartenparcours/bot.ts';
 import { GARTENPARCOURS_INFO } from '../gartenparcours/info.ts';
 import { KREBS_BOT_ADAPTER } from '../krebsgang/bot.ts';
 import { KREBSGANG_INFO } from '../krebsgang/info.ts';
+import { MURMEL_BOT_ADAPTER } from '../murmelbahn-merken/bot.ts';
+import { MURMELBAHN_MERKEN_INFO } from '../murmelbahn-merken/info.ts';
+import { ROSEN_BOT_ADAPTER } from '../seerosen-paare/bot.ts';
+import { SEEROSEN_PAARE_INFO } from '../seerosen-paare/info.ts';
+import { REZEPT_BOT_ADAPTER } from '../rezept-reihenfolge/bot.ts';
+import { REZEPT_REIHENFOLGE_INFO } from '../rezept-reihenfolge/info.ts';
+import { FRESS_BOT_ADAPTER } from '../farbraupe/bot.ts';
+import { FARBRAUPE_INFO } from '../farbraupe/info.ts';
+import { SCHATTEN_BOT_ADAPTER } from '../schattenraten/bot.ts';
+import { SCHATTENRATEN_INFO } from '../schattenraten/info.ts';
 import { FASS_BOT_ADAPTER } from '../fasslaeufer/bot.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_BOT_ADAPTER } from '../aufzieh-wettlauf/bot.ts';
@@ -218,6 +228,12 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Krebsgang', () => slowSeatFactor(KREBSGANG_INFO, KREBS_BOT_ADAPTER)],
   ['Aufzieh-Wettlauf', () => slowSeatFactor(AUFZIEH_WETTLAUF_INFO, AUFZIEH_BOT_ADAPTER)],
   ['Fassläufer', () => slowSeatFactor(FASSLAEUFER_INFO, FASS_BOT_ADAPTER)],
+  // Welle 10: Gezeigt und gefragt wird für alle gleichzeitig, gelaufen und gezielt trotzdem.
+  ['Murmelbahn-Merken', () => slowSeatFactor(MURMELBAHN_MERKEN_INFO, MURMEL_BOT_ADAPTER)],
+  ['Seerosen-Paare', () => slowSeatFactor(SEEROSEN_PAARE_INFO, ROSEN_BOT_ADAPTER)],
+  ['Rezept-Reihenfolge', () => slowSeatFactor(REZEPT_REIHENFOLGE_INFO, REZEPT_BOT_ADAPTER)],
+  ['Farbraupe', () => slowSeatFactor(FARBRAUPE_INFO, FRESS_BOT_ADAPTER)],
+  ['Schattenraten', () => slowSeatFactor(SCHATTENRATEN_INFO, SCHATTEN_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

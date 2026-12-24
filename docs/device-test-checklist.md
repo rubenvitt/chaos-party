@@ -1254,3 +1254,21 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | RP6 | Wasserrutsche und Klopapier-Abhang, geteiltes iPad mit vier Zonen | Der Stick lässt sich weich führen, kleine Bewegungen kommen an | | Video |
 | RP7 | Bach-Hüpfen und Fassläufer, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
 | RP8 | Mac-App mit `--autostart --minispiele=schneckenrennen,bach-huepfen,rolltreppen-chaos,kletterbaum,ameisenstrasse,klopapier-abhang,wasserrutsche,gartenparcours,krebsgang,aufzieh-wettlauf,fasslaeufer --bild=/tmp/rp`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/rp-mg-*-play.png` |
+
+## 67. Welle 10 „Gedächtnis & Muster“: elf neue Minispiele (für CHAOS-103)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-103 · **Experiment:** EXP-061
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, fünf Spiele mit 100 ms Verspätung, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus Bot-Partien. **Nicht** geprüft: Lesbarkeit vom Sofa am echten Fernseher, ob die Merkzeiten für Menschen passen, Spaß mit Menschen, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| GM1 | Lobby „Minispiele ›“: alle elf Spiele nacheinander „Üben“ (Hütchen-Huhn, Spuren im Schnee, Einkaufsliste, Vogel-Melodie, Wer fehlt?, Seerosen-Paare, Schattenraten, Rezept-Reihenfolge, Farbraupe, Leuchtturm-Blinken, Murmelbahn-Merken) | Jede Anleitung in einem Blick verständlich, Bedienung am iPhone passt | | Video |
+| GM2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | In der ersten Runde kommen alle mit, spätestens in der letzten vergisst jeder etwas | | Notiz je Spiel |
+| GM3 | Lautstärke im Raum | Es wird gerufen, gelacht und geschimpft, niemand grübelt still vor sich hin | | Video |
+| GM4 | Fernseher, vom Sofa (etwa 3 m): Einkaufsliste, Farbraupe, Seerosen-Paare | Zettel, Zeichen und Blüten sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| GM5 | Farbraupe und Vogel-Melodie mit einer Person, die Rot und Grün schlecht unterscheidet (oder mit Graustufen-Filter) | Zeichen und Pfeile reichen zum Unterscheiden | | Notiz |
+| GM6 | Leuchtturm-Blinken und Vogel-Melodie mit Ton über die Fernseher-Lautsprecher | Kurz und lang klingen verschieden, Bild und Ton laufen zusammen | | Notiz |
+| GM7 | Wer fehlt? am iPhone und in einer iPad-Zone, einmal mit Stick und A, einmal durch Antippen | Die eigene Wahl steht nur am eigenen Gerät | | Foto |
+| GM8 | Schattenraten und Seerosen-Paare, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung | | Notiz, RTT aus der Messanzeige |
+| GM9 | Mac-App mit `--autostart --minispiele=huetchen-huhn,spuren-im-schnee,murmelbahn-merken,seerosen-paare,rezept-reihenfolge,farbraupe,leuchtturm-blinken,vogel-melodie,wer-fehlt,schattenraten,einkaufsliste --bild=/tmp/gm`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/gm-mg-*-play.png` |
