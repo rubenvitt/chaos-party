@@ -423,3 +423,36 @@ Gezählt wird Spielcode wie im Pilotbericht: `info.ts`, `logic.ts`, `bot.ts` und
 | Würstchenkanone | 545 |
 
 Ø 571, Ziel ≤ 500. Alle zehn liegen darüber: Jedes Spiel hat neben dem Zielen eine zweite Regel mit eigener Flugbahn, eigenen Requisiten und einem Bot, der vorhalten muss. Das ist der Preis dafür, dass die Spiele nicht demselben Muster folgen; bei der nächsten Familie gilt das Ziel wieder.
+
+## Nachtrag 12 (2026-12-24, CHAOS-101): Bausteine aus Welle 8
+
+**Anlass.** Die Familie „Balance & Stapeln“ braucht zwei Dinge mehrfach: etwas, das von allein kippt, und einen Stapel, von dem man weiß, was hält.
+
+| Baustein | Was er übernimmt |
+| --- | --- |
+| `upright`, `stepLean` (`balance.ts`) | Schieflage, die sich selbst verstärkt, mit Schub, Dämpfung und Meldung beim Umkippen (Seiltanz, Stelzenlauf) |
+| `leanAhead` (`balance.ts`) | Schieflage in kurzer Zeit, damit Bots vorausschauen |
+| `landingY`, `stackTop`, `restingOn` (`stack.ts`) | Worauf ein fallender Block landet, wie hoch der Stapel ist, was auf einem Block liegt |
+| `balanceStack` (`stack.ts`) | Schwerpunkt über jeder Auflage, auch mit seitlichem Wind; nennt den obersten Block, der kippt, und die Seite (Steinmännchen, Spielzeugkran) |
+| `TumbleView` (`babylon/tumble.ts`) | Abgekippte Teile purzeln im Bild noch zur Seite, während die Logik schon weiterspielt |
+
+**Keine Physik-Engine.** Alle zehn Spiele rechnen eigene feste Schritte statt Havok. So ist jede Partie mit gleichem Seed gleich, Bots können vorausrechnen, und der Turm kippt aus einem Grund, den man sieht.
+
+**Was kein Baustein wurde.** Rutschende Gläser, rollende Kugeln, Katze und Waage haben je eine eigene kurze Rechnung. Das ist jeweils die Idee des Spiels (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Tablett-Kellner | 644 |
+| Steinmännchen | 605 |
+| Seiltanz | 471 |
+| Kartenhaus | 499 |
+| Vier-Arm-Waage | 632 |
+| Neige-Labyrinth | 603 |
+| Jonglier-Robo | 536 |
+| Stelzenlauf | 474 |
+| Spielzeugkran | 601 |
+| Katzenbrett | 459 |
+
+Ø 552, Ziel ≤ 500. Darüber liegen Tablett-Kellner, Steinmännchen, Vier-Arm-Waage, Neige-Labyrinth, Jonglier-Robo, Spielzeugkran: Sie haben neben dem Balancieren eine zweite Regel (Tische, Wind, Gegengewichte, Löcher, Ente, Laster) mit eigenen Requisiten und einem Bot, der sie versteht.

@@ -88,6 +88,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | papierflieger-post | 200 | 2 % | 20 % | 4,3 | 7 % | 60 % | 0,63 (Zielt direkt auf den Kasten) | 10,3 |
 | kirschkern-spucken | 200 | 5 % | 11 % | 7,8 | 10 % | 48 % | 0,06 (Dauerdrücken (flach und schwach)) | 3,2 |
 | wuerstchenkanone | 200 | 0 % | 16 % | 2,5 | 13 % | 55 % | 0,99 (Dauerdrücken (stellt nie nach)) | 2,3 |
+| tablett-kellner | 200 | 0 % | 16 % | 5,7 | 17 % | 33 % | 1,05 (Dauerdrücken (ohne Wirkung)) | 13,8 |
+| steinmaennchen | 200 | 3 % | 11 % | 9,2 | 11 % | 36 % | 1,05 (Legt alles flach in die Mitte) | 12,9 |
+| seiltanz | 200 | 0 % | 6 % | 4,4 | 11 % | 51 % | 1,09 (Dauerdrücken (rüttelt ständig)) | 2,0 |
+| kartenhaus | 200 | 11 % | 18 % | 8,2 | 10 % | 49 % | 0,85 (Niest, sobald es geht) | 2,1 |
+| vier-arm-waage | 200 | 4 % | 22 % | 2,3 | 11 % | 46 % | 0,83 (Dauerdrücken (erste Schale am Weg)) | 9,6 |
+| neige-labyrinth | 200 | 13 % | 10 % | 4,6 | 6 % | 68 % | 1,08 (Dauerdrücken (ohne Wirkung)) | 27,0 |
+| jonglier-robo | 200 | 3 % | 8 % | 20,1 | 3 % | 85 % | 0,00 (Dauerdrücken (greift ins Leere)) | 7,2 |
+| stelzenlauf | 200 | 10 % | 5 % | 8,9 | 5 % | 77 % | 0,58 (Tippt stur im Takt abwechselnd) | 2,0 |
+| spielzeugkran | 200 | 3 % | 15 % | 8,1 | 12 % | 57 % | 0,00 (Dauerdrücken (lässt sofort los)) | 26,8 |
+| katzenbrett | 200 | 19 % | 4 % | 3,6 | 7 % | 26 % | 0,00 (Dauerdrücken (tippt nur kurz)) | 3,0 |
 
 ## Ergebnis je Spiel
 
@@ -169,6 +179,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **papierflieger-post:** besteht
 - **kirschkern-spucken:** besteht
 - **wuerstchenkanone:** besteht
+- **tablett-kellner:** besteht
+- **steinmaennchen:** besteht
+- **seiltanz:** besteht
+- **kartenhaus:** besteht
+- **vier-arm-waage:** besteht
+- **neige-labyrinth:** besteht
+- **jonglier-robo:** besteht
+- **stelzenlauf:** besteht
+- **spielzeugkran:** besteht
+- **katzenbrett:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -365,6 +385,38 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | wuerstchenkanone | Dauerdrücken (stellt nie nach) | 0,99 |
 | wuerstchenkanone | Schießt immer flach | 0,39 |
 | wuerstchenkanone | Schießt immer im Bogen | 0,00 |
+| tablett-kellner | Dauerdrücken (ohne Wirkung) | 1,05 |
+| tablett-kellner | Rennt immer mit vollem Stick | 0,09 |
+| tablett-kellner | Schleicht nur mit halbem Stick | 0,95 |
+| steinmaennchen | Dauerdrücken (lässt sofort los) | 0,46 |
+| steinmaennchen | Stellt jeden Stein hochkant | 0,60 |
+| steinmaennchen | Legt alles flach in die Mitte | 1,05 |
+| seiltanz | Dauerdrücken (rüttelt ständig) | 1,09 |
+| seiltanz | Rennt stur geradeaus | 0,00 |
+| seiltanz | Rüttelt nie | 0,09 |
+| seiltanz | Bleibt bei keiner Welle stehen | 0,43 |
+| kartenhaus | Dauerdrücken (zittert und niest) | 0,01 |
+| kartenhaus | Legt, ohne aufs Zittern zu achten | 0,00 |
+| kartenhaus | Niest, sobald es geht | 0,85 |
+| kartenhaus | Niest nie | 0,49 |
+| vier-arm-waage | Dauerdrücken (erste Schale am Weg) | 0,83 |
+| vier-arm-waage | Legt alles in die eigene Schale | 0,74 |
+| vier-arm-waage | Legt alles in fremde Schalen | 0,01 |
+| neige-labyrinth | Dauerdrücken (ohne Wirkung) | 1,08 |
+| neige-labyrinth | Neigt immer direkt zum Ziel | 0,00 |
+| neige-labyrinth | Rührt nur im Kreis | 0,00 |
+| jonglier-robo | Dauerdrücken (greift ins Leere) | 0,00 |
+| jonglier-robo | Hämmert abwechselnd auf A und B | 0,00 |
+| jonglier-robo | Fängt nur mit links | 0,00 |
+| stelzenlauf | Dauerdrücken (Trippelschritte) | 0,00 |
+| stelzenlauf | Tippt so schnell es geht abwechselnd | 0,00 |
+| stelzenlauf | Tippt stur im Takt abwechselnd | 0,58 |
+| spielzeugkran | Dauerdrücken (lässt sofort los) | 0,00 |
+| spielzeugkran | Wirft alles in die Mitte | 0,00 |
+| spielzeugkran | Legt nur ganz unten ab | 0,00 |
+| katzenbrett | Dauerdrücken (tippt nur kurz) | 0,00 |
+| katzenbrett | Hält beide Knöpfe | 0,00 |
+| katzenbrett | Neigt stur hin und her | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -448,3 +500,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | papierflieger-post | liefern | genau | strecke | draufsicht | SA | FFA | ruhig | garten | gluehwuermchen-glas | 3 / 7 |
 | kirschkern-spucken | werfen | genau | strecke | fest | A | FFA | wechselnd | garten | kuckucks-klatsche | 3 / 7 |
 | wuerstchenkanone | zielen | zuerst | bahnen | schraeg | SA | FFA | wechselnd | kueche | pudding-gerangel | 3 / 7 |
+| tablett-kellner | balancieren | zuerst | eckig | draufsicht | S | FFA | hektisch | kueche | kruemel-kehraus | 3 / 7 |
+| steinmaennchen | stapeln | meiste | eigenbereiche | seite | AB | FFA | ruhig | teich | wackelturm | 3 / 7 |
+| seiltanz | balancieren | zuerst | strecke | verfolger | SA | FFA | wechselnd | wald | magnet-maeuse | 3 / 7 |
+| kartenhaus | timen | meiste | rund | fest | AB | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |
+| vier-arm-waage | waehlen | mehrheit | rund | schraeg | SA | FFA | ruhig | kueche | sockenregen | 3 / 7 |
+| neige-labyrinth | balancieren | meiste | eigenbereiche | draufsicht | S | FFA | ruhig | spielzimmer | pilzpfluecker | 3 / 7 |
+| jonglier-robo | fangen | meiste | buehne | fest | AB | FFA | hektisch | dachboden | sockenregen | 3 / 7 |
+| stelzenlauf | balancieren | zuerst | strecke | schraeg | AB | FFA | ruhig | garten | beeren-rally | 3 / 7 |
+| spielzeugkran | stapeln | ueberleben | buehne | seite | SA | FFA | wechselnd | spielzimmer | nussregen-netz | 3 / 7 |
+| katzenbrett | balancieren | ueberleben | bahnen | seite | AB | FFA | ruhig | teich | kirschbaum-ruetteln | 3 / 7 |

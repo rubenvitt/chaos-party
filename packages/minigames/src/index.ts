@@ -89,6 +89,16 @@ import { angelAuswurf } from './angel-auswurf/index.ts';
 import { papierfliegerPost } from './papierflieger-post/index.ts';
 import { kirschkernSpucken } from './kirschkern-spucken/index.ts';
 import { wuerstchenkanone } from './wuerstchenkanone/index.ts';
+import { tablettKellner } from './tablett-kellner/index.ts';
+import { steinmaennchen } from './steinmaennchen/index.ts';
+import { seiltanz } from './seiltanz/index.ts';
+import { kartenhaus } from './kartenhaus/index.ts';
+import { vierArmWaage } from './vier-arm-waage/index.ts';
+import { neigeLabyrinth } from './neige-labyrinth/index.ts';
+import { jonglierRobo } from './jonglier-robo/index.ts';
+import { stelzenlauf } from './stelzenlauf/index.ts';
+import { spielzeugkran } from './spielzeugkran/index.ts';
+import { katzenbrett } from './katzenbrett/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
 export * from './catalog.ts';
@@ -174,6 +184,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   papierfliegerPost,
   kirschkernSpucken,
   wuerstchenkanone,
+  tablettKellner,
+  steinmaennchen,
+  seiltanz,
+  kartenhaus,
+  vierArmWaage,
+  neigeLabyrinth,
+  jonglierRobo,
+  stelzenlauf,
+  spielzeugkran,
+  katzenbrett,
   pumpDuell,
   pumpSolo,
   pumpRiese,

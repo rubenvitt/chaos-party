@@ -58,6 +58,26 @@ import { KERN_BOT_ADAPTER } from '../kirschkern-spucken/bot.ts';
 import { KIRSCHKERN_SPUCKEN_INFO } from '../kirschkern-spucken/info.ts';
 import { KANONE_BOT_ADAPTER } from '../wuerstchenkanone/bot.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
+import { KELLNER_BOT_ADAPTER } from '../tablett-kellner/bot.ts';
+import { TABLETT_KELLNER_INFO } from '../tablett-kellner/info.ts';
+import { STEIN_BOT_ADAPTER } from '../steinmaennchen/bot.ts';
+import { STEINMAENNCHEN_INFO } from '../steinmaennchen/info.ts';
+import { SEIL_TANZ_ADAPTER } from '../seiltanz/bot.ts';
+import { SEILTANZ_INFO } from '../seiltanz/info.ts';
+import { KARTEN_BOT_ADAPTER } from '../kartenhaus/bot.ts';
+import { KARTENHAUS_INFO } from '../kartenhaus/info.ts';
+import { WAAGE_BOT_ADAPTER } from '../vier-arm-waage/bot.ts';
+import { VIER_ARM_WAAGE_INFO } from '../vier-arm-waage/info.ts';
+import { NEIGE_BOT_ADAPTER } from '../neige-labyrinth/bot.ts';
+import { NEIGE_LABYRINTH_INFO } from '../neige-labyrinth/info.ts';
+import { JONGLIER_BOT_ADAPTER } from '../jonglier-robo/bot.ts';
+import { JONGLIER_ROBO_INFO } from '../jonglier-robo/info.ts';
+import { STELZEN_BOT_ADAPTER } from '../stelzenlauf/bot.ts';
+import { STELZENLAUF_INFO } from '../stelzenlauf/info.ts';
+import { KRAN_BOT_ADAPTER } from '../spielzeugkran/bot.ts';
+import { SPIELZEUGKRAN_INFO } from '../spielzeugkran/info.ts';
+import { KATZEN_BOT_ADAPTER } from '../katzenbrett/bot.ts';
+import { KATZENBRETT_INFO } from '../katzenbrett/info.ts';
 import { HEISSLUFT_BOT_ADAPTER } from '../heissluft-korridor/bot.ts';
 import { HEISSLUFT_KORRIDOR_INFO } from '../heissluft-korridor/info.ts';
 import { FOTO_BOT_ADAPTER } from '../tierfoto/bot.ts';
@@ -153,6 +173,17 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Papierflieger-Post', () => slowSeatFactor(PAPIERFLIEGER_POST_INFO, POST_BOT_ADAPTER)],
   ['Kirschkern-Spucken', () => slowSeatFactor(KIRSCHKERN_SPUCKEN_INFO, KERN_BOT_ADAPTER)],
   ['Würstchenkanone', () => slowSeatFactor(WUERSTCHENKANONE_INFO, KANONE_BOT_ADAPTER)],
+  // Welle 8: Balancieren über die Leitung. Nur der Jonglier-Robo braucht den Ausgleich.
+  ['Tablett-Kellner', () => slowSeatFactor(TABLETT_KELLNER_INFO, KELLNER_BOT_ADAPTER)],
+  ['Steinmännchen', () => slowSeatFactor(STEINMAENNCHEN_INFO, STEIN_BOT_ADAPTER)],
+  ['Seiltanz', () => slowSeatFactor(SEILTANZ_INFO, SEIL_TANZ_ADAPTER)],
+  ['Kartenhaus', () => slowSeatFactor(KARTENHAUS_INFO, KARTEN_BOT_ADAPTER)],
+  ['Vier-Arm-Waage', () => slowSeatFactor(VIER_ARM_WAAGE_INFO, WAAGE_BOT_ADAPTER)],
+  ['Neige-Labyrinth', () => slowSeatFactor(NEIGE_LABYRINTH_INFO, NEIGE_BOT_ADAPTER)],
+  ['Jonglier-Robo', () => slowSeatFactor(JONGLIER_ROBO_INFO, JONGLIER_BOT_ADAPTER)],
+  ['Stelzenlauf', () => slowSeatFactor(STELZENLAUF_INFO, STELZEN_BOT_ADAPTER)],
+  ['Spielzeugkran', () => slowSeatFactor(SPIELZEUGKRAN_INFO, KRAN_BOT_ADAPTER)],
+  ['Katzenbrett', () => slowSeatFactor(KATZENBRETT_INFO, KATZEN_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

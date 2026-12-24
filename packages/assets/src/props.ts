@@ -191,6 +191,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'papierflieger-post': ['kulisse-garten'], // MG-068
   'kirschkern-spucken': ['kulisse-garten'], // MG-069
   wuerstchenkanone: ['kulisse-kueche'], // MG-070
+  'tablett-kellner': ['kulisse-kueche'], // MG-071
+  steinmaennchen: ['kulisse-teich'], // MG-072
+  seiltanz: ['kulisse-wald'], // MG-073
+  kartenhaus: ['kulisse-dachboden'], // MG-074
+  'vier-arm-waage': ['kulisse-kueche'], // MG-076
+  'neige-labyrinth': ['kulisse-spielzimmer'], // MG-077
+  'jonglier-robo': ['kulisse-dachboden'], // MG-078
+  stelzenlauf: ['kulisse-garten'], // MG-079
+  spielzeugkran: ['kulisse-spielzimmer'], // MG-080
+  katzenbrett: ['kulisse-teich'], // MG-209
 };
 
 /**

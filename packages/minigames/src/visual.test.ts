@@ -602,6 +602,24 @@ const EXPECTED: Record<string, readonly string[]> = {
     'abzeichen',
     'sterne',
   ],
+  'tablett-kellner': [
+    'tresen',
+    'gasttisch',
+    'gast',
+    'bestellung',
+    'winkarm',
+    'tablett',
+    'trinkglas',
+  ],
+  steinmaennchen: ['turmfels', 'turmstein', 'kraehe', 'fluegel', 'turmfahne'],
+  seiltanz: ['seilstuetze', 'zielbogen', 'seil', 'balancierstange', 'wellenpfeil'],
+  kartenhaus: ['kartentisch', 'kartenzelt', 'kartenhand', 'ruhering', 'zitterring', 'nieswolke'],
+  'vier-arm-waage': ['waagsaeule', 'waagarm', 'waagschale', 'gewicht', 'krone'],
+  'neige-labyrinth': ['neigebrett', 'kugelloch', 'lochwarnung', 'zielfahne', 'murmel'],
+  'jonglier-robo': ['jonglierrobo', 'greifhand', 'handsperre', 'jonglierball', 'landering'],
+  stelzenlauf: ['untergrund', 'stelze', 'wackelanzeige', 'wackelkugel', 'zielbogen'],
+  spielzeugkran: ['palette', 'laster', 'kranschiene', 'laufkatze', 'kranseil', 'kiste'],
+  katzenbrett: ['katzenbrett', 'katze', 'fisch', 'blasen', 'schnurrherz'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

@@ -8,6 +8,7 @@
  */
 export * from './aim.ts';
 export * from './arena.ts';
+export * from './balance.ts';
 export * from './bank.ts';
 export * from './bots.ts';
 export * from './clock.ts';
@@ -23,6 +24,7 @@ export * from './secret.ts';
 export * from './shove.ts';
 export * from './signal.ts';
 export * from './spawner.ts';
+export * from './stack.ts';
 export * from './status.ts';
 export * from './steckbrief.ts';
 export * from './tempo.ts';

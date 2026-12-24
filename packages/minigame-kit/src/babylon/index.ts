@@ -15,4 +15,5 @@ export * from './minigame.ts';
 export * from './parts.ts';
 export * from './propParts.ts';
 export * from './props.ts';
+export * from './tumble.ts';
 export * from './wind.ts';
