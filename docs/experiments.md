@@ -2596,6 +2596,8 @@ Feinabstimmung innerhalb von C:
 
 **Entscheidung:** **C behalten.** B verdeckt Marker am oberen Rand. Die Zahlen sind ein erster Wurf aus Bildern, kein Spieltest.
 
+**Nachtrag Marker und Ticker (2026-12-24, CHAOS-257):** Der Ticker wird **nicht** ausgespart, die Marker bleiben darüber. In der Sichtprüfung bei 1024×768 lag ein Marker auf dem linken Rand einer Meldung, der Text blieb lesbar. Rechnerisch kann ein Marker am rechten Rand auch kurz ein Wort verdecken; Meldungen stehen aber nur 5 s, und Münzen, Items und Trophäen stehen dauerhaft in der Spielerleiste. Verworfen: Marker ausweichen lassen (sie sprängen bei jeder Meldung und säßen nicht mehr dort, wo die Figur liegt) und den Ticker dauerhaft einrücken (er läge weiter im Brett und käme der Statuszeile nahe). Gilt für PC, Mac und Apple TV. Neu entscheiden, falls es im Spieltest stört (RM6); dann zuerst den Ticker einrücken.
+
 **Offen für Playtest:** Spieltest am Fernseher (Gerätecheckliste §36a): Helfen die Marker oder stören sie?
 
 ## EXP-034: Rummelplatz – Karussell dreht den Weg (2026-11-20, CHAOS-199)
