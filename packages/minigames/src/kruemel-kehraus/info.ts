@@ -13,8 +13,8 @@ export const KRUEMEL_KEHRAUS_INFO: MinigameInfo = {
   tagline: 'Wer schiebt die meisten Krümel in das eigene Mauseloch?',
   instructions: [
     'Schieb Krümel in das Mauseloch in deiner Ecke.',
-    'Goldkrümel zählen 3. Am Ende zerbröselt ein Riesenkeks.',
-    'A = Rempeln: schießt Krümel und schubst andere weg.',
+    'Mit A rempelst du. Das schießt Krümel weg und andere auch.',
+    'Goldkrümel zählen dreifach. Am Ende zerbröselt ein Riesenkeks!',
   ],
   controls: { joystick: 'Laufen', a: 'Rempeln', b: null },
   durationMs: 30_000,

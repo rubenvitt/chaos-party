@@ -11,9 +11,9 @@ export const WASSERPISTOLEN_DUELL_INFO: MinigameInfo = {
   title: 'Wasserpistolen-Duell',
   tagline: 'Pumpen, Nerven behalten, abdrücken!',
   instructions: [
-    'A halten: pumpen. Steht „LOS“ auf der Tafel: loslassen!',
-    'Voller Druck zählt am meisten. Zu lange gepumpt? Er entweicht.',
-    'LASSO, SOLO und SOS sind Finten: Wer da spritzt, wird nass.',
+    'Halt A zum Pumpen. Lass los, sobald „LOS“ auf der Tafel steht.',
+    'Ein voller Tank zählt am meisten. Zu früh gepumpt, leckt er.',
+    'Lies genau! Bei LASSO, SOLO oder SOS wirst du selbst nass.',
   ],
   controls: { joystick: null, a: 'Pumpen', b: null },
   durationMs: 40_000,

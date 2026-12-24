@@ -11,9 +11,9 @@ export const PFANNKUCHEN_WENDE_INFO: MinigameInfo = {
   title: 'Pfannkuchen-Wende',
   tagline: 'Spring, wenn die Pfanne wendet!',
   instructions: [
-    'Schließt sich der Ring um den Pfannkuchen: A = springen!',
-    'Je genauer, desto mehr Punkte. Manchmal täuscht die Pfanne.',
-    'Bleib auf dem Pfannkuchen, die Pfanne ist heiß!',
+    'Spring mit A, wenn sich der Ring um den Pfannkuchen schließt.',
+    'Je genauer, desto besser. Aber manchmal blufft die Pfanne nur!',
+    'Bleib auf dem Pfannkuchen, denn daneben ist es richtig heiß.',
   ],
   controls: { joystick: 'Laufen', a: 'Springen', b: null },
   durationMs: 35_000,

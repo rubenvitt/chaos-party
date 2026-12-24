@@ -11,9 +11,9 @@ export const MELONEN_RODEO_INFO: MinigameInfo = {
   title: 'Melonen-Rodeo',
   tagline: 'Oben bleiben, bis die anderen platzen.',
   instructions: [
-    'Jede Sekunde auf deiner Melone zählt 1. A = Schub!',
-    'Rammen macht Risse: 1 Punkt. Drei Risse, Platzer: 3.',
-    'Zu Fuß: A tritt Melonen ein oder steigt auf eine neue.',
+    'Bleib auf deiner Melone, jede Sekunde zählt. A gibt dir Schub.',
+    'Ramm die anderen! Nach drei Rissen platzt ihre Melone.',
+    'Zu Fuß trittst du mit A Melonen ein oder steigst wieder auf.',
   ],
   controls: { joystick: 'Rollen', a: 'Schub/Treten', b: null },
   durationMs: 40_000,

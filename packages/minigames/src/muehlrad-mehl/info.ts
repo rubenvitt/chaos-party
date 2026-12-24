@@ -10,9 +10,9 @@ export const MUEHLRAD_MEHL_INFO: MinigameInfo = {
   title: 'Mühlrad-Mehl',
   tagline: 'Noch eine Schippe? Oder lieber zubinden?',
   instructions: [
-    'A kurz: Mehl mahlen. A lang halten: Sack zubinden, das zählt.',
-    'Dreht das Rad schnell, kommt viel. Über 100 platzt der Sack!',
-    'Ab 90 gibt es 25 extra. Zuerst 700 Kilo gewinnt.',
+    'Tipp A, um Mehl zu mahlen. Halt A, um den Sack zuzubinden.',
+    'Fast volle Säcke bringen extra, überfüllte platzen dir aber.',
+    'Läuft das Rad schnell, kommt viel. Wer 700 Kilo schafft, siegt!',
   ],
   controls: { joystick: null, a: 'Mahlen, Binden', b: null },
   durationMs: 40_000,

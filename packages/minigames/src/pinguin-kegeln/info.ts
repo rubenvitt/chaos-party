@@ -11,9 +11,9 @@ export const PINGUIN_KEGELN_INFO: MinigameInfo = {
   title: 'Pinguin-Kegeln',
   tagline: 'Über die Bande zählt Gold doppelt!',
   instructions: [
-    'Lenken gibt Schwung, bremsen dauert. Es ist eben Eis!',
-    'Kegel umrutschen: 1. Andere mit mehr Schwung rammen: 2.',
-    'Der goldene Kegel bringt 5. Kurz nach einer Bande sogar 10!',
+    'Nimm Schwung und rutsch die Kegel um. Bremsen dauert auf Eis!',
+    'Hast du mehr Schwung als die anderen, rempel sie ruhig an.',
+    'Der goldene Kegel lohnt sich, erst recht kurz nach der Bande.',
   ],
   controls: { joystick: 'Rutschen', a: null, b: null },
   durationMs: 35_000,

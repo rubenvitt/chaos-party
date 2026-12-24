@@ -10,9 +10,9 @@ export const MARSHMALLOW_FEUER_INFO: MinigameInfo = {
   title: 'Marshmallow-Feuer',
   tagline: 'Goldbraun, nicht Grillkohle!',
   instructions: [
-    'A halten: Glut anpusten. Nur die Seite unten wird braun.',
-    'Blasse Seite unten? Pusten! Goldene Seite? Finger weg!',
-    'Zu lange gepustet? Stichflamme! Schwarz kostet.',
+    'Halt A, um in die Glut zu pusten. Braun wird nur, was unten ist.',
+    'Puste bei blassen Seiten. Ist eine golden, lass die Finger weg.',
+    'Übertreib es nicht, sonst gibt es eine Stichflamme und Kohle.',
   ],
   controls: { joystick: null, a: 'Pusten', b: null },
   durationMs: 40_000,

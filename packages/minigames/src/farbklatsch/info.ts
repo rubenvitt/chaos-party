@@ -11,9 +11,9 @@ export const FARBKLATSCH_INFO: MinigameInfo = {
   title: 'Farbklatsch',
   tagline: 'Meins oder nicht meins? Trau nicht dem Zeichen!',
   instructions: [
-    'Deine Farbe: A (3 Punkte). Fremde Farbe: B (1 Punkt).',
-    'Nur die Farbe zählt! Das Zeichen darauf will dich verwirren.',
-    'Zum Schluss dreht es sich um: Dann zählt nur das Zeichen.',
+    'Ist der Klecks in deiner Farbe, drück A. Sonst drück B.',
+    'Das Zeichen darauf will dich nur reinlegen. Schau auf die Farbe!',
+    'Kurz vor Schluss dreht es sich um, dann zählt nur das Zeichen.',
   ],
   controls: { joystick: null, a: 'Meins!', b: 'Nicht meins' },
   durationMs: 35_000,

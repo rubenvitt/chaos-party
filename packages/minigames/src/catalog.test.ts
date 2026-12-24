@@ -104,6 +104,20 @@ describe('Minispiel-Katalog', () => {
     expect(rotationInfos().length).toBeGreaterThan(0);
     expect(CHARACTER_IDS).toHaveLength(4);
   });
+
+  // Schreibregel für Anleitungen (CHAOS-259, docs/minigames/README.md §5.7): Messbar ist nur der
+  // Telegrammstil; ob ein Text nach Mensch klingt, entscheidet lautes Vorlesen.
+  it.each(MINIGAME_INFOS.map((info) => [info.id, info] as const))(
+    'Anleitung von %s steht in ganzen Sätzen statt im Telegrammstil',
+    (_id, info) => {
+      for (const line of [info.tagline, ...info.instructions]) {
+        expect(line, 'kein „A = …“, keine Rechenzeichen').not.toMatch(/[=×+−–]/);
+        expect(line, 'kein Doppelpunkt („A halten: …“)').not.toContain(':');
+        expect(line, 'endet wie ein Satz').toMatch(/[.!?]$/);
+        expect(line.match(/\d+/g)?.length ?? 0, 'höchstens eine Zahl je Zeile').toBeLessThan(2);
+      }
+    },
+  );
 });
 
 describe.each(MINIGAME_MODULES.map((module) => [module.info.id, module] as const))(

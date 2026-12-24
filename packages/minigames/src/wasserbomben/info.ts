@@ -10,9 +10,9 @@ export const WASSERBOMBEN_INFO: MinigameInfo = {
   title: 'Wasserbomben-Füllen',
   tagline: 'Noch ein Schluck Wasser passt bestimmt rein.',
   instructions: [
-    'A halten: Ballon füllen. Loslassen: Wurf ins Becken vor dir.',
-    'Größer trifft leichter und zählt mehr. Goldene Ente: doppelt.',
-    'Zittert der Ballon, platzt er gleich. Dann bist du nass!',
+    'Halt A, um den Ballon zu füllen, und lass los, um zu werfen.',
+    'Große Ballons treffen leichter. Goldene Enten zählen doppelt!',
+    'Zittert der Ballon, wirf ihn schnell. Sonst bist du selbst nass!',
   ],
   controls: { joystick: null, a: 'Füllen, Werfen', b: null },
   durationMs: 40_000,

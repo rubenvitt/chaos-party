@@ -10,7 +10,10 @@ export const PUMP_RIESE_INFO: MinigameInfo = {
   category: 'arcade',
   title: 'Riesenballon',
   tagline: 'Pumpt gemeinsam einen Riesenballon auf!',
-  instructions: ['Tippe A so oft du kannst.', 'Je voller der Ballon, desto mehr Münzen.'],
+  instructions: [
+    'Tipp A, so schnell du kannst. Ihr pumpt alle zusammen.',
+    'Je voller der Ballon wird, desto mehr Münzen bekommt ihr.',
+  ],
   controls: { joystick: null, a: 'Pumpen', b: null },
   durationMs: 8_000,
   physics: false,

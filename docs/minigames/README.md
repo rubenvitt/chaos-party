@@ -16,7 +16,7 @@ Ruben möchte den Bestand von vier Minispielen in der Rotation (Sockenregen, Pud
 Aus dem bestehenden Vertrag (`packages/minigame-sdk/src/info.ts`, ADR-012) und VISION:
 
 - 2–4 Personen, Spiel läuft am PC, Eingabe nur über Controller: **Stick, A, B** (iPhone und iPad-Zone haben dasselbe Layout).
-- Kurze Partien (Standard 25–40 s), Anleitung **≤ 3 Zeilen à 64 Zeichen**, Titel ≤ 24 Zeichen.
+- Kurze Partien (Standard 25–40 s), Anleitung **≤ 3 Zeilen à 64 Zeichen** im Ton von §5.7, Titel ≤ 24 Zeichen.
 - Ergebnis sind Plätze mit Punkten; Gleichstand = gleicher Platz.
 - Kategorien laut SDK: `arcade`, `physics`, `hybrid`.
 - Natur-Look (ADR-014), cartoonig und frech, nicht düster (Art-Direction-Guide).
@@ -88,7 +88,7 @@ Umgesetzt in `CHAOS-84`; Regeln, Tische, Schwellen mit Begründung und Ausnahmen
 
 ### 5.3 Definition of Done je Minispiel
 
-1. `info.ts` mit Anleitung ≤ 3 Zeilen, Bedienung, Dauer, Kategorie, Familie, Spielform; Vielfalts-Steckbrief in `packages/minigames/src/steckbriefe.ts` (Felder: ADR-021 §3).
+1. `info.ts` mit Anleitung ≤ 3 Zeilen (Schreibregel §5.7), Bedienung, Dauer, Kategorie, Familie, Spielform; Vielfalts-Steckbrief in `packages/minigames/src/steckbriefe.ts` (Felder: ADR-021 §3).
 2. Logik rein und deterministisch (Seed), Unit-Tests für Wertung und Sonderfälle. Unterbau aus dem Baukasten (`@chaos-party/minigame-kit`), Bot über `MinigameBot`/`BotMatchAdapter` (Muster: `hallo-baukasten/`).
 3. Besteht Vertragstest und Bot-Fairness-Schwellen (Baukasten-Spiele: Eintrag in `checks/harnesses.ts` über `kitHarness` aus dem `BotMatchAdapter`, Muster `toaster-timing/`, CHAOS-91; Havok-Spiele über `havokHarness` mit `havokPawn`, Muster `eiswuerfel-sumo/`, CHAOS-241). **Hat einen KI-Bot** (`createBot`, CHAOS-180, ADR-020), Pflicht für die Rotation: spielt in allen Stärken fehlerfrei und punktet (Vertragstest `catalog.test.ts`), „schwer“ schlägt „leicht“ messbar (`checks/botStrength.test.ts`). Siehe §5.6.
 4. Läuft am geteilten iPad (Zone) bedienbar, sonst als „nur iPhone“ markiert und von der Rotation bei iPad-Zonen ausgeschlossen.
@@ -149,6 +149,25 @@ Muster für neue Spiele: `hallo-baukasten/bot.ts` (`createHalloBot` = `kitBotDri
 | Eiswürfel-Sumo (CHAOS-91) | `eiswuerfel-sumo/bot.ts` (Havok, Fairness über `checks/havokHarness.ts`, CHAOS-241) | `pawnSkillForStrength` |
 
 Stärke-Kennzahl (EXP-040, je zwei KI schwer gegen zwei leicht, Siegquote schwer): Sockenregen 0,97, Pudding-Gerangel 1,00, Wackelturm 0,79, Kuckucks-Klatsche 0,84, Krümel-Kehraus 1,00. Das sind Bot-gegen-Bot-Werte. Wie sich die Stärken gegen Menschen anfühlen, klären CHAOS-183 und Rubens Playtest (CHAOS-185).
+
+### 5.7 Schreibregel für Anleitungen
+
+Ruben, 2026-12-24 (`CHAOS-259`): „die Spielanleitungen müssen viel mehr humanized werden“. Untertitel und Anleitung klingen so, als würde jemand das Spiel auf dem Sofa erklären, nicht wie ein Regelheft.
+
+- **Ganze Sätze, mit „du“.** Kein „A = Rempeln“, kein „A halten: ducken.“, keine Stichworte. Der Knopf steht im Satz: „Mit A rempelst du andere runter.“
+- **Drei Zeilen, ein Gedanke je Zeile:** erst, was du tust, dann der Kniff, dann, was schiefgehen kann oder sich lohnt.
+- **Sag, was es bedeutet, nicht die Punktetabelle.** „Fette Fliegen lohnen sich“ statt „klein 1, groß 3“. Eine Zahl nur, wenn man sie zum Spielen braucht (Ziel, Grenze, Herzen), höchstens eine je Zeile.
+- **Bilder und Folgen statt Regelsprache:** „Dreht dich ein Strudel“, „liegst du da“, „räumt ab“. Ein Augenzwinkern je Spiel reicht, der Untertitel ist der beste Platz dafür.
+- **Verständlich vor lustig.** Wer nur die drei Zeilen kennt, muss losspielen können. Kein Witz ersetzt eine Regel, und jede Zeile muss zur Logik passen.
+- Höchstens 64 Zeichen je Zeile, keine Gedankenstriche, Satzzeichen am Ende. Zum Schluss laut vorlesen.
+
+| Vorher | Nachher |
+|---|---|
+| A halten: ducken. Nur zu ruhigen Stegen kommen Fische. | Halt A und bleib geduckt, dann trauen sich die Fische zu dir. |
+| Treffer 1, Rauswurf 2, als Letzter im Bett 4 Punkte. | Schubs die anderen aus dem Bett. Wer übrig bleibt, räumt ab. |
+| Blauer Streifen = Regen: wäscht Felder weg, du rutschst aus. | Meide die blauen Streifen, da wäscht der Regen gleich alles weg. |
+
+Den Telegrammstil (Gleichheitszeichen, Doppelpunkte, mehrere Zahlen, fehlendes Satzende) fängt `packages/minigames/src/catalog.test.ts` ab.
 
 ## 6. Folgen für den Rest des Spiels
 

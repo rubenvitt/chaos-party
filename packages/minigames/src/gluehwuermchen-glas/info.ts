@@ -11,9 +11,9 @@ export const GLUEHWUERMCHEN_GLAS_INFO: MinigameInfo = {
   title: 'Glühwürmchen-Glas',
   tagline: 'Füll dein Glas mit Glühwürmchen und bring sie heim!',
   instructions: [
-    'Sammle Glühwürmchen und bring sie zu deinem Nest.',
-    'Je voller das Glas, desto mehr zählt es. Motten klauen daraus!',
-    'A macht kurz den Deckel zu: Motten prallen ab.',
+    'Sammle Glühwürmchen ein und trag sie zu deinem Nest.',
+    'Ein volles Glas zählt viel mehr, lockt aber freche Motten an.',
+    'Kommt eine angeflattert, mach mit A schnell den Deckel zu.',
   ],
   controls: { joystick: 'Laufen', a: 'Deckel zu', b: null },
   durationMs: 35_000,

@@ -11,9 +11,9 @@ export const TORTENSCHLEUDER_INFO: MinigameInfo = {
   title: 'Tortenschleuder',
   tagline: 'Deckel hoch und zurück damit!',
   instructions: [
-    'A halten = Deckel hoch. Er hält 3 Torten, dann ist er hin.',
-    'Erst im letzten Moment gehoben: hält ewig und zählt mehr.',
-    'Der Stick zielt: Wen die Abpraller treffen, das zählt 3!',
+    'Halt A, dann hebst du den Deckel. Drei Torten hält er aus.',
+    'Hebst du ihn erst im letzten Moment, geht er nicht kaputt.',
+    'Ziel mit dem Stick, dann klatscht die Torte jemand anderem hin.',
   ],
   controls: { joystick: 'Zielen', a: 'Deckel (halten)', b: null },
   durationMs: 35_000,
