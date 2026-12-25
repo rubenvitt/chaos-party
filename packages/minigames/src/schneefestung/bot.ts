@@ -20,7 +20,7 @@ export class SnowBot extends KitBot<SnowLogic> {
   act(game: SnowLogic): BotAction | null {
     const now = game.clock.time;
     const me = game.thrower(this.slot);
-    if (!me) this.settle(0.4);
+    if (!me) this.settle(0.4, 0.1);
     if (!me) for (const ball of game.balls) this.senses.see(ball.id, now);
     if (!this.looks()) return null;
     return me ? this.attack(game, me, now) : this.defend(game, now);

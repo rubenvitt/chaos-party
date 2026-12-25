@@ -741,7 +741,7 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 
 **`checks/soloFairness.ts`.** Die Tische aus `fairness.ts` rechnen jeden gegen jeden und passen nicht. Die neue Vorlage misst nach Seiten und in beiden Rollen, zu viert, zu dritt und zu zweit. Schwellen: `docs/minigames/pruefungen.md`.
 
-**`KitBot.settle`.** Rückt das Können eines Bots zur Mitte. Gebraucht wird es nur, wo Können in einer Rolle viel stärker wirkt als in der anderen, sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite.
+**`KitBot.settle`.** Rückt das Können eines Bots zur Mitte. Gebraucht wird es nur, wo Können in einer Rolle viel stärker wirkt als in der anderen, sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite. Der zweite Wert `keepWeak` (CHAOS-265) gilt nur für Werte, die schlechter als „Normal“ sind. So lässt sich „leicht“ angleichen, ohne „mittel“ und „schwer“ zu verschieben.
 
 **Falle.** Mit mittleren Bots ausgewogen heißt noch nichts für leicht und schwer. Beide Enden früh mitmessen.
 

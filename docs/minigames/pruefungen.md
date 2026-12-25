@@ -97,6 +97,8 @@ Spiele mit der Spielform `1v3` haben zwei verschiedene Rollen. Ein Tisch „jede
 
 **KI-Stärke:** `botStrength.test.ts` lässt eine starke gegen eine schwache Seite spielen, abwechselnd in beiden Rollen (64 Seeds). Schwer gewinnt mindestens 65 %, mittel mehr als die Hälfte.
 
+**Nur leichte KI-Spieler (CHAOS-265):** Bei Kegelriese und Schneefestung prüft `solo.test.ts` zusätzlich, dass die Einzelne auch dann 30 bis 65 % der Partien gewinnt (100 Seeds im echten Modul). `SOLO_SEEDS` druckt die Quote auf allen drei Stufen für jedes Spiel.
+
 ### Zwei gegen zwei (CHAOS-111)
 
 Spiele mit der Spielform `2v2` messen mit `checks/pairFairness.ts` (Einträge in `pairHarnesses.ts`, Test `pair.test.ts`) nach Seiten, zu viert, zu dritt und zu zweit.

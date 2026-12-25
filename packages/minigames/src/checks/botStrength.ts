@@ -153,6 +153,27 @@ async function sideStrengthDuel(
 }
 
 /**
+ * Gewinnt die Einzelne, wenn alle vier Plätze gleich stark sind (CHAOS-265)? Siegquote im echten
+ * Modul, Unentschieden halb; der Platz der Einzelnen wechselt je Seed.
+ */
+export async function soloWinRate(id: string, strength: number, seeds: number): Promise<number> {
+  const module = getMinigameModule(id);
+  if (!module) throw new Error(`Minispiel ${id} fehlt`);
+  const slots: readonly Slot[] = [1, 2, 3, 4];
+  let wins = 0;
+  for (let seed = 1; seed <= seeds; seed++) {
+    const teams = soloTeams(slots[seed % 4] ?? 1);
+    const bots = slots.map((slot) => ({ slot, strength }));
+    const run = await runMinigameHeadless(module, { players: 4, seed, teams, bots });
+    const outcome = run.outcome?.result.outcome;
+    if (outcome?.kind !== 'teams') throw new Error(`${id}: kein Ausgang (Seed ${seed})`);
+    if (outcome.winner === null) wins += 0.5;
+    else if (outcome.winner === 0) wins++;
+  }
+  return wins / seeds;
+}
+
+/**
  * Spielstil gegen neutral (CHAOS-186, EXP-044): zwei KI-Plätze mit `style` gegen zwei ohne Stil,
  * alle mit Stärke `strength`, Sitze wechseln je Seed. `highWins` ist hier die Siegquote der
  * Plätze **mit** Stil; 0,5 heißt: Der Stil ändert die Stärke nicht.
