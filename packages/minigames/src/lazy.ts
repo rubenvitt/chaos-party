@@ -296,6 +296,26 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
     'schnecke-im-busch',
     () => import('./schnecke-im-busch/index.ts').then((m) => m.schneckeImBusch),
   ],
+  // Familien-Welle 16 (CHAOS-109).
+  [
+    'pausenbrot-fabrik',
+    () => import('./pausenbrot-fabrik/index.ts').then((m) => m.pausenbrotFabrik),
+  ],
+  ['schnecken-post', () => import('./schnecken-post/index.ts').then((m) => m.schneckenPost)],
+  ['eiswagen', () => import('./eiswagen/index.ts').then((m) => m.eiswagen)],
+  ['sockenpaare', () => import('./sockenpaare/index.ts').then((m) => m.sockenpaare)],
+  ['pizza-band', () => import('./pizza-band/index.ts').then((m) => m.pizzaBand)],
+  ['fundbuero', () => import('./fundbuero/index.ts').then((m) => m.fundbuero)],
+  [
+    'spielzeug-waschstrasse',
+    () => import('./spielzeug-waschstrasse/index.ts').then((m) => m.spielzeugWaschstrasse),
+  ],
+  ['zoofuetterung', () => import('./zoofuetterung/index.ts').then((m) => m.zoofuetterung)],
+  ['pizzateig-wirbel', () => import('./pizzateig-wirbel/index.ts').then((m) => m.pizzateigWirbel)],
+  [
+    'senf-oder-ketchup',
+    () => import('./senf-oder-ketchup/index.ts').then((m) => m.senfOderKetchup),
+  ],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

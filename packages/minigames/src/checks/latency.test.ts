@@ -72,6 +72,26 @@ import { KIPP_BOT_ADAPTER } from '../kipppunkt/bot.ts';
 import { KIPPPUNKT_INFO } from '../kipppunkt/info.ts';
 import { SCHNECKE_BOT_ADAPTER } from '../schnecke-im-busch/bot.ts';
 import { SCHNECKE_IM_BUSCH_INFO } from '../schnecke-im-busch/info.ts';
+import { BROT_BOT_ADAPTER } from '../pausenbrot-fabrik/bot.ts';
+import { PAUSENBROT_FABRIK_INFO } from '../pausenbrot-fabrik/info.ts';
+import { SCHNECKENPOST_BOT_ADAPTER } from '../schnecken-post/bot.ts';
+import { SCHNECKEN_POST_INFO } from '../schnecken-post/info.ts';
+import { EIS_BOT_ADAPTER } from '../eiswagen/bot.ts';
+import { EISWAGEN_INFO } from '../eiswagen/info.ts';
+import { PAAR_BOT_ADAPTER } from '../sockenpaare/bot.ts';
+import { SOCKENPAARE_INFO } from '../sockenpaare/info.ts';
+import { PIZZA_BOT_ADAPTER } from '../pizza-band/bot.ts';
+import { PIZZA_BAND_INFO } from '../pizza-band/info.ts';
+import { FUND_BOT_ADAPTER } from '../fundbuero/bot.ts';
+import { FUNDBUERO_INFO } from '../fundbuero/info.ts';
+import { WASCH_BOT_ADAPTER } from '../spielzeug-waschstrasse/bot.ts';
+import { SPIELZEUG_WASCHSTRASSE_INFO } from '../spielzeug-waschstrasse/info.ts';
+import { ZOO_BOT_ADAPTER } from '../zoofuetterung/bot.ts';
+import { ZOOFUETTERUNG_INFO } from '../zoofuetterung/info.ts';
+import { TEIG_BOT_ADAPTER } from '../pizzateig-wirbel/bot.ts';
+import { PIZZATEIG_WIRBEL_INFO } from '../pizzateig-wirbel/info.ts';
+import { SENF_BOT_ADAPTER } from '../senf-oder-ketchup/bot.ts';
+import { SENF_ODER_KETCHUP_INFO } from '../senf-oder-ketchup/info.ts';
 import { BEET_BOT_ADAPTER } from '../maulwurf-beet/bot.ts';
 import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
 import { DUELL_BOT_ADAPTER } from '../wasserpistolen-duell/bot.ts';
@@ -357,6 +377,17 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Ein Liter', () => slowSeatFactor(EIN_LITER_INFO, LITER_BOT_ADAPTER)],
   ['Kipppunkt', () => slowSeatFactor(KIPPPUNKT_INFO, KIPP_BOT_ADAPTER)],
   ['Schnecke im Busch', () => slowSeatFactor(SCHNECKE_IM_BUSCH_INFO, SCHNECKE_BOT_ADAPTER)],
+  // Welle 16: Hektik gehört dazu, deshalb zählen Drücke knapp daneben noch; der Senf lernt die Leitung.
+  ['Pausenbrot-Fabrik', () => slowSeatFactor(PAUSENBROT_FABRIK_INFO, BROT_BOT_ADAPTER)],
+  ['Schnecken-Post', () => slowSeatFactor(SCHNECKEN_POST_INFO, SCHNECKENPOST_BOT_ADAPTER)],
+  ['Eiswagen', () => slowSeatFactor(EISWAGEN_INFO, EIS_BOT_ADAPTER)],
+  ['Sockenpaare', () => slowSeatFactor(SOCKENPAARE_INFO, PAAR_BOT_ADAPTER)],
+  ['Pizza-Band', () => slowSeatFactor(PIZZA_BAND_INFO, PIZZA_BOT_ADAPTER)],
+  ['Fundbüro', () => slowSeatFactor(FUNDBUERO_INFO, FUND_BOT_ADAPTER)],
+  ['Spielzeug-Waschstraße', () => slowSeatFactor(SPIELZEUG_WASCHSTRASSE_INFO, WASCH_BOT_ADAPTER)],
+  ['Zoofütterung', () => slowSeatFactor(ZOOFUETTERUNG_INFO, ZOO_BOT_ADAPTER)],
+  ['Pizzateig-Wirbel', () => slowSeatFactor(PIZZATEIG_WIRBEL_INFO, TEIG_BOT_ADAPTER)],
+  ['Senf oder Ketchup', () => slowSeatFactor(SENF_ODER_KETCHUP_INFO, SENF_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

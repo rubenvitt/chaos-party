@@ -692,6 +692,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   'ein-liter': ['gefaess', 'wasser', 'marke', 'hahn'],
   kipppunkt: ['brett', 'krummes-ding', 'keil', 'stuetze'],
   'schnecke-im-busch': ['schnecke', 'busch', 'glitzern', 'schleimspur'],
+  'pausenbrot-fabrik': ['zutatenkiste', 'zutat', 'tresen', 'bestellkarte'],
+  'schnecken-post': ['briefkasten', 'brief', 'briefschnecke', 'stempel'],
+  eiswagen: ['eiswagen', 'eiskuebel', 'eiswaffel', 'bestellkarte'],
+  sockenpaare: ['waschmaschine', 'socke', 'waescheleine'],
+  'pizza-band': ['band', 'pizza', 'belag', 'bestellkarte'],
+  fundbuero: ['fundregal', 'fundstueck', 'sprechblase', 'schalter'],
+  'spielzeug-waschstrasse': ['spielzeugauto', 'matschfleck', 'schwamm'],
+  zoofuetterung: ['zootier', 'affe', 'futter', 'bestellkarte'],
+  'pizzateig-wirbel': ['teig', 'innenring', 'aussenring', 'pizzatheke'],
+  'senf-oder-ketchup': ['foerderband', 'wuerstchen', 'tube', 'druckmarke'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

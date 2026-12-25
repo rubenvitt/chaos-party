@@ -697,3 +697,36 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Schnecke im Busch | 533 |
 
 Ø 550, Ziel ≤ 500. Über dem Ziel liegen vor allem Fehlerbild (zwölf Dinge mit je vier Unterschieden) und die Absurde Waage (dreizehn Dinge). Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 20 (2026-12-25, CHAOS-109): Bausteine aus Welle 16
+
+**Anlass.** In der Küche und im Laden bestellt immer jemand etwas. Bestellungen ziehen, Stück für Stück erledigen und als Bild anzeigen brauchen mehrere Spiele gleich, und die Aufgabe verlangt Bestellungen nur als Bilder.
+
+**`orders.ts` (rein).** `OrderBook` zieht Bestellungen nach einem `OrderPlan` (Sorten, Größe, Wiederholungen) und nie zweimal hintereinander dieselbe. `OrderDesk` hält die laufende Bestellung: `serve` sagt „passt“, „fertig“ oder „falsch“, auf Wunsch zählt die Reihenfolge, `undo` nimmt das Letzte zurück, `patience` misst die Geduld. `stationAt` findet die nächste Ablage in Reichweite, egal ob Kiste, Tresen oder Mitspieler.
+
+**`babylon/orders.ts`.** `GoodsPools` hält je Sorte einen Vorrat an Ware. `OrderCards` zeigt dieselben Teile in klein auf einer Karte, dadurch können Karte und Ware nie auseinanderlaufen. Erledigtes verschwindet und hinterlässt einen grünen Haken.
+
+**`compact` und `compactPool` (`babylon/props.ts`).** Teile mit demselben Material werden zu einem Mesh vereint, `compactPool` teilt die Geometrie zusätzlich unter allen Stücken. Sechs Spiele der Welle lagen vorher über etwa 380 Zeichenaufrufen, danach liegen alle bei höchstens 373 (EXP-067). `mergedPool` bleibt für einfarbige Stücke und baut darauf auf. Einzelne Teile sind danach nicht mehr ansprechbar.
+
+**Jeder Platz hat sein eigenes Bestellbuch, wo man für sich arbeitet.** Mit gemeinsamen Bestellungen gewann fast immer, wer etwas schneller war. Mit eigenen Büchern und seltenen Glückstreffern (Goldbrot, Geburtstagskind, Rennauto, Riesenwurst) bleibt es bis zum Schluss offen.
+
+**Falle.** Hektische Spiele bestrafen eine langsame Leitung doppelt, wenn ein kurz zu früher Druck verfällt. Pausenbrot-Fabrik und Eiswagen merken ihn sich deshalb für einen Moment.
+
+**Was kein Baustein wurde.** Was mit falscher Ware passiert und wie Geduld belohnt wird: Das ist in jedem Spiel der Witz (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Pausenbrot-Fabrik | 561 |
+| Schnecken-Post | 511 |
+| Eiswagen | 526 |
+| Sockenpaare | 579 |
+| Pizza-Band | 476 |
+| Fundbüro | 599 |
+| Spielzeug-Waschstraße | 542 |
+| Zoofütterung | 601 |
+| Pizzateig-Wirbel | 428 |
+| Senf oder Ketchup | 448 |
+
+Ø 527, Ziel ≤ 500. Über dem Ziel liegen die Spiele mit vielen gezeigten Dingen: fünf Tiere mit vier Sorten Futter, 24 Fundstücke, sechs Zutaten. Kein Spiel überschreitet sein Bündel-Budget.
