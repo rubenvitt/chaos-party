@@ -13,8 +13,7 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { MinigameStage } from '@chaos-party/minigame-kit/babylon';
 import type { Slot } from '@chaos-party/minigame-sdk';
-import { markVisual, type MinigamePlayer } from '@chaos-party/minigame-sdk/babylon';
-import type { MicroGame } from './micro.ts';
+import { markVisual } from '@chaos-party/minigame-sdk/babylon';
 import {
   FliegeGame,
   KerzeGame,
@@ -23,26 +22,8 @@ import {
   SpaghettiGame,
   WeckerGame,
 } from './micros.ts';
-
-/** Bahn einer Person: Mitte in x, die Gegenstände stehen um `z = PROP_Z`. */
-export interface LaneSpot {
-  readonly player: MinigamePlayer;
-  readonly x: number;
-}
-
-/** Abstand der Gegenstände vor den Figuren (näher an der Kamera). */
-export const PROP_Z = -1;
-/** Halbe Breite/Tiefe des Feldes, in dem Hand, Fliege und Messer sich bewegen. */
-const FIELD_X = 0.95;
-const FIELD_Z = 0.9;
-
-export interface MicroView {
-  readonly root: TransformNode;
-  /** Zustand des laufenden Mikro-Spiels zeigen (`null` = Bildwort, Ausgangslage). */
-  sync(game: MicroGame | null, dt: number): void;
-}
-
-type ViewBuilder = (stage: MinigameStage, lanes: readonly LaneSpot[]) => Promise<MicroView>;
+import { FIELD_X, FIELD_Z, PROP_Z, type ViewBuilder } from './viewKit.ts';
+import { butterseite, cheese, niesen, schleife, schluessel } from './views2.ts';
 
 function mesh<T extends Mesh>(
   stage: MinigameStage,
@@ -325,4 +306,9 @@ export const MICRO_VIEWS: Readonly<Record<string, ViewBuilder>> = {
   kerze,
   fliege,
   kuchen,
+  niesen,
+  schluessel,
+  butterseite,
+  schleife,
+  cheese,
 };

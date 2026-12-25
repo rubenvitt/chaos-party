@@ -4404,3 +4404,46 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 130–253 ms, am langsamsten Wurm-Fütterung (253 ms) und Raketenstart (239 ms), die beide am Ende des Laufs lagen. Ohne Vergleichsspiel im selben Lauf, der Wert sagt deshalb nur etwas über die Reihenfolge. Draw Calls 184–267, am meisten Wurm-Fütterung und Sandburg-Flut, weit unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §76).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 200 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §76).
+
+## EXP-071: Familien-Welle 20 „Mikro-Spiele“ – fünf neue in Schnellfeuer (2026-12-25, CHAOS-113)
+
+**Hypothese:** Fünf weitere Mikro-Spiele machen Schnellfeuer abwechslungsreicher, ohne dass Hämmern, Nichtstun oder die Leitung gewinnt. Jedes stellt eine eigene Frage in einem Wort: Was ist das (Nicht niesen!)? Wohin schwingt die Tür (Schlüsselloch)? Wie herum fällt das Brot (Butterseite)? Welche Richtung ist dran (Schleife)? Meint er es ernst (Cheese!)?
+
+**Varianten:**
+- Zwei Mikro-Spiele nur mit A, drei nur mit dem Stick. Die alten fünf hatten kein reines Stick-Spiel.
+- Fotofinish: ohne, 0,12 s Toleranz bei Wettläufen, bei der Schleife auch doppelt so viel, beim Wecker 0,08 und 0,1 s; dazu gröber gerundete Zielzeiten und Nachsicht am Schlüsselloch.
+- Fliege: engerer Fangkreis mit schneller Fliege (bisher) gegen größeren Fangkreis, langsamere Fliege und Nachsicht für die letzten sieben Schritte.
+
+**Objektive Messgrößen:** Fairness der ganzen Kette (`checks/fairness.ts`), Siege von Neuling und Profi je Mikro-Spiel gegen drei Normale, Dauerdrücken, Nichtstun (30 Seeds), langsame Leitung (Siege mit 100 ms Verzögerung im Verhältnis zum fairen Anteil, `checks/latency.test.ts`).
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (ganze Kette, Endfassung):
+
+| Größe | 400 Seeds | 60 Seeds (CI) | vorher (fünf im Vorrat) |
+| --- | --- | --- | --- |
+| Gleichstände | 14,5 % | 10 % | – |
+| Abstand 1–2 | 21 % | – | – |
+| Führungswechsel | 0,99 | 1,2 | 1,02 |
+| Siege Neuling / Profi | 2,0 % / 92 % | 7,2 % / 89 % | 0,6 % / – |
+| Dauerdrücken | 0 | 0 | 0 |
+| Langsame Leitung (600 Seeds) | 0,43 | – | 0,34 |
+
+| Mikro-Spiel | Siege Neuling / Profi | Dauerdrücken | Nichtstun |
+| --- | --- | --- | --- |
+| MG-191 Nicht niesen! | 3 % / 90 % | 0 % | 0 Punkte |
+| MG-195 Schlüsselloch | 8 % / 71 % | 0 % | 0 Punkte |
+| MG-198 Butterseite | 7 % / 64 % | 0 % | 0 Punkte |
+| MG-199 Schleife binden | 3 % / 73 % | 0 % | 0 Punkte |
+| MG-200 Cheese! | 20 % / 65 % | 0 % | 0 Punkte |
+
+**Ehrlich dazu:** Mit 400 Seeds liegt der Führungswechsel mit 0,99 hauchdünn unter der Schwelle von 1,0; mit den 60 Seeds der CI liegt er darüber. Bei nur fünf Wertungen ist kaum mehr zu holen. Schnellfeuer bleibt außerdem eine Können-Probe: Ein Neuling gewinnt selten, aber häufiger als vorher.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Langsame Leitung:** Schon die alten fünf lagen unter der Grenze von 0,4, die Fliege war mit Verzögerung praktisch nie zu fangen. Knappe Zieleinläufe zählen jetzt als gleich gut, die Fliege fliegt langsamer und verzeiht. Eine doppelt so große Toleranz und die Nachsicht am Schlüsselloch halfen nicht und sind wieder draußen.
+- **Butterseite:** Nichtstun brachte manchmal Punkte. Das Brot dreht sich jetzt von allein immer zur Butterseite nach unten.
+- **Bilder:** Das Taschentuch sah aus wie ein Briefumschlag, das Lächeln wie ein Bart, und am Schuh sah man die Richtung nicht. Jetzt gibt es eine Taschentuchbox, einen offenen lachenden Mund und Ringe mit Pfeilen.
+
+**Subjektive Fragen an den Spieltest:** Reicht das Wort? Welches Mikro-Spiel will man nochmal, welches nervt? Ist das Kurbeln in beide Richtungen verständlich? Sind die 46 Sekunden kurz genug?
+
+**Entscheidung:** **Behalten**, alle fünf im Vorrat. Keine Skizze der Familie ist verworfen. Rubens Spieltest entscheidet über Tempo und Verständlichkeit (Gerätecheckliste §77).

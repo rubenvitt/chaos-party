@@ -33,8 +33,15 @@ import {
 } from '@chaos-party/minigame-sdk/testing';
 import { createMinigameRng } from '@chaos-party/minigame-sdk';
 import { describe, expect, it, vi } from 'vitest';
-import { getMinigameInfo, MINIGAME_INFOS, ROTATION, rotationInfos } from './catalog.ts';
+import {
+  getMinigameInfo,
+  MINIGAME_INFOS,
+  RAPID_FIRE_ID,
+  ROTATION,
+  rotationInfos,
+} from './catalog.ts';
 import { getMinigameModule, MINIGAME_MODULES } from './index.ts';
+import { CHAIN_MIN_MS } from './schnellfeuer/chain.ts';
 
 /** Zufalls-Bots: wechseln alle ~0,4 s Stick und Knöpfe (seeded). */
 function randomBots(seed: number, slots: readonly Slot[]): InputScript {
@@ -179,7 +186,10 @@ describe.each(MINIGAME_MODULES.map((module) => [module.info.id, module] as const
     it('endet ohne jede Eingabe (Leerlauf) am Zeitlimit mit gültigem Ergebnis', async () => {
       const run = await runMinigameHeadless(module, { players: 4, seed: 3 });
       expectCleanRun(run, module.info, [1, 2, 3, 4]);
-      expect(run.outcome?.elapsedMs).toBeGreaterThanOrEqual(module.info.durationMs - 50);
+      // Schnellfeuer ist je nach gezogenen Mikro-Spielen verschieden lang (CHAOS-113); dass jede
+      // Kette ihre eigene Länge genau einhält, prüft `schnellfeuer.test.ts`.
+      const full = module.info.id === RAPID_FIRE_ID ? CHAIN_MIN_MS : module.info.durationMs;
+      expect(run.outcome?.elapsedMs).toBeGreaterThanOrEqual(full - 50);
     });
 
     it('übersteht Dauerdrücken aller Knöpfe mit gültigem Ergebnis', async () => {

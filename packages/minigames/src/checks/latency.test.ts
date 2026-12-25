@@ -228,6 +228,8 @@ import { LEINE_BOT_ADAPTER } from '../waescheleine/bot.ts';
 import { WAESCHELEINE_INFO } from '../waescheleine/info.ts';
 import { ZWOELF_BOT_ADAPTER } from '../zwoelf-uhr-stopp/bot.ts';
 import { ZWOELF_UHR_STOPP_INFO } from '../zwoelf-uhr-stopp/info.ts';
+import { SCHNELLFEUER_BOT_ADAPTER } from '../schnellfeuer/bot.ts';
+import { SCHNELLFEUER_INFO } from '../schnellfeuer/info.ts';
 
 /** 100 ms bei 60 Schritten je Sekunde. */
 const DELAY_STEPS = 6;
@@ -388,6 +390,8 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Zoofütterung', () => slowSeatFactor(ZOOFUETTERUNG_INFO, ZOO_BOT_ADAPTER)],
   ['Pizzateig-Wirbel', () => slowSeatFactor(PIZZATEIG_WIRBEL_INFO, TEIG_BOT_ADAPTER)],
   ['Senf oder Ketchup', () => slowSeatFactor(SENF_ODER_KETCHUP_INFO, SENF_BOT_ADAPTER)],
+  // Welle 20: die ganze Kette mit allen zehn Mikro-Spielen.
+  ['Schnellfeuer', () => slowSeatFactor(SCHNELLFEUER_INFO, SCHNELLFEUER_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

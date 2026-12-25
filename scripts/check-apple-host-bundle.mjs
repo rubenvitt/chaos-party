@@ -15,13 +15,15 @@ const BUDGET_BYTES = 5.75 * 1024 * 1024;
 const CORE_BUDGET_BYTES = 3.5 * 1024 * 1024;
 /** Je Minispiel-Ordner; Wellen-Spiele brauchen rund 10 KiB. Mehr gehört in den Baukasten. */
 const MINIGAME_BUDGET_BYTES = 16 * 1024;
-/** Spiele aus der Zeit vor dem Baukasten (CHAOS-87) und die Spielesammlung Schnellfeuer. */
+/** Spiele aus der Zeit vor dem Baukasten (CHAOS-87). */
 const LARGE_MINIGAME_BUDGET_BYTES = 40 * 1024;
+/** Schnellfeuer sind zehn Mikro-Spiele in einem Ordner (CHAOS-113): rund 5 KiB je Spiel. */
+const COLLECTION_BUDGET_BYTES = 56 * 1024;
+const COLLECTION = 'schnellfeuer';
 const LARGE_MINIGAMES = new Set([
   'kruemel-kehraus',
   'kuckucks-klatsche',
   'pudding-gerangel',
-  'schnellfeuer',
   'sockenregen',
   'wackelturm',
 ]);
@@ -83,7 +85,7 @@ const coreBytes = code.length - minigameBytes;
 // Prognose mit dem Median der Baukasten-Spiele: Die großen alten kommen nicht mehr dazu, und die
 // winzigen Testspiele (pump-*) sollen sie nicht schönrechnen.
 const kitSizes = [...minigames]
-  .filter(([id]) => !LARGE_MINIGAMES.has(id))
+  .filter(([id]) => !LARGE_MINIGAMES.has(id) && id !== COLLECTION)
   .map(([, bytes]) => bytes)
   .sort((a, b) => a - b);
 const kitMedian = kitSizes[Math.floor(kitSizes.length / 2)] ?? 0;
@@ -103,7 +105,12 @@ if (coreBytes > CORE_BUDGET_BYTES) {
   failed = true;
 }
 for (const [id, bytes] of minigames) {
-  const budget = LARGE_MINIGAMES.has(id) ? LARGE_MINIGAME_BUDGET_BYTES : MINIGAME_BUDGET_BYTES;
+  const budget =
+    id === COLLECTION
+      ? COLLECTION_BUDGET_BYTES
+      : LARGE_MINIGAMES.has(id)
+        ? LARGE_MINIGAME_BUDGET_BYTES
+        : MINIGAME_BUDGET_BYTES;
   if (bytes > budget) {
     console.error(`Minispiel ${id} über Budget: ${kib(bytes)} > ${kib(budget)}.`);
     failed = true;

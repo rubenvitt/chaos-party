@@ -24,7 +24,7 @@ import { simulateGame, type SimulationResult } from './simulate.ts';
  */
 export const RAPID_FIRE_SPEC: MinigameSpec = {
   id: 'schnellfeuer',
-  playMs: 42_500,
+  playMs: 46_500,
   scoring: 'higher',
 };
 

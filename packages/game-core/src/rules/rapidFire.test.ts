@@ -14,7 +14,7 @@ const SPECS: readonly MinigameSpec[] = [
   { id: 'wackel-floss', playMs: 30_000, scoring: 'higher' },
   { id: 'zeit-zocker', playMs: 25_000, scoring: 'lower' },
 ];
-const RAPID: MinigameSpec = { id: 'schnellfeuer', playMs: 42_500, scoring: 'higher' };
+const RAPID: MinigameSpec = { id: 'schnellfeuer', playMs: 46_500, scoring: 'higher' };
 
 function game(
   options: {
