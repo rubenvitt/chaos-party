@@ -279,6 +279,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   zoofuetterung: ['kulisse-wald'], // MG-160
   'pizzateig-wirbel': ['kulisse-kueche'], // MG-222
   'senf-oder-ketchup': ['kulisse-garten'], // MG-223
+  'katz-und-maeuse': ['kulisse-kueche'], // MG-161
+  vogelscheuche: ['kulisse-garten'], // MG-162
+  'geist-im-schrank': ['kulisse-dachboden'], // MG-163
+  kegelriese: ['kulisse-spielzimmer'], // MG-164
+  leuchtturmwaerter: ['kulisse-teich'], // MG-165
+  riesenhuhn: ['kulisse-garten'], // MG-167
+  taktstock: ['kulisse-spielzimmer'], // MG-168
+  schneefestung: ['kulisse-wald'], // MG-169
+  'busch-versteck': ['kulisse-wald'], // MG-170
+  'hahn-auf-dem-mist': ['kulisse-garten'], // MG-224
 };
 
 /**

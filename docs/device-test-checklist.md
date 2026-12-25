@@ -1375,3 +1375,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | HK6 | Pausenbrot-Fabrik zu viert, absichtlich Falsches auf fremde Brote werfen | Ärgert kurz, verdirbt aber niemandem die Runde | | Notiz |
 | HK7 | Eine iPad-Zone mit zwei Leuten: Spielzeug-Waschstraße (Stick und A halten), Eiswagen | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
 | HK8 | Mac-App mit `--autostart --minispiele=pausenbrot-fabrik,schnecken-post,eiswagen,sockenpaare,pizza-band,fundbuero,spielzeug-waschstrasse,zoofuetterung,pizzateig-wirbel,senf-oder-ketchup --bild=/tmp/hk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/hk-mg-*-play.png` |
+
+## 74. Welle 17 „Einer gegen alle“: zehn neue Minispiele (für CHAOS-110)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-110 · **Experiment:** EXP-068
+
+Automatisch geprüft (Linux): Vertragstest mit Aufstellung zu zweit, zu dritt und zu viert, Vielfalt, Fairness nach Seiten (200 Seeds), KI-Stärke in beiden Rollen, langsame Leitung, Regel-Tests, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, ob sich allein sein stark oder einsam anfühlt, Lesbarkeit am echten Fernseher, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| EA1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Katz und Mäuse, Vogelscheuche, Geist im Schrank, Kegelriese, Leuchtturmwärter, Riesenhuhn, Taktstock-Kanon, Schneefestung, Busch-Versteck, Hahn auf dem Mist) | Beide Rollen in einem Blick verständlich | | Video |
+| EA2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60, jede Person einmal allein | Beide Seiten gewinnen mal; allein will man eher sein als nicht | | Notiz je Spiel |
+| EA3 | Geist im Schrank: Als Geist ohne Bild auf dem Fernseher laufen | Man findet sich über den kalten Hauch und die Bewegung zurecht | | Notiz |
+| EA4 | Busch-Versteck zu viert | Man findet den eigenen Busch, ohne sich sofort zu verraten; beim Igel wird gelacht | | Notiz |
+| EA5 | Taktstock-Kanon und Hahn auf dem Mist am iPhone im WLAN | Schlag und Festkrallen zählen, wenn man sie gemeint hat | | Notiz |
+| EA6 | Vogelscheuche, Leuchtturmwärter und Kegelriese zu dritt und zu zweit | Auch dann hat jede Seite eine Chance | | Notiz |
+| EA7 | Eine iPad-Zone mit zwei Leuten auf verschiedenen Seiten | Beide wissen, wer allein ist; niemand kommt an fremde Knöpfe | | Foto |
+| EA8 | Mac-App mit `--autostart --minispiele=katz-und-maeuse,vogelscheuche,geist-im-schrank,kegelriese,leuchtturmwaerter,riesenhuhn,taktstock,schneefestung,busch-versteck,hahn-auf-dem-mist --bild=/tmp/ea`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/ea-mg-*-play.png` |

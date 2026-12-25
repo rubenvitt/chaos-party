@@ -46,6 +46,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 16 „Hektik-Küche & Laden“** (CHAOS-109, 2026-12-25): MG-151 … MG-155, MG-158 … MG-160 und die Nachschub-Skizzen MG-222 und MG-223 sind in der Rotation. MG-156 und MG-157 sind als Dubletten verworfen. Damit hat jede Skizze aus Abschnitt 16 einen Endstatus. Bestellt wird überall nur mit Bildern: Auf der Karte steht genau das Ding, das man holt, und Erledigtes bekommt einen Haken. Geschärfte Regeln und Zahlen: EXP-067.
 
+**Welle 17 „Einer gegen alle“** (CHAOS-110, 2026-12-25): MG-161 … MG-165, MG-167 … MG-170 und die Nachschub-Skizze MG-224 sind in der Rotation. MG-166 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 17 einen Endstatus. Es sind die ersten Rotationsspiele mit Aufstellung: Wer allein ist, entscheidet je Spiel der Zufall, der Stand auf dem Brett oder der letzte Platz. Gewertet wird die Summe jeder Seite. Gestrichen ist die Idee, dass gefangene Mäuse zu Mini-Katzen werden, weil die Seiten während der Runde feststehen. Geschärfte Regeln und Zahlen: EXP-068.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -319,17 +321,17 @@ Braucht die Spielform „Teams“ (freigegeben, README §7, `CHAOS-89`). Bei 2 P
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-161 | Katz und Mäuse | Ar | SA | Die Katze fängt, die Mäuse sammeln Käse. | Gefangene Mäuse werden zu Mini-Katzen, die helfen. |
-| MG-162 | Vogelscheuche | Hy | SA | Eine Person schützt das Feld, drei Krähen picken Körner. | Die Vogelscheuche wird lebendig, wenn niemand hinsieht. |
-| MG-163 | Geist im Schrank | Hy | SA | Der Geist ist nur auf dem eigenen Handy sichtbar. | Taschenlampen machen ihn sichtbar, aber nur kurz. |
-| MG-164 | Kegelriese | Ph | SA | Einer wirft Kugeln, drei sind Kegel und weichen aus. | Umgefallene Kegel stehen nach 3 s wieder auf. |
-| MG-165 | Leuchtturmwärter | Hy | S | Einer steuert den Lichtkegel, drei Enten schleichen sich vorbei. | Im Licht erstarren die Enten; wer sich bewegt, ist raus. |
-| MG-166 | Sprinklermeister | Ar | SA | Einer steuert die Sprinkler, drei laufen trocken über den Rasen. | Trockene Läufer sammeln Gänseblümchen. |
-| MG-167 | Riesenhuhn | Ar | SA | Ein Riesenhuhn legt Eier-Bomben, drei sammeln Körner. | Das Huhn wird mit jedem Ei langsamer. |
-| MG-168 | Dirigent | Ar | S | Einer gibt Takte vor, drei spielen nach. | Der Dirigent punktet bei jedem Fehler der anderen. |
-| MG-169 | Schneefestung | Hy | SA | Einer verteidigt das Fort, drei werfen. | Die Mauern lassen sich mit Schnee nachbessern. |
-| MG-170 | Busch-Versteck | Hy | SA | Drei tarnen sich als Büsche, einer sucht. | Bewegung raschelt; zu langes Stillstehen lässt Vögel landen. |
-| MG-224 | Hahn auf dem Mist | Ph | A | Einer ist der Hahn auf dem Misthaufen, drei klettern hoch. Hahn: A flattert (Windstoß). Kletternde: A krallt sich fest. | Flattern und Festkrallen kosten beide Kraft. Wer im Moment des Flatterns krallt, bleibt hängen; wer zu früh krallt, ist müde. |
+| MG-161 | Katz und Mäuse | Ar | SA | Eine Katze, drei Mäuse. Die Mäuse schleppen Käse in ihre Löcher, die Katze springt sie mit A an. | Jedes Stück Käse im Arm macht lahm. Wer gefangen ist, steckt im Wollknäuel, bis ein Freund kommt. · **Rotation** (`katz-und-maeuse`, CHAOS-110, EXP-068) |
+| MG-162 | Vogelscheuche | Hy | SA | Drei Krähen picken Mais, eine Vogelscheuche verscheucht sie. Beim Picken sieht man nichts. | Die Vogelscheuche kann sich nur rühren, solange keine Krähe sie ansieht. Wer nur dasteht und starrt, nickt ein. · **Rotation** (`vogelscheuche`, CHAOS-110, EXP-068) |
+| MG-163 | Geist im Schrank | Hy | SA | Der Geist ist unsichtbar und erschreckt alle, die ihn nicht kommen sehen. Die anderen suchen ihn mit Taschenlampen. | Alle paar Sekunden steigt kalter Hauch auf und verrät ihn. Der Blitz leuchtet rundum, danach steht man im Dunkeln. · **Rotation** (`geist-im-schrank`, CHAOS-110, EXP-068) |
+| MG-164 | Kegelriese | Ph | SA | Ein Riese rollt Kugeln und lenkt sie im Rollen nach. Die Kegel laufen weg, sammeln Kronen und hüpfen über die Kugel. | Wer umfällt, reißt die mit, die dahinter stehen. · **Rotation** (`kegelriese`, CHAOS-110, EXP-068) |
+| MG-165 | Leuchtturmwärter | Hy | S | Enten schwimmen zur Insel, der Wärter dreht das Licht. Im Licht ertappt er alle, die sich noch bewegen. | Wer stillhält, den schieben die Wellen zurück. Die Lampe flackert und setzt immer wieder kurz aus. · **Rotation** (`leuchtturmwaerter`, CHAOS-110, EXP-068) |
+| MG-166 ✗ | ~~Sprinklermeister~~ | Ar | SA | **Verworfen** (Dublette des Rasensprenger-Rodeos, in der Rotation). Einer steuert die Sprinkler, drei laufen trocken über den Rasen. | Trockene Läufer sammeln Gänseblümchen. |
+| MG-167 | Riesenhuhn | Ar | SA | Das Huhn scharrt Körner frei, die Küken picken sie auf. Dafür müssen sie dorthin, wo es seine Eierbomben legt. | Volle Eier im Bauch bremsen. Ein Ei, das niemanden trifft, wird zu Futter. · **Rotation** (`riesenhuhn`, CHAOS-110, EXP-068) |
+| MG-168 | Taktstock-Kanon | Ar | S | Hieß in der Skizze „Dirigent“. Einer zeigt auf jeden Schlag eine Richtung, das Orchester spielt sie einen Schlag später nach. | Während man das Alte spielt, zeigt er schon das Neue und täuscht dabei an. Später liegen zwei Schläge dazwischen. · **Rotation** (`taktstock`, CHAOS-110, EXP-068) |
+| MG-169 | Schneefestung | Hy | SA | Drei werfen Löcher in die Mauer und dann den Schneemännern die Hüte herunter. Eine fängt die Bälle und flickt. | Jeder Treffer auf die Mauer bringt ihr neuen Schnee. Wer flickt, kann nicht fangen. · **Rotation** (`schneefestung`, CHAOS-110, EXP-068) |
+| MG-170 | Busch-Versteck | Hy | SA | Drei stecken in Büschen und naschen Beeren, eine sucht sie und stupst. | Auch echte Büsche hüpfen und naschen. Im falschen sitzt ein Igel. Mit A raschelt ein anderer Busch, und wer zu lange stillsteht, bekommt Vögel. · **Rotation** (`busch-versteck`, CHAOS-110, EXP-068) |
+| MG-224 | Hahn auf dem Mist | Ph | A | Einer ist der Hahn auf dem Misthaufen, drei klettern von selbst hoch. Der Hahn holt Schwung und pustet, die anderen krallen sich fest. | Pusten und Krallen kosten beide Kraft. Kurz getippt ist es nur eine Finte. · **Rotation** (`hahn-auf-dem-mist`, CHAOS-110, EXP-068) |
 
 ## 18. Zwei gegen zwei (`2v2`)
 

@@ -7,7 +7,7 @@
  * **Keine Spielvorlage** (README §5.5): Der Rahmen kennt keine Spiel-Ereignisse wie „Spawn“ oder
  * „Treffer“, nur den Ablauf des SDK (`Minigame`, ADR-012). Regeln, Kernverb, Kniff, Requisiten
  * und Ansicht schreibt das Spiel in `build`, `input`, `onEvent` und `sync`. Spiele mit eigenem
- * Ablauf (Abschnitte, Physik, Teams) implementieren `Minigame` weiter selbst.
+ * Ablauf (Abschnitte, Physik) implementieren `Minigame` weiter selbst.
  */
 import {
   rankByScore,
@@ -15,6 +15,7 @@ import {
   type MinigameBotOptions,
   type MinigameInfo,
   type MinigameInput,
+  type MinigameOutcome,
   type MinigamePlacement,
   type MinigameResult,
   type Slot,
@@ -105,6 +106,9 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
     return rankByScore(this.scores(logic), this.info.scoring);
   }
 
+  /** Ausgang bei Teams (Pflicht, wenn `ctx.teams` gesetzt ist); Standard: jeder gegen jeden. */
+  protected outcome?(logic: L): MinigameOutcome | null;
+
   /** Spiel ist vorbei (Figuren zeigen keine Lauf-Animation mehr). */
   protected get over(): boolean {
     return this.result !== null;
@@ -171,9 +175,11 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
     celebrateFigures(placements, this.figures.values());
     ctx.fx.sound('win');
     const highlights = logic.highlights(new Map(ctx.players.map((p) => [p.slot, p.name])));
+    const outcome = this.outcome?.(logic);
     this.result = {
       minigameId: this.info.id,
       placements,
+      ...(outcome ? { outcome } : {}),
       ...(highlights.length ? { highlights: [...highlights] } : {}),
     };
   }

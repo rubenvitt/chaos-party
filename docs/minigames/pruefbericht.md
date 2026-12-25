@@ -181,6 +181,21 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | pizzateig-wirbel | 200 | 5 % | 9 % | 9,3 | 5 % | 64 % | 0,00 (Dauerdrücken) | 1,3 |
 | senf-oder-ketchup | 200 | 4 % | 5 % | 15,9 | 3 % | 85 % | 0,00 (Dauerdrücken) | 1,7 |
 
+## Einer gegen alle
+
+| Spiel | Seeds | Allein gegen 3 (35 %–55 %) | gegen 2 (30 %–65 %) | gegen 1 (30 %–70 %) | Remis (≤ 25 %) | Abstand der Seiten (≤ 45 %) | Führungswechsel (≥ 1,0) | Können allein / zu dritt (≥ 10 %) | Eindringling max. (≤ 1,50) | Langsame Leitung allein / zu dritt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| katz-und-maeuse | 200 | 47 % | 67 % | 43 % | 4 % | 20 % | 2,6 | 36 % / 5 % | 1,21 (Bewacht ein Loch / bringt jedes Stück einzeln, zu dritt) | 0,79 / 0,96 |
+| vogelscheuche | 200 | 48 % | 40 % | 43 % | 8 % | 8 % | 7,8 | 68 % / 88 % | 0,56 (Dauerdrücken, zu dritt) | 0,97 / 0,97 |
+| geist-im-schrank | 200 | 40 % | 43 % | 51 % | 5 % | 21 % | 2,9 | 11 % / 33 % | 0,92 (Läuft nur im Kreis, zu dritt) | 0,83 / 0,98 |
+| kegelriese | 200 | 53 % | 60 % | 62 % | 5 % | 22 % | 3,0 | 64 % / 92 % | 1,24 (Lenkt nie nach / hüpft nur auf der Stelle, zu dritt) | 0,98 / 0,92 |
+| leuchtturmwaerter | 200 | 39 % | 50 % | 45 % | 3 % | 39 % | 1,8 | 35 % / 30 % | 1,00 (Dauerdrücken, allein) | 0,93 / 0,99 |
+| riesenhuhn | 200 | 49 % | 55 % | 37 % | 3 % | 10 % | 6,5 | 39 % / 63 % | 1,37 (Dauerdrücken, allein) | 1,00 / 0,99 |
+| taktstock | 200 | 45 % | 52 % | 55 % | 0 % | 15 % | 2,3 | 85 % / 81 % | 1,00 (Dauerdrücken, allein) | 1,06 / 1,00 |
+| schneefestung | 200 | 46 % | 54 % | 62 % | 8 % | 24 % | 1,7 | 51 % / 15 % | 1,29 (Dauerdrücken, zu dritt) | 0,68 / 1,05 |
+| busch-versteck | 200 | 50 % | 62 % | 65 % | 5 % | 13 % | 3,8 | 33 % / 20 % | 1,25 (Dauerdrücken, zu dritt) | 0,96 / 1,01 |
+| hahn-auf-dem-mist | 200 | 42 % | 54 % | 49 % | 4 % | 29 % | 1,9 | 14 % / 39 % | 1,09 (Drückt A im festen Takt, allein) | 0,96 / 0,83 |
+
 ## Ergebnis je Spiel
 
 - **sockenregen:** besteht
@@ -353,6 +368,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **zoofuetterung:** besteht
 - **pizzateig-wirbel:** besteht
 - **senf-oder-ketchup:** besteht
+- **katz-und-maeuse:** besteht
+- **vogelscheuche:** besteht
+- **geist-im-schrank:** besteht
+- **kegelriese:** besteht
+- **leuchtturmwaerter:** besteht
+- **riesenhuhn:** besteht
+- **taktstock:** besteht
+- **schneefestung:** besteht
+- **busch-versteck:** besteht
+- **hahn-auf-dem-mist:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -956,3 +981,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | zoofuetterung | werfen | genau | buehne | seite | SAB | FFA | wechselnd | wald | kurbelradio | 3 / 7 |
 | pizzateig-wirbel | dosieren | genau | buehne | seite | AB | FFA | hektisch | kueche | seifenblasen-platzer | 3 / 7 |
 | senf-oder-ketchup | timen | genau | strecke | draufsicht | AB | FFA | hektisch | garten | kanu-paddel | 3 / 7 |
+| katz-und-maeuse | fangen | meiste | eckig | draufsicht | SA | 1v3 | wechselnd | kueche | kruemel-kehraus | 3 / 7 |
+| vogelscheuche | ausweichen | meiste | eckig | fest | SA | 1v3 | ruhig | garten | drei-tueren | 3 / 7 |
+| geist-im-schrank | suchen | meiste | rund | draufsicht | SA | 1v3 | ruhig | dachboden | gluehwuermchen-glas | 3 / 7 |
+| kegelriese | zielen | meiste | bahnen | fest | SA | 1v3 | hektisch | spielzimmer | seifenblasen-platzer | 3 / 7 |
+| leuchtturmwaerter | reagieren | meiste | insel | schraeg | S | 1v3 | ruhig | teich | kruemelkarussell | 3 / 7 |
+| riesenhuhn | sammeln | meiste | insel | verfolger | SA | 1v3 | hektisch | garten | kruemelkarussell | 3 / 7 |
+| taktstock | timen | genau | buehne | fest | S | 1v3 | wechselnd | spielzimmer | pendel-parade | 3 / 7 |
+| schneefestung | werfen | meiste | eigenbereiche | schraeg | SA | 1v3 | wechselnd | wald | pudding-gerangel | 3 / 7 |
+| busch-versteck | verstecken | meiste | frei | schraeg | SA | 1v3 | ruhig | wald | wackelturm | 3 / 7 |
+| hahn-auf-dem-mist | timen | meiste | strecke | seite | A | 1v3 | wechselnd | garten | pendel-parade | 3 / 7 |

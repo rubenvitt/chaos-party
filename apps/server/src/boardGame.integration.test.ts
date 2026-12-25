@@ -205,6 +205,18 @@ describe('Brettspiel über die Session (CHAOS-23)', () => {
 // M3 (CHAOS-34): Brett ↔ Minispiel über die Session für jedes Minispiel der Rotation
 // ---------------------------------------------------------------------------
 
+/** Wer gewinnt, wenn jeder Slot doppelt so oft drückt, wie seine Nummer sagt (`pressInMinigame`). */
+function expectedWinners(
+  teams: readonly (readonly SlotNumber[])[] | undefined,
+  scoring: 'higher' | 'lower',
+  players: number,
+): number[] {
+  if (!teams) return [scoring === 'higher' ? players : 1];
+  const means = teams.map((team) => team.reduce((sum, slot) => sum + slot, 0) / team.length);
+  const best = scoring === 'higher' ? Math.max(...means) : Math.min(...means);
+  return teams.flatMap((team, i) => (means[i] === best ? [...team] : [])).sort();
+}
+
 describe('Minispiele über die Session (M3, CHAOS-34)', () => {
   const rotation = rotationInfos().map((info) => info.id);
 
@@ -252,13 +264,24 @@ describe('Minispiele über die Session (M3, CHAOS-34)', () => {
       const first = results[0];
       if (first?.type !== 'minigame-results') throw new Error('kein Ergebnis');
       const info = getMinigameInfo(minigameId);
-      const expectedWinner = info?.scoring === 'higher' ? players : 1;
-      expect(first.ranking[0]).toBe(expectedWinner);
+      // Teams (CHAOS-110): Es gewinnt die Seite mit mehr Punkten im Schnitt, alle dort sind Erste.
+      const teams = h.boards.find((board) => board.view.minigame)?.view.minigame?.teams;
+      expect(teams !== undefined).toBe(info?.teamPlay !== undefined);
+      const winners = expectedWinners(teams?.teams, info?.scoring ?? 'higher', players);
+      expect(
+        first.placements
+          .filter((p) => p.place === 1)
+          .map((p) => p.slot)
+          .sort(),
+      ).toEqual(winners);
+      expect(first.ranking[0]).toBe(winners[0]);
       // Münzen: Platz 1 bekommt die erste Belohnung (Grund `minigame`).
-      const winnerCoins = h.events.find(
-        (e) => e.type === 'coins-changed' && e.reason === 'minigame' && e.slot === expectedWinner,
-      );
-      expect(winnerCoins?.type === 'coins-changed' ? winnerCoins.delta : 0).toBeGreaterThan(0);
+      for (const winner of winners) {
+        const coins = h.events.find(
+          (e) => e.type === 'coins-changed' && e.reason === 'minigame' && e.slot === winner,
+        );
+        expect(coins?.type === 'coins-changed' ? coins.delta : 0).toBeGreaterThan(0);
+      }
       // Controller sahen Anleitung, Spiel und Ergebnis (je Runde).
       for (let slot = 1 as SlotNumber; slot <= players; slot++) {
         expect(stages.get(slot)).toEqual(expect.arrayContaining(['intro', 'play', 'results']));

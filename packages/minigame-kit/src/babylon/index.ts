@@ -12,6 +12,7 @@ export * from './figures.ts';
 export * from './orders.ts';
 export * from './pawn.ts';
 export * from './pool.ts';
+export * from './solo.ts';
 export * from './stage.ts';
 export * from './territory.ts';
 export * from './minigame.ts';

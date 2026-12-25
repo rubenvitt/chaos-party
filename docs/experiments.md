@@ -4239,3 +4239,49 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Knapp ist es für Neulin
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 285 bis 373 Zeichenaufrufe (Median) bei 141 bis 229 ms je Bild. Am meisten braucht Senf oder Ketchup. Im ersten Lauf lagen sechs Spiele über dem Richtwert von etwa 380 (Fundbüro 459, Eiswagen 398, Schnecken-Post 397, Zoofütterung 391, Pizza-Band 384, Senf oder Ketchup 383). Seitdem vereint `compact` im Baukasten die Teile eines Requisits je Material zu einem Mesh; die Referenzbilder blieben dabei gleich. Die Zeit je Bild hat sich dadurch hier kaum geändert. Lobby, Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,24 s, einmal 1,9 s), ähnlich wie schon in EXP-062 bis EXP-066. Das Brett lag mit 266 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §73).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 170 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §73).
+
+## EXP-068: Familien-Welle 17 „Einer gegen alle“ – zehn Minispiele (2026-12-25, CHAOS-110)
+
+**Hypothese / gewünschtes Spielerlebnis:** Allein gegen drei macht Spaß, wenn die Einzelne etwas darf, was sonst niemand darf (unsichtbar sein, eine Riesenkugel rollen, das Licht drehen), und die anderen sich trotzdem absprechen müssen. Beide Seiten sollen vor jeder Runde glauben, dass sie gewinnen können.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Tempo, Pausen und Punkte hängen an der Zahl der Gegner (`perRival`), damit dieselbe Regel auch zu dritt (1 gegen 2) und zu zweit (1 gegen 1) trägt.
+
+**Objektive Messgrößen:** Siegquote der Einzelnen an drei Tischen, Gleichstand, Abstand der Seiten, Führungswechsel, Eindringlinge und Können in beiden Rollen, langsame Leitung (alles `checks/soloFairness.ts`, 200 Seeds je Tisch), dazu die KI-Stufen im echten Modul (60 Seeds je Tisch), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `SOLO_SEEDS=200 …` (siehe `checks/solo.test.ts`). Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung):
+
+| Spiel | Allein gegen 3 | gegen 2 | gegen 1 | Gleichst. | Abstand | Wechsel | Eindringling max. | KI schwer / mittel gegen leicht | Allein gewinnt, wenn alle leicht / mittel / schwer spielen | Langsame Leitung allein / zu dritt | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-161 Katz und Mäuse | 47 % | 67 % | 43 % | 4 % | 20 % | 2,6 | 1,21 (Bewacht ein Loch / bringt jedes Stück einzeln, zu dritt) | 0,71 / 0,63 | 23 % / 53 % / 51 % | 0,79 / 0,96 | 555 |
+| MG-162 Vogelscheuche | 48 % | 40 % | 43 % | 8 % | 8 % | 7,8 | 0,56 (Dauerdrücken, zu dritt) | 1,00 / 0,88 | 59 % / 44 % / 33 % | 0,97 / 0,97 | 594 |
+| MG-163 Geist im Schrank | 40 % | 42 % | 51 % | 5 % | 21 % | 2,9 | 0,92 (Läuft nur im Kreis, zu dritt) | 0,76 / 0,55 | 60 % / 48 % / 33 % | 0,83 / 0,98 | 609 |
+| MG-164 Kegelriese | 53 % | 60 % | 62 % | 4 % | 22 % | 3,0 | 1,24 (Lenkt nie nach / hüpft nur auf der Stelle, zu dritt) | 0,99 / 0,78 | 82 % / 62 % / 70 % | 0,98 / 0,92 | 613 |
+| MG-165 Leuchtturmwärter | 39 % | 50 % | 45 % | 2 % | 39 % | 1,8 | 1,00 (Dauerdrücken, allein) | 0,76 / 0,66 | 38 % / 41 % / 50 % | 0,93 / 0,99 | 488 |
+| MG-167 Riesenhuhn | 48 % | 55 % | 37 % | 3 % | 10 % | 6,5 | 1,37 (Dauerdrücken, allein) | 0,92 / 0,83 | 60 % / 41 % / 32 % | 1,00 / 0,99 | 558 |
+| MG-168 Taktstock-Kanon | 45 % | 52 % | 55 % | 0 % | 15 % | 2,3 | 1,00 (Dauerdrücken, allein) | 1,00 / 0,93 | 23 % / 43 % / 20 % | 1,06 / 1,00 | 458 |
+| MG-169 Schneefestung | 46 % | 54 % | 62 % | 8 % | 24 % | 1,7 | 1,29 (Dauerdrücken, zu dritt) | 0,77 / 0,65 | 14 % / 42 % / 33 % | 0,68 / 1,05 | 563 |
+| MG-170 Busch-Versteck | 50 % | 62 % | 65 % | 5 % | 13 % | 3,8 | 1,25 (Dauerdrücken, zu dritt) | 0,72 / 0,70 | 40 % / 45 % / 42 % | 0,96 / 1,01 | 567 |
+| MG-224 Hahn auf dem Mist | 42 % | 54 % | 49 % | 4 % | 29 % | 1,9 | 1,09 (Drückt A im festen Takt, allein) | 0,74 / 0,64 | 64 % / 46 % / 32 % | 0,96 / 0,83 | 547 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Gegen drei gewinnt die Einzelne überall in 35 bis 55 % der Partien, wie es die Aufgabe verlangt.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Leicht und schwer waren schief.** Mit mittleren Bots war alles ausgewogen, aber unter leichten Bots gewann der Hahn jede Partie und unter schweren keine einzige. Beim Riesenhuhn (97 % und 4 %) und bei Katz und Mäuse (12 % und 63 %) war es ähnlich. Können wirkte in einer Rolle viel stärker als in der anderen. Die stärkere Rolle rückt jetzt zur Mitte (`KitBot.settle`), dadurch bleibt es auf allen Stufen offener. Ganz gerade ist es nicht: Unter leichten Bots gewinnt der Kegelriese noch etwa vier von fünf Partien, die Einzelne in der Schneefestung nur etwa jede siebte.
+- **Vogelscheuche:** Eine Krähe, die nur dasteht und starrt, hielt die Vogelscheuche die ganze Runde fest. Der Vertragstest hat das gefunden. Wer lange nur herumsteht, nickt jetzt ein und sieht nichts mehr.
+- **Leuchtturmwärter:** Im Bild schwammen Enten über das Ufer hinaus auf die Wiese. Jetzt ist am Ufer Schluss.
+- **Riesenhuhn:** Stehen bleiben und pausenlos Eier legen war die beste Taktik. Ein Ei, das niemanden trifft, wird jetzt zu Futter, und wer herumsteht, dem wachsen Körner am anderen Ende.
+- **Hahn auf dem Mist:** Dauernd Schwung zu halten lohnte sich. Jetzt geht dem Hahn dabei die Puste aus, und kurzes Tippen ist nur eine Finte.
+- **Schneefestung:** Nur flicken gewann. Punkte gibt es jetzt allein fürs Fangen, und neuer Schnee kommt nur aus Treffern auf die Mauer.
+- **Katz und Mäuse:** Ein Mauseloch lag unter der Punktetafel. Die Löcher sind jetzt in den beiden freien Ecken.
+
+**Langsame Leitung:** Die Messung aus `latency.test.ts` (Siegquote) taugt hier nicht. Beide Seiten sammeln viele Punkte und liegen eng beieinander, da kippt die Siegquote schon bei kleinen Unterschieden ganz. Gemessen wird deshalb, wie viel ihres Punkteanteils eine Seite behält, wenn eine Person 100 ms später dran ist (Grenze 0,60). Das ist eine mildere Messgröße: Sie sagt nicht, wie viele Partien dadurch kippen. Am empfindlichsten sind die Einzelne in der Schneefestung und in Katz und Mäuse.
+
+**Verworfen:** Sprinklermeister (MG-166) ist eine Dublette des Rasensprenger-Rodeos. Die Mini-Katzen aus MG-161 sind gestrichen, weil die Seiten während der Runde feststehen; Gefangene stecken stattdessen im Wollknäuel.
+
+**Subjektive Fragen an den Spieltest:** Will man allein sein, oder hat man Angst davor? Reden die drei miteinander? Findet man im Busch-Versteck den eigenen Busch, ohne sich zu verraten? Findet man sich als unsichtbarer Geist zurecht?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 159 bis 309 Zeichenaufrufe (Median) bei 153 bis 238 ms je Bild, alle unter dem Richtwert von etwa 380. Am meisten braucht die Vogelscheuche. Lobby, Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,30 s, einmal 1,9 s), ähnlich wie schon in EXP-062 bis EXP-067. Das Brett lag mit 265 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §74).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 180 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §74).

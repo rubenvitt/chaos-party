@@ -13,6 +13,8 @@
  * Runden an derselben Tür, das Duell 2 gegen 2 misst also vor allem diese Kollision (selbst ein
  * Orakel-Bot gewinnt nur 0,81). Gemessen wird stattdessen einer gegen drei leichte, fairer
  * Anteil 0,25: schwer ≥ 1,5 × fair, mittel über fair. Drei Türen: schwer 0,45, mittel 0,33.
+ *
+ * Spiele „Einer gegen alle“ (CHAOS-110) messen starke gegen schwache Seite in beiden Rollen.
  */
 import { BOT_LEVEL_STRENGTH } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
@@ -35,8 +37,10 @@ const { leicht, mittel, schwer } = BOT_LEVEL_STRENGTH;
 /** Schnellfeuer steht nicht in der Rotation, kommt aber über seinen Auslöser (CHAOS-184). */
 describe.each([...ROTATION, RAPID_FIRE_ID])('KI-Stärke in %s (CHAOS-180)', (id) => {
   const info = getMinigameModule(id)?.info;
-  const lineup: BotStrengthLineup = info?.secretChoice ? 'allein' : 'duell';
-  const seeds = lineup === 'allein' ? LONE.seeds : info?.physics ? 6 : 16;
+  const lineup: BotStrengthLineup =
+    info?.teamPlay?.form === '1v3' ? 'seiten' : info?.secretChoice ? 'allein' : 'duell';
+  // Nach Seiten zählt je Partie nur ein Ausgang, und die Rollen wechseln: mehr Seeds.
+  const seeds = lineup === 'duell' ? (info?.physics ? 6 : 16) : LONE.seeds;
   const minHard = lineup === 'allein' ? LONE.hard : MIN_HARD_WINS;
   const minMedium = lineup === 'allein' ? LONE.medium : MIN_MEDIUM_WINS;
 
