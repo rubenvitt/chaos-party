@@ -30,3 +30,4 @@ export * from './stack.ts';
 export * from './status.ts';
 export * from './steckbrief.ts';
 export * from './tempo.ts';
+export * from './vote.ts';

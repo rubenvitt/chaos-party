@@ -233,6 +233,18 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ['nussknacker', () => import('./nussknacker/index.ts').then((m) => m.nussknacker)],
   ['wackelsteg', () => import('./wackelsteg/index.ts').then((m) => m.wackelsteg)],
   ['knopfkante', () => import('./knopfkante/index.ts').then((m) => m.knopfkante)],
+  [
+    'schere-stein-socke',
+    () => import('./schere-stein-socke/index.ts').then((m) => m.schereSteinSocke),
+  ],
+  ['eichel-auktion', () => import('./eichel-auktion/index.ts').then((m) => m.eichelAuktion)],
+  ['fuchs-und-baue', () => import('./fuchs-und-baue/index.ts').then((m) => m.fuchsUndBaue)],
+  ['kuchenmarkt', () => import('./kuchenmarkt/index.ts').then((m) => m.kuchenmarkt)],
+  ['luegen-kiste', () => import('./luegen-kiste/index.ts').then((m) => m.luegenKiste)],
+  ['gleiche-antwort', () => import('./gleiche-antwort/index.ts').then((m) => m.gleicheAntwort)],
+  ['huehnerleiter', () => import('./huehnerleiter/index.ts').then((m) => m.huehnerleiter)],
+  ['kuchen-schnapper', () => import('./kuchen-schnapper/index.ts').then((m) => m.kuchenSchnapper)],
+  ['floss-fracht', () => import('./floss-fracht/index.ts').then((m) => m.flossFracht)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

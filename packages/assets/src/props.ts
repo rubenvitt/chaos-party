@@ -231,6 +231,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   nussknacker: ['kulisse-dachboden'], // MG-110
   wackelsteg: ['kulisse-teich'], // MG-212
   knopfkante: ['kulisse-dachboden'], // MG-213
+  'schere-stein-socke': ['kulisse-bad'], // MG-113
+  'eichel-auktion': ['kulisse-wald'], // MG-114
+  'fuchs-und-baue': ['kulisse-wald'], // MG-115
+  kuchenmarkt: ['kulisse-garten'], // MG-116
+  'luegen-kiste': ['kulisse-dachboden'], // MG-117
+  'gleiche-antwort': ['kulisse-spielzimmer'], // MG-118
+  huehnerleiter: ['kulisse-garten'], // MG-119
+  'kuchen-schnapper': ['kulisse-kueche'], // MG-214
+  'floss-fracht': ['kulisse-teich'], // MG-215
 };
 
 /**

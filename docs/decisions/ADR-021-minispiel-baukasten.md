@@ -570,3 +570,35 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Knopfkante | 569 |
 
 Ø 539, Ziel ≤ 500. Deutlich darüber liegen Kühlschrank-Glück und Henne im Schlaf: Beide haben eine eigene große Figur mit mehreren Zuständen (Gurkenmonster, Henne), und beide Bots müssen auch die Mitspieler einschätzen.
+
+## Nachtrag 16 (2026-12-24, CHAOS-105): Bausteine aus Welle 12
+
+**Anlass.** Alle Spiele der Familie „Bluff & geheime Wahl“ laufen gleich ab: wählen, aufdecken, werten. Was zur Wahl steht und was sie bedeutet, ist jedes Mal anders.
+
+**`vote.ts` (rein).** `VoteRules` führt durch ein Drehbuch aus Abschnitten (`VoteScript`), auch mit zwei Wahlen je Runde (erst verstecken, dann tippen). Die Wahl liegt in einem privaten Feld. Bots und Bildschirm sehen nur `hasChosen`, das Spiel bekommt sie erst in `decide`, der eigene Controller über `secretOf` (ADR-012 Nachtrag 12). Haben alle gewählt, geht es sofort weiter. Bei Spielen mit zwei Möglichkeiten wählt man mit A oder B, sonst mit Stick und A oder durch Antippen.
+
+**`VoteBot`.** Der Bot folgt entweder seinem Bauchgefühl (`hunch`) oder stellt sich ein paar Mal vor, was die anderen tun, und nimmt, was ihm dabei am meisten bringt (`gain`). Beides schreibt das Spiel. Je Schritt macht er sich nur **eine** Vorstellung, damit es auf dem Apple TV nicht ruckelt. Er schummelt nicht: Er kennt nur, was auf dem Bildschirm steht, und merkt sich gezeigte Gewohnheiten.
+
+**`babylon/vote.ts`.** `VoteMinigame` stellt die Figuren auf, lässt sie hüpfen und zeigt zwei gemeinsame Zeichen: den Haken über dem Kopf („hat gewählt“, nie was) und den Zeitbalken. Szene, Aufdecken und Effekte baut jedes Spiel selbst.
+
+**`NodePool.recycle` und `sweep`.** Wer sein Bild jeden Schritt neu legt, blendete bisher alles aus und wieder ein. Mit dem Paar bleibt sichtbar, was gebraucht wird.
+
+**`mergedPool` teilt die Geometrie.** Nur das erste Stück wird gebaut, alle weiteren sind Kopien mit derselben Geometrie. Das spart Ladezeit und Speicher, auch in den älteren Spielen, die ihn benutzen.
+
+**Was kein Baustein wurde.** Punkteregeln, Bauchgefühl und Szene (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`, bei Gleiche Antwort auch `questions.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Schere, Stein, Socke | 386 |
+| Eichel-Auktion | 401 |
+| Fuchs und Baue | 393 |
+| Kuchenmarkt | 324 |
+| Lügen-Kiste | 489 |
+| Gleiche Antwort | 662 |
+| Hühnerleiter | 379 |
+| Kuchen-Schnapper | 375 |
+| Floß-Fracht | 402 |
+
+Ø 423, Ziel ≤ 500. Über dem Ziel liegt nur Gleiche Antwort: Zehn Fragen mit je vier gebauten Antworten sind reine Tabelle.

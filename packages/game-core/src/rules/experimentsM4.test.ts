@@ -32,12 +32,13 @@ const runtime = globalThis as {
 };
 
 describe('M4-Experimente: Grundlagen', () => {
-  it('ROTATION_SPECS entspricht der Katalog-Rotation (IDs, Spielzeit, Wertung)', () => {
+  it('ROTATION_SPECS entspricht der Katalog-Rotation (IDs, Spielzeit, Wertung, Mindestzahl)', () => {
     expect(
       rotationInfos().map((info) => ({
         id: info.id,
         playMs: info.durationMs,
         scoring: info.scoring,
+        ...(info.minPlayers === undefined ? {} : { minPlayers: info.minPlayers }),
       })),
     ).toEqual(ROTATION_SPECS);
   });

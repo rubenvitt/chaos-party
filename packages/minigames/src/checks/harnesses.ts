@@ -248,6 +248,24 @@ import { STEG_BOT_ADAPTER, STEG_INTRUDERS } from '../wackelsteg/bot.ts';
 import { WACKELSTEG_INFO } from '../wackelsteg/info.ts';
 import { KNOPF_BOT_ADAPTER, KNOPF_INTRUDERS } from '../knopfkante/bot.ts';
 import { KNOPFKANTE_INFO } from '../knopfkante/info.ts';
+import { SOCKE_BOT_ADAPTER, SOCKE_INTRUDERS } from '../schere-stein-socke/bot.ts';
+import { SCHERE_STEIN_SOCKE_INFO } from '../schere-stein-socke/info.ts';
+import { AUKTION_BOT_ADAPTER, AUKTION_INTRUDERS } from '../eichel-auktion/bot.ts';
+import { EICHEL_AUKTION_INFO } from '../eichel-auktion/info.ts';
+import { FUCHS_BOT_ADAPTER, FUCHS_INTRUDERS } from '../fuchs-und-baue/bot.ts';
+import { FUCHS_UND_BAUE_INFO } from '../fuchs-und-baue/info.ts';
+import { MARKT_BOT_ADAPTER, MARKT_INTRUDERS } from '../kuchenmarkt/bot.ts';
+import { KUCHENMARKT_INFO } from '../kuchenmarkt/info.ts';
+import { KISTE_BOT_ADAPTER, KISTE_INTRUDERS } from '../luegen-kiste/bot.ts';
+import { LUEGEN_KISTE_INFO } from '../luegen-kiste/info.ts';
+import { ANTWORT_BOT_ADAPTER, ANTWORT_INTRUDERS } from '../gleiche-antwort/bot.ts';
+import { GLEICHE_ANTWORT_INFO } from '../gleiche-antwort/info.ts';
+import { LEITER_BOT_ADAPTER, LEITER_INTRUDERS } from '../huehnerleiter/bot.ts';
+import { HUEHNERLEITER_INFO } from '../huehnerleiter/info.ts';
+import { SCHNAPPER_BOT_ADAPTER, SCHNAPPER_INTRUDERS } from '../kuchen-schnapper/bot.ts';
+import { KUCHEN_SCHNAPPER_INFO } from '../kuchen-schnapper/info.ts';
+import { FRACHT_BOT_ADAPTER, FRACHT_INTRUDERS } from '../floss-fracht/bot.ts';
+import { FLOSS_FRACHT_INFO } from '../floss-fracht/info.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
@@ -1022,6 +1040,51 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: KNOPFKANTE_INFO,
     adapter: KNOPF_BOT_ADAPTER,
     intruders: [dauerDruecker(['a']), ...KNOPF_INTRUDERS],
+  }),
+  [SCHERE_STEIN_SOCKE_INFO.id]: kitHarness({
+    info: SCHERE_STEIN_SOCKE_INFO,
+    adapter: SOCKE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...SOCKE_INTRUDERS],
+  }),
+  [EICHEL_AUKTION_INFO.id]: kitHarness({
+    info: EICHEL_AUKTION_INFO,
+    adapter: AUKTION_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...AUKTION_INTRUDERS],
+  }),
+  [FUCHS_UND_BAUE_INFO.id]: kitHarness({
+    info: FUCHS_UND_BAUE_INFO,
+    adapter: FUCHS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...FUCHS_INTRUDERS],
+  }),
+  [KUCHENMARKT_INFO.id]: kitHarness({
+    info: KUCHENMARKT_INFO,
+    adapter: MARKT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...MARKT_INTRUDERS],
+  }),
+  [LUEGEN_KISTE_INFO.id]: kitHarness({
+    info: LUEGEN_KISTE_INFO,
+    adapter: KISTE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...KISTE_INTRUDERS],
+  }),
+  [GLEICHE_ANTWORT_INFO.id]: kitHarness({
+    info: GLEICHE_ANTWORT_INFO,
+    adapter: ANTWORT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...ANTWORT_INTRUDERS],
+  }),
+  [HUEHNERLEITER_INFO.id]: kitHarness({
+    info: HUEHNERLEITER_INFO,
+    adapter: LEITER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...LEITER_INTRUDERS],
+  }),
+  [KUCHEN_SCHNAPPER_INFO.id]: kitHarness({
+    info: KUCHEN_SCHNAPPER_INFO,
+    adapter: SCHNAPPER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...SCHNAPPER_INTRUDERS],
+  }),
+  [FLOSS_FRACHT_INFO.id]: kitHarness({
+    info: FLOSS_FRACHT_INFO,
+    adapter: FRACHT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...FRACHT_INTRUDERS],
   }),
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,

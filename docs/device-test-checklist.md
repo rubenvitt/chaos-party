@@ -1289,3 +1289,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | ZR6 | Henne im Schlaf mit dem Stick | Schleichen (halber Ausschlag) und Rennen lassen sich mit dem Daumen unterscheiden | | Notiz |
 | ZR7 | Grillmeister, Henne im Schlaf und Wackelsteg, ein iPhone im guten, eines im schwachen WLAN | Niemand verliert sichtbar wegen der Leitung (im Bot-Test am knappsten) | | Notiz, RTT aus der Messanzeige |
 | ZR8 | Mac-App mit `--autostart --minispiele=schatzgrube,grillmeister,kuehlschrank-glueck,ballon-ballast,henne-im-schlaf,klippen-bremse,brunnen-eimer,pinata-poker,nussknacker,wackelsteg,knopfkante --bild=/tmp/zr`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zr-mg-*-play.png` |
+
+## 69. Welle 12 „Bluff & geheime Wahl“: neun neue Minispiele (für CHAOS-105)
+
+**Stand:** 2026-12-24 · **Aufgabe:** CHAOS-105 · **Experiment:** EXP-063
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Regel-Tests, Geheimhaltung der Wahl, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob Bluffen mit Menschen Spaß macht, ob die Wahlzeit reicht, Lesbarkeit vom Sofa, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| BW1 | Lobby „Minispiele ›“: alle neun Spiele nacheinander „Üben“ (Schere, Stein, Socke, Eichel-Auktion, Fuchs und Baue, Kuchenmarkt, Lügen-Kiste, Gleiche Antwort, Hühnerleiter, Kuchen-Schnapper, Floß-Fracht) | Jede Anleitung in einem Blick verständlich, die Auswahl am iPhone passt ohne Scrollen | | Video |
+| BW2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Die Zeit zum Wählen reicht, niemand wählt aus Versehen nichts | | Notiz je Spiel |
+| BW3 | Lügen-Kiste, Kuchen-Schnapper und Gleiche Antwort laut miteinander spielen | Es wird geredet, geflunkert und gelacht | | Video |
+| BW4 | Fernseher, vom Sofa (etwa 3 m): Kuchenmarkt, Hühnerleiter, Gleiche Antwort | Preise, Henne und Herzen sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| BW5 | Zwei iPhones nebeneinander: Eichel-Auktion und Fuchs und Baue, einmal mit Stick und A, einmal durch Antippen | Die eigene Wahl steht nur am eigenen Gerät, der Fernseher zeigt nur den Haken | | Foto |
+| BW6 | Eine iPad-Zone mit zwei Leuten und zwei iPhones: zehn Runden am Brett | Spiele mit geheimer Wahl kommen deutlich seltener dran als andere, Gleiche Antwort ganz normal | | Notiz |
+| BW7 | Lügen-Kiste, Hühnerleiter und Eichel-Auktion zu zweit; Gleiche Antwort darf dann nicht drankommen | Bleibt auch zu zweit spannend | | Notiz |
+| BW8 | Mac-App mit `--autostart --minispiele=schere-stein-socke,eichel-auktion,fuchs-und-baue,kuchenmarkt,luegen-kiste,gleiche-antwort,huehnerleiter,kuchen-schnapper,floss-fracht --bild=/tmp/bw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/bw-mg-*-play.png` |

@@ -653,6 +653,15 @@ const EXPECTED: Record<string, readonly string[]> = {
   nussknacker: ['schale', 'nuss', 'etikett'],
   wackelsteg: ['wackelsteg', 'kuerbis', 'ente'],
   knopfkante: ['fingerhut', 'knopf', 'streifen'],
+  'schere-stein-socke': ['waescheleine', 'zeichen', 'socke'],
+  'eichel-auktion': ['baumstumpf', 'beere', 'eichel'],
+  'fuchs-und-baue': ['bau', 'fuchs', 'moehre', 'spur'],
+  kuchenmarkt: ['marktstand', 'gast', 'kuchen'],
+  'luegen-kiste': ['kiste', 'deckel', 'nase'],
+  'gleiche-antwort': ['antwortfeld', 'antwort', 'herz'],
+  huehnerleiter: ['huehnerleiter', 'alte-henne', 'korn'],
+  'kuchen-schnapper': ['torte', 'teller', 'sahne'],
+  'floss-fracht': ['frachtfloss', 'stein', 'feder', 'welle'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

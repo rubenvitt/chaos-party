@@ -36,6 +36,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 11 „Zocken & Push-your-luck“** (CHAOS-104, 2026-12-24): MG-102 … MG-110 und die Nachschub-Skizzen MG-212 und MG-213 sind in der Rotation, keine Skizze verworfen. Damit hat jede Skizze aus Abschnitt 11 einen Endstatus. Der M3-Kandidat Geysir-Gier ist in MG-104 aufgegangen. Geschärfte Regeln und Zahlen: EXP-062.
 
+**Welle 12 „Bluff & geheime Wahl“** (CHAOS-105, 2026-12-24): MG-113 … MG-119 und die Ersatzskizzen MG-214 und MG-215 sind in der Rotation (MG-111 seit CHAOS-91). MG-112 und MG-120 waren schon vorher als Dubletten verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 12 einen Endstatus. Außer Gleiche Antwort sind alle als geheime Wahl markiert und kommen mit iPad-Zonen seltener. Geschärfte Regeln und Zahlen: EXP-063.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -224,16 +226,16 @@ Nutzt die privaten Bildschirme der iPhones. Am geteilten iPad sieht die Nachbari
 |---|---|---|---|---|---|
 | MG-111 ★ | Drei Türen | Hy | SA | Alle wählen geheim eine Tür. | Nur Türen mit genau einer Person zahlen aus; volle Türen gehen leer aus. · **Rotation** (`drei-tueren`, CHAOS-91, EXP-042; seit CHAOS-243 mit Ausnahme beim KI-Stärke-Test: einer gegen drei, EXP-043) |
 | MG-112 ✗ | ~~Brücke für zwei~~ | Hy | SA | **Verworfen** (Dublette von MG-111 ★, ersetzt durch MG-214). Geheim eine von drei Brücken wählen. | Mehr als zwei auf einer Brücke: Sie bricht und alle fallen in den Bach. |
-| MG-113 | Schere-Stein-Socke | Hy | SA | Vier Personen wählen gleichzeitig aus vier Zeichen. | Die Socke schlägt alles, verliert aber, wenn zwei sie wählen. |
-| MG-114 | Eichel-Auktion | Hy | SA | Geheim Eicheln auf einen Preis bieten. | Das höchste Gebot gewinnt, aber alle zahlen ihr Gebot. |
-| MG-115 | Fuchs und Baue | Hy | SA | Geheim einen von fünf Bauen als Versteck wählen und dazu einen Tipp, wo der Fuchs gräbt. | Der Fuchs gräbt dort, wo die meisten getippt haben: Man muss raten, was die anderen raten. *(Geschärft 2026-11-21: „Volle Baue verlieren“ war derselbe Kniff wie MG-111.)* |
-| MG-116 | Kuchenmarkt | Hy | SA | Geheim einen Preis für den eigenen Kuchen wählen. | Die Kundschaft kauft immer beim Billigsten, zahlt aber nur, was der verlangt. |
-| MG-117 | Lügen-Kiste | Hy | AB | Nur du siehst, was in deiner Kiste ist; du behauptest „Gold!“. | Die anderen glauben (A) oder zweifeln (B). Erwischte Lügen kosten. |
-| MG-118 | Gleiche Antwort | Hy | SA | Eine Frage („Bestes Pausenbrot?“), alle wählen geheim. | Punkte gibt es für die Mehrheitsantwort. |
-| MG-119 | Kleinste Zahl | Hy | S | Geheim eine Zahl von 1 bis 9 wählen. | Die kleinste Zahl, die nur einmal gewählt wurde, gewinnt. |
+| MG-113 | Schere, Stein, Socke | Hy | SA | Alle werfen gleichzeitig geheim Schere, Stein, Papier oder Socke. Wer von niemandem geschlagen wird, bekommt Punkte. | Eine einzige Socke schlägt alle, zwei Socken stolpern übereinander. Benutzte Socken hängen für alle sichtbar auf der Leine. Wer verliert, ist raus, bis nur einer steht. · **Rotation** (`schere-stein-socke`, CHAOS-105, EXP-063) |
+| MG-114 | Eichel-Auktion | Hy | SA | Geheim Eicheln aus dem eigenen Vorrat auf einen Beerenhaufen bieten. | Das höchste Gebot gewinnt, aber alle zahlen. Bei Gleichstand bleibt der Haufen liegen und wächst. · **Rotation** (`eichel-auktion`, CHAOS-105, EXP-063) |
+| MG-115 | Fuchs und Baue | Hy | SA | Geheim einen von vier Bauen als Versteck wählen und danach einen Tipp geben, wo der Fuchs gräbt. | Der Fuchs gräbt dort, wo die meisten hinzeigen, und seine eigene Spur zählt mit. Man muss raten, was die anderen raten. · **Rotation** (`fuchs-und-baue`, CHAOS-105, EXP-063) |
+| MG-116 | Kuchenmarkt | Hy | SA | Geheim einen Preis für die eigenen drei Kuchen wählen. | Die Gäste kaufen beim Billigsten, bis er leer ist, dann beim nächsten. Wie viele Gäste kommen, sieht man vorher. · **Rotation** (`kuchenmarkt`, CHAOS-105, EXP-063) |
+| MG-117 | Lügen-Kiste | Hy | AB | Nur du siehst, was in deiner Kiste ist. Du behauptest „Da ist Gold!“ oder „Nur Plunder“. | Danach urteilt jeder über eine fremde Kiste. Das Klimpern hören alle, es stimmt aber nicht immer. Erwischte Lügen kosten, und die Nase wächst. · **Rotation** (`luegen-kiste`, CHAOS-105, EXP-063) |
+| MG-118 | Gleiche Antwort | Hy | SA | Eine Frage mit vier Bildern („Welches Eis nimmst du?“), alle wählen gleichzeitig. | Punkte gibt es für die größte Gruppe. Herzen zeigen, was das Publikum mag, und ein heimlicher Liebling zählt extra. Reden ist erlaubt. Ab drei Personen. · **Rotation** (`gleiche-antwort`, CHAOS-105, EXP-063) |
+| MG-119 | Hühnerleiter | Hy | S | (Skizze: Kleinste Zahl.) Geheim eine von vier Sprossen wählen, unten ist das Futter. | Das unterste Huhn, das allein sitzt, frisst am meisten. Eine Sprosse hat jede Runde die alte Henne besetzt. · **Rotation** (`huehnerleiter`, CHAOS-105, EXP-063) |
 | MG-120 ✗ | ~~Sitzplatz-Gerangel~~ | Hy | SA | **Verworfen** (Dublette von MG-111 ★, ersetzt durch MG-215). Geheim einen von drei Stühlen wählen (Reise nach Jerusalem). | Doppelt besetzte Stühle brechen zusammen. |
-| MG-214 | Kuchen-Schnapper | Hy | AB | Drei Runden: alle wählen gleichzeitig geheim „teilen“ (A) oder „schnappen“ (B). | Schnappt nur eine, bekommt sie alles; schnappen mehrere, fällt der Kuchen. Wer geschnappt hat, trägt danach Sahne im Gesicht, und alle sehen es. |
-| MG-215 | Floß-Fracht | Ph | AB | Jede Runde legt jede geheim einen Stein (A) oder eine Feder (B) in ihre Floß-Ecke. Steine an Bord = Punkte. | Erst beim Aufdecken neigt sich das Floß wirklich: Die tiefste Ecke geht baden und verliert ihre Fracht. |
+| MG-214 | Kuchen-Schnapper | Hy | AB | Jede Runde eine Torte: geheim teilen (A) oder schnappen (B). | Schnappt nur einer, bekommt er alles. Schnappen mehrere, fällt die Torte. Schnapper tragen Sahne im Gesicht, und alle sehen es. · **Rotation** (`kuchen-schnapper`, CHAOS-105, EXP-063) |
+| MG-215 | Floß-Fracht | Hy | AB | Jede Runde legt jeder geheim einen Stein (A) oder eine Feder (B) in seine Floß-Ecke. Im Hafen wird gezählt. | Das Floß trägt nur so viele Steine, wie Leute darauf stehen. Ist es zu schwer, verliert die schwerste Ecke alles, und die angekündigte Welle drückt mit. · **Rotation** (`floss-fracht`, CHAOS-105, EXP-063) |
 
 ## 13. Revier & Malen (FFA)
 
