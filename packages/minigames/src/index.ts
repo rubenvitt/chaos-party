@@ -131,6 +131,15 @@ import { pinataPoker } from './pinata-poker/index.ts';
 import { nussknacker } from './nussknacker/index.ts';
 import { wackelsteg } from './wackelsteg/index.ts';
 import { knopfkante } from './knopfkante/index.ts';
+import { schereSteinSocke } from './schere-stein-socke/index.ts';
+import { eichelAuktion } from './eichel-auktion/index.ts';
+import { fuchsUndBaue } from './fuchs-und-baue/index.ts';
+import { kuchenmarkt } from './kuchenmarkt/index.ts';
+import { luegenKiste } from './luegen-kiste/index.ts';
+import { gleicheAntwort } from './gleiche-antwort/index.ts';
+import { huehnerleiter } from './huehnerleiter/index.ts';
+import { kuchenSchnapper } from './kuchen-schnapper/index.ts';
+import { flossFracht } from './floss-fracht/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -260,6 +269,15 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   nussknacker,
   wackelsteg,
   knopfkante,
+  schereSteinSocke,
+  eichelAuktion,
+  fuchsUndBaue,
+  kuchenmarkt,
+  luegenKiste,
+  gleicheAntwort,
+  huehnerleiter,
+  kuchenSchnapper,
+  flossFracht,
   pumpDuell,
   pumpSolo,
   pumpRiese,

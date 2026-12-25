@@ -27,6 +27,8 @@ const MIN_MEDIUM_WINS = 0.5;
 
 /** Geheime Wahl, einer gegen drei: fairer Anteil 0,25 (CHAOS-243). */
 const LONE = { hard: 0.375, medium: 0.25, seeds: 64 } as const;
+/** 64 ganze Partien brauchen auf langsamen CI-Rechnern mehr als die üblichen 5 s. */
+const TIMEOUT_MS = 20_000;
 
 const { leicht, mittel, schwer } = BOT_LEVEL_STRENGTH;
 
@@ -38,15 +40,23 @@ describe.each([...ROTATION, RAPID_FIRE_ID])('KI-Stärke in %s (CHAOS-180)', (id)
   const minHard = lineup === 'allein' ? LONE.hard : MIN_HARD_WINS;
   const minMedium = lineup === 'allein' ? LONE.medium : MIN_MEDIUM_WINS;
 
-  it('schwer schlägt leicht messbar', async () => {
-    const duel = await botStrengthDuel(id, schwer, leicht, seeds, lineup);
-    expect(duel.highWins, JSON.stringify(duel)).toBeGreaterThanOrEqual(minHard);
-    expect(duel.highScore).toBeGreaterThan(duel.lowScore);
-  });
+  it(
+    'schwer schlägt leicht messbar',
+    async () => {
+      const duel = await botStrengthDuel(id, schwer, leicht, seeds, lineup);
+      expect(duel.highWins, JSON.stringify(duel)).toBeGreaterThanOrEqual(minHard);
+      expect(duel.highScore).toBeGreaterThan(duel.lowScore);
+    },
+    TIMEOUT_MS,
+  );
 
-  it('mittel liegt über leicht', async () => {
-    const duel = await botStrengthDuel(id, mittel, leicht, seeds, lineup);
-    expect(duel.highWins, JSON.stringify(duel)).toBeGreaterThan(minMedium);
-    expect(duel.highScore).toBeGreaterThan(duel.lowScore);
-  });
+  it(
+    'mittel liegt über leicht',
+    async () => {
+      const duel = await botStrengthDuel(id, mittel, leicht, seeds, lineup);
+      expect(duel.highWins, JSON.stringify(duel)).toBeGreaterThan(minMedium);
+      expect(duel.highScore).toBeGreaterThan(duel.lowScore);
+    },
+    TIMEOUT_MS,
+  );
 });

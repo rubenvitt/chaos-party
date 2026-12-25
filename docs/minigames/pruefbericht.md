@@ -131,6 +131,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | nussknacker | 200 | 2 % | 20 % | 6,1 | 19 % | 43 % | 0,95 (Sichert immer nach drei Nüssen) | 1,4 |
 | wackelsteg | 200 | 5 % | 6 % | 10,4 | 10 % | 81 % | 0,00 (Dauerdrücken) | 1,3 |
 | knopfkante | 200 | 7 % | 12 % | 9,5 | 15 % | 40 % | 0,58 (Schnipst immer mit halber Kraft) | 8,4 |
+| schere-stein-socke | 200 | 5 % | 31 % | 1,4 | 17 % | 46 % | 1,21 (Dauerdrücken) | 3,5 |
+| eichel-auktion | 200 | 5 % | 35 % | 1,3 | 16 % | 47 % | 1,03 (Dauerdrücken) | 2,2 |
+| fuchs-und-baue | 200 | 3 % | 15 % | 1,2 | 12 % | 57 % | 0,84 (Dauerdrücken) | 7,8 |
+| kuchenmarkt | 200 | 7 % | 9 % | 1,2 | 17 % | 50 % | 0,97 (Dauerdrücken) | 3,8 |
+| luegen-kiste | 200 | 6 % | 12 % | 1,3 | 20 % | 39 % | 0,98 (Dauerdrücken) | 1,7 |
+| gleiche-antwort | 200 | 10 % | 15 % | 1,4 | 20 % | 42 % | 0,91 (Dauerdrücken) | 5,8 |
+| huehnerleiter | 200 | 4 % | 28 % | 1,3 | 20 % | 31 % | 0,79 (Setzt sich immer ganz nach unten) | 2,4 |
+| kuchen-schnapper | 200 | 8 % | 27 % | 1,2 | 17 % | 35 % | 0,46 (Dauerdrücken) | 1,5 |
+| floss-fracht | 200 | 8 % | 15 % | 1,2 | 21 % | 36 % | 0,54 (Dauerdrücken) | 3,3 |
 
 ## Ergebnis je Spiel
 
@@ -255,6 +264,15 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **nussknacker:** besteht
 - **wackelsteg:** besteht
 - **knopfkante:** besteht
+- **schere-stein-socke:** besteht
+- **eichel-auktion:** besteht
+- **fuchs-und-baue:** besteht
+- **kuchenmarkt:** besteht
+- **luegen-kiste:** besteht
+- **gleiche-antwort:** besteht
+- **huehnerleiter:** besteht
+- **kuchen-schnapper:** besteht
+- **floss-fracht:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -573,6 +591,24 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | knopfkante | Dauerdrücken | 0,03 |
 | knopfkante | Schnipst immer mit voller Kraft | 0,01 |
 | knopfkante | Schnipst immer mit halber Kraft | 0,58 |
+| schere-stein-socke | Dauerdrücken | 1,21 |
+| schere-stein-socke | Wirft immer Stein | 0,76 |
+| eichel-auktion | Dauerdrücken | 1,03 |
+| eichel-auktion | Bietet immer alles | 0,37 |
+| fuchs-und-baue | Dauerdrücken | 0,84 |
+| fuchs-und-baue | Wählt immer den linken Bau | 0,01 |
+| kuchenmarkt | Dauerdrücken | 0,97 |
+| kuchenmarkt | Ist immer der Billigste | 0,49 |
+| luegen-kiste | Dauerdrücken | 0,98 |
+| luegen-kiste | Sagt Plunder und zweifelt immer | 0,17 |
+| gleiche-antwort | Dauerdrücken | 0,91 |
+| gleiche-antwort | Nimmt immer die erste Antwort | 0,43 |
+| huehnerleiter | Dauerdrücken | 0,68 |
+| huehnerleiter | Setzt sich immer ganz nach unten | 0,79 |
+| kuchen-schnapper | Dauerdrücken | 0,46 |
+| kuchen-schnapper | Schnappt jedes Mal | 0,41 |
+| floss-fracht | Dauerdrücken | 0,54 |
+| floss-fracht | Lädt nur Federn | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -699,3 +735,12 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | nussknacker | schaetzen | ueberleben | buehne | schraeg | AB | FFA | hektisch | dachboden | eiszapfen-tauwetter | 3 / 7 |
 | wackelsteg | stapeln | ueberleben | strecke | schraeg | A | FFA | ruhig | teich | wackelturm | 3 / 7 |
 | knopfkante | zielen | genau | eckig | draufsicht | A | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |
+| schere-stein-socke | waehlen | letzter | rund | seite | SA | FFA | hektisch | bad | sockenregen | 3 / 7 |
+| eichel-auktion | schaetzen | genau | rund | fest | SA | FFA | ruhig | wald | toaster-timing | 3 / 7 |
+| fuchs-und-baue | verstecken | ueberleben | insel | schraeg | SA | FFA | ruhig | wald | pudding-gerangel | 3 / 7 |
+| kuchenmarkt | schaetzen | genau | strecke | seite | SA | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
+| luegen-kiste | schaetzen | genau | eigenbereiche | schraeg | AB | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |
+| gleiche-antwort | waehlen | mehrheit | eigenbereiche | draufsicht | SA | FFA | hektisch | spielzimmer | kruemel-kehraus | 3 / 7 |
+| huehnerleiter | waehlen | genau | strecke | seite | S | FFA | ruhig | garten | wippen-streit | 3 / 7 |
+| kuchen-schnapper | waehlen | meiste | rund | draufsicht | AB | FFA | hektisch | kueche | sockenregen | 3 / 7 |
+| floss-fracht | stapeln | ueberleben | insel | schraeg | AB | FFA | wechselnd | teich | pudding-gerangel | 3 / 7 |

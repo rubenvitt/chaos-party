@@ -408,10 +408,15 @@ jobs:
   # Swift-Harness des Apple-Hosts (CHAOS-139): ganze Bot-Partien und eine Übungsrunde im JSContext,
   # scheitert bei jeder JS-Ausnahme. Eigener Job seit CHAOS-100: Mit jeder Spiele-Welle wächst die
   # Rotation, zusammen mit den App-Builds lief „Native Apps“ an seine 45 Minuten heran.
+  # Drei Läufe nebeneinander seit CHAOS-105: Auch der eigene Job kam mit 121 Spielen auf 41 Minuten.
   harness:
-    name: Apple-Host – Bot-Partien (Swift-Harness)
+    name: Apple-Host – Bot-Partien (Swift-Harness, Teile ${{ matrix.teile }})
     runs-on: macos-26
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teile: ['1 2 3', '4 5 6', '7 8 9']
     steps:
       - uses: actions/checkout@v7
 
@@ -437,15 +442,9 @@ jobs:
         # Die Rotation hat mehr Spiele als eine Partie Runden: neun Teile (je höchstens 15
         # Spiele) bauen zusammen alle auf.
         run: |
-          apps/apple-host/harness/run.sh full teil=1/9
-          apps/apple-host/harness/run.sh full teil=2/9
-          apps/apple-host/harness/run.sh full teil=3/9
-          apps/apple-host/harness/run.sh full teil=4/9
-          apps/apple-host/harness/run.sh full teil=5/9
-          apps/apple-host/harness/run.sh full teil=6/9
-          apps/apple-host/harness/run.sh full teil=7/9
-          apps/apple-host/harness/run.sh full teil=8/9
-          apps/apple-host/harness/run.sh full teil=9/9
+          for teil in ${{ matrix.teile }}; do
+            apps/apple-host/harness/run.sh full "teil=$teil/9"
+          done
 
       # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
       # Ende des Countdowns fertig sein (Aufbau-Budget wächst mit der Tick-Dauer).
@@ -453,19 +452,14 @@ jobs:
         env:
           JSC_useJIT: 'false'
         run: |
-          apps/apple-host/harness/run.sh full teil=1/9 hz=10
-          apps/apple-host/harness/run.sh full teil=2/9 hz=10
-          apps/apple-host/harness/run.sh full teil=3/9 hz=10
-          apps/apple-host/harness/run.sh full teil=4/9 hz=10
-          apps/apple-host/harness/run.sh full teil=5/9 hz=10
-          apps/apple-host/harness/run.sh full teil=6/9 hz=10
-          apps/apple-host/harness/run.sh full teil=7/9 hz=10
-          apps/apple-host/harness/run.sh full teil=8/9 hz=10
-          apps/apple-host/harness/run.sh full teil=9/9 hz=10
+          for teil in ${{ matrix.teile }}; do
+            apps/apple-host/harness/run.sh full "teil=$teil/9" hz=10
+          done
 
       # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in
       # die Lobby. Der zweite Lauf lädt die Stimmen-Datei des ersten wie nach einem App-Neustart.
       - name: Apple-Host – Übungsrunde und Stimmen über einen Neustart (Swift-Harness)
+        if: startsWith(matrix.teile, '1 ')
         env:
           JSC_useJIT: 'false'
         run: |

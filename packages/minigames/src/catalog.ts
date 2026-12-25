@@ -90,6 +90,15 @@ import { PINATA_POKER_INFO } from './pinata-poker/info.ts';
 import { NUSSKNACKER_INFO } from './nussknacker/info.ts';
 import { WACKELSTEG_INFO } from './wackelsteg/info.ts';
 import { KNOPFKANTE_INFO } from './knopfkante/info.ts';
+import { SCHERE_STEIN_SOCKE_INFO } from './schere-stein-socke/info.ts';
+import { EICHEL_AUKTION_INFO } from './eichel-auktion/info.ts';
+import { FUCHS_UND_BAUE_INFO } from './fuchs-und-baue/info.ts';
+import { KUCHENMARKT_INFO } from './kuchenmarkt/info.ts';
+import { LUEGEN_KISTE_INFO } from './luegen-kiste/info.ts';
+import { GLEICHE_ANTWORT_INFO } from './gleiche-antwort/info.ts';
+import { HUEHNERLEITER_INFO } from './huehnerleiter/info.ts';
+import { KUCHEN_SCHNAPPER_INFO } from './kuchen-schnapper/info.ts';
+import { FLOSS_FRACHT_INFO } from './floss-fracht/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -272,6 +281,15 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   NUSSKNACKER_INFO,
   WACKELSTEG_INFO,
   KNOPFKANTE_INFO,
+  SCHERE_STEIN_SOCKE_INFO,
+  EICHEL_AUKTION_INFO,
+  FUCHS_UND_BAUE_INFO,
+  KUCHENMARKT_INFO,
+  LUEGEN_KISTE_INFO,
+  GLEICHE_ANTWORT_INFO,
+  HUEHNERLEITER_INFO,
+  KUCHEN_SCHNAPPER_INFO,
+  FLOSS_FRACHT_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -412,6 +430,15 @@ export const ROTATION: readonly string[] = [
   NUSSKNACKER_INFO.id,
   WACKELSTEG_INFO.id,
   KNOPFKANTE_INFO.id,
+  SCHERE_STEIN_SOCKE_INFO.id,
+  EICHEL_AUKTION_INFO.id,
+  FUCHS_UND_BAUE_INFO.id,
+  KUCHENMARKT_INFO.id,
+  LUEGEN_KISTE_INFO.id,
+  GLEICHE_ANTWORT_INFO.id,
+  HUEHNERLEITER_INFO.id,
+  KUCHEN_SCHNAPPER_INFO.id,
+  FLOSS_FRACHT_INFO.id,
 ];
 
 /**

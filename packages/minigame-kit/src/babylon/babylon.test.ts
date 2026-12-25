@@ -417,6 +417,12 @@ describe('Bau-Helfer, Pool und Spielerfigur', () => {
     pool.acquire(2);
     pool.acquire(3);
     expect(pool.active).toBe(3);
+    const kept = pool.get(2);
+    pool.recycle();
+    expect(pool.acquire(2)).toBe(kept);
+    pool.sweep();
+    expect(pool.active).toBe(1);
+    expect(kept?.isEnabled()).toBe(true);
     pool.releaseAll();
     expect(pool.active).toBe(0);
     pool.clear();

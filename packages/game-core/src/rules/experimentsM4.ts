@@ -163,6 +163,15 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'nussknacker', playMs: 45_000, scoring: 'higher' },
   { id: 'wackelsteg', playMs: 50_000, scoring: 'higher' },
   { id: 'knopfkante', playMs: 48_000, scoring: 'higher' },
+  { id: 'schere-stein-socke', playMs: 53_100, scoring: 'higher' },
+  { id: 'eichel-auktion', playMs: 56_600, scoring: 'higher' },
+  { id: 'fuchs-und-baue', playMs: 59_500, scoring: 'higher' },
+  { id: 'kuchenmarkt', playMs: 50_400, scoring: 'higher' },
+  { id: 'luegen-kiste', playMs: 59_100, scoring: 'higher' },
+  { id: 'gleiche-antwort', playMs: 48_000, scoring: 'higher', minPlayers: 3 },
+  { id: 'huehnerleiter', playMs: 47_800, scoring: 'higher' },
+  { id: 'kuchen-schnapper', playMs: 47_400, scoring: 'higher' },
+  { id: 'floss-fracht', playMs: 54_300, scoring: 'higher' },
 ];
 
 /**

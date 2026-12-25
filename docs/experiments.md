@@ -3997,3 +3997,51 @@ Beim Grillmeister heißt die sture Strategie „klaut nur“ (0,08). Am nächste
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 193 bis 337 Zeichenaufrufe (Median) bei 94 bis 160 ms je Bild. Lobby und Podest liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung, und einer der elf Wechsel zurück zum Brett (nach dem Grillmeister) hielt 1,4 s an; die übrigen lagen bei einem Bild (rund 175 ms). Die Ursache dieses Ausreißers ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §68).
 
 **Entscheidung:** **Behalten**, alle elf in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 121 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Nervenkitzel und Tempo (Gerätecheckliste §68).
+
+## EXP-063: Familien-Welle 12 „Bluff & geheime Wahl“ – neun Minispiele (2026-12-24, CHAOS-105)
+
+**Hypothese / gewünschtes Spielerlebnis:** Eine geheime Wahl macht Spaß, wenn man über die anderen nachdenkt statt zu würfeln. Dafür muss etwas offen auf dem Tisch liegen: benutzte Socken, Vorräte, die Zahl der Gäste, Sahne im Gesicht. Der schönste Moment ist das gemeinsame Aufdecken.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Alle Spiele laufen in kurzen Runden (wählen, aufdecken), wer fertig ist, wartet nicht: Haben alle gewählt, geht es nach 0,35 s weiter.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (200 Seeds; geheime Wahl einer gegen drei leichte, fairer Anteil 0,25; Gleiche Antwort zwei gegen zwei), Partien zu zweit (100 Seeds), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel. Die Messzeilen der 121 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-113 Schere, Stein, Socke | 5 % | 31 % | 1,4 | 17 % | 46 % | 1,21 (Dauerdrücken) | 0,66 / 0,40 | 386 |
+| MG-114 Eichel-Auktion | 5 % | 35 % | 1,3 | 16 % | 47 % | 1,03 (Dauerdrücken) | 0,72 / 0,47 | 401 |
+| MG-115 Fuchs und Baue | 3 % | 15 % | 1,2 | 12 % | 57 % | 0,84 (Dauerdrücken) | 0,75 / 0,48 | 393 |
+| MG-116 Kuchenmarkt | 7 % | 9 % | 1,2 | 17 % | 50 % | 0,97 (Dauerdrücken) | 0,63 / 0,40 | 324 |
+| MG-117 Lügen-Kiste | 6 % | 12 % | 1,3 | 20 % | 39 % | 0,98 (Dauerdrücken) | 0,50 / 0,37 | 489 |
+| MG-118 Gleiche Antwort | 10 % | 15 % | 1,4 | 20 % | 42 % | 0,91 (Dauerdrücken) | 0,74 / 0,57 | 662 |
+| MG-119 Hühnerleiter | 4 % | 28 % | 1,3 | 20 % | 31 % | 0,79 (Setzt sich immer ganz nach unten) | 0,46 / 0,37 | 379 |
+| MG-214 Kuchen-Schnapper | 8 % | 27 % | 1,2 | 17 % | 35 % | 0,46 (Dauerdrücken) | 0,40 / 0,33 | 375 |
+| MG-215 Floß-Fracht | 8 % | 15 % | 1,2 | 21 % | 36 % | 0,54 (Dauerdrücken) | 0,48 / 0,32 | 402 |
+
+Alle neun Spiele bestehen alle Schwellen ohne Ausnahme. Keine sture Strategie lohnt sich: Am nächsten kommt Dauerdrücken in Schere, Stein, Socke (1,21), das dort nur bedeutet, sich früh festzulegen.
+
+**Zu zweit:** Acht Spiele funktionieren auch mit zwei Personen (Gleichstand 1 bis 8 %). Gleiche Antwort nicht: 31 % Gleichstand und kaum Führungswechsel, denn zu zweit bekommen immer beide dasselbe. Es kommt deshalb erst ab drei Personen dran (`minPlayers: 3`).
+
+**Nachgestellt nach Messung oder Bild:**
+- **Kuchen-Schnapper:** Wer immer schnappte, gewann doppelt so oft wie fair. Wer schon Sahne im Gesicht hat, bekommt beim nächsten Schnappen nur noch einen Teil, der Rest geht an die, die geteilt haben.
+- **Floß-Fracht:** Wer immer Steine lud, gewann. Jetzt trägt das Floß nur so viele Steine, wie Leute darauf stehen, und der letzte Hafen zählt dreifach.
+- **Eichel-Auktion:** Liegen gebliebene Haufen verdoppelten sich und entschieden die Partie (Abstand 0,51). Sie wachsen jetzt um zwei Beeren, dafür gibt es zwölf statt zehn Runden.
+- **Hühnerleiter:** Wer sich mit anderen auf eine Sprosse drängelte, ging oft ganz leer aus. Jetzt gibt es dafür ein Korn. Das zu schnelle Wackeln der KI am Stick ging unterwegs verloren, sie saß deshalb immer ganz unten; ein Ruck dauert jetzt so lange wie bei einem Menschen.
+- **Lügen-Kiste:** Die Führung wechselte zu selten. Acht statt sechs Runden, die letzte Kiste zählt dreifach.
+- **Bild:** Beim Kuchen-Schnapper sah man von oben nur Kreise, jetzt schaut man schräg auf den Tisch. Auf dem Kuchenmarkt standen die Figuren hinter ihren Kuchen, die Preise lagen hinter den Gästen. Beides ist jetzt frei zu sehen. Wichtiges liegt neben statt unter der Punkteliste.
+
+**Abweichungen von der Skizze:** Fuchs und Baue hat vier statt fünf Baue und die Hühnerleiter vier Sprossen statt neun Zahlen, weil die Auswahl am iPhone höchstens vier Dinge zeigt. Die Floß-Fracht rechnet die Schieflage statt sie mit Physik zu simulieren (Kategorie Hy statt Ph).
+
+**Geteiltes iPad** (Ruben, 2026-11-16: „ja, aber da bringt das glaube ich wenig am ipad“): Acht Spiele sind als geheime Wahl markiert, sie laufen in iPad-Zonen, kommen dort aber seltener dran. Gleiche Antwort lebt vom Reden und klappt auch, wenn die Nachbarin mitschaut, deshalb ist es nicht markiert.
+
+**Subjektive Fragen an den Spieltest:** Reicht die Zeit zum Wählen? Wird am Tisch geredet und geflunkert? Fühlt sich Verlieren wie „durchschaut“ an oder wie Pech? Versteht man Fuchs und Baue ohne Erklärung?
+
+**Grenze der Messung:** Bots lesen keine Gesichter. Ob das Flunkern trägt, zeigt erst der Spieltest.
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 187 bis 355 Zeichenaufrufe (Median) bei 110 bis 183 ms je Bild. Die meisten Zeichenaufrufe hat die Eichel-Auktion mit ihren 96 Eicheln. Lobby und Podest liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung, und einer der neun Wechsel zurück zum Brett hielt 1,5 s an (Median 0,24 s), wie schon in EXP-062. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §69).
+
+**Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 130 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Bluff und Tempo (Gerätecheckliste §69).

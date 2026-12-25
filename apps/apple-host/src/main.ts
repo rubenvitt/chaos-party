@@ -25,7 +25,7 @@ import {
 } from '@chaos-party/game-core';
 import { getMinigameModule } from '@chaos-party/minigames';
 import { galleryEntries } from '@chaos-party/minigames/gallery';
-import { ROTATION } from '@chaos-party/minigames/catalog';
+import { getMinigameInfo, ROTATION } from '@chaos-party/minigames/catalog';
 import type { HavokInstance, MinigameHud } from '@chaos-party/minigame-sdk/babylon';
 import {
   encode,
@@ -976,6 +976,7 @@ const api: ChaosHostApi = { create };
 const internals: ChaosHostInternals = {
   base64url,
   rotation: ROTATION,
+  minPlayers: (id) => getMinigameInfo(id)?.minPlayers ?? 1,
   pendingTimers: () => clock.pending(),
 };
 Object.assign(globalThis, { ChaosHost: api, ChaosHostInternals: internals });
