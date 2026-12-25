@@ -44,6 +44,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 15 „Schätzen & Wahrnehmung“** (CHAOS-108, 2026-12-25): MG-141, MG-143 … MG-149 und die Nachschub-Skizzen MG-220 und MG-221 sind in der Rotation. MG-142 und MG-150 waren schon vorher als Dubletten verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 15 einen Endstatus. **Annahme zu MG-146 verworfen:** Orten nach Stereo-Klang geht nicht fair. Der Host spielt seine Klänge ohne Richtung ab, auf dem Sofa sitzt niemand in der Mitte zwischen zwei Lautsprechern, und wer schlecht hört, wäre raus. „Wo knackt es?“ zeigt deshalb eine Welle durch die Farne; der Klang gibt nur den Takt vor. Gewichte, Gefäße, Kurven, krumme Dinge und Bilder liegen als Daten in den Dateien `logic.ts` (die Regeln rechnen damit). Geschärfte Regeln und Zahlen: EXP-066.
 
+**Welle 16 „Hektik-Küche & Laden“** (CHAOS-109, 2026-12-25): MG-151 … MG-155, MG-158 … MG-160 und die Nachschub-Skizzen MG-222 und MG-223 sind in der Rotation. MG-156 und MG-157 sind als Dubletten verworfen. Damit hat jede Skizze aus Abschnitt 16 einen Endstatus. Bestellt wird überall nur mit Bildern: Auf der Karte steht genau das Ding, das man holt, und Erledigtes bekommt einen Haken. Geschärfte Regeln und Zahlen: EXP-067.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -298,18 +300,18 @@ Nutzt die privaten Bildschirme der iPhones. Am geteilten iPad sieht die Nachbari
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-151 | Pausenbrot-Fabrik | Hy | SA | Bestellungen am eigenen Tresen zusammenbauen. | Alle teilen sich die Zutatenkisten. |
-| MG-152 | Schnecken-Post | Hy | SA | Briefe nach Farbe in Fächer sortieren. | Manche Briefe sind Schnecken und kriechen weg. |
-| MG-153 | Eiswagen | Hy | SAB | Eiskugeln in der richtigen Sorte an die Kundschaft bringen. | Die Sonne schmilzt wartende Kugeln. |
-| MG-154 | Sockenpaare | Hy | SA | In der Waschküche Socken paaren und aufhängen. | Ungleiche Paare kosten Punkte. |
-| MG-155 | Pizza-Band | Ar | SA | Pizzen fahren vorbei, Belag nach Bestellung werfen. | Das Band wird schneller. |
-| MG-156 | Bienen-Bestäuber | Hy | SA | Blüten in der richtigen Farbfolge bestäuben. | Eine Hummel schubst. |
-| MG-157 | Gemüse-Schnippler | Ar | AB | Gemüse rollt vorbei: A schneidet. | Bei Bomben-Tomaten B für Ausweichen. |
-| MG-158 | Fundbüro | Hy | SA | Kundschaft zeigt Symbole, das passende Ding bringen. | Der Fundstapel wird umgeräumt. |
-| MG-159 | Spielzeug-Waschstraße | Ar | SA | Schmutzige Spielzeugautos schrubben. | Ein Hund wälzt sich in Matsch und läuft durch. |
-| MG-160 | Zoofütterung | Hy | SA | Das richtige Futter zum richtigen Tier werfen. | Affen klauen Futter aus der Luft. |
-| MG-222 | Pizzateig-Wirbel | Ph | AB | A wirft den Teig hoch, B dreht ihn in der Luft; er wird größer und dünner. | Die Kundschaft will bestimmte Größen. Zu dünn reißt er Löcher. |
-| MG-223 | Senf oder Ketchup | Ar | AB | Würstchen fahren am Band vorbei, die Kundschaft ruft: A Senf, B Ketchup. | Die Tuben sind fast leer: Es spritzt erst nach einer Verzögerung, die mit jedem Drücken länger wird. Vorausdrücken. |
+| MG-151 | Pausenbrot-Fabrik | Hy | SAB | Auf der Karte steht, was der Reihe nach aufs Brot gehört. A nimmt eine Zutat aus der Kiste, B wirft sie zum Tresen. Zuerst 60 Punkte gewinnt. | Alle teilen sich sechs Kisten, in denen nie mehr als zwei Stück liegen. Wer das Falsche auf ein fremdes Brot wirft, schubst dort eine Lage herunter. Ein Goldbrot bringt viel extra. · **Rotation** (`pausenbrot-fabrik`, CHAOS-109, EXP-067) |
+| MG-152 | Schnecken-Post | Hy | S | Über Briefe laufen und den Stapel zum Kasten mit demselben Stempel tragen. Zuerst 26 Punkte gewinnt. | Manche Briefe sind Schnecken: Sie zählen dreifach, kriechen vor einem davon und rutschen nach kurzer Zeit vom Stapel. · **Rotation** (`schnecken-post`, CHAOS-109, EXP-067) |
+| MG-153 | Eiswagen | Hy | SAB | Der Stick wählt die Sorte, A setzt die nächste Kugel auf die Waffel, B gibt sie ab. | Kommt die Sonne hinter der Wolke hervor, schmelzen die Kugeln. Auch ein halbes Eis lässt sich abgeben. Geburtstagskinder zahlen kräftig drauf. · **Rotation** (`eiswagen`, CHAOS-109, EXP-067) |
+| MG-154 | Sockenpaare | Hy | SAB | In der Waschküche liegen Socken durcheinander: A hebt eine auf und sucht ihren Zwilling, B legt sie ab. Zuerst 17 Punkte gewinnt. | Hält jemand anderes den Zwilling, schnappt man ihn weg. Daneben gegriffen fliegen beide fort, und Waschmaschine Wumms aus dem Sockenregen wirbelt immer wieder alles durcheinander. · **Rotation** (`sockenpaare`, CHAOS-109, EXP-067) |
+| MG-155 | Pizza-Band | Ar | AB | Pizzen fahren im Kreis um den Ofen, eine Karte zeigt, was fehlt. A wirft den linken Belag, B den rechten. | Wer den letzten Belag trifft, kassiert die ganze Pizza. Das Band wird schneller, und Falsches kostet. · **Rotation** (`pizza-band`, CHAOS-109, EXP-067) |
+| MG-156 ✗ | ~~Bienen-Bestäuber~~ | Hy | SA | **Verworfen** (Dublette der Farbraupe MG-099, in der Rotation). Blüten in der richtigen Farbfolge bestäuben. | Eine Hummel schubst. |
+| MG-157 ✗ | ~~Gemüse-Schnippler~~ | Ar | AB | **Verworfen** (Dublette von Farbklatsch MG-044, in der Rotation). Gemüse rollt vorbei: A schneidet. | Bei Bomben-Tomaten B für Ausweichen. |
+| MG-158 | Fundbüro | Hy | SAB | Die Kundin sagt in Bildern, was sie sucht: Sorte, Farbe oder Regalbrett. Mit der Hand im Regal das richtige von 24 Dingen greifen. | Erst weiß man nur einen Hinweis. B fragt nach, dann gibt es weniger. Der Hausmeister räumt zwischendurch um. · **Rotation** (`fundbuero`, CHAOS-109, EXP-067) |
+| MG-159 | Spielzeug-Waschstraße | Ar | SAB | Mit dem Stick Matsch vom Auto reiben, B schickt es raus. Blitzblank bringt es richtig viel. | Ein nasser Hund kommt herein und schüttelt sich: A hält die Plane davor. Goldene Rennautos zählen dreifach. · **Rotation** (`spielzeug-waschstrasse`, CHAOS-109, EXP-067) |
+| MG-160 | Zoofütterung | Ar | SAB | Auf ein Gehege zielen und werfen, was das Tier sich wünscht. B tauscht das Futter. | Ein Affe schwingt am Seil und schnappt alles, was ihm in die Quere kommt. Eine Banane macht ihn satt, dann ist kurz freie Bahn. · **Rotation** (`zoofuetterung`, CHAOS-109, EXP-067) |
+| MG-222 | Pizzateig-Wirbel | Ph | AB | A wirft den Teig hoch, B dreht ihn in der Luft, A fängt ihn. Je schneller er dreht, desto schneller wächst er. | Der Rand muss zwischen zwei Ringe passen. Zu groß oder zu wild gedreht, und er reißt. · **Rotation** (`pizzateig-wirbel`, CHAOS-109, EXP-067) |
+| MG-223 | Senf oder Ketchup | Ar | AB | Würstchen fahren am Band vorbei, ein Fähnchen zeigt die Soße: A Senf, B Ketchup. | Die Tuben spritzen verzögert, und mit jedem Druck dauert es länger, bis sie rülpsen und wieder frei sind. Riesenwürste zählen fünffach. · **Rotation** (`senf-oder-ketchup`, CHAOS-109, EXP-067) |
 
 ## 17. Einer gegen alle (`1v3`)
 

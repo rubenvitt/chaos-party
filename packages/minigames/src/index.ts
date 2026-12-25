@@ -170,6 +170,16 @@ import { geradeLinie } from './gerade-linie/index.ts';
 import { einLiter } from './ein-liter/index.ts';
 import { kipppunkt } from './kipppunkt/index.ts';
 import { schneckeImBusch } from './schnecke-im-busch/index.ts';
+import { pausenbrotFabrik } from './pausenbrot-fabrik/index.ts';
+import { schneckenPost } from './schnecken-post/index.ts';
+import { eiswagen } from './eiswagen/index.ts';
+import { sockenpaare } from './sockenpaare/index.ts';
+import { pizzaBand } from './pizza-band/index.ts';
+import { fundbuero } from './fundbuero/index.ts';
+import { spielzeugWaschstrasse } from './spielzeug-waschstrasse/index.ts';
+import { zoofuetterung } from './zoofuetterung/index.ts';
+import { pizzateigWirbel } from './pizzateig-wirbel/index.ts';
+import { senfOderKetchup } from './senf-oder-ketchup/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -338,6 +348,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   einLiter,
   kipppunkt,
   schneckeImBusch,
+  pausenbrotFabrik,
+  schneckenPost,
+  eiswagen,
+  sockenpaare,
+  pizzaBand,
+  fundbuero,
+  spielzeugWaschstrasse,
+  zoofuetterung,
+  pizzateigWirbel,
+  senfOderKetchup,
   pumpDuell,
   pumpSolo,
   pumpRiese,

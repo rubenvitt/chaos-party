@@ -129,6 +129,16 @@ import { GERADE_LINIE_INFO } from './gerade-linie/info.ts';
 import { EIN_LITER_INFO } from './ein-liter/info.ts';
 import { KIPPPUNKT_INFO } from './kipppunkt/info.ts';
 import { SCHNECKE_IM_BUSCH_INFO } from './schnecke-im-busch/info.ts';
+import { PAUSENBROT_FABRIK_INFO } from './pausenbrot-fabrik/info.ts';
+import { SCHNECKEN_POST_INFO } from './schnecken-post/info.ts';
+import { EISWAGEN_INFO } from './eiswagen/info.ts';
+import { SOCKENPAARE_INFO } from './sockenpaare/info.ts';
+import { PIZZA_BAND_INFO } from './pizza-band/info.ts';
+import { FUNDBUERO_INFO } from './fundbuero/info.ts';
+import { SPIELZEUG_WASCHSTRASSE_INFO } from './spielzeug-waschstrasse/info.ts';
+import { ZOOFUETTERUNG_INFO } from './zoofuetterung/info.ts';
+import { PIZZATEIG_WIRBEL_INFO } from './pizzateig-wirbel/info.ts';
+import { SENF_ODER_KETCHUP_INFO } from './senf-oder-ketchup/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -350,6 +360,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   EIN_LITER_INFO,
   KIPPPUNKT_INFO,
   SCHNECKE_IM_BUSCH_INFO,
+  PAUSENBROT_FABRIK_INFO,
+  SCHNECKEN_POST_INFO,
+  EISWAGEN_INFO,
+  SOCKENPAARE_INFO,
+  PIZZA_BAND_INFO,
+  FUNDBUERO_INFO,
+  SPIELZEUG_WASCHSTRASSE_INFO,
+  ZOOFUETTERUNG_INFO,
+  PIZZATEIG_WIRBEL_INFO,
+  SENF_ODER_KETCHUP_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -532,6 +552,17 @@ export const ROTATION: readonly string[] = [
   EIN_LITER_INFO.id,
   KIPPPUNKT_INFO.id,
   SCHNECKE_IM_BUSCH_INFO.id,
+  // Familien-Welle 16 (CHAOS-109).
+  PAUSENBROT_FABRIK_INFO.id,
+  SCHNECKEN_POST_INFO.id,
+  EISWAGEN_INFO.id,
+  SOCKENPAARE_INFO.id,
+  PIZZA_BAND_INFO.id,
+  FUNDBUERO_INFO.id,
+  SPIELZEUG_WASCHSTRASSE_INFO.id,
+  ZOOFUETTERUNG_INFO.id,
+  PIZZATEIG_WIRBEL_INFO.id,
+  SENF_ODER_KETCHUP_INFO.id,
 ];
 
 /**

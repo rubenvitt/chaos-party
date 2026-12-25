@@ -44,7 +44,7 @@ import { SlotFigure } from './figures.ts';
 import { KitMinigame } from './minigame.ts';
 import { SLOT_COLOR, STATE_COLOR, type PropPart } from './parts.ts';
 import { PROP_PARTS, type PropPartsId } from './propParts.ts';
-import { buildProp, fallbackParts, mergedPool, placeProp } from './props.ts';
+import { buildProp, compactPool, fallbackParts, mergedPool, placeProp } from './props.ts';
 import { MinigameStage } from './stage.ts';
 
 const cleanups: (() => void)[] = [];
@@ -432,6 +432,32 @@ describe('Requisiten-Bausteine aus der Pilotwelle (CHAOS-245)', () => {
     expect(min.y).toBeGreaterThanOrEqual(-0.02);
     expect(min.y).toBeLessThan(0.2);
     expect(max.y - min.y).toBeGreaterThan(0.02);
+    stage.dispose();
+    expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
+  });
+
+  it('vereint mit `compact` je Material ein Mesh und lässt Lage und Maße gleich', async () => {
+    const ctx = context();
+    const stage = new MinigameStage(ctx, 'test');
+    const parts: readonly PropPart[] = [
+      ['box', [1], '#ff0000', [-1]],
+      ['box', [1], '#ff0000', [1], { rot: [0, Math.PI / 2] }],
+      ['ball', [1], '#00ff00', [0, 2]],
+    ];
+    const at = { x: 3, y: 1, scale: 2, turn: Math.PI / 2, parent: stage.node('wurzel') };
+    at.parent.position.set(4, 0, 0);
+    const loose = buildProp(stage, 'lose', parts, 0, at);
+    const tight = buildProp(stage, 'fest', parts, 0, { ...at, compact: true });
+    expect([loose, tight].map((node) => node.getChildMeshes().length)).toEqual([3, 2]);
+    const box = (node: typeof loose) => {
+      const { min, max } = node.getHierarchyBoundingVectors();
+      return [...min.asArray(), ...max.asArray()];
+    };
+    const wanted = box(loose);
+    for (const [n, value] of box(tight).entries()) expect(value).toBeCloseTo(wanted[n] ?? 0, 3);
+    const pool = await compactPool(stage, 'vorrat', parts, 2);
+    expect(pool.acquire(1).getChildMeshes()).toHaveLength(2);
+    expect(pool.acquire(2).getChildMeshes()).toHaveLength(2);
     stage.dispose();
     expect(sceneResidue(ctx.scene)).toEqual(EMPTY_RESIDUE);
   });

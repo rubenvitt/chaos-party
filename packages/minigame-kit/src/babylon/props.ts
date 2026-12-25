@@ -25,6 +25,11 @@ export interface PropOptions {
   readonly turn?: number;
   /** Anfangs ausgeblendet (`setEnabled(false)`), das Spiel blendet es ein. */
   readonly hidden?: boolean;
+  /**
+   * Teile mit demselben Material zu einem Mesh vereinen: weniger Zeichenaufrufe für alles, was als
+   * Ganzes bewegt wird. Einzelne Teile lassen sich danach nicht mehr ansprechen (CHAOS-109).
+   */
+  readonly compact?: boolean;
 }
 
 /** Rückfall für `stage.prop(id, { fallback })`: die Teile unter der Wurzel des Requisits. */
@@ -52,9 +57,11 @@ export function buildProp(
   options: PropOptions = {},
 ): TransformNode {
   const node = stage.node(role, role, key);
+  buildParts(stage, node, parts, role, key, options.slotColor, options.stateColor);
+  // Vor dem Aufstellen: `MergeMeshes` rechnet in Weltkoordinaten, der Knoten steht noch im Ursprung.
+  if (options.compact) compact(stage, node, stage.name(role, key));
   place(node, options);
   if (options.parent) node.parent = options.parent;
-  buildParts(stage, node, parts, role, key, options.slotColor, options.stateColor);
   if (options.hidden) node.setEnabled(false);
   return node;
 }
@@ -111,11 +118,49 @@ export async function propPool(
   return pool;
 }
 
+function compact(stage: MinigameStage, node: TransformNode, name: string): void {
+  const groups = new Map<Mesh['material'], Mesh[]>();
+  for (const mesh of node.getChildMeshes<Mesh>(true)) {
+    groups.set(mesh.material, [...(groups.get(mesh.material) ?? []), mesh]);
+  }
+  for (const [material, meshes] of groups) {
+    const merged = meshes.length > 1 ? Mesh.MergeMeshes(meshes, true, true) : null;
+    if (!merged) continue;
+    stage.track(merged);
+    merged.name = name;
+    merged.material = material;
+    merged.parent = node;
+  }
+}
+
 /**
- * Wie `propPool` für einfarbige Requisiten, die oft im Bild sind (Tatzen, Tritte): Jedes Stück ist
- * ein einziges Mesh statt eines je Teil, das spart Zeichenaufrufe. Alle Teile brauchen dasselbe
- * Material (`TypeError` sonst); einzeln bewegen oder färben lassen sie sich nicht mehr. `options`
- * gelten für jedes Stück (vor allem `slotColor`).
+ * Wie `propPool` für Requisiten, die oft im Bild sind: je Material ein Mesh statt eines je Teil
+ * (`compact`), und alle Stücke teilen sich die Geometrie des ersten. 96 Eicheln einzeln zu bauen
+ * kostet auf dem Apple TV spürbar Ladezeit.
+ */
+export async function compactPool(
+  stage: MinigameStage,
+  role: string,
+  parts: readonly PropPart[],
+  warm: number,
+  options: PropOptions = {},
+): Promise<NodePool<TransformNode>> {
+  let first: readonly Mesh[] | null = null;
+  const pool = new NodePool(() => {
+    const key = stage.count;
+    const node = buildProp(stage, role, first ? [] : parts, key, { ...options, compact: true });
+    if (first) for (const mesh of first) stage.track(mesh.clone(stage.name(role, key), node));
+    else first = node.getChildMeshes<Mesh>(true);
+    return node;
+  });
+  await pool.warm(stage, warm);
+  return pool;
+}
+
+/**
+ * `compactPool` für einfarbige Requisiten (Tatzen, Tritte): Jedes Stück ist genau ein Mesh. Alle
+ * Teile brauchen dasselbe Material (`TypeError` sonst). `options` gelten für jedes Stück (vor allem
+ * `slotColor`).
  */
 export async function mergedPool(
   stage: MinigameStage,
@@ -124,32 +169,12 @@ export async function mergedPool(
   warm: number,
   options: PropOptions = {},
 ): Promise<NodePool<TransformNode>> {
-  let first: Mesh | null = null;
-  const pool = new NodePool(() => {
-    const key = stage.count;
-    // Das erste Stück wird gebaut, alle weiteren teilen sich dessen Geometrie: 96 Eicheln einzeln zu
-    // bauen kostet auf dem Apple TV spürbar Ladezeit.
-    const node = buildProp(stage, role, first ? [] : parts, key, options);
-    if (first) {
-      const copy = first.clone(stage.name(role, key), node);
-      stage.track(copy);
-      return node;
-    }
-    const meshes = node.getChildMeshes<Mesh>(true);
-    const material = meshes[0]?.material ?? null;
-    if (meshes.some((mesh) => mesh.material !== material)) {
-      throw new TypeError(`${role}: Teile mit verschiedenem Material lassen sich nicht vereinen`);
-    }
-    const merged = Mesh.MergeMeshes(meshes, true, true);
-    if (merged) {
-      stage.track(merged);
-      merged.name = stage.name(role, key);
-      merged.material = material;
-      merged.parent = node;
-      first = merged;
-    }
-    return node;
+  const looks = parts.map(([, , color, , look]) => {
+    const { alpha, emissive, finish, translucency } = look ?? {};
+    return JSON.stringify([color, alpha, emissive, finish, translucency]);
   });
-  await pool.warm(stage, warm);
-  return pool;
+  if (new Set(looks).size > 1) {
+    throw new TypeError(`${role}: Teile mit verschiedenem Material lassen sich nicht vereinen`);
+  }
+  return compactPool(stage, role, parts, warm, options);
 }

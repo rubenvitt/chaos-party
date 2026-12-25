@@ -202,6 +202,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'ein-liter', playMs: 57_250, scoring: 'higher' },
   { id: 'kipppunkt', playMs: 56_550, scoring: 'higher' },
   { id: 'schnecke-im-busch', playMs: 50_000, scoring: 'higher' },
+  { id: 'pausenbrot-fabrik', playMs: 55_000, scoring: 'higher' },
+  { id: 'schnecken-post', playMs: 50_000, scoring: 'higher' },
+  { id: 'eiswagen', playMs: 45_000, scoring: 'higher' },
+  { id: 'sockenpaare', playMs: 55_000, scoring: 'higher' },
+  { id: 'pizza-band', playMs: 45_000, scoring: 'higher' },
+  { id: 'fundbuero', playMs: 55_000, scoring: 'higher' },
+  { id: 'spielzeug-waschstrasse', playMs: 50_000, scoring: 'higher' },
+  { id: 'zoofuetterung', playMs: 50_000, scoring: 'higher' },
+  { id: 'pizzateig-wirbel', playMs: 45_000, scoring: 'higher' },
+  { id: 'senf-oder-ketchup', playMs: 45_000, scoring: 'higher' },
 ];
 
 /**

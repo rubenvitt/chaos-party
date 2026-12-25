@@ -324,6 +324,26 @@ import { KIPP_BOT_ADAPTER, KIPP_INTRUDERS } from '../kipppunkt/bot.ts';
 import { KIPPPUNKT_INFO } from '../kipppunkt/info.ts';
 import { SCHNECKE_BOT_ADAPTER, SCHNECKE_INTRUDERS } from '../schnecke-im-busch/bot.ts';
 import { SCHNECKE_IM_BUSCH_INFO } from '../schnecke-im-busch/info.ts';
+import { BROT_BOT_ADAPTER, BROT_INTRUDERS } from '../pausenbrot-fabrik/bot.ts';
+import { PAUSENBROT_FABRIK_INFO } from '../pausenbrot-fabrik/info.ts';
+import { SCHNECKENPOST_BOT_ADAPTER, SCHNECKENPOST_INTRUDERS } from '../schnecken-post/bot.ts';
+import { SCHNECKEN_POST_INFO } from '../schnecken-post/info.ts';
+import { EIS_BOT_ADAPTER, EIS_INTRUDERS } from '../eiswagen/bot.ts';
+import { EISWAGEN_INFO } from '../eiswagen/info.ts';
+import { PAAR_BOT_ADAPTER, PAAR_INTRUDERS } from '../sockenpaare/bot.ts';
+import { SOCKENPAARE_INFO } from '../sockenpaare/info.ts';
+import { PIZZA_BOT_ADAPTER, PIZZA_INTRUDERS } from '../pizza-band/bot.ts';
+import { PIZZA_BAND_INFO } from '../pizza-band/info.ts';
+import { FUND_BOT_ADAPTER, FUND_INTRUDERS } from '../fundbuero/bot.ts';
+import { FUNDBUERO_INFO } from '../fundbuero/info.ts';
+import { WASCH_BOT_ADAPTER, WASCH_INTRUDERS } from '../spielzeug-waschstrasse/bot.ts';
+import { SPIELZEUG_WASCHSTRASSE_INFO } from '../spielzeug-waschstrasse/info.ts';
+import { ZOO_BOT_ADAPTER, ZOO_INTRUDERS } from '../zoofuetterung/bot.ts';
+import { ZOOFUETTERUNG_INFO } from '../zoofuetterung/info.ts';
+import { TEIG_BOT_ADAPTER, TEIG_INTRUDERS } from '../pizzateig-wirbel/bot.ts';
+import { PIZZATEIG_WIRBEL_INFO } from '../pizzateig-wirbel/info.ts';
+import { SENF_BOT_ADAPTER, SENF_INTRUDERS } from '../senf-oder-ketchup/bot.ts';
+import { SENF_ODER_KETCHUP_INFO } from '../senf-oder-ketchup/info.ts';
 import { HAMSTER_INTRUDERS, hamsterDecision, type HamsterStrategy } from '../hamsterkugeln/bot.ts';
 import { Hamsterkugeln } from '../hamsterkugeln/index.ts';
 import { HAMSTERKUGELN_INFO } from '../hamsterkugeln/info.ts';
@@ -1303,6 +1323,56 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: SCHNECKE_IM_BUSCH_INFO,
     adapter: SCHNECKE_BOT_ADAPTER,
     intruders: [dauerDruecker(['a']), ...SCHNECKE_INTRUDERS],
+  }),
+  [PAUSENBROT_FABRIK_INFO.id]: kitHarness({
+    info: PAUSENBROT_FABRIK_INFO,
+    adapter: BROT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...BROT_INTRUDERS],
+  }),
+  [SCHNECKEN_POST_INFO.id]: kitHarness({
+    info: SCHNECKEN_POST_INFO,
+    adapter: SCHNECKENPOST_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...SCHNECKENPOST_INTRUDERS],
+  }),
+  [EISWAGEN_INFO.id]: kitHarness({
+    info: EISWAGEN_INFO,
+    adapter: EIS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...EIS_INTRUDERS],
+  }),
+  [SOCKENPAARE_INFO.id]: kitHarness({
+    info: SOCKENPAARE_INFO,
+    adapter: PAAR_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...PAAR_INTRUDERS],
+  }),
+  [PIZZA_BAND_INFO.id]: kitHarness({
+    info: PIZZA_BAND_INFO,
+    adapter: PIZZA_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...PIZZA_INTRUDERS],
+  }),
+  [FUNDBUERO_INFO.id]: kitHarness({
+    info: FUNDBUERO_INFO,
+    adapter: FUND_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...FUND_INTRUDERS],
+  }),
+  [SPIELZEUG_WASCHSTRASSE_INFO.id]: kitHarness({
+    info: SPIELZEUG_WASCHSTRASSE_INFO,
+    adapter: WASCH_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...WASCH_INTRUDERS],
+  }),
+  [ZOOFUETTERUNG_INFO.id]: kitHarness({
+    info: ZOOFUETTERUNG_INFO,
+    adapter: ZOO_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...ZOO_INTRUDERS],
+  }),
+  [PIZZATEIG_WIRBEL_INFO.id]: kitHarness({
+    info: PIZZATEIG_WIRBEL_INFO,
+    adapter: TEIG_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...TEIG_INTRUDERS],
+  }),
+  [SENF_ODER_KETCHUP_INFO.id]: kitHarness({
+    info: SENF_ODER_KETCHUP_INFO,
+    adapter: SENF_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...SENF_INTRUDERS],
   }),
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,

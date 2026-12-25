@@ -1358,3 +1358,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | SW7 | Schnecke im Busch und Kipppunkt am iPhone im WLAN | Gewertet wird der Moment, den man gemeint hat | | Notiz |
 | SW8 | Eine iPad-Zone mit zwei Leuten: Gerade Linie (Stick), Fehlerbild (A und B) | Feines Lenken geht auch auf der kleinen Zone | | Foto |
 | SW9 | Mac-App mit `--autostart --minispiele=schafe-zaehlen,absurde-waage,fehlerbild,groesster-kuerbis,wo-knackt-es,pfeilwirrwarr,gerade-linie,ein-liter,kipppunkt,schnecke-im-busch --bild=/tmp/sw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), Glas und Wellen sind durchsichtig, kein Ruckeln | | `/tmp/sw-mg-*-play.png` |
+
+## 73. Welle 16 „Hektik-Küche & Laden“: zehn neue Minispiele (für CHAOS-109)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-109 · **Experiment:** EXP-067
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Latenz, Regel-Tests, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, ob die Hektik lustig bleibt oder nur stresst, Lesbarkeit am echten Fernseher, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| HK1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Pausenbrot-Fabrik, Schnecken-Post, Eiswagen, Sockenpaare, Pizza-Band, Fundbüro, Spielzeug-Waschstraße, Zoofütterung, Pizzateig-Wirbel, Senf oder Ketchup) | Jede Anleitung in einem Blick verständlich | | Video |
+| HK2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Hektisch, aber niemand gibt auf; es wird gerufen und gelacht | | Notiz je Spiel |
+| HK3 | Pausenbrot-Fabrik, Eiswagen und Pizza-Band vom Sofa (etwa 3 m) | Die Bilder auf den Karten sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| HK4 | Sockenpaare und Fundbüro mit einer Person mit Farbschwäche | Muster und Punkte am Schild reichen, um das Richtige zu finden | | Notiz |
+| HK5 | Senf oder Ketchup und Pizzateig-Wirbel am iPhone im WLAN | Die Verzögerung der Tube wirkt wie ein Witz, nicht wie ein Aussetzer; der Fang zählt, wenn man ihn gemeint hat | | Notiz |
+| HK6 | Pausenbrot-Fabrik zu viert, absichtlich Falsches auf fremde Brote werfen | Ärgert kurz, verdirbt aber niemandem die Runde | | Notiz |
+| HK7 | Eine iPad-Zone mit zwei Leuten: Spielzeug-Waschstraße (Stick und A halten), Eiswagen | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
+| HK8 | Mac-App mit `--autostart --minispiele=pausenbrot-fabrik,schnecken-post,eiswagen,sockenpaare,pizza-band,fundbuero,spielzeug-waschstrasse,zoofuetterung,pizzateig-wirbel,senf-oder-ketchup --bild=/tmp/hk`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/hk-mg-*-play.png` |

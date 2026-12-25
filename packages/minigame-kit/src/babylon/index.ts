@@ -9,6 +9,7 @@ export * from './camera.ts';
 export * from './course.ts';
 export * from './crosshair.ts';
 export * from './figures.ts';
+export * from './orders.ts';
 export * from './pawn.ts';
 export * from './pool.ts';
 export * from './stage.ts';

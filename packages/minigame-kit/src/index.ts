@@ -19,6 +19,7 @@ export * from './geometry.ts';
 export * from './hazards.ts';
 export * from './highlights.ts';
 export * from './movement.ts';
+export * from './orders.ts';
 export * from './raster.ts';
 export * from './recall.ts';
 export * from './rules.ts';

@@ -4191,3 +4191,51 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Knapp ist es bei den Fü
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 196 bis 351 Zeichenaufrufe (Median) bei 129 bis 191 ms je Bild. Am meisten braucht Gerade Linie. Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,25 s, einmal 2,1 s). Podest und Wechsel lagen schon in EXP-062 bis EXP-065 darüber. Das Brett lag mit 265 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §72).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 160 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §72).
+
+## EXP-067: Familien-Welle 16 „Hektik-Küche & Laden“ – zehn Minispiele (2026-12-25, CHAOS-109)
+
+**Hypothese / gewünschtes Spielerlebnis:** Hektik macht Spaß, wenn jeder sofort sieht, was gerade gebraucht wird, und trotzdem ständig etwas dazwischenkommt: der leere Kasten, der Hund, der Affe. Wer sortiert bleibt, gewinnt, aber ein Glückstreffer hält alle im Rennen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (100 Seeds, zwei gegen zwei), Partien zu zweit (100 Seeds, zwei mittlere Bots), Latenztest (Seeds wie in `checks/latency.test.ts`), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> …` je Spiel. Die Messzeilen der 160 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-151 Pausenbrot-Fabrik | 0 % | 23 % | 4,5 | 2 % | 58 % | 0,26 (Wirft nie) | 0,99 / 0,95 | 561 |
+| MG-152 Schnecken-Post | 0 % | 17 % | 5,9 | 6 % | 51 % | 1,06 (Jagt nur Schnecken) | 0,92 / 0,86 | 511 |
+| MG-153 Eiswagen | 4 % | 7 % | 11,6 | 8 % | 53 % | 0,00 (Dauerdrücken) | 0,95 / 0,74 | 526 |
+| MG-154 Sockenpaare | 7 % | 19 % | 3,2 | 4 % | 89 % | 0,00 (Dauerdrücken) | 1,00 / 0,96 | 579 |
+| MG-155 Pizza-Band | 4 % | 22 % | 6,0 | 10 % | 58 % | 0,01 (Wirft im festen Takt) | 0,89 / 0,83 | 474 |
+| MG-158 Fundbüro | 4 % | 10 % | 8,0 | 5 % | 67 % | 0,16 (Fragt immer alles) | 0,99 / 0,82 | 596 |
+| MG-159 Spielzeug-Waschstraße | 0 % | 11 % | 9,2 | 12 % | 45 % | 0,63 (Hält nie die Plane) | 0,95 / 0,79 | 542 |
+| MG-160 Zoofütterung | 7 % | 13 % | 6,7 | 2 % | 79 % | 0,50 (Tauscht nie und wirft alles) | 1,00 / 0,96 | 601 |
+| MG-222 Pizzateig-Wirbel | 5 % | 9 % | 9,3 | 5 % | 64 % | 0,00 (Dauerdrücken) | 0,99 / 0,83 | 428 |
+| MG-223 Senf oder Ketchup | 4 % | 5 % | 15,9 | 3 % | 85 % | 0,00 (Dauerdrücken) | 1,00 / 0,95 | 448 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Knapp ist es für Neulinge in der Pausenbrot-Fabrik und der Zoofütterung (je 2 %, Grenze 2 %).
+
+**Zu zweit:** Alle zehn gehen auch mit zwei Personen (Gleichstand 0 bis 4 %). Am deutlichsten gehen Partien am Pizza-Band aus (mittlerer Abstand 34 %).
+
+**Latenz:** Mit einer langsamen Leitung bleibt der Siegfaktor bei 0,51 bis 0,89 (Grenze 0,40). Am empfindlichsten sind Spielzeug-Waschstraße und Pausenbrot-Fabrik.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Pausenbrot-Fabrik und Eiswagen:** Mit langsamer Leitung war gar nichts zu holen (Faktor 0). Ein kurz zu früher Druck zählt jetzt noch, jeder Platz hat seine eigenen Bestellungen, und Goldbrot oder Geburtstagskind bringen etwas Glück ins Spiel.
+- **Schnecken-Post:** Nur Schnecken zu jagen lohnte sich am meisten. Sie kriechen jetzt schneller. Im Bild war der Platz nach zwölf Sekunden fast leer gesammelt: Post kommt schneller nach, und Schnecken zählen dreifach.
+- **Pizza-Band:** Wahllos werfen gewann. Falscher Belag kostet jetzt mehr, und neuer Belag braucht länger. Starke Bots schlugen schwache mit 16 Seeds zu selten (0,63). Schwache übersehen jetzt öfter, dass ihr Belag gerade gefragt ist (0,88).
+- **Pizzateig-Wirbel:** Mit voller Kraft zu drehen war immer richtig. Der Teig wächst jetzt mit dem Quadrat der Drehung, und wer es übertreibt, reißt ein Loch hinein.
+- **Zoofütterung:** Die Futterschilder verdeckten Tiere und Fadenkreuze. Die Gehege stehen jetzt auf einer Terrasse.
+- **Fundbüro:** Das Regal schwebte und steht jetzt auf Pfosten.
+- **Senf oder Ketchup:** Die Tuben ragten in das Nachbarband, sie sind jetzt kleiner und hängen tiefer.
+
+**Verworfen:** Bienen-Bestäuber (MG-156) ist eine Dublette der Farbraupe, Gemüse-Schnippler (MG-157) eine von Farbklatsch. Beide Originale sind in der Rotation.
+
+**Subjektive Fragen an den Spieltest:** Bleibt die Hektik lustig oder stresst sie? Erkennt man die Bilder auf den Karten vom Sofa aus? Ärgert es zu sehr, wenn jemand das eigene Pausenbrot bewirft? Versteht man die träge Tube als Witz?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 285 bis 373 Zeichenaufrufe (Median) bei 141 bis 229 ms je Bild. Am meisten braucht Senf oder Ketchup. Im ersten Lauf lagen sechs Spiele über dem Richtwert von etwa 380 (Fundbüro 459, Eiswagen 398, Schnecken-Post 397, Zoofütterung 391, Pizza-Band 384, Senf oder Ketchup 383). Seitdem vereint `compact` im Baukasten die Teile eines Requisits je Material zu einem Mesh; die Referenzbilder blieben dabei gleich. Die Zeit je Bild hat sich dadurch hier kaum geändert. Lobby, Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,24 s, einmal 1,9 s), ähnlich wie schon in EXP-062 bis EXP-066. Das Brett lag mit 266 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §73).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 170 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §73).

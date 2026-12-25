@@ -269,6 +269,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'ein-liter': ['kulisse-bad'], // MG-149
   kipppunkt: ['kulisse-kueche'], // MG-220
   'schnecke-im-busch': ['kulisse-garten'], // MG-221
+  'pausenbrot-fabrik': ['kulisse-kueche'], // MG-151
+  'schnecken-post': ['kulisse-garten'], // MG-152
+  eiswagen: ['kulisse-teich'], // MG-153
+  sockenpaare: ['kulisse-bad'], // MG-154
+  'pizza-band': ['kulisse-kueche'], // MG-155
+  fundbuero: ['kulisse-dachboden'], // MG-158
+  'spielzeug-waschstrasse': ['kulisse-spielzimmer'], // MG-159
+  zoofuetterung: ['kulisse-wald'], // MG-160
+  'pizzateig-wirbel': ['kulisse-kueche'], // MG-222
+  'senf-oder-ketchup': ['kulisse-garten'], // MG-223
 };
 
 /**

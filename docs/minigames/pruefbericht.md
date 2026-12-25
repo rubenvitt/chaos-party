@@ -170,6 +170,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | ein-liter | 200 | 6 % | 12 % | 2,0 | 9 % | 88 % | 0,00 (Dauerdrücken) | 2,5 |
 | kipppunkt | 200 | 5 % | 12 % | 1,8 | 7 % | 90 % | 0,08 (Stoppt immer genau in der Mitte) | 1,4 |
 | schnecke-im-busch | 200 | 3 % | 16 % | 2,4 | 12 % | 53 % | 0,22 (Drückt sofort beim zweiten Glitzern) | 1,4 |
+| pausenbrot-fabrik | 200 | 0 % | 23 % | 4,5 | 2 % | 58 % | 0,26 (Wirft nie) | 5,2 |
+| schnecken-post | 200 | 0 % | 17 % | 5,9 | 6 % | 51 % | 1,06 (Jagt nur Schnecken) | 6,6 |
+| eiswagen | 200 | 4 % | 7 % | 11,6 | 8 % | 53 % | 0,00 (Dauerdrücken) | 3,9 |
+| sockenpaare | 200 | 7 % | 19 % | 3,2 | 4 % | 89 % | 0,00 (Dauerdrücken) | 5,1 |
+| pizza-band | 200 | 4 % | 22 % | 6,0 | 10 % | 58 % | 0,01 (Wirft im festen Takt) | 2,1 |
+| fundbuero | 200 | 4 % | 10 % | 8,0 | 5 % | 67 % | 0,16 (Fragt immer alles) | 5,2 |
+| spielzeug-waschstrasse | 200 | 0 % | 11 % | 9,2 | 12 % | 45 % | 0,63 (Hält nie die Plane) | 8,9 |
+| zoofuetterung | 200 | 7 % | 13 % | 6,7 | 2 % | 79 % | 0,50 (Tauscht nie und wirft alles) | 5,0 |
+| pizzateig-wirbel | 200 | 5 % | 9 % | 9,3 | 5 % | 64 % | 0,00 (Dauerdrücken) | 1,3 |
+| senf-oder-ketchup | 200 | 4 % | 5 % | 15,9 | 3 % | 85 % | 0,00 (Dauerdrücken) | 1,7 |
 
 ## Ergebnis je Spiel
 
@@ -333,6 +343,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **ein-liter:** besteht
 - **kipppunkt:** besteht
 - **schnecke-im-busch:** besteht
+- **pausenbrot-fabrik:** besteht
+- **schnecken-post:** besteht
+- **eiswagen:** besteht
+- **sockenpaare:** besteht
+- **pizza-band:** besteht
+- **fundbuero:** besteht
+- **spielzeug-waschstrasse:** besteht
+- **zoofuetterung:** besteht
+- **pizzateig-wirbel:** besteht
+- **senf-oder-ketchup:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -738,6 +758,29 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | kipppunkt | Stoppt immer genau in der Mitte | 0,08 |
 | schnecke-im-busch | Dauerdrücken | 0,00 |
 | schnecke-im-busch | Drückt sofort beim zweiten Glitzern | 0,22 |
+| pausenbrot-fabrik | Dauerdrücken | 0,00 |
+| pausenbrot-fabrik | Wirft nie | 0,26 |
+| pausenbrot-fabrik | Bewirft nur die Führung | 0,12 |
+| schnecken-post | Dauerdrücken | 0,94 |
+| schnecken-post | Jagt nur Schnecken | 1,06 |
+| eiswagen | Dauerdrücken | 0,00 |
+| eiswagen | Gibt jede Kugel einzeln ab | 0,00 |
+| sockenpaare | Dauerdrücken | 0,00 |
+| sockenpaare | Nimmt einfach die nächsten zwei | 0,00 |
+| pizza-band | Dauerdrücken | 0,00 |
+| pizza-band | Wirft im festen Takt | 0,01 |
+| fundbuero | Dauerdrücken | 0,00 |
+| fundbuero | Fragt nie nach | 0,08 |
+| fundbuero | Fragt immer alles | 0,16 |
+| spielzeug-waschstrasse | Dauerdrücken | 0,00 |
+| spielzeug-waschstrasse | Hält nie die Plane | 0,63 |
+| spielzeug-waschstrasse | Schickt halb sauber raus | 0,00 |
+| zoofuetterung | Dauerdrücken | 0,00 |
+| zoofuetterung | Tauscht nie und wirft alles | 0,50 |
+| pizzateig-wirbel | Dauerdrücken | 0,00 |
+| pizzateig-wirbel | Dreht immer mit voller Kraft | 0,00 |
+| senf-oder-ketchup | Dauerdrücken | 0,00 |
+| senf-oder-ketchup | Drückt nur Senf | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -903,3 +946,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | ein-liter | dosieren | genau | eigenbereiche | schraeg | A | FFA | wechselnd | bad | toaster-timing | 3 / 7 |
 | kipppunkt | schaetzen | meiste | eigenbereiche | seite | A | FFA | wechselnd | kueche | kuckucks-klatsche | 3 / 7 |
 | schnecke-im-busch | schaetzen | genau | frei | verfolger | A | FFA | ruhig | garten | toaster-timing | 3 / 7 |
+| pausenbrot-fabrik | liefern | zuerst | rund | draufsicht | SAB | FFA | hektisch | kueche | tablett-kellner | 3 / 7 |
+| schnecken-post | liefern | zuerst | rund | verfolger | S | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
+| eiswagen | waehlen | meiste | bahnen | fest | SAB | FFA | hektisch | teich | drei-tueren | 3 / 7 |
+| sockenpaare | suchen | zuerst | frei | draufsicht | SAB | FFA | wechselnd | bad | beeren-rally | 3 / 7 |
+| pizza-band | werfen | meiste | strecke | schraeg | AB | FFA | hektisch | kueche | sockenregen | 3 / 7 |
+| fundbuero | suchen | genau | strecke | fest | SAB | FFA | ruhig | dachboden | toaster-timing | 3 / 7 |
+| spielzeug-waschstrasse | malen | meiste | eigenbereiche | schraeg | SAB | FFA | wechselnd | spielzimmer | pudding-gerangel | 3 / 7 |
+| zoofuetterung | werfen | genau | buehne | seite | SAB | FFA | wechselnd | wald | kurbelradio | 3 / 7 |
+| pizzateig-wirbel | dosieren | genau | buehne | seite | AB | FFA | hektisch | kueche | seifenblasen-platzer | 3 / 7 |
+| senf-oder-ketchup | timen | genau | strecke | draufsicht | AB | FFA | hektisch | garten | kanu-paddel | 3 / 7 |
