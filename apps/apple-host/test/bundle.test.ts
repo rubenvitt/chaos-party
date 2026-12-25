@@ -58,6 +58,8 @@ describe('Bündel', () => {
     const { api, internals } = loadBundle(code);
     expect(typeof api.create).toBe('function');
     expect(internals.rotation.length).toBeGreaterThan(0);
+    expect(internals.minPlayers('gleiche-antwort')).toBe(3);
+    expect(internals.minPlayers('sockenregen')).toBe(1);
     expect(code).not.toMatch(/require\(["']node:/);
   });
 

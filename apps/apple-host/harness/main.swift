@@ -275,8 +275,16 @@ func sendTo(_ c: Controller, _ type: String, _ fields: [String: Any]) {
   _ = callHost("message", [c.id, json(message)])
 }
 
-let controllers = [Controller(id: 1, name: "Anna", character: "raccoon"),
-                   Controller(id: 2, name: "Ben", character: "sock")]
+/// Zwei Bots, in ganzen Partien so viele, wie das anspruchsvollste Minispiel braucht (CHAOS-105:
+/// „Gleiche Antwort“ kommt erst ab drei Personen dran).
+let botCount = !full ? 2 : rotation.reduce(2) { count, id in
+  max(count, Int(ctx.objectForKeyedSubscript("ChaosHostInternals").invokeMethod("minPlayers", withArguments: [id])?.toInt32() ?? 0))
+}
+let controllers = Array([Controller(id: 1, name: "Anna", character: "raccoon"),
+                         Controller(id: 2, name: "Ben", character: "sock"),
+                         Controller(id: 3, name: "Cleo", character: "robot"),
+                         Controller(id: 4, name: "Dana", character: "cactus")].prefix(botCount))
+out("Bots: \(controllers.count)")
 var now = 0.0
 var minigameAccepted = false
 var errorsFromServer = 0
@@ -521,7 +529,7 @@ while now < limitMs {
     break
   }
   if !practiceMode, !started, let lobby = state["lobby"] as? [String: Any], let players = lobby["players"] as? [[String: Any]],
-     players.count == 2, players.allSatisfy({ $0["ready"] as? Bool == true }) {
+     players.count == controllers.count, players.allSatisfy({ $0["ready"] as? Bool == true }) {
     started = true
     out("[\(Int(now)) ms] Lobby: \(json(["players": players]))")
     // CHAOS-166: Einstellungen wie die Lobby der App (beides, dann nur die Runden), Ungültiges ändert nichts.
