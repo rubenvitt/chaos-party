@@ -30,6 +30,7 @@ export const KERNVERBEN = [
   'schaetzen',
   'liefern',
   'verstecken',
+  'suchen',
 ] as const;
 export type Kernverb = (typeof KERNVERBEN)[number];
 

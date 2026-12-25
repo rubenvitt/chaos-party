@@ -52,6 +52,26 @@ import { RIDE_BOT_ADAPTER } from '../kettenkarussell/bot.ts';
 import { KETTENKARUSSELL_INFO } from '../kettenkarussell/info.ts';
 import { BOAT_BOT_ADAPTER } from '../blasebalg-boot/bot.ts';
 import { BLASEBALG_BOOT_INFO } from '../blasebalg-boot/info.ts';
+import { SCHAFE_BOT_ADAPTER } from '../schafe-zaehlen/bot.ts';
+import { SCHAFE_ZAEHLEN_INFO } from '../schafe-zaehlen/info.ts';
+import { ABSURD_BOT_ADAPTER } from '../absurde-waage/bot.ts';
+import { ABSURDE_WAAGE_INFO } from '../absurde-waage/info.ts';
+import { BILD_BOT_ADAPTER } from '../fehlerbild/bot.ts';
+import { FEHLERBILD_INFO } from '../fehlerbild/info.ts';
+import { KUERBIS_BOT_ADAPTER } from '../groesster-kuerbis/bot.ts';
+import { GROESSTER_KUERBIS_INFO } from '../groesster-kuerbis/info.ts';
+import { KNACK_BOT_ADAPTER } from '../wo-knackt-es/bot.ts';
+import { WO_KNACKT_ES_INFO } from '../wo-knackt-es/info.ts';
+import { PFEIL_BOT_ADAPTER } from '../pfeilwirrwarr/bot.ts';
+import { PFEILWIRRWARR_INFO } from '../pfeilwirrwarr/info.ts';
+import { LINIE_BOT_ADAPTER } from '../gerade-linie/bot.ts';
+import { GERADE_LINIE_INFO } from '../gerade-linie/info.ts';
+import { LITER_BOT_ADAPTER } from '../ein-liter/bot.ts';
+import { EIN_LITER_INFO } from '../ein-liter/info.ts';
+import { KIPP_BOT_ADAPTER } from '../kipppunkt/bot.ts';
+import { KIPPPUNKT_INFO } from '../kipppunkt/info.ts';
+import { SCHNECKE_BOT_ADAPTER } from '../schnecke-im-busch/bot.ts';
+import { SCHNECKE_IM_BUSCH_INFO } from '../schnecke-im-busch/info.ts';
 import { BEET_BOT_ADAPTER } from '../maulwurf-beet/bot.ts';
 import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
 import { DUELL_BOT_ADAPTER } from '../wasserpistolen-duell/bot.ts';
@@ -326,6 +346,17 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Drachensteigen', () => slowSeatFactor(DRACHENSTEIGEN_INFO, KITE_BOT_ADAPTER)],
   ['Kettenkarussell', () => slowSeatFactor(KETTENKARUSSELL_INFO, RIDE_BOT_ADAPTER)],
   ['Blasebalg-Boot', () => slowSeatFactor(BLASEBALG_BOOT_INFO, BOAT_BOT_ADAPTER)],
+  // Welle 15: Schätzen verzeiht die Leitung; Kipppunkt lernt sie, die Schnecke zieht sie pauschal ab.
+  ['Schafe zählen', () => slowSeatFactor(SCHAFE_ZAEHLEN_INFO, SCHAFE_BOT_ADAPTER)],
+  ['Absurde Waage', () => slowSeatFactor(ABSURDE_WAAGE_INFO, ABSURD_BOT_ADAPTER)],
+  ['Fehlerbild', () => slowSeatFactor(FEHLERBILD_INFO, BILD_BOT_ADAPTER)],
+  ['Größter Kürbis', () => slowSeatFactor(GROESSTER_KUERBIS_INFO, KUERBIS_BOT_ADAPTER)],
+  ['Wo knackt es?', () => slowSeatFactor(WO_KNACKT_ES_INFO, KNACK_BOT_ADAPTER)],
+  ['Pfeilwirrwarr', () => slowSeatFactor(PFEILWIRRWARR_INFO, PFEIL_BOT_ADAPTER)],
+  ['Gerade Linie', () => slowSeatFactor(GERADE_LINIE_INFO, LINIE_BOT_ADAPTER)],
+  ['Ein Liter', () => slowSeatFactor(EIN_LITER_INFO, LITER_BOT_ADAPTER)],
+  ['Kipppunkt', () => slowSeatFactor(KIPPPUNKT_INFO, KIPP_BOT_ADAPTER)],
+  ['Schnecke im Busch', () => slowSeatFactor(SCHNECKE_IM_BUSCH_INFO, SCHNECKE_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

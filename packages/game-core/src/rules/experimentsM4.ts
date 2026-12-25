@@ -192,6 +192,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'hamsterkugeln', playMs: 40_000, scoring: 'higher' },
   { id: 'kettenkarussell', playMs: 45_000, scoring: 'higher' },
   { id: 'blasebalg-boot', playMs: 50_000, scoring: 'higher' },
+  { id: 'schafe-zaehlen', playMs: 59_400, scoring: 'higher' },
+  { id: 'absurde-waage', playMs: 57_350, scoring: 'higher' },
+  { id: 'fehlerbild', playMs: 54_450, scoring: 'higher' },
+  { id: 'groesster-kuerbis', playMs: 51_550, scoring: 'higher' },
+  { id: 'wo-knackt-es', playMs: 55_750, scoring: 'higher' },
+  { id: 'pfeilwirrwarr', playMs: 49_350, scoring: 'higher' },
+  { id: 'gerade-linie', playMs: 50_000, scoring: 'higher' },
+  { id: 'ein-liter', playMs: 57_250, scoring: 'higher' },
+  { id: 'kipppunkt', playMs: 56_550, scoring: 'higher' },
+  { id: 'schnecke-im-busch', playMs: 50_000, scoring: 'higher' },
 ];
 
 /**

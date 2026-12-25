@@ -42,6 +42,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 14 „Fahrzeuge & Schwung“** (CHAOS-107, 2026-12-25): MG-132 … MG-140 und die Nachschub-Skizze MG-218 sind in der Rotation. MG-131 und MG-219 sind als Dubletten verworfen. Damit hat jede Skizze aus Abschnitt 14 einen Endstatus. Nur die Hamsterkugeln rechnen mit Havok, die übrigen Fahrzeuge haben eine eigene kleine Fahrphysik im Baukasten. Geschärfte Regeln und Zahlen: EXP-065.
 
+**Welle 15 „Schätzen & Wahrnehmung“** (CHAOS-108, 2026-12-25): MG-141, MG-143 … MG-149 und die Nachschub-Skizzen MG-220 und MG-221 sind in der Rotation. MG-142 und MG-150 waren schon vorher als Dubletten verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 15 einen Endstatus. **Annahme zu MG-146 verworfen:** Orten nach Stereo-Klang geht nicht fair. Der Host spielt seine Klänge ohne Richtung ab, auf dem Sofa sitzt niemand in der Mitte zwischen zwei Lautsprechern, und wer schlecht hört, wäre raus. „Wo knackt es?“ zeigt deshalb eine Welle durch die Farne; der Klang gibt nur den Takt vor. Gewichte, Gefäße, Kurven, krumme Dinge und Bilder liegen als Daten in den Dateien `logic.ts` (die Regeln rechnen damit). Geschärfte Regeln und Zahlen: EXP-066.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -279,18 +281,18 @@ Nutzt die privaten Bildschirme der iPhones. Am geteilten iPad sieht die Nachbari
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-141 | Schafe zählen | Hy | SA | Schafe springen über den Zaun; Anzahl schätzen. | Wölfe im Schafspelz zählen nicht. |
+| MG-141 | Schafe zählen | Hy | SA | Eine Herde hüpft auf vier Bahnen über den Zaun, danach dreht jeder geheim am Handy seine Zahl ein. | Wölfe im Schafspelz zählen nicht, nur der graue Schwanz verrät sie. Knapp daneben gibt auch Punkte. · **Rotation** (`schafe-zaehlen`, CHAOS-108, EXP-066) |
 | MG-142 ✗ | ~~Zehn Sekunden~~ | Ar | A | **Verworfen** (Dublette von MG-037/MG-149, ersetzt durch MG-221). Der Zähler blendet aus, nach genau 10 s drücken. | Ablenkungen auf dem Bildschirm. |
-| MG-143 | Absurde Waage | Hy | SA | Welche Seite ist schwerer? (Elefant gegen 1000 Federn) | Die Antworten werden immer schräger. |
-| MG-144 | Fehlerbild | Hy | SA | Zwei Waldbilder, Unterschiede mit dem Cursor finden. | Die Bilder bewegen sich leicht. |
-| MG-145 | Größter Kürbis | Hy | SA | Den größten Kürbis wählen. | Die Perspektive trickst. |
-| MG-146 | Wo knackt es? | Hy | SA | Ein Geräusch im Wald orten (Stereo am PC). | Echos und falsche Spuren. |
-| MG-147 | Pfeilwirrwarr | Ar | S | Der Pfeil zeigt die Richtung, Stick dorthin. | Rote Pfeile verlangen die Gegenrichtung. |
-| MG-148 | Gerade Linie | Ar | S | Eine Spur mit dem Stick nachfahren. | Die Spur zittert und wird schmaler. |
-| MG-149 | Ein Liter | Hy | A | A halten füllt ein Glas, genau einen Liter treffen. | Die Skala verschwindet zur Hälfte. |
+| MG-143 | Absurde Waage | Hy | S | Alle stehen mit auf der Wippe und laufen auf die Seite, die sie für schwerer halten. (Elefant oder 300 Melonen?) | Je weiter außen, desto höher der Einsatz. Wer falsch steht, fliegt davon; wer allein richtig steht, bekommt mehr. · **Rotation** (`absurde-waage`, CHAOS-108, EXP-066) |
+| MG-144 | Fehlerbild | Hy | AB | Zwei Bilder vergleichen: A schiebt die eigene Lupe weiter, B stempelt einen Fehler. | Es gibt genau so viele Stempel wie Fehler, und jeder falsche kostet. Aufgelöst wird Fehler für Fehler. *(Geschärft 2026-12-25: Die Bilder bewegen sich nicht, das machte nur schwindlig.)* · **Rotation** (`fehlerbild`, CHAOS-108, EXP-066) |
+| MG-145 | Größter Kürbis | Hy | S | Fünf Kürbisse liegen verschieden weit weg. Wer beim Abpfiff beim größten steht, bekommt am meisten. | Die Perspektive trickst: Große liegen gern hinten. Wer hinläuft, kann nachmessen, und zwei am selben Kürbis teilen. · **Rotation** (`groesster-kuerbis`, CHAOS-108, EXP-066) |
+| MG-146 | Wo knackt es? | Hy | S | Im Wald knackt es, und die Farne ringsum zucken nacheinander. Lampe dorthin schieben, wo die Welle angefangen hat. | An der Stelle selbst bleibt es still, und ab der dritten Runde kommt ein schwächeres Echo von woanders. *(Geschärft 2026-12-25: sichtbar statt Stereo, siehe oben.)* · **Rotation** (`wo-knackt-es`, CHAOS-108, EXP-066) |
+| MG-147 | Pfeilwirrwarr | Ar | S | Ein großer Pfeil zeigt, welche Seite des Floßes trocken bleibt. Hinspringen, bevor die Welle klatscht. | Rote Pfeile (mit zwei Balken) zeigen genau auf die falsche Seite, kleine Pfeile lenken ab. Alle werden zugleich gewertet, Tempo zählt nicht. · **Rotation** (`pfeilwirrwarr`, CHAOS-108, EXP-066) |
+| MG-148 | Gerade Linie | Ar | S | Mit dem Spritzbeutel eine Spur auf dem eigenen Kuchenblech nachziehen. | Die Spur zittert und wird von Blech zu Blech schmaler. Wer kleckert, klebt kurz fest; ein Blech ohne Klecks bringt viel mehr. · **Rotation** (`gerade-linie`, CHAOS-108, EXP-066) |
+| MG-149 | Ein Liter | Hy | A | A halten füllt ein Gefäß, genau ein Liter ist das Ziel. | Die Skala endet beim halben Liter, jede Form füllt sich anders schnell, und der Hahn tropft nach. Zu viel kostet mehr als zu wenig. · **Rotation** (`ein-liter`, CHAOS-108, EXP-066) |
 | MG-150 ✗ | ~~Nebelbild~~ | Hy | SA | **Verworfen** (Dublette von MG-097, ersetzt durch MG-220). Ein Bild wird langsam scharf; zuerst richtig raten. | Falsch geraten = 3 s Sperre. |
-| MG-220 | Kipppunkt | Ph | A | Eine krumme Kartoffel liegt auf einem Lineal. A stoppt den wandernden Pfeil dort, wo sie balanciert. | Danach wird es echt ausprobiert: Die Kartoffel kippt oder bleibt liegen; knapp daneben wackelt sie lange. |
-| MG-221 | Schnecke im Busch | Hy | A | Eine Schnecke kriecht hinter einen Busch; A, wenn sie auf der anderen Seite herauskommt. | Hinter dem Busch wird sie mal schneller, mal langsamer. Nur ihre glänzende Schleimspur verrät es kurz. |
+| MG-220 | Kipppunkt | Ph | A | Ein krummes Ding liegt auf einem Brett, darunter wandert ein Keil. A stoppt ihn da, wo es im Gleichgewicht liegt. | Danach fallen die Stützen weg: Es liegt still, wackelt lange oder rutscht herunter. Teile aus Eisen wiegen ein Vielfaches. · **Rotation** (`kipppunkt`, CHAOS-108, EXP-066) |
+| MG-221 | Schnecke im Busch | Hy | A | Eine Schnecke kriecht durch neun Büsche; A, kurz bevor sie auf der anderen Seite herauskommt. | Im Busch wird sie mal schneller, mal langsamer. In zwei Lücken glitzert kurz ihre Spur. Zu spät gibt es gar nichts. · **Rotation** (`schnecke-im-busch`, CHAOS-108, EXP-066) |
 
 ## 16. Hektik-Küche & Laden (FFA)
 

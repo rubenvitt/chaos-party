@@ -5,7 +5,7 @@
 // Dekodiert außerdem die Beispielnachrichten (Fixtures/render-state) und jedes geprüfte
 // `renderState` mit `app/RenderState.swift`, also genau dem Typ der App.
 //
-//   apps/apple-host/harness/run.sh [full] [teil=1/10] [hz=10]  (baut mit swiftc und startet; vorher `pnpm build`)
+//   apps/apple-host/harness/run.sh [full] [teil=1/11] [hz=10]  (baut mit swiftc und startet; vorher `pnpm build`)
 //   apps/apple-host/harness/run.sh uebung stimmen=<datei> [vorher=N]
 //
 // `uebung` (CHAOS-220): statt einer Partie eine Übungsrunde aus der Minispiel-Galerie (`practice:<id>`).
@@ -47,7 +47,7 @@ let joinCode = "AB12"
 /// Teil der Rotation (`teil=N/M`), ohne Angabe die ganze.
 let partArg = CommandLine.arguments.first { $0.hasPrefix("teil=") }.map { $0.dropFirst(5).split(separator: "/").compactMap { Int($0) } }
 if let part = partArg, part.count != 2 || part[0] < 1 || part[0] > part[1] {
-  print("FEHLER teil=N/M erwartet, z. B. teil=1/10"); exit(1)
+  print("FEHLER teil=N/M erwartet, z. B. teil=1/11"); exit(1)
 }
 
 /// CPU-Zeit dieses Threads in ms: robust, wenn andere Prozesse die Maschine auslasten.
@@ -378,7 +378,7 @@ var plannedRounds = 0
 /// Minispiele müssen drankommen, darum darf der gespielte Teil der Rotation höchstens 15 Spiele haben.
 let configuredRounds = full ? 16 : 12
 if full && rotation.count > configuredRounds - 1 {
-  fail("\(rotation.count) Minispiele passen nicht in \(configuredRounds) Runden, aufteilen mit teil=1/10 bis teil=10/10 (oder mehr Teilen)")
+  fail("\(rotation.count) Minispiele passen nicht in \(configuredRounds) Runden, aufteilen mit teil=1/11 bis teil=11/11 (oder mehr Teilen)")
 }
 var configured = false
 /// `renderState` mit dem Typ der App dekodieren und die Lobby-Einstellungen prüfen.

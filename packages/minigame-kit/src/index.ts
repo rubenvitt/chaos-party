@@ -14,6 +14,7 @@ export * from './bots.ts';
 export * from './clock.ts';
 export * from './course.ts';
 export * from './crank.ts';
+export * from './dial.ts';
 export * from './geometry.ts';
 export * from './hazards.ts';
 export * from './highlights.ts';

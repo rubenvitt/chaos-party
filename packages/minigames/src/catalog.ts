@@ -119,6 +119,16 @@ import { DRACHENSTEIGEN_INFO } from './drachensteigen/info.ts';
 import { HAMSTERKUGELN_INFO } from './hamsterkugeln/info.ts';
 import { KETTENKARUSSELL_INFO } from './kettenkarussell/info.ts';
 import { BLASEBALG_BOOT_INFO } from './blasebalg-boot/info.ts';
+import { SCHAFE_ZAEHLEN_INFO } from './schafe-zaehlen/info.ts';
+import { ABSURDE_WAAGE_INFO } from './absurde-waage/info.ts';
+import { FEHLERBILD_INFO } from './fehlerbild/info.ts';
+import { GROESSTER_KUERBIS_INFO } from './groesster-kuerbis/info.ts';
+import { WO_KNACKT_ES_INFO } from './wo-knackt-es/info.ts';
+import { PFEILWIRRWARR_INFO } from './pfeilwirrwarr/info.ts';
+import { GERADE_LINIE_INFO } from './gerade-linie/info.ts';
+import { EIN_LITER_INFO } from './ein-liter/info.ts';
+import { KIPPPUNKT_INFO } from './kipppunkt/info.ts';
+import { SCHNECKE_IM_BUSCH_INFO } from './schnecke-im-busch/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -330,6 +340,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   HAMSTERKUGELN_INFO,
   KETTENKARUSSELL_INFO,
   BLASEBALG_BOOT_INFO,
+  SCHAFE_ZAEHLEN_INFO,
+  ABSURDE_WAAGE_INFO,
+  FEHLERBILD_INFO,
+  GROESSTER_KUERBIS_INFO,
+  WO_KNACKT_ES_INFO,
+  PFEILWIRRWARR_INFO,
+  GERADE_LINIE_INFO,
+  EIN_LITER_INFO,
+  KIPPPUNKT_INFO,
+  SCHNECKE_IM_BUSCH_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -501,6 +521,17 @@ export const ROTATION: readonly string[] = [
   HAMSTERKUGELN_INFO.id,
   KETTENKARUSSELL_INFO.id,
   BLASEBALG_BOOT_INFO.id,
+  // Familien-Welle 15 (CHAOS-108).
+  SCHAFE_ZAEHLEN_INFO.id,
+  ABSURDE_WAAGE_INFO.id,
+  FEHLERBILD_INFO.id,
+  GROESSTER_KUERBIS_INFO.id,
+  WO_KNACKT_ES_INFO.id,
+  PFEILWIRRWARR_INFO.id,
+  GERADE_LINIE_INFO.id,
+  EIN_LITER_INFO.id,
+  KIPPPUNKT_INFO.id,
+  SCHNECKE_IM_BUSCH_INFO.id,
 ];
 
 /**

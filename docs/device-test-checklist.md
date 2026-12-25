@@ -1340,3 +1340,21 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | FS6 | Drachensteigen und Mini-U-Boot vom Sofa (etwa 3 m) | Eigener Drachen, eigenes Boot und die Luftanzeige sind ohne Aufstehen zu erkennen | | Foto, Notiz |
 | FS7 | Eine iPad-Zone mit zwei Leuten: Blasebalg-Boot (A und B im Wechsel), Einkaufswagen | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
 | FS8 | Mac-App mit `--autostart --minispiele=autoscooter-markt,einkaufswagen,seifenkisten-hang,schubkarre,skateboard-hund,mini-u-boot,drachensteigen,hamsterkugeln,kettenkarussell,blasebalg-boot --bild=/tmp/fs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), Hamsterkugeln rollen flüssig, kein Ruckeln | | `/tmp/fs-mg-*-play.png` |
+
+## 72. Welle 15 „Schätzen & Wahrnehmung“: zehn neue Minispiele (für CHAOS-108)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-108 · **Experiment:** EXP-066
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Latenz, Regel-Tests, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, ob Schätzen für Kinder und Ältere passt, Lesbarkeit am echten Fernseher, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| SW1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Schafe zählen, Absurde Waage, Fehlerbild, Größter Kürbis, Wo knackt es?, Pfeilwirrwarr, Gerade Linie, Ein Liter, Kipppunkt, Schnecke im Busch) | Jede Anleitung in einem Blick verständlich | | Video |
+| SW2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Niemand ist von vornherein im Nachteil, es wird gerufen und gelacht | | Notiz je Spiel |
+| SW3 | Schafe zählen: am Handy die Zahl eindrehen | Man trifft seine Zahl in der Zeit, ohne darüber hinauszudrehen; niemand sieht die Zahl der anderen | | Notiz |
+| SW4 | Schafe zählen und Fehlerbild vom Sofa (etwa 3 m) | Der graue Schwanz der Wölfe und alle Unterschiede sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| SW5 | Wo knackt es? mit und ohne Ton | Auch stumm lösbar; das Echo ist als schwächer zu erkennen | | Notiz |
+| SW6 | Pfeilwirrwarr mit einer Person mit Rot-Grün-Schwäche | Rote Pfeile sind an den zwei Balken zu erkennen | | Notiz |
+| SW7 | Schnecke im Busch und Kipppunkt am iPhone im WLAN | Gewertet wird der Moment, den man gemeint hat | | Notiz |
+| SW8 | Eine iPad-Zone mit zwei Leuten: Gerade Linie (Stick), Fehlerbild (A und B) | Feines Lenken geht auch auf der kleinen Zone | | Foto |
+| SW9 | Mac-App mit `--autostart --minispiele=schafe-zaehlen,absurde-waage,fehlerbild,groesster-kuerbis,wo-knackt-es,pfeilwirrwarr,gerade-linie,ein-liter,kipppunkt,schnecke-im-busch --bild=/tmp/sw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), Glas und Wellen sind durchsichtig, kein Ruckeln | | `/tmp/sw-mg-*-play.png` |

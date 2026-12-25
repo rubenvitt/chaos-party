@@ -160,6 +160,16 @@ import { drachensteigen } from './drachensteigen/index.ts';
 import { hamsterkugeln } from './hamsterkugeln/index.ts';
 import { kettenkarussell } from './kettenkarussell/index.ts';
 import { blasebalgBoot } from './blasebalg-boot/index.ts';
+import { schafeZaehlen } from './schafe-zaehlen/index.ts';
+import { absurdeWaage } from './absurde-waage/index.ts';
+import { fehlerbild } from './fehlerbild/index.ts';
+import { groessterKuerbis } from './groesster-kuerbis/index.ts';
+import { woKnacktEs } from './wo-knackt-es/index.ts';
+import { pfeilwirrwarr } from './pfeilwirrwarr/index.ts';
+import { geradeLinie } from './gerade-linie/index.ts';
+import { einLiter } from './ein-liter/index.ts';
+import { kipppunkt } from './kipppunkt/index.ts';
+import { schneckeImBusch } from './schnecke-im-busch/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -318,6 +328,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   hamsterkugeln,
   kettenkarussell,
   blasebalgBoot,
+  schafeZaehlen,
+  absurdeWaage,
+  fehlerbild,
+  groessterKuerbis,
+  woKnacktEs,
+  pfeilwirrwarr,
+  geradeLinie,
+  einLiter,
+  kipppunkt,
+  schneckeImBusch,
   pumpDuell,
   pumpSolo,
   pumpRiese,

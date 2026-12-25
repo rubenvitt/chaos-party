@@ -304,6 +304,26 @@ import { RIDE_BOT_ADAPTER, RIDE_INTRUDERS } from '../kettenkarussell/bot.ts';
 import { KETTENKARUSSELL_INFO } from '../kettenkarussell/info.ts';
 import { BOAT_BOT_ADAPTER, BOAT_INTRUDERS } from '../blasebalg-boot/bot.ts';
 import { BLASEBALG_BOOT_INFO } from '../blasebalg-boot/info.ts';
+import { SCHAFE_BOT_ADAPTER, SCHAFE_INTRUDERS } from '../schafe-zaehlen/bot.ts';
+import { SCHAFE_ZAEHLEN_INFO } from '../schafe-zaehlen/info.ts';
+import { ABSURD_BOT_ADAPTER, ABSURD_INTRUDERS } from '../absurde-waage/bot.ts';
+import { ABSURDE_WAAGE_INFO } from '../absurde-waage/info.ts';
+import { BILD_BOT_ADAPTER, BILD_INTRUDERS } from '../fehlerbild/bot.ts';
+import { FEHLERBILD_INFO } from '../fehlerbild/info.ts';
+import { KUERBIS_BOT_ADAPTER, KUERBIS_INTRUDERS } from '../groesster-kuerbis/bot.ts';
+import { GROESSTER_KUERBIS_INFO } from '../groesster-kuerbis/info.ts';
+import { KNACK_BOT_ADAPTER, KNACK_INTRUDERS } from '../wo-knackt-es/bot.ts';
+import { WO_KNACKT_ES_INFO } from '../wo-knackt-es/info.ts';
+import { PFEIL_BOT_ADAPTER, PFEIL_INTRUDERS } from '../pfeilwirrwarr/bot.ts';
+import { PFEILWIRRWARR_INFO } from '../pfeilwirrwarr/info.ts';
+import { LINIE_BOT_ADAPTER, LINIE_INTRUDERS } from '../gerade-linie/bot.ts';
+import { GERADE_LINIE_INFO } from '../gerade-linie/info.ts';
+import { LITER_BOT_ADAPTER, LITER_INTRUDERS } from '../ein-liter/bot.ts';
+import { EIN_LITER_INFO } from '../ein-liter/info.ts';
+import { KIPP_BOT_ADAPTER, KIPP_INTRUDERS } from '../kipppunkt/bot.ts';
+import { KIPPPUNKT_INFO } from '../kipppunkt/info.ts';
+import { SCHNECKE_BOT_ADAPTER, SCHNECKE_INTRUDERS } from '../schnecke-im-busch/bot.ts';
+import { SCHNECKE_IM_BUSCH_INFO } from '../schnecke-im-busch/info.ts';
 import { HAMSTER_INTRUDERS, hamsterDecision, type HamsterStrategy } from '../hamsterkugeln/bot.ts';
 import { Hamsterkugeln } from '../hamsterkugeln/index.ts';
 import { HAMSTERKUGELN_INFO } from '../hamsterkugeln/info.ts';
@@ -1234,6 +1254,56 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     intruders: [dauerDruecker(['a', 'b']), ...BOAT_INTRUDERS],
   }),
   [HAMSTERKUGELN_INFO.id]: HAMSTER_HARNESS,
+  [SCHAFE_ZAEHLEN_INFO.id]: kitHarness({
+    info: SCHAFE_ZAEHLEN_INFO,
+    adapter: SCHAFE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...SCHAFE_INTRUDERS],
+  }),
+  [ABSURDE_WAAGE_INFO.id]: kitHarness({
+    info: ABSURDE_WAAGE_INFO,
+    adapter: ABSURD_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...ABSURD_INTRUDERS],
+  }),
+  [FEHLERBILD_INFO.id]: kitHarness({
+    info: FEHLERBILD_INFO,
+    adapter: BILD_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...BILD_INTRUDERS],
+  }),
+  [GROESSTER_KUERBIS_INFO.id]: kitHarness({
+    info: GROESSTER_KUERBIS_INFO,
+    adapter: KUERBIS_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...KUERBIS_INTRUDERS],
+  }),
+  [WO_KNACKT_ES_INFO.id]: kitHarness({
+    info: WO_KNACKT_ES_INFO,
+    adapter: KNACK_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...KNACK_INTRUDERS],
+  }),
+  [PFEILWIRRWARR_INFO.id]: kitHarness({
+    info: PFEILWIRRWARR_INFO,
+    adapter: PFEIL_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...PFEIL_INTRUDERS],
+  }),
+  [GERADE_LINIE_INFO.id]: kitHarness({
+    info: GERADE_LINIE_INFO,
+    adapter: LINIE_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...LINIE_INTRUDERS],
+  }),
+  [EIN_LITER_INFO.id]: kitHarness({
+    info: EIN_LITER_INFO,
+    adapter: LITER_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...LITER_INTRUDERS],
+  }),
+  [KIPPPUNKT_INFO.id]: kitHarness({
+    info: KIPPPUNKT_INFO,
+    adapter: KIPP_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...KIPP_INTRUDERS],
+  }),
+  [SCHNECKE_IM_BUSCH_INFO.id]: kitHarness({
+    info: SCHNECKE_IM_BUSCH_INFO,
+    adapter: SCHNECKE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...SCHNECKE_INTRUDERS],
+  }),
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,
     adapter: LISTE_BOT_ADAPTER,
