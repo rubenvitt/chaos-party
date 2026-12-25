@@ -147,6 +147,16 @@ import { TAKTSTOCK_INFO } from './taktstock/info.ts';
 import { SCHNEEFESTUNG_INFO } from './schneefestung/info.ts';
 import { BUSCH_VERSTECK_INFO } from './busch-versteck/info.ts';
 import { HAHN_AUF_DEM_MIST_INFO } from './hahn-auf-dem-mist/info.ts';
+import { PUDDING_TAUZIEHEN_INFO } from './pudding-tauziehen/info.ts';
+import { SCHUBKARREN_PAAR_INFO } from './schubkarren-paar/info.ts';
+import { MELONEN_VOLLEY_INFO } from './melonen-volley/info.ts';
+import { LAKEN_SCHLEUDER_INFO } from './laken-schleuder/info.ts';
+import { FASS_INS_TOR_INFO } from './fass-ins-tor/info.ts';
+import { BRETTER_BRUECKE_INFO } from './bretter-bruecke/info.ts';
+import { KISSEN_FUSSBALL_INFO } from './kissen-fussball/info.ts';
+import { KAROTTENSTAFFEL_INFO } from './karottenstaffel/info.ts';
+import { LEITER_TRAGEN_INFO } from './leiter-tragen/info.ts';
+import { EIMERKETTE_INFO } from './eimerkette/info.ts';
 import { PIZZATEIG_WIRBEL_INFO } from './pizzateig-wirbel/info.ts';
 import { SENF_ODER_KETCHUP_INFO } from './senf-oder-ketchup/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
@@ -390,6 +400,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   SCHNEEFESTUNG_INFO,
   BUSCH_VERSTECK_INFO,
   HAHN_AUF_DEM_MIST_INFO,
+  PUDDING_TAUZIEHEN_INFO,
+  SCHUBKARREN_PAAR_INFO,
+  MELONEN_VOLLEY_INFO,
+  LAKEN_SCHLEUDER_INFO,
+  FASS_INS_TOR_INFO,
+  BRETTER_BRUECKE_INFO,
+  KISSEN_FUSSBALL_INFO,
+  KAROTTENSTAFFEL_INFO,
+  LEITER_TRAGEN_INFO,
+  EIMERKETTE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -594,6 +614,17 @@ export const ROTATION: readonly string[] = [
   SCHNEEFESTUNG_INFO.id,
   BUSCH_VERSTECK_INFO.id,
   HAHN_AUF_DEM_MIST_INFO.id,
+  // Familien-Welle 18 (CHAOS-111)
+  PUDDING_TAUZIEHEN_INFO.id,
+  SCHUBKARREN_PAAR_INFO.id,
+  MELONEN_VOLLEY_INFO.id,
+  LAKEN_SCHLEUDER_INFO.id,
+  FASS_INS_TOR_INFO.id,
+  BRETTER_BRUECKE_INFO.id,
+  KISSEN_FUSSBALL_INFO.id,
+  KAROTTENSTAFFEL_INFO.id,
+  LEITER_TRAGEN_INFO.id,
+  EIMERKETTE_INFO.id,
 ];
 
 /**

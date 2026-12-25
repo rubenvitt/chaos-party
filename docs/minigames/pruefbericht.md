@@ -196,6 +196,21 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | busch-versteck | 200 | 50 % | 62 % | 65 % | 5 % | 13 % | 3,8 | 33 % / 20 % | 1,25 (Dauerdrücken, zu dritt) | 0,96 / 1,01 |
 | hahn-auf-dem-mist | 200 | 42 % | 54 % | 49 % | 4 % | 29 % | 1,9 | 14 % / 39 % | 1,09 (Drückt A im festen Takt, allein) | 0,96 / 0,83 |
 
+## Zwei gegen zwei
+
+| Spiel | Seeds | Erste Seite 2 gegen 2 (40 %–60 %) | 1 gegen 1 (38 %–62 %) | Allein gegen 2 (30 %–65 %) | unter Neulingen / Profis (20 %–80 %) | Remis (≤ 25 %) | Abstand der Seiten (≤ 45 %) | Führungswechsel (≥ 1,0) | Können (≥ 10 %) | Eine Person untätig: Siege (≤ 45 %) / Punkte | Eindringling max. (≤ 1,50) | Langsame Leitung |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pudding-tauziehen | 200 | 54 % | 54 % | 41 % | 44 % / 20 % | 3 % | 10 % | 1,3 | 100 % | 0 % / 0,47 | 0,17 (Dauerdrücken) | 0,97 |
+| schubkarren-paar | 200 | 51 % | 50 % | 43 % | 41 % / 49 % | 4 % | 23 % | 2,2 | 24 % | 37 % / 0,95 | 1,20 (Immer Vollgas) | 0,98 |
+| melonen-volley | 200 | 50 % | 53 % | 43 % | 47 % / 45 % | 11 % | 30 % | 1,2 | 57 % | 31 % / 0,88 | 1,32 (Schlägt immer hart) | 0,87 |
+| laken-schleuder | 200 | 50 % | 50 % | 57 % | 45 % / 53 % | 9 % | 36 % | 1,0 | 66 % | 30 % / 0,81 | 0,00 (Dauerdrücken) | 0,99 |
+| fass-ins-tor | 200 | 50 % | 48 % | 54 % | 70 % / 24 % | 5 % | 40 % | 1,1 | 37 % | 40 % / 0,92 | 0,96 (Dauerdrücken) | 0,90 |
+| bretter-bruecke | 200 | 48 % | 52 % | 54 % | 62 % / 36 % | 13 % | 11 % | 3,7 | 76 % | 0 % / 0,58 | 1,43 (Dauerdrücken) | 0,96 |
+| kissen-fussball | 200 | 54 % | 47 % | 31 % | 41 % / 45 % | 10 % | 30 % | 1,3 | 64 % | 6 % / 0,54 | 1,42 (Bleibt im Tor stehen) | 0,88 |
+| karottenstaffel | 200 | 49 % | 50 % | 46 % | 39 % / 65 % | 8 % | 6 % | 5,8 | 76 % | 0 % / 0,76 | 0,06 (Hüpft im Takt) | 0,97 |
+| leiter-tragen | 200 | 51 % | 45 % | 39 % | 33 % / 47 % | 7 % | 28 % | 1,8 | 44 % | 8 % / 0,68 | 1,12 (Dauerdrücken) | 0,89 |
+| eimerkette | 200 | 54 % | 49 % | 53 % | 30 % / 60 % | 18 % | 3 % | 11,6 | 67 % | 0 % / 0,69 | 0,68 (Dauerdrücken) | 1,00 |
+
 ## Ergebnis je Spiel
 
 - **sockenregen:** besteht
@@ -378,6 +393,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **schneefestung:** besteht
 - **busch-versteck:** besteht
 - **hahn-auf-dem-mist:** besteht
+- **pudding-tauziehen:** besteht
+- **schubkarren-paar:** besteht
+- **melonen-volley:** besteht
+- **laken-schleuder:** besteht
+- **fass-ins-tor:** besteht
+- **bretter-bruecke:** besteht
+- **kissen-fussball:** besteht
+- **karottenstaffel:** besteht
+- **leiter-tragen:** besteht
+- **eimerkette:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -991,3 +1016,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schneefestung | werfen | meiste | eigenbereiche | schraeg | SA | 1v3 | wechselnd | wald | pudding-gerangel | 3 / 7 |
 | busch-versteck | verstecken | meiste | frei | schraeg | SA | 1v3 | ruhig | wald | wackelturm | 3 / 7 |
 | hahn-auf-dem-mist | timen | meiste | strecke | seite | A | 1v3 | wechselnd | garten | pendel-parade | 3 / 7 |
+| pudding-tauziehen | timen | meiste | strecke | seite | AB | 2v2 | hektisch | kueche | murmelbahn-merken | 3 / 7 |
+| schubkarren-paar | fahren | meiste | eckig | verfolger | S | 2v2 | ruhig | garten | magnet-maeuse | 3 / 7 |
+| melonen-volley | timen | meiste | eckig | schraeg | SA | 2v2 | wechselnd | garten | pudding-gerangel | 3 / 7 |
+| laken-schleuder | zielen | meiste | buehne | fest | A | 2v2 | ruhig | teich | kuckucks-klatsche | 3 / 7 |
+| fass-ins-tor | rempeln | meiste | eckig | draufsicht | S | 2v2 | wechselnd | wald | kruemel-kehraus | 3 / 7 |
+| bretter-bruecke | stapeln | meiste | insel | schraeg | SA | 2v2 | ruhig | teich | pudding-gerangel | 3 / 7 |
+| kissen-fussball | fangen | meiste | eckig | fest | SA | 2v2 | hektisch | spielzimmer | sockenregen | 3 / 7 |
+| karottenstaffel | rennen | meiste | bahnen | schraeg | SA | 2v2 | hektisch | garten | sockenregen | 3 / 7 |
+| leiter-tragen | liefern | meiste | frei | draufsicht | S | 2v2 | ruhig | dachboden | pilzpfluecker | 3 / 7 |
+| eimerkette | liefern | meiste | strecke | fest | SA | 2v2 | wechselnd | wald | pendel-parade | 3 / 7 |

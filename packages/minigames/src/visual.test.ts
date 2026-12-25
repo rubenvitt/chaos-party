@@ -712,6 +712,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   schneefestung: ['schneeziegel', 'schneemann', 'hut', 'schneeball'],
   'busch-versteck': ['busch', 'beere', 'rascheln'],
   'hahn-auf-dem-mist': ['hahn', 'fluegel', 'misthaufen', 'kraft'],
+  'pudding-tauziehen': ['puddingsee', 'seil', 'taktring', 'goldring', 'keil'],
+  'schubkarren-paar': ['karre', 'heuballen', 'stall', 'achse', 'baumstumpf'],
+  'melonen-volley': ['melone', 'hecke', 'landepunkt', 'teamzeichen'],
+  'laken-schleuder': ['laken', 'wasserbombe', 'hoppring', 'pfosten'],
+  'fass-ins-tor': ['fass', 'tor', 'strich', 'teamzeichen'],
+  'bretter-bruecke': ['brett', 'langbrett', 'brueckenstueck', 'steg'],
+  'kissen-fussball': ['riesenkissen', 'tor', 'teamzeichen'],
+  karottenstaffel: ['karotte', 'hase', 'huerde', 'salatblatt', 'bahn'],
+  'leiter-tragen': ['leiter', 'lampe', 'kiste', 'fortschritt'],
+  eimerkette: ['eimer', 'brunnen', 'kerze', 'flamme', 'baumhaus'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

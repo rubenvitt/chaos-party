@@ -188,6 +188,16 @@ import { taktstock } from './taktstock/index.ts';
 import { schneefestung } from './schneefestung/index.ts';
 import { buschVersteck } from './busch-versteck/index.ts';
 import { hahnAufDemMist } from './hahn-auf-dem-mist/index.ts';
+import { puddingTauziehen } from './pudding-tauziehen/index.ts';
+import { schubkarrenPaar } from './schubkarren-paar/index.ts';
+import { melonenVolley } from './melonen-volley/index.ts';
+import { lakenSchleuder } from './laken-schleuder/index.ts';
+import { fassInsTor } from './fass-ins-tor/index.ts';
+import { bretterBruecke } from './bretter-bruecke/index.ts';
+import { kissenFussball } from './kissen-fussball/index.ts';
+import { karottenstaffel } from './karottenstaffel/index.ts';
+import { leiterTragen } from './leiter-tragen/index.ts';
+import { eimerkette } from './eimerkette/index.ts';
 import { pizzateigWirbel } from './pizzateig-wirbel/index.ts';
 import { senfOderKetchup } from './senf-oder-ketchup/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
@@ -378,6 +388,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   schneefestung,
   buschVersteck,
   hahnAufDemMist,
+  puddingTauziehen,
+  schubkarrenPaar,
+  melonenVolley,
+  lakenSchleuder,
+  fassInsTor,
+  bretterBruecke,
+  kissenFussball,
+  karottenstaffel,
+  leiterTragen,
+  eimerkette,
   pumpDuell,
   pumpSolo,
   pumpRiese,

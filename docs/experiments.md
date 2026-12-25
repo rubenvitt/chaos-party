@@ -4285,3 +4285,49 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Gegen drei gewinnt die E
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 159 bis 309 Zeichenaufrufe (Median) bei 153 bis 238 ms je Bild, alle unter dem Richtwert von etwa 380. Am meisten braucht die Vogelscheuche. Lobby, Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,30 s, einmal 1,9 s), ähnlich wie schon in EXP-062 bis EXP-067. Das Brett lag mit 265 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §74).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 180 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §74).
+
+## EXP-069: Familien-Welle 18 „Zwei gegen zwei“ – zehn Minispiele (2026-12-25, CHAOS-111)
+
+**Hypothese / gewünschtes Spielerlebnis:** Zu zweit macht es Spaß, wenn man einander wirklich braucht: Eine Person lenkt nur links und rechts, ein Brett bewegt sich erst, wenn beide dasselbe wollen, und die Bombe fliegt nur gerade, wenn beide im selben Moment ziehen. Es soll laut werden auf dem Sofa.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Für drei und zwei Personen gibt es überall einen Ersatz: Wer allein ist, macht beide Aufgaben selbst und bekommt dafür mehr Kraft, Tempo oder Punkte (`bySize`). Zu zweit spielt man eins gegen eins.
+
+**Objektive Messgrößen:** Siegquote der ersten Seite zu viert und zu zweit, Siegquote allein gegen zwei (auch unter Neulingen und unter Profis), Gleichstand, Abstand der Seiten, Führungswechsel, Können, Eindringlinge, eine untätige Person und langsame Leitung (alles `checks/pairFairness.ts`, 200 Seeds je Tisch), dazu die KI-Stufen im echten Modul (100 Seeds), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PAAR_SEEDS=200 …` (siehe `checks/pair.test.ts`). Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung):
+
+| Spiel | Erste Seite 2 gegen 2 | 1 gegen 1 | Allein gegen 2 | Allein unter Neulingen / Profis | Gleichst. | Abstand | Wechsel | Können | Eine Person untätig: Siege / Punkteanteil | Eindringling max. | KI schwer / mittel gegen leicht | Langsame Leitung | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-171 Pudding-Tauziehen | 54 % | 54 % | 41 % | 44 % / 20 % | 3 % | 10 % | 1,3 | 100 % | 0 % / 0,47 | 0,17 (Dauerdrücken) | 1,00 / 1,00 | 0,97 | 416 |
+| MG-172 Schubkarren-Paar | 51 % | 50 % | 43 % | 41 % / 49 % | 4 % | 23 % | 2,2 | 24 % | 37 % / 0,95 | 1,20 (Immer Vollgas) | 0,77 / 0,67 | 0,98 | 497 |
+| MG-173 Melonen-Volley | 50 % | 53 % | 43 % | 47 % / 45 % | 11 % | 30 % | 1,2 | 57 % | 31 % / 0,88 | 1,32 (Schlägt immer hart) | 0,92 / 0,81 | 0,87 | 473 |
+| MG-225 Laken-Schleuder | 50 % | 50 % | 57 % | 45 % / 53 % | 9 % | 36 % | 1,0 | 66 % | 30 % / 0,81 | 0,00 (Dauerdrücken) | 0,98 / 0,85 | 0,99 | 518 |
+| MG-175 Fass ins Tor | 50 % | 48 % | 54 % | 70 % / 24 % | 5 % | 40 % | 1,1 | 37 % | 40 % / 0,92 | 0,96 (Dauerdrücken) | 0,77 / 0,81 | 0,90 | 535 |
+| MG-176 Bretter-Brücke | 48 % | 52 % | 54 % | 62 % / 36 % | 13 % | 11 % | 3,7 | 76 % | 0 % / 0,58 | 1,43 (Dauerdrücken) | 0,99 / 0,81 | 0,96 | 554 |
+| MG-177 Kissen-Fußball | 54 % | 47 % | 31 % | 41 % / 45 % | 10 % | 30 % | 1,3 | 64 % | 6 % / 0,54 | 1,42 (Bleibt im Tor stehen) | 0,95 / 0,82 | 0,88 | 594 |
+| MG-178 Karottenstaffel | 49 % | 50 % | 46 % | 39 % / 65 % | 8 % | 6 % | 5,8 | 76 % | 0 % / 0,76 | 0,06 (Hüpft im Takt) | 0,99 / 0,94 | 0,97 | 617 |
+| MG-179 Leiter tragen | 51 % | 45 % | 39 % | 33 % / 47 % | 7 % | 28 % | 1,8 | 44 % | 8 % / 0,68 | 1,12 (Dauerdrücken) | 0,80 / 0,79 | 0,89 | 521 |
+| MG-180 Eimerkette | 54 % | 49 % | 53 % | 30 % / 60 % | 18 % | 3 % | 11,6 | 67 % | 0 % / 0,69 | 0,68 (Dauerdrücken) | 0,98 / 0,71 | 1,00 | 572 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Geteilte Steuerung (MG-172):** Machbar. Jede Person steuert eine Achse der Karre, die Pfeile über den Figuren und die Anzeige sagen, welche. Nach jeder Fuhre tauschen die Achsen. Ist eine Person 100 ms später dran, behält ihre Seite 0,98 ihres Punkteanteils. Die Karre folgt dem Stick ohnehin mit etwas Trägheit, deshalb fällt die Verzögerung kaum auf. Ob sich zwei Menschen dabei gut absprechen, zeigt erst der Spieltest.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Wenn jemand das Handy weglegt:** Mit geteilter Steuerung stünde das Spiel sonst still. Nach vier Sekunden ohne Eingabe übernimmt die andere Person beide Aufgaben, bei der nächsten Eingabe ist wieder geteilt.
+- **Pudding-Tauziehen:** Einstemmen war besser als Ziehen. Es hebt jetzt nur noch einen Zug auf, und Punkte gibt es dafür allein beim goldenen Schlag.
+- **Karottenstaffel:** Wer den Stick festhielt, stolperte endlos über dieselbe Hürde. Sie fällt jetzt um und steht erst nach der Übergabe wieder.
+- **Fass ins Tor:** Das Fass blieb an der Bande hängen. Das Feld ist jetzt eine flache Mulde, Tore zählen gegen Ende mehr, und wer ein Tor kassiert, bekommt das Fass etwas näher am Ziel.
+- **Laken-Schleuder:** Partien waren zu früh entschieden. Treffer zählen gegen Ende mehr, und die Bomben fliegen schneller.
+- **Schubkarren-Paar:** Zwischen leichten und mittleren KI-Spielern war kaum ein Unterschied. Leichte trauen sich jetzt weniger Tempo zu.
+- **Bilder:** Baumhaus und Wasserbombe lagen unter der Punktetafel, die Kameras schauen jetzt tiefer. Die Insel der Bretter-Brücke lag auf einer Wiese und hat jetzt Wasser.
+
+**Verworfen:** Doppelruder (MG-174) ist eine Dublette von Kanu-Paddel, das im selben Takt mit A und B rudert. Seine gute Idee, dass nur gleichzeitige Züge volle Kraft haben, steckt in der Laken-Schleuder (MG-225) aus dem Nachschub, die dafür nachrückt.
+
+**Subjektive Fragen an den Spieltest:** Reden die beiden miteinander? Ist die geteilte Karre lustig oder nervt sie? Versteht man in der Bretter-Brücke, dass beide in dieselbe Richtung laufen müssen? Fühlt sich allein gegen zwei stark an? Wer hat Schuld, wenn etwas schiefgeht, und wird dabei gelacht?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 198 bis 324 Zeichenaufrufe (Median) bei 119 bis 235 ms je Bild, alle unter dem Richtwert von etwa 380. Am meisten braucht die Eimerkette. Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,27 s, einmal 2,3 s), ähnlich wie schon in EXP-062 bis EXP-068. Das Brett lag mit 263 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §75).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 190 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §75).

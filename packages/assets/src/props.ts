@@ -289,6 +289,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   schneefestung: ['kulisse-wald'], // MG-169
   'busch-versteck': ['kulisse-wald'], // MG-170
   'hahn-auf-dem-mist': ['kulisse-garten'], // MG-224
+  'pudding-tauziehen': ['kulisse-kueche'], // MG-171
+  'schubkarren-paar': ['kulisse-garten'], // MG-172
+  'melonen-volley': ['kulisse-garten'], // MG-173
+  'laken-schleuder': ['kulisse-teich'], // MG-225
+  'fass-ins-tor': ['kulisse-wald'], // MG-175
+  'bretter-bruecke': ['kulisse-teich'], // MG-176
+  'kissen-fussball': ['kulisse-spielzimmer'], // MG-177
+  karottenstaffel: ['kulisse-garten'], // MG-178
+  'leiter-tragen': ['kulisse-dachboden'], // MG-179
 };
 
 /**
