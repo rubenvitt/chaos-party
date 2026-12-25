@@ -150,6 +150,16 @@ import { dominoLinien } from './domino-linien/index.ts';
 import { beetUndGiesskanne } from './beet-und-giesskanne/index.ts';
 import { schneewalze } from './schneewalze/index.ts';
 import { lichterkette } from './lichterkette/index.ts';
+import { autoscooterMarkt } from './autoscooter-markt/index.ts';
+import { einkaufswagen } from './einkaufswagen/index.ts';
+import { seifenkistenHang } from './seifenkisten-hang/index.ts';
+import { schubkarre } from './schubkarre/index.ts';
+import { skateboardHund } from './skateboard-hund/index.ts';
+import { miniUBoot } from './mini-u-boot/index.ts';
+import { drachensteigen } from './drachensteigen/index.ts';
+import { hamsterkugeln } from './hamsterkugeln/index.ts';
+import { kettenkarussell } from './kettenkarussell/index.ts';
+import { blasebalgBoot } from './blasebalg-boot/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -298,6 +308,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   beetUndGiesskanne,
   schneewalze,
   lichterkette,
+  autoscooterMarkt,
+  einkaufswagen,
+  seifenkistenHang,
+  schubkarre,
+  skateboardHund,
+  miniUBoot,
+  drachensteigen,
+  hamsterkugeln,
+  kettenkarussell,
+  blasebalgBoot,
   pumpDuell,
   pumpSolo,
   pumpRiese,

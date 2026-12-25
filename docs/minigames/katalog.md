@@ -40,6 +40,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 13 „Revier & Malen“** (CHAOS-106, 2026-12-25): MG-122 … MG-129 und die Nachschub-Skizzen MG-216 und MG-217 sind in der Rotation (MG-121 seit CHAOS-91). MG-130 war schon vorher als Dublette verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 13 einen Endstatus. Was jemandem gehört, trägt außer der Farbe auch sein Zeichen (● ▲ ■ ★), damit es ohne Farbensehen lesbar bleibt. Geschärfte Regeln und Zahlen: EXP-064.
 
+**Welle 14 „Fahrzeuge & Schwung“** (CHAOS-107, 2026-12-25): MG-132 … MG-140 und die Nachschub-Skizze MG-218 sind in der Rotation. MG-131 und MG-219 sind als Dubletten verworfen. Damit hat jede Skizze aus Abschnitt 14 einen Endstatus. Nur die Hamsterkugeln rechnen mit Havok, die übrigen Fahrzeuge haben eine eigene kleine Fahrphysik im Baukasten. Geschärfte Regeln und Zahlen: EXP-065.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -260,18 +262,18 @@ Nutzt die privaten Bildschirme der iPhones. Am geteilten iPad sieht die Nachbari
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-131 | Rasenmäher-Derby | Ph | SA | Aufsitzmäher rammen sich. | Gemähtes Gras füllt den Turbo. |
-| MG-132 | Einkaufswagen | Ph | SA | Einkaufswagen anschieben, mit A draufspringen und rollen. | Ohne Schieben verliert er Tempo; Kurven nur zu Fuß. |
-| MG-133 | Seifenkisten-Hang | Ph | S | Seifenkisten-Rennen bergab. | Strohballen verschieben sich bei jedem Aufprall. |
-| MG-134 | Autoscooter-Markt | Ph | SA | Autoscooter: Treffer von hinten geben Punkte. | Zwischendurch wird der Boden zu Eis. |
-| MG-135 | Schubkarre | Ph | S | Kürbisse unterwegs aufladen und in der Schubkarre ins Ziel bringen. | Jeder Kürbis macht die Karre schwerer und träger; sie kippt zur Seite, in die man lenkt. Wann lädt man noch einen? *(Geschärft 2026-11-21: „In Kurven fällt Ladung heraus“ war schon MG-071.)* |
-| MG-136 | Skateboard-Hund | Ph | SA | Tricks auf Rampen, A springt. | Schiefe Landung = Bauchklatscher. |
-| MG-137 | Mini-U-Boot | Ar | SA | Unter Wasser Perlen sammeln, die Luft ist knapp. | A schießt eine Blase, die andere nach oben treibt. |
-| MG-138 | Drachensteigen | Hy | S | Den Drachen im Wind halten; Höhe = Punkte. | Die Leinen verheddern sich mit den Nachbarn. |
-| MG-139 | Hamsterkugeln | Ph | S | In Hamsterkugeln Körner einsammeln. | Rampen und Schwung; Zusammenstöße schleudern weit. |
-| MG-140 | Kettenkarussell | Ph | SA | Das Karussell dreht, der Stick lenkt den Sitz, A greift Ringe. | Ketten verheddern sich, wenn zwei zu nah fliegen. |
-| MG-218 | Blasebalg-Boot | Ph | AB | Segelbootrennen auf dem Teich: A pustet mit dem Blasebalg links ins Segel, B rechts. Beide = geradeaus. | Wer neben einem anderen Boot fährt, pustet auch dessen Segel an, ob er will oder nicht. |
-| MG-219 | Tretauto-Schanze | Ph | A | A tritt in die Pedale, Loslassen rollt; am Ende springt das Tretauto über den Teich. | Gelandet wird auf einem Floß, das hin und her treibt. Zu schnell fliegt übers Floß hinaus. |
+| MG-131 ✗ | ~~Rasenmäher-Derby~~ | Ph | SA | **Verworfen** (Dublette von MG-122 und MG-134, beide in der Rotation). Aufsitzmäher rammen sich. | Gemähtes Gras füllt den Turbo. |
+| MG-132 | Einkaufswagen | Ph | SA | Ware in den Wagen laden und zur Kasse schieben; mit A nach etwas Anlauf aufspringen und rollen. | Rollend ist man schnell, lenkt aber kaum. Wer ein Regal trifft, verliert die letzte Ware und ist kurz benommen. · **Rotation** (`einkaufswagen`, CHAOS-107, EXP-065) |
+| MG-133 | Seifenkisten-Hang | Ph | S | Seifenkisten-Rennen bergab: Die Kiste rollt von allein, du lenkst nur. | Strohballen bremsen und kullern davon, oft den anderen vor die Räder. Von der Schanze fliegt man über alles hinweg. · **Rotation** (`seifenkisten-hang`, CHAOS-107, EXP-065) |
+| MG-134 | Autoscooter-Markt | Ph | S | Anderen hinten reinfahren, dann springen Glühbirnen herüber, je schneller, desto mehr. | Zweimal wird die Bahn nach Ansage zu Eis. Wer frontal langsamer war, dreht sich und zeigt sein Heck. · **Rotation** (`autoscooter-markt`, CHAOS-107, EXP-065) |
+| MG-135 | Schubkarre | Ph | S | Kürbisse aufladen und zum Marktwagen in der Mitte bringen. | Jeder Kürbis macht die ganze Fuhre wertvoller, aber auch kippliger. Scharf lenken mit voller Karre wirft alles auf die Wiese. · **Rotation** (`schubkarre`, CHAOS-107, EXP-065) |
+| MG-136 | Skateboard-Hund | Ph | SA | Jeder Hund hat seine Halfpipe: A genau an der Kante gibt Höhe, der Stick dreht in der Luft. | Nur gerade Landungen zählen und geben Schwung für den nächsten Flug. Schief gelandet ist ein Bauchklatscher. · **Rotation** (`skateboard-hund`, CHAOS-107, EXP-065) |
+| MG-137 | Mini-U-Boot | Ar | SA | Unter Wasser Perlen sammeln, die Luft ist knapp und es gibt sie nur oben. | Die großen Perlen liegen ganz unten. A schießt eine Blase, die andere nach oben treibt und ihnen eine Perle herausschüttelt. · **Rotation** (`mini-u-boot`, CHAOS-107, EXP-065) |
+| MG-138 | Drachensteigen | Hy | S | Den Drachen mit dem Stick gegen den Wind gerade halten, dann steigt er; Höhe bringt Punkte. | Ganz nach oben geht es nur im Aufwind, und dorthin wollen alle. Zu nah verheddern sich die Leinen. · **Rotation** (`drachensteigen`, CHAOS-107, EXP-065) |
+| MG-139 | Hamsterkugeln | Ph | S | In Hamsterkugeln Körner überrollen, mit viel Schwung und langem Bremsweg. | Über zwei Rampen geht es aufs Podest zur goldenen Nuss. Bei Zusammenstößen verliert der Langsamere Körner. · **Rotation** (`hamsterkugeln`, CHAOS-107, EXP-065) |
+| MG-140 | Kettenkarussell | Ph | SA | Den eigenen Sitz mit dem Stick auf Ringhöhe schwingen und mit A im Vorbeiflug zugreifen. | Ketten verheddern sich, wenn zwei auf gleicher Höhe zu nah fliegen. · **Rotation** (`kettenkarussell`, CHAOS-107, EXP-065) |
+| MG-218 | Blasebalg-Boot | Ph | AB | Bootsrennen um die Bojen: A pustet mit dem linken Blasebalg, B mit dem rechten, beide zusammen geradeaus. | Ein Balg braucht Zeit zum Füllen. Wer dicht daneben fährt, bekommt den Stoß mit ab. · **Rotation** (`blasebalg-boot`, CHAOS-107, EXP-065) |
+| MG-219 ✗ | ~~Tretauto-Schanze~~ | Ph | A | **Verworfen** (Dublette der Eichhörnchen-Schanze MG-040 und der Klippen-Bremse MG-107). A tritt in die Pedale, Loslassen rollt; am Ende springt das Tretauto über den Teich. | Gelandet wird auf einem Floß, das hin und her treibt. |
 
 ## 15. Schätzen & Wahrnehmung (FFA)
 

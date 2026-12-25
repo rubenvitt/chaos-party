@@ -249,6 +249,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'beet-und-giesskanne': ['kulisse-garten'], // MG-129
   schneewalze: ['kulisse-wald'], // MG-216
   lichterkette: ['kulisse-dachboden'], // MG-217
+  'autoscooter-markt': ['kulisse-dachboden'], // MG-134
+  einkaufswagen: ['kulisse-kueche'], // MG-132
+  'seifenkisten-hang': ['kulisse-wald'], // MG-133
+  schubkarre: ['kulisse-garten'], // MG-135
+  'skateboard-hund': ['kulisse-spielzimmer'], // MG-136
+  'mini-u-boot': ['kulisse-bad'], // MG-137
+  drachensteigen: ['kulisse-garten'], // MG-138
+  hamsterkugeln: ['kulisse-spielzimmer'], // MG-139
+  kettenkarussell: ['kulisse-garten'], // MG-140
+  'blasebalg-boot': ['kulisse-teich'], // MG-218
 };
 
 /**

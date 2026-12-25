@@ -672,6 +672,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   'beet-und-giesskanne': ['teich', 'beet', 'bluete', 'hase'],
   schneewalze: ['hang', 'bahn', 'schneeball', 'schlitten'],
   lichterkette: ['fassung', 'lampe-aus', 'lampe-an', 'lichtpunkt'],
+  'autoscooter-markt': ['autoscooter', 'eisbahn', 'lichterkette'],
+  einkaufswagen: ['einkaufswagen', 'regal', 'kasse', 'ware'],
+  'seifenkisten-hang': ['hang', 'seifenkiste', 'strohballen', 'hangfuge'],
+  schubkarre: ['schubkarre', 'kuerbis', 'marktwagen'],
+  'skateboard-hund': ['halfpipe', 'kante', 'hund'],
+  'mini-u-boot': ['becken', 'uboot', 'perle', 'luft'],
+  drachensteigen: ['drachen', 'leine', 'windsack', 'aufwind'],
+  hamsterkugeln: ['hamsterkugel', 'podest', 'korn'],
+  kettenkarussell: ['sitz', 'kette', 'ring', 'dach'],
+  'blasebalg-boot': ['boot', 'boje', 'segel', 'bojenpfeil'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

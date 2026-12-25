@@ -633,3 +633,34 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Lichterkette | 473 |
 
 Ø 549, Ziel ≤ 500. Etwas darüber: Diese Spiele zeichnen mehr eigene Dinge (Zaun, Netz, Beet mit Hasen) als die Wahlspiele aus Welle 12. Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 18 (2026-12-25, CHAOS-107): Bausteine aus Welle 14
+
+**Anlass.** Fahrzeuge sollen Schwung haben, sich aber jedes Mal anders anfühlen: griffig auf der Bahn, glatt auf Eis, schwer mit voller Karre.
+
+**`vehicle.ts` (rein).** `driveVehicle` zieht längs und bremst quer, `turnTowards` dreht mit begrenztem Tempo zur Stickrichtung. Dazu kommen Bande (`bounceBounds`), feste Kästen (`bounceBlocks`), die Seite eines Aufpralls (`ramSide`) und für Bots der Weg um Hindernisse (`clearWay`, `wayAround`). Zusammenstöße zwischen Fahrzeugen rechnet weiter `bouncePucks`.
+
+**Havok nur, wo es etwas bringt.** Von den zehn Spielen rechnen nur die Hamsterkugeln mit Havok: Kugeln auf Rampen, die sich gegenseitig wegstoßen, sind genau sein Fall. Die anderen neun fahren mit `vehicle.ts` oder einer eigenen kleinen Rechnung. Das ist billig, mit gleichem Seed bitgenau wiederholbar und ohne Bühne testbar.
+
+**`KitMinigame` ohne Bot-Klasse.** Der Bot im Konstruktor ist jetzt freiwillig. Physik-Spiele mit Figuren-Bot lassen ihn weg und ersetzen `bot()`; wer beides vergisst, bekommt eine Fehlermeldung mit dem Namen des Spiels.
+
+**Falle.** Eine Regel, die im Text steht, kann in Wirklichkeit nie eintreten: Die volle Schubkarre kippte in der ersten Fassung auch beim schärfsten Wenden nicht. Die Bots merkten davon nichts, erst der Regel-Test „leer darf man scharf wenden, voll kippt die Karre“ hat es gezeigt.
+
+**Was kein Baustein wurde.** Was ein Aufprall kostet, Punkte und Szene (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Autoscooter-Markt | 489 |
+| Einkaufswagen | 564 |
+| Seifenkisten-Hang | 543 |
+| Schubkarre | 464 |
+| Skateboard-Hund | 469 |
+| Mini-U-Boot | 594 |
+| Drachensteigen | 555 |
+| Hamsterkugeln | 618 |
+| Kettenkarussell | 571 |
+| Blasebalg-Boot | 444 |
+
+Ø 531, Ziel ≤ 500. Über dem Ziel liegen die Spiele mit vielen eigenen Dingen in der Szene (Laden mit Regalen, Becken, Karussell, Käfig mit Rampen). Kein Spiel überschreitet sein Bündel-Budget.

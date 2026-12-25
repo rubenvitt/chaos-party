@@ -1323,3 +1323,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | RM6 | Gartenzaun und Lichterkette zu zweit | Bleibt spannend, auch wenn eine Person vorne liegt | | Notiz |
 | RM7 | Eine iPad-Zone mit zwei Leuten: Domino-Linien (A halten und laufen), Beet und Gießkanne (A und B) | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
 | RM8 | Mac-App mit `--autostart --minispiele=rasenmaeher-muster,schneeengel,gartenzaun,wendefliesen,spinnennetz,laternen-lichter,domino-linien,beet-und-giesskanne,schneewalze,lichterkette --bild=/tmp/rm`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), alle Platten und Zeichen sind da, kein Ruckeln | | `/tmp/rm-mg-*-play.png` |
+
+## 71. Welle 14 „Fahrzeuge & Schwung“: zehn neue Minispiele (für CHAOS-107)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-107 · **Experiment:** EXP-065
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Latenz, Regel-Tests, gleicher Seed gleiche Partie (auch mit Havok), Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, wie sich der Schwung am echten Stick anfühlt, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| FS1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Autoscooter-Markt, Einkaufswagen, Seifenkisten-Hang, Schubkarre, Skateboard-Hund, Mini-U-Boot, Drachensteigen, Hamsterkugeln, Kettenkarussell, Blasebalg-Boot) | Jede Anleitung in einem Blick verständlich | | Video |
+| FS2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Nach der ersten halben Minute lenken alle absichtlich, niemand kämpft nur mit der Steuerung | | Notiz je Spiel |
+| FS3 | Autoscooter-Markt: beide Eisphasen abwarten | Die Ansage reicht, um sich umzustellen; Eis fühlt sich glatt an, nicht kaputt | | Notiz |
+| FS4 | Schubkarre mit fünf oder sechs Kürbissen | Man merkt vor dem Kippen, dass es gleich kippt | | Notiz |
+| FS5 | Kettenkarussell und Skateboard-Hund am iPhone im WLAN | Der Griff und der Absprung gelten in dem Moment, den man gemeint hat | | Notiz |
+| FS6 | Drachensteigen und Mini-U-Boot vom Sofa (etwa 3 m) | Eigener Drachen, eigenes Boot und die Luftanzeige sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| FS7 | Eine iPad-Zone mit zwei Leuten: Blasebalg-Boot (A und B im Wechsel), Einkaufswagen | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
+| FS8 | Mac-App mit `--autostart --minispiele=autoscooter-markt,einkaufswagen,seifenkisten-hang,schubkarre,skateboard-hund,mini-u-boot,drachensteigen,hamsterkugeln,kettenkarussell,blasebalg-boot --bild=/tmp/fs`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), Hamsterkugeln rollen flüssig, kein Ruckeln | | `/tmp/fs-mg-*-play.png` |

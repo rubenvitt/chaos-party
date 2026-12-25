@@ -55,13 +55,14 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
 
   /**
    * `prefix` beginnt die Namen der Bühne (z. B. „toaster“); `Logic` und `Bot` sind die reine
-   * Logik und der Bot des Spiels (dieselben Klassen wie in `kitBotAdapter`).
+   * Logik und der Bot des Spiels (dieselben Klassen wie in `kitBotAdapter`). Physik-Spiele mit
+   * Figuren-Bot übergeben keinen und ersetzen `bot`.
    */
   constructor(
     readonly info: MinigameInfo,
     private readonly prefix: string,
     private readonly Logic: KitLogicClass<L>,
-    private readonly Bot: KitBotClass<L>,
+    private readonly Bot?: KitBotClass<L>,
   ) {}
 
   /** Kamera, Arena, Requisiten, Figuren (in `figures` eintragen). */
@@ -89,6 +90,7 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
 
   /** Laufzeit-Bot (Standard: `kitRuntimeBot`); `observe` liefert die Logik nur im Lauf. */
   protected bot(options: MinigameBotOptions, observe: () => L | null): MinigameBotDriver {
+    if (!this.Bot) throw new Error(`${this.info.id}: ohne Bot-Klasse braucht das Spiel bot()`);
     return kitRuntimeBot(this.Bot, options, observe);
   }
 

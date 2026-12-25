@@ -150,6 +150,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | beet-und-giesskanne | 200 | 14 % | 6 % | 22,6 | 12 % | 31 % | 0,00 (Dauerdrücken) | 14,9 |
 | schneewalze | 200 | 4 % | 23 % | 19,7 | 18 % | 43 % | 1,24 (Immer volle Bälle) | 15,2 |
 | lichterkette | 200 | 1 % | 34 % | 4,9 | 3 % | 70 % | 0,88 (Blind im Takt) | 1,7 |
+| autoscooter-markt | 200 | 4 % | 25 % | 4,7 | 5 % | 31 % | 1,20 (Fährt immer auf den Nächsten zu) | 7,0 |
+| einkaufswagen | 200 | 6 % | 25 % | 2,7 | 12 % | 31 % | 0,37 (Springt nie auf) | 13,0 |
+| seifenkisten-hang | 200 | 0 % | 7 % | 5,1 | 9 % | 36 % | 0,93 (Dauerdrücken) | 34,6 |
+| schubkarre | 200 | 6 % | 17 % | 4,1 | 12 % | 37 % | 0,96 (Dauerdrücken) | 7,8 |
+| skateboard-hund | 200 | 2 % | 16 % | 6,5 | 6 % | 74 % | 0,00 (Dauerdrücken) | 1,0 |
+| mini-u-boot | 200 | 3 % | 22 % | 6,0 | 8 % | 53 % | 0,96 (Dauerdrücken) | 3,7 |
+| drachensteigen | 200 | 1 % | 14 % | 2,6 | 10 % | 32 % | 0,83 (Dauerdrücken) | 3,3 |
+| hamsterkugeln | 200 | 5 % | 15 % | 5,1 | 8 % | 32 % | 1,06 (Will nur die goldene Nuss) | 76,0 |
+| kettenkarussell | 200 | 0 % | 17 % | 3,9 | 8 % | 40 % | 0,01 (Dauerdrücken) | 3,2 |
+| blasebalg-boot | 200 | 0 % | 9 % | 8,3 | 8 % | 46 % | 0,00 (Dauerdrücken) | 3,7 |
 
 ## Ergebnis je Spiel
 
@@ -293,6 +303,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **beet-und-giesskanne:** besteht
 - **schneewalze:** besteht
 - **lichterkette:** besteht
+- **autoscooter-markt:** besteht
+- **einkaufswagen:** besteht
+- **seifenkisten-hang:** besteht
+- **schubkarre:** besteht
+- **skateboard-hund:** besteht
+- **mini-u-boot:** besteht
+- **drachensteigen:** besteht
+- **hamsterkugeln:** besteht
+- **kettenkarussell:** besteht
+- **blasebalg-boot:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -649,6 +669,30 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | schneewalze | Immer volle Bälle | 1,24 |
 | lichterkette | Dauerdrücken | 0,00 |
 | lichterkette | Blind im Takt | 0,88 |
+| autoscooter-markt | Dauerdrücken | 1,04 |
+| autoscooter-markt | Dreht nur Runden | 0,07 |
+| autoscooter-markt | Fährt immer auf den Nächsten zu | 1,20 |
+| einkaufswagen | Dauerdrücken | 0,05 |
+| einkaufswagen | Springt nie auf | 0,37 |
+| seifenkisten-hang | Dauerdrücken | 0,93 |
+| seifenkisten-hang | Lenkt nie | 0,30 |
+| seifenkisten-hang | Fährt dem Ersten hinterher | 0,39 |
+| schubkarre | Dauerdrücken | 0,96 |
+| schubkarre | Bringt jeden Kürbis einzeln | 0,00 |
+| skateboard-hund | Dauerdrücken | 0,00 |
+| skateboard-hund | Dreht immer | 0,00 |
+| skateboard-hund | Dreht nie | 0,00 |
+| mini-u-boot | Dauerdrücken | 0,96 |
+| mini-u-boot | Schießt nie | 0,35 |
+| drachensteigen | Dauerdrücken | 0,83 |
+| drachensteigen | Reißt den Stick hin und her | 0,00 |
+| drachensteigen | Fliegt dem Höchsten in die Leine | 0,66 |
+| hamsterkugeln | Rammt immer die nächste Kugel | 0,00 |
+| hamsterkugeln | Will nur die goldene Nuss | 1,06 |
+| kettenkarussell | Dauerdrücken | 0,01 |
+| kettenkarussell | Hängt immer ganz außen | 0,00 |
+| blasebalg-boot | Dauerdrücken | 0,00 |
+| blasebalg-boot | Pustet immer beide | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -794,3 +838,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | beet-und-giesskanne | dosieren | ueberleben | eckig | schraeg | SAB | FFA | wechselnd | garten | beeren-rally | 3 / 7 |
 | schneewalze | dosieren | mehrheit | frei | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |
 | lichterkette | timen | mehrheit | rund | schraeg | AB | FFA | hektisch | dachboden | sockenregen | 3 / 7 |
+| autoscooter-markt | rempeln | mehrheit | eckig | schraeg | S | FFA | hektisch | dachboden | kruemel-kehraus | 3 / 7 |
+| einkaufswagen | liefern | zuerst | eckig | verfolger | SA | FFA | hektisch | kueche | kruemel-kehraus | 3 / 7 |
+| seifenkisten-hang | fahren | zuerst | strecke | seite | S | FFA | hektisch | wald | pinguin-kegeln | 3 / 7 |
+| schubkarre | balancieren | meiste | rund | verfolger | S | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| skateboard-hund | fahren | genau | eigenbereiche | seite | SA | FFA | hektisch | spielzimmer | seifenblasen-platzer | 3 / 7 |
+| mini-u-boot | sammeln | mehrheit | eckig | seite | SA | FFA | hektisch | bad | kruemel-kehraus | 3 / 7 |
+| drachensteigen | balancieren | mehrheit | frei | seite | S | FFA | ruhig | garten | wippen-streit | 3 / 7 |
+| hamsterkugeln | sammeln | mehrheit | rund | fest | S | FFA | wechselnd | spielzimmer | rasensprenger-rodeo | 3 / 7 |
+| kettenkarussell | sammeln | zuerst | rund | seite | SA | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
+| blasebalg-boot | pumpen | zuerst | frei | verfolger | AB | FFA | wechselnd | teich | raupen-metronom | 3 / 7 |

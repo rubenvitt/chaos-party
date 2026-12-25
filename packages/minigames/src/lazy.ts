@@ -262,6 +262,23 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ],
   ['schneewalze', () => import('./schneewalze/index.ts').then((m) => m.schneewalze)],
   ['lichterkette', () => import('./lichterkette/index.ts').then((m) => m.lichterkette)],
+  // Familien-Welle 14 (CHAOS-107).
+  [
+    'autoscooter-markt',
+    () => import('./autoscooter-markt/index.ts').then((m) => m.autoscooterMarkt),
+  ],
+  ['einkaufswagen', () => import('./einkaufswagen/index.ts').then((m) => m.einkaufswagen)],
+  [
+    'seifenkisten-hang',
+    () => import('./seifenkisten-hang/index.ts').then((m) => m.seifenkistenHang),
+  ],
+  ['schubkarre', () => import('./schubkarre/index.ts').then((m) => m.schubkarre)],
+  ['skateboard-hund', () => import('./skateboard-hund/index.ts').then((m) => m.skateboardHund)],
+  ['mini-u-boot', () => import('./mini-u-boot/index.ts').then((m) => m.miniUBoot)],
+  ['drachensteigen', () => import('./drachensteigen/index.ts').then((m) => m.drachensteigen)],
+  ['hamsterkugeln', () => import('./hamsterkugeln/index.ts').then((m) => m.hamsterkugeln)],
+  ['kettenkarussell', () => import('./kettenkarussell/index.ts').then((m) => m.kettenkarussell)],
+  ['blasebalg-boot', () => import('./blasebalg-boot/index.ts').then((m) => m.blasebalgBoot)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],
