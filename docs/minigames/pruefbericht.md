@@ -180,6 +180,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | zoofuetterung | 200 | 7 % | 13 % | 6,7 | 2 % | 79 % | 0,50 (Tauscht nie und wirft alles) | 5,0 |
 | pizzateig-wirbel | 200 | 5 % | 9 % | 9,3 | 5 % | 64 % | 0,00 (Dauerdrücken) | 1,3 |
 | senf-oder-ketchup | 200 | 4 % | 5 % | 15,9 | 3 % | 85 % | 0,00 (Dauerdrücken) | 1,7 |
+| arche-zimmern | 200 | 5 % | 12 % | 5,8 | 1 % | 52 % | 0,00 (Dauerdrücken) | 4,2 |
+| sandburg-flut | 200 | 9 % | 10 % | 1,3 | 10 % | 34 % | 0,00 (Dauerdrücken) | 1,5 |
+| ameisen-picknick | 200 | 4 % | 13 % | 6,5 | 6 % | 67 % | 1,24 (Dauerdrücken) | 16,3 |
+| waesche-gewitter | 200 | 15 % | 9 % | 7,6 | 11 % | 52 % | 0,00 (Dauerdrücken) | 2,4 |
+| schafe-gatter | 200 | 6 % | 20 % | 3,5 | 14 % | 64 % | 0,00 (Rennt immer) | 31,8 |
+| ballon-seile | 200 | 7 % | 22 % | 3,1 | 17 % | 42 % | 0,00 (Dauerdrücken) | 2,5 |
+| weichensteller | 200 | 7 % | 19 % | 3,1 | 12 % | 38 % | 0,90 (Dauerdrücken) | 2,3 |
+| haengebruecke | 200 | 4 % | 6 % | 14,0 | 13 % | 85 % | 0,00 (Dauerdrücken) | 1,3 |
+| wurm-fuetterung | 200 | 6 % | 13 % | 5,2 | 6 % | 48 % | 0,00 (Dauerdrücken) | 10,5 |
+| raketenstart | 200 | 7 % | 8 % | 10,2 | 5 % | 86 % | 0,00 (Dauerdrücken) | 1,2 |
 
 ## Einer gegen alle
 
@@ -210,6 +220,21 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | karottenstaffel | 200 | 49 % | 50 % | 46 % | 39 % / 65 % | 8 % | 6 % | 5,8 | 76 % | 0 % / 0,76 | 0,06 (Hüpft im Takt) | 0,97 |
 | leiter-tragen | 200 | 51 % | 45 % | 39 % | 33 % / 47 % | 7 % | 28 % | 1,8 | 44 % | 8 % / 0,68 | 1,12 (Dauerdrücken) | 0,89 |
 | eimerkette | 200 | 54 % | 49 % | 53 % | 30 % / 60 % | 18 % | 3 % | 11,6 | 67 % | 0 % / 0,69 | 0,68 (Dauerdrücken) | 1,00 |
+
+## Gemeinsam gegen das Chaos
+
+| Spiel | Seeds | Stufe zu zweit / dritt / viert (1,2–2,7) | Stufe 0 / 1 / 2 / 3 zu viert | Neulinge / Profis (Abstand ≥ 0,25) | Eine Person untätig: Münzen (≤ 50 %) / Stufe (≥ 0,5) | Eindringling max. in Münzen (≤ 1,40) | Langsame Leitung (≥ 0,60) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| arche-zimmern | 200 | 2,5 / 2,4 / 2,4 | 0 % / 6 % / 49 % / 45 % | 1,8 / 2,5 | 30 % / 2,0 | 1,40 (Nur kleine Lecks) | 0,69 |
+| sandburg-flut | 200 | 2,5 / 2,5 / 2,6 | 0 % / 0 % / 45 % / 56 % | 1,6 / 3,0 | 22 % / 1,5 | 0,49 (Immer Graben) | 0,88 |
+| ameisen-picknick | 200 | 2,0 / 2,4 / 2,7 | 0 % / 4 % / 19 % / 78 % | 1,2 / 3,0 | 19 % / 1,3 | 0,74 (Dauerdrücken) | 0,77 |
+| waesche-gewitter | 200 | 1,5 / 1,5 / 1,4 | 0 % / 55 % / 45 % / 0 % | 1,2 / 1,7 | 27 % / 1,0 | 1,31 (Nur neben dem Korb) | 0,96 |
+| schafe-gatter | 200 | 1,5 / 1,5 / 1,5 | 10 % / 39 % / 46 % / 5 % | 1,0 / 2,1 | 24 % / 0,9 | 1,24 (Lauert am Tor) | 0,85 |
+| ballon-seile | 200 | 1,8 / 2,0 / 1,9 | 0 % / 13 % / 83 % / 4 % | 1,7 / 2,2 | 16 % / 0,7 | 0,58 (Zieht immer zu sich) | 0,91 |
+| weichensteller | 200 | 2,4 / 2,1 / 1,7 | 0 % / 35 % / 60 % / 5 % | 1,3 / 2,5 | 33 % / 1,5 | 1,02 (Nimmt jeden goldenen Zug) | 1,02 |
+| haengebruecke | 200 | 2,6 / 2,6 / 2,5 | 0 % / 5 % / 41 % / 55 % | 1,9 / 3,0 | 33 % / 2,1 | 0,02 (Schaukelt absichtlich) | 0,96 |
+| wurm-fuetterung | 200 | 2,2 / 2,1 / 2,0 | 0 % / 15 % / 69 % / 17 % | 1,4 / 2,3 | 24 % / 1,1 | 0,25 (Dauerdrücken) | 0,84 |
+| raketenstart | 200 | 2,2 / 2,0 / 1,9 | 0 % / 20 % / 69 % / 12 % | 1,5 / 3,0 | 21 % / 1,0 | 1,45 (Zieht genau auf null) | 0,98 |
 
 ## Ergebnis je Spiel
 
@@ -383,6 +408,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **zoofuetterung:** besteht
 - **pizzateig-wirbel:** besteht
 - **senf-oder-ketchup:** besteht
+- **arche-zimmern:** besteht
+- **sandburg-flut:** besteht
+- **ameisen-picknick:** besteht
+- **waesche-gewitter:** besteht
+- **schafe-gatter:** besteht
+- **ballon-seile:** besteht
+- **weichensteller:** besteht
+- **haengebruecke:** besteht
+- **wurm-fuetterung:** besteht
+- **raketenstart:** besteht
 - **katz-und-maeuse:** besteht
 - **vogelscheuche:** besteht
 - **geist-im-schrank:** besteht
@@ -403,6 +438,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **karottenstaffel:** besteht
 - **leiter-tragen:** besteht
 - **eimerkette:** besteht
+- **arche-zimmern (gemeinsames Ziel):** besteht
+- **sandburg-flut (gemeinsames Ziel):** besteht
+- **ameisen-picknick (gemeinsames Ziel):** besteht
+- **waesche-gewitter (gemeinsames Ziel):** besteht
+- **schafe-gatter (gemeinsames Ziel):** besteht
+- **ballon-seile (gemeinsames Ziel):** besteht
+- **weichensteller (gemeinsames Ziel):** besteht
+- **haengebruecke (gemeinsames Ziel):** besteht
+- **wurm-fuetterung (gemeinsames Ziel):** besteht
+- **raketenstart (gemeinsames Ziel):** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -831,6 +876,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | pizzateig-wirbel | Dreht immer mit voller Kraft | 0,00 |
 | senf-oder-ketchup | Dauerdrücken | 0,00 |
 | senf-oder-ketchup | Drückt nur Senf | 0,00 |
+| arche-zimmern | Dauerdrücken | 0,00 |
+| sandburg-flut | Dauerdrücken | 0,00 |
+| ameisen-picknick | Dauerdrücken | 1,24 |
+| waesche-gewitter | Dauerdrücken | 0,00 |
+| schafe-gatter | Rennt immer | 0,00 |
+| ballon-seile | Dauerdrücken | 0,00 |
+| weichensteller | Dauerdrücken | 0,90 |
+| haengebruecke | Dauerdrücken | 0,00 |
+| wurm-fuetterung | Dauerdrücken | 0,00 |
+| raketenstart | Dauerdrücken | 0,00 |
 
 ## Vielfalts-Steckbriefe
 
@@ -1026,3 +1081,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | karottenstaffel | rennen | meiste | bahnen | schraeg | SA | 2v2 | hektisch | garten | sockenregen | 3 / 7 |
 | leiter-tragen | liefern | meiste | frei | draufsicht | S | 2v2 | ruhig | dachboden | pilzpfluecker | 3 / 7 |
 | eimerkette | liefern | meiste | strecke | fest | SA | 2v2 | wechselnd | wald | pendel-parade | 3 / 7 |
+| arche-zimmern | pumpen | meiste | insel | schraeg | SA | Koop | hektisch | teich | sockenregen | 3 / 7 |
+| sandburg-flut | stapeln | meiste | eigenbereiche | schraeg | AB | Koop | wechselnd | teich | bienenstock-honig | 3 / 7 |
+| ameisen-picknick | fangen | meiste | eckig | draufsicht | SAB | Koop | hektisch | garten | kruemel-kehraus | 3 / 7 |
+| waesche-gewitter | sammeln | meiste | strecke | seite | SA | Koop | hektisch | garten | seifenblasen-platzer | 3 / 7 |
+| schafe-gatter | rennen | meiste | frei | verfolger | S | Koop | ruhig | wald | zaehneputz-wette | 3 / 7 |
+| ballon-seile | dosieren | meiste | rund | fest | A | Koop | ruhig | garten | goldfisch-teich | 3 / 7 |
+| weichensteller | reagieren | meiste | strecke | draufsicht | A | Koop | wechselnd | spielzimmer | kuckucks-klatsche | 3 / 7 |
+| haengebruecke | balancieren | meiste | frei | seite | AB | Koop | wechselnd | wald | nussregen-netz | 3 / 7 |
+| wurm-fuetterung | werfen | meiste | insel | fest | SA | Koop | wechselnd | teich | pudding-gerangel | 3 / 7 |
+| raketenstart | timen | meiste | buehne | fest | AB | Koop | wechselnd | dachboden | kuckucks-klatsche | 3 / 7 |

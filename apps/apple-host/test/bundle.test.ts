@@ -489,6 +489,8 @@ describe('Bündel', () => {
       wasm,
       full: false,
       seed: 3,
+      // Fest gewählt: Es muss die volle Zeit laufen, Rennen etwa enden früher.
+      minigames: ['sockenregen'],
       stageDelayMs: 7_000 + lateMs,
       log: (line) => lines.push(line),
     });

@@ -12,6 +12,7 @@ export * from './balance.ts';
 export * from './bank.ts';
 export * from './bots.ts';
 export * from './clock.ts';
+export * from './coop.ts';
 export * from './course.ts';
 export * from './crank.ts';
 export * from './dial.ts';

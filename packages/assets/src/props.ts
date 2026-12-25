@@ -298,6 +298,11 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'kissen-fussball': ['kulisse-spielzimmer'], // MG-177
   karottenstaffel: ['kulisse-garten'], // MG-178
   'leiter-tragen': ['kulisse-dachboden'], // MG-179
+  'waesche-gewitter': ['kulisse-garten'], // MG-184
+  'schafe-gatter': ['kulisse-wald'], // MG-185
+  'ballon-seile': ['kulisse-garten'], // MG-186
+  haengebruecke: ['kulisse-wald'], // MG-226
+  raketenstart: ['kulisse-dachboden'], // MG-190
 };
 
 /**

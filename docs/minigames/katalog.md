@@ -50,6 +50,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 18 „Zwei gegen zwei“** (CHAOS-111, 2026-12-25): MG-171 … MG-173, MG-175 … MG-180 und die Nachschub-Skizze MG-225 sind in der Rotation. MG-174 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 18 einen Endstatus. Alle zehn haben einen Ersatz zu dritt (allein gegen zwei, dafür stärker) und zu zweit (eins gegen eins). Legt jemand das Handy weg, übernimmt nach vier Sekunden die andere Person. Geschärfte Regeln und Zahlen: EXP-069.
 
+**Welle 19 „Gemeinsam gegen das Chaos“** (CHAOS-112, 2026-12-25): MG-181 … MG-187, MG-189, MG-190 und die Nachschub-Skizze MG-226 sind in der Rotation. MG-188 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 19 einen Endstatus. Alle zehn haben ein gemeinsames Ziel mit drei Stufen, das die Münzen für alle bestimmt, und eine eigene Wertung für den Platz. Wer nichts tut, bekommt höchstens die Hälfte der Münzen. Geschärfte Regeln und Zahlen: EXP-070.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -359,17 +361,17 @@ Alle spielen gemeinsam gegen das Spiel, gewertet wird trotzdem einzeln (Anteil a
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-181 | Arche zimmern | Hy | SA | Bretter vor der Flut annageln. | Schafft ihr es nicht, sinkt das Boot und alle bekommen weniger. |
-| MG-182 | Sandburg-Flut | Hy | SA | Die Sandburg gegen Wellen verteidigen. | Jede Welle ist größer; Gräben lenken Wasser zum Nachbarabschnitt. |
-| MG-183 | Ameisen-Picknick | Hy | SA | Das Picknick vor Ameisen retten. | Wer am meisten rettet, bekommt am meisten, aber nur, wenn genug übrig bleibt. |
-| MG-184 | Wäsche vor dem Gewitter | Ar | SA | Wäsche abnehmen, bevor es regnet. | Der Wind verteilt Wäsche über den Garten. |
-| MG-185 | Schafe ins Gatter | Hy | S | Gemeinsam eine Herde ins Gatter treiben. | Schafe fliehen vor dem, der am nächsten steht. |
-| MG-186 | Riesenballon | Ph | SA | Ein Riesenballon an vier Seilen soll in die Mitte. | Alle müssen gleichmäßig ziehen; wer zu stark zieht, bringt ihn zum Kippen. |
-| MG-187 | Weichensteller | Hy | A | Jede Person stellt eine Weiche. Der Zug soll alle Bahnhöfe erreichen. | Bahnhöfe wechseln die Reihenfolge. |
-| MG-188 | Gartenfest-Aufbau | Hy | SA | Tische und Bänke zu zweit tragen. | Der Gastgeber-Hund läuft immer im Weg. |
-| MG-189 | Wurm-Fütterung | Hy | SA | Ein Riesenwurm soll satt werden, bevor er die Insel anknabbert. | Er mag nur eine Farbe pro Runde. |
-| MG-190 | Raketenstart | Ar | AB | Jede Person hat einen Hebel, der im Countdown zum richtigen Moment muss. | Die Hebel tauschen zwischendurch die Plätze. |
-| MG-226 | Hängebrücke | Ph | AB | Alle stehen auf einer Hängebrücke, ein Melonenkarren rollt hinüber. A lehnt links, B rechts; die Brücke soll waagrecht bleiben. | Die Brücke schwingt nach. Wer gegen die Schwingung lehnt, dämpft (Punkte); wer mitlehnt, schaukelt alle auf. |
+| MG-181 | Arche zimmern | Hy | SA | Im Boot springen Lecks auf. Hinlaufen und mit A zuhämmern, bevor es vollläuft. | Kleine Lecks bringen schnell Punkte, durch große läuft das Boot voll. Wer ins Leere hämmert, trifft den Daumen. · **Rotation** (`arche-zimmern`, CHAOS-112, EXP-070) |
+| MG-182 | Sandburg-Flut | Hy | AB | A halten füllt den Eimer, Loslassen kippt ihn auf die eigene Mauer. Die Wellen werden immer höher. | Ein Graben (B) schützt den eigenen Abschnitt und schickt einen Teil der Welle zur höchsten Mauer der anderen. · **Rotation** (`sandburg-flut`, CHAOS-112, EXP-070) |
+| MG-183 | Ameisen-Picknick | Hy | SAB | Ameisen wegpusten und fallen gelassenes Essen zurück auf die Decke tragen. | Naschen (B) bringt sofort Punkte, macht träge, und das Stück fehlt am Ende allen. · **Rotation** (`ameisen-picknick`, CHAOS-112, EXP-070) |
+| MG-184 | Wäsche vorm Gewitter | Ar | SA | Wäsche pflücken und in den Korb tragen. Von rechts kommt der Regen. | Je größer der Stapel, desto langsamer. Eine Bö reißt allen, die laufen, die Hälfte weg. Nasse Wäsche zählt nur noch für einen selbst. · **Rotation** (`waesche-gewitter`, CHAOS-112, EXP-070) |
+| MG-185 | Schafe ins Gatter | Hy | S | Gemeinsam eine Herde durchs Tor treiben. Schafe fliehen vor der nächsten Person. | Wer rennt, erschreckt sie und scheucht am Gatter welche wieder hinaus. Schwarze Schafe laufen Leuten nach, die langsam gehen. · **Rotation** (`schafe-gatter`, CHAOS-112, EXP-070) |
+| MG-186 | Ballon am Seil (früher Riesenballon) | Ph | A | Ein Heißluftballon hängt an vier Seilen. Lange ruhig über dem Kreis zählt für alle. | Das eigene Zeichen schwebt direkt vor einem, also zieht jede Person mal zu sich. Zu viel Schwung kippt den Korb, und wer zu lange zieht, rutscht durch. · **Rotation** (`ballon-seile`, CHAOS-112, EXP-070) |
+| MG-187 | Weichensteller | Hy | A | Züge fahren an allen Weichen vorbei. A lässt einen Zug in den eigenen Bahnhof abbiegen. | Fremde Züge bringen einen Punkt und blockieren den Bahnhof, der goldene hilft allen, wenn man ihn durchlässt. Alle paar Sekunden rücken alle eine Weiche weiter. · **Rotation** (`weichensteller`, CHAOS-112, EXP-070) |
+| MG-188 ✗ | ~~Gartenfest-Aufbau~~ | Hy | SA | **Verworfen** (Dublette von Leiter tragen und Bretter-Brücke, beide in der Rotation). Tische und Bänke zu zweit tragen. | Der Gastgeber-Hund läuft immer im Weg. Dafür rückt die Hängebrücke (MG-226) aus dem Nachschub nach. |
+| MG-189 | Wurm-Fütterung | Hy | SA | Früchte sammeln und dem Riesenwurm zuwerfen, bevor er die Insel anknabbert. | Er mag immer nur eine Sorte und taucht woanders wieder auf. Drei auf einmal bringen viel mehr, aber so lange wächst der Hunger. · **Rotation** (`wurm-fuetterung`, CHAOS-112, EXP-070) |
+| MG-190 | Raketenstart | Ar | AB | Die Lampe zeigt, welchen Hebel man im Countdown zieht. | Je knapper vor dem Start, desto mehr Punkte. Kommt eine Person zu spät, verpufft der Schub von allen. Die Plätze tauschen, und es wird schneller. · **Rotation** (`raketenstart`, CHAOS-112, EXP-070) |
+| MG-226 | Hängebrücke | Ph | AB | Die Brücke schwingt, Karren mit Melonen rollen hinüber. A lehnt links, B rechts. | Gegen den Schwung lehnen beruhigt sie. Je wilder es gerade ist, desto mehr Punkte bringt das Bremsen. · **Rotation** (`haengebruecke`, CHAOS-112, EXP-070) |
 
 ## 20. Mikro-Spiele (`Mikro`, 5–8 s, Schnellfeuer-Kette)
 

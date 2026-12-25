@@ -4,6 +4,7 @@
  * (Schatten, Zielring, Blinken), damit niemand von etwas getroffen wird, das er nicht sehen
  * konnte. Was erst nach dem Spielende ankäme, entfällt.
  */
+import type { MinigameRng } from '@chaos-party/minigame-sdk';
 
 export interface SpawnerRules {
   /** Erster Spawn nach so vielen Sekunden Spielzeit. */
@@ -58,4 +59,12 @@ export class Spawner {
 export function warningProgress(timing: SpawnTiming, time: number): number {
   const span = Math.max(1e-6, timing.arriveAt - timing.warnAt);
   return Math.min(1, Math.max(0, (time - timing.warnAt) / span));
+}
+
+/** Neue Liste in zufälliger Reihenfolge (Fisher-Yates), für gerechte Reihenfolgen und Tüten. */
+export function shuffled<T>(items: readonly T[], rng: MinigameRng): T[] {
+  const rest = [...items];
+  const mixed: T[] = [];
+  while (rest.length > 0) mixed.push(...rest.splice(rng.int(0, rest.length - 1), 1));
+  return mixed;
 }

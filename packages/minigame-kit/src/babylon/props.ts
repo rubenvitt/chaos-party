@@ -178,3 +178,19 @@ export async function mergedPool(
   }
   return compactPool(stage, role, parts, warm, options);
 }
+
+/**
+ * Spannt ein Requisit der Länge 1 (entlang z, Mitte im Ursprung) von `from` nach `to`: Seile,
+ * Ketten, Leinen (CHAOS-112).
+ */
+export function spanBetween(
+  node: TransformNode,
+  from: { readonly x: number; readonly y: number; readonly z: number },
+  to: { readonly x: number; readonly y: number; readonly z: number },
+): void {
+  const [dx, dy, dz] = [to.x - from.x, to.y - from.y, to.z - from.z];
+  const flat = Math.hypot(dx, dz);
+  node.position.set((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2);
+  node.rotation.set(-Math.atan2(dy, flat), Math.atan2(dx, dz), 0);
+  node.scaling.set(1, 1, Math.hypot(flat, dy) || 1e-3);
+}

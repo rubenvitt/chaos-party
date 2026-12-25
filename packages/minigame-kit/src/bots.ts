@@ -139,6 +139,17 @@ export function gaussian(rng: MinigameRng): number {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
+/** Das Ding mit dem höchsten Wert (bei Gleichstand das erste), `undefined` ohne Dinge. */
+export function bestOf<T>(items: readonly T[], worth: (item: T) => number): T | undefined {
+  let best: T | undefined;
+  let top = -Infinity;
+  for (const item of items) {
+    const value = worth(item);
+    if (value > top) [best, top] = [item, value];
+  }
+  return best;
+}
+
 /** Log-normal um `mean` (ms) mit Streuung `sigma` (Reaktionszeiten sind rechtsschief). */
 export function reactionSample(rng: MinigameRng, mean: number, sigma = 0.25): number {
   return mean * Math.exp(sigma * gaussian(rng) - (sigma * sigma) / 2);

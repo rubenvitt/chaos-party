@@ -1,5 +1,6 @@
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js';
+import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { createMinigameRng, type Slot } from '@chaos-party/minigame-sdk';
 import type {
@@ -40,6 +41,7 @@ import {
   pickAnimation,
 } from './figures.ts';
 import { NodePool } from './pool.ts';
+import { spanBetween } from './props.ts';
 import { MinigameStage } from './stage.ts';
 import { WindView } from './wind.ts';
 
@@ -391,6 +393,17 @@ describe('Slot-Abzeichen und Figuren', () => {
 });
 
 describe('Bau-Helfer, Pool und Spielerfigur', () => {
+  it('spanBetween spannt ein Seil genau zwischen zwei Punkte (CHAOS-112)', () => {
+    const stage = new MinigameStage(context(), 'seil');
+    const rope = stage.node('seil');
+    const [from, to] = [new Vector3(1, 0.5, -2), new Vector3(-3, 2.5, 1)];
+    spanBetween(rope, from, to);
+    const matrix = rope.computeWorldMatrix(true);
+    const end = (z: number) => Vector3.TransformCoordinates(new Vector3(0, 0, z), matrix);
+    expect(end(-0.5).subtract(from).length()).toBeCloseTo(0, 5);
+    expect(end(0.5).subtract(to).length()).toBeCloseTo(0, 5);
+  });
+
   it('node/add kennzeichnen, hängen an und räumen auf', async () => {
     const ctx = context();
     const stage = new MinigameStage(ctx, 'bau');

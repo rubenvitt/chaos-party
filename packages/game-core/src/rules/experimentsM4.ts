@@ -50,6 +50,14 @@ const pairSpec = (id: string, assignment: TeamAssignment): MinigameSpec => ({
   teamPlay: { form: '2v2', assignment, withThree: true, withTwo: true },
 });
 
+const coopSpec = (id: string): MinigameSpec => ({
+  id,
+  playMs: 45_000,
+  scoring: 'higher',
+  minPlayers: 2,
+  teamPlay: { form: 'koop', withThree: true, withTwo: true },
+});
+
 /**
  * Die Minispiel-Rotation aus M3 als Regel-Steckbriefe (Spiegel von `catalogMinigames()` in
  * `apps/server/src/game.ts`; `experiments.test.ts` prüft Gleichheit mit dem Katalog).
@@ -253,6 +261,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   pairSpec('karottenstaffel', 'board'),
   pairSpec('leiter-tragen', 'random'),
   pairSpec('eimerkette', 'last-vs-all'),
+  // Familien-Welle 19 (CHAOS-112): Koop mit Einzelwertung.
+  coopSpec('arche-zimmern'),
+  coopSpec('sandburg-flut'),
+  coopSpec('ameisen-picknick'),
+  coopSpec('waesche-gewitter'),
+  coopSpec('schafe-gatter'),
+  coopSpec('ballon-seile'),
+  coopSpec('weichensteller'),
+  coopSpec('haengebruecke'),
+  coopSpec('wurm-fuetterung'),
+  coopSpec('raketenstart'),
 ];
 
 /**

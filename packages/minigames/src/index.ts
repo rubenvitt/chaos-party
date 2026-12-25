@@ -198,6 +198,16 @@ import { kissenFussball } from './kissen-fussball/index.ts';
 import { karottenstaffel } from './karottenstaffel/index.ts';
 import { leiterTragen } from './leiter-tragen/index.ts';
 import { eimerkette } from './eimerkette/index.ts';
+import { archeZimmern } from './arche-zimmern/index.ts';
+import { sandburgFlut } from './sandburg-flut/index.ts';
+import { ameisenPicknick } from './ameisen-picknick/index.ts';
+import { waescheGewitter } from './waesche-gewitter/index.ts';
+import { schafeGatter } from './schafe-gatter/index.ts';
+import { ballonSeile } from './ballon-seile/index.ts';
+import { weichensteller } from './weichensteller/index.ts';
+import { haengebruecke } from './haengebruecke/index.ts';
+import { wurmFuetterung } from './wurm-fuetterung/index.ts';
+import { raketenstart } from './raketenstart/index.ts';
 import { pizzateigWirbel } from './pizzateig-wirbel/index.ts';
 import { senfOderKetchup } from './senf-oder-ketchup/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
@@ -398,6 +408,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   karottenstaffel,
   leiterTragen,
   eimerkette,
+  archeZimmern,
+  sandburgFlut,
+  ameisenPicknick,
+  waescheGewitter,
+  schafeGatter,
+  ballonSeile,
+  weichensteller,
+  haengebruecke,
+  wurmFuetterung,
+  raketenstart,
   pumpDuell,
   pumpSolo,
   pumpRiese,

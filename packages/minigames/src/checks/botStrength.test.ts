@@ -15,7 +15,8 @@
  * Anteil 0,25: schwer ≥ 1,5 × fair, mittel über fair. Drei Türen: schwer 0,45, mittel 0,33.
  *
  * Spiele „Einer gegen alle“ (CHAOS-110) messen starke gegen schwache Seite in beiden Rollen,
- * „Zwei gegen zwei“ (CHAOS-111) ein starkes Paar gegen ein schwaches.
+ * „Zwei gegen zwei“ (CHAOS-111) ein starkes Paar gegen ein schwaches. „Gemeinsam gegen das Chaos“
+ * (CHAOS-112) wertet einzeln und läuft wie jedes andere Spiel als Duell.
  */
 import { BOT_LEVEL_STRENGTH } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
@@ -38,11 +39,8 @@ const { leicht, mittel, schwer } = BOT_LEVEL_STRENGTH;
 /** Schnellfeuer steht nicht in der Rotation, kommt aber über seinen Auslöser (CHAOS-184). */
 describe.each([...ROTATION, RAPID_FIRE_ID])('KI-Stärke in %s (CHAOS-180)', (id) => {
   const info = getMinigameModule(id)?.info;
-  const lineup: BotStrengthLineup = info?.teamPlay
-    ? 'seiten'
-    : info?.secretChoice
-      ? 'allein'
-      : 'duell';
+  const sides = info?.teamPlay !== undefined && info.teamPlay.form !== 'koop';
+  const lineup: BotStrengthLineup = sides ? 'seiten' : info?.secretChoice ? 'allein' : 'duell';
   // Nach Seiten zählt je Partie nur ein Ausgang, und die Rollen wechseln: mehr Seeds.
   const seeds = lineup === 'duell' ? (info?.physics ? 6 : 16) : LONE.seeds;
   const minHard = lineup === 'allein' ? LONE.hard : MIN_HARD_WINS;

@@ -10,7 +10,8 @@
  *
  * Spiele „Einer gegen alle“ laufen mit Aufstellung (`lineup: 'seiten'`, CHAOS-110): Mal ist die
  * Einzelne stark und die anderen schwach, mal umgekehrt. Gewertet wird die Seite. Bei „Zwei gegen
- * zwei“ (CHAOS-111) spielt ein starkes Paar gegen ein schwaches, die Paare wechseln je Seed.
+ * zwei“ (CHAOS-111) spielt ein starkes Paar gegen ein schwaches, die Paare wechseln je Seed. Koop
+ * (CHAOS-112) misst wie jeder gegen jeden: Am Ende zählt, wer am meisten beigetragen hat.
  *
  * Bot gegen Bot ist eine Näherung: Sie zeigt, dass die Stärke wirkt, nicht, wie sich die KI
  * gegen Menschen anfühlt (CHAOS-183, CHAOS-185).

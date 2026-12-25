@@ -1,6 +1,7 @@
 import { createMinigameRng, type Slot } from '@chaos-party/minigame-sdk';
 import { describe, expect, it } from 'vitest';
 import {
+  bestOf,
   actionInputs,
   BOT_PROFILES,
   BOT_STRENGTH_CORNERS,
@@ -27,6 +28,7 @@ import {
   type MinigameBot,
   spotsAround,
 } from './bots.ts';
+import { shuffled } from './spawner.ts';
 
 /**
  * Spielzeug-Spiel für die Schnittstelle: Ein Licht geht an, wer zuerst A drückt, bekommt den
@@ -376,5 +378,22 @@ describe('Ausweichpunkte (CHAOS-95)', () => {
     expect(corner.length).toBeLessThan(free.length);
     for (const { x, z } of corner)
       expect(Math.max(Math.abs(x), Math.abs(z))).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('Auswählen und Mischen (CHAOS-112)', () => {
+  it('bestOf nimmt das Beste, bei Gleichstand das erste', () => {
+    const items = [{ v: 1 }, { v: 3 }, { v: 3 }];
+    expect(bestOf(items, ({ v }) => v)).toBe(items[1]);
+    const none: readonly number[] = [];
+    expect(bestOf(none, (value) => value)).toBeUndefined();
+  });
+
+  it('shuffled mischt eine Kopie, je Seed gleich', () => {
+    const items = [1, 2, 3, 4, 5, 6, 7, 8];
+    const mixed = shuffled(items, createMinigameRng(4));
+    expect(mixed).not.toEqual(items);
+    expect([...mixed].sort((a, b) => a - b)).toEqual(items);
+    expect(shuffled(items, createMinigameRng(4))).toEqual(mixed);
   });
 });
