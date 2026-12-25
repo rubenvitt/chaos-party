@@ -22,7 +22,7 @@ export class PinBot extends KitBot<PinLogic> {
 
   act(game: PinLogic): BotAction | null {
     const pin = game.pin(this.slot);
-    if (pin) this.settle(0.6);
+    if (pin) this.settle(0.6, 0.2);
     if (pin && game.ball) this.senses.see(game.ball.id, game.clock.time);
     if (!this.looks()) return null;
     return pin ? this.dodge(game, pin) : this.bowl(game);
