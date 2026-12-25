@@ -23,6 +23,7 @@ import {
   stickTo,
   type BotAction,
   type BotMatchAdapter,
+  type BotProfile,
   type MinigameBot,
   spotsAround,
 } from './bots.ts';
@@ -268,6 +269,25 @@ describe('Halten, Eindringlinge und KitBot (CHAOS-245)', () => {
     const inputs = [0, 1, 5].flatMap((now) => actionInputs(bot.act({ now }) ?? {}));
     expect(inputs.map((input) => input.type)).toEqual(['press', 'release']);
     expect(bot.decisions).toBe(3);
+  });
+
+  it('settle rückt zur Mitte, schwächere Werte auf Wunsch stärker (CHAOS-265)', () => {
+    class Settled extends HoldBot {
+      constructor(profile: BotProfile, keep: number, keepWeak?: number) {
+        super(1, profile, createMinigameRng(1));
+        this.settle(keep, keepWeak);
+      }
+    }
+    const { neuling, normal, profi } = BOT_PROFILES;
+    const part = (from: number, to: number, keep: number) => to + (from - to) * keep;
+    for (const key of ['reactionMs', 'judgement'] as const) {
+      const at = (...args: ConstructorParameters<typeof Settled>) =>
+        new Settled(...args).profile[key];
+      expect(at(neuling, 0.6)).toBeCloseTo(part(neuling[key], normal[key], 0.6));
+      expect(at(neuling, 0.6, 0.2)).toBeCloseTo(part(neuling[key], normal[key], 0.2));
+      expect(at(profi, 0.6, 0.2)).toBeCloseTo(part(profi[key], normal[key], 0.6));
+      expect(at(normal, 0.6, 0.2)).toBeCloseTo(normal[key]);
+    }
   });
 
   it('kitIntruder ersetzt den Zug, dauerDruecker ergänzt ihn', () => {

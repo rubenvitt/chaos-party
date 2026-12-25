@@ -248,10 +248,14 @@ export interface MinigameBot<G> {
   readonly decisions?: number;
 }
 
-function towardsNormal(profile: BotProfile, keep: number): BotProfile {
+function towardsNormal(profile: BotProfile, keep: number, keepWeak: number): BotProfile {
   const { normal } = BOT_PROFILES;
-  const mix = (key: Exclude<keyof BotProfile, 'name' | 'mischief'>) =>
-    normal[key] + (profile[key] - normal[key]) * keep;
+  const mix = (key: Exclude<keyof BotProfile, 'name' | 'mischief'>) => {
+    const off = profile[key] - normal[key];
+    const higherIsBetter = key === 'awareness' || key === 'judgement';
+    const weaker = higherIsBetter ? off < 0 : off > 0;
+    return normal[key] + off * (weaker ? keepWeak : keep);
+  };
   return {
     ...profile,
     reactionMs: mix('reactionMs'),
@@ -290,12 +294,14 @@ export abstract class KitBot<G> implements MinigameBot<G> {
   /**
    * Rückt das Profil einmalig zur Mitte (`keep` = Anteil der Stärke, der bleibt; „Normal“ bleibt
    * gleich). Für Rollen, bei denen Können viel stärker wirkt als in der Gegenrolle (CHAOS-110):
-   * Sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite.
+   * Sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite. `keepWeak` gilt für Werte,
+   * die schlechter als „Normal“ sind: Wer etwas Fliegendem ausweicht oder es fängt, kommt ab einer
+   * bestimmten Reaktionszeit fast immer zu spät, darunter hilft schneller nur noch wenig (CHAOS-265).
    */
-  protected settle(keep: number): void {
+  protected settle(keep: number, keepWeak = keep): void {
     if (this.settled) return;
     this.settled = true;
-    this.profile = towardsNormal(this.profile, keep);
+    this.profile = towardsNormal(this.profile, keep, keepWeak);
     this.senses = new BotSenses(this.profile, this.rng);
   }
 

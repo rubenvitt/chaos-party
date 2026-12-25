@@ -4285,3 +4285,15 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Gegen drei gewinnt die E
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 159 bis 309 Zeichenaufrufe (Median) bei 153 bis 238 ms je Bild, alle unter dem Richtwert von etwa 380. Am meisten braucht die Vogelscheuche. Lobby, Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,30 s, einmal 1,9 s), ähnlich wie schon in EXP-062 bis EXP-067. Das Brett lag mit 265 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §74).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 180 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §74).
+
+**Nachtrag (2026-12-25, CHAOS-265): Kegelriese und Schneefestung mit leichten KI-Spielern.** Gemessen im echten Modul, vier gleich starke KI-Plätze, 200 Seeds, Siegquote der Einzelnen bei leicht / mittel / schwer.
+
+| Spiel | vorher | nachher |
+| --- | --- | --- |
+| Kegelriese | 84 % / 60 % / 64 % | 52 % / 60 % / 64 % |
+| Schneefestung | 24 % / 44 % / 37 % | 41 % / 44 % / 37 % |
+
+- **Ursache:** das Bot-Profil, nicht die Regeln. In beiden Spielen muss eine Seite auf etwas Fliegendes reagieren (Kugel ausweichen, Schneeball fangen). Der Ball ist nur gut eine halbe Sekunde unterwegs, ein leichter Bot sieht ihn erst nach rund 0,5 s. Er kommt also fast immer zu spät, während Werfen und Rollen auch mit wenig Können gelingen.
+- **Verworfen:** `settle` insgesamt kleiner stellen. Das gleicht leicht an, verschiebt aber schwer (Kegelriese mit 0,2: 52 % leicht, dafür 91 % schwer).
+- **Lösung:** `settle(keep, keepWeak)`. Werte unter „Normal“ rücken stärker zur Mitte (Kegel 0,2, Schneefestung 0,1), alles ab „Normal“ bleibt wie es war. Mittel und schwer sind deshalb bei neutralem Spielstil unverändert.
+- **Grenze:** Bot gegen Bot. Ob sich leichte KI-Kegel für Kinder noch leicht anfühlen, zeigt erst der Spieltest.
