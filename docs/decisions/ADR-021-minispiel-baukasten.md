@@ -763,3 +763,36 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Hahn auf dem Mist | 547 |
 
 Ø 555, Ziel ≤ 500. Fast alle liegen darüber, weil jedes Spiel zwei Rollen hat und damit auch zwei Bots und zweierlei Kostüme braucht. Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 22 (2026-12-25, CHAOS-111): Bausteine aus Welle 18
+
+**Anlass.** Welle 18 bringt die Spielform „Zwei gegen zwei“ (CHAOS-89) in die Rotation. Alle zehn Spiele brauchen Seiten, Partner, eine Wertung je Seite und einen Ersatz zu dritt und zu zweit. Zwei Spiele tragen außerdem etwas Langes zu zweit.
+
+**`pair.ts` (rein).** `PairRules` erweitert `MatchRules` um `crews`, `sideOf` und `partner`, verteilt Punkte an eine Seite (`credit`), zählt die Summen (`sides`) und nennt die Siegerseite. `bySize` wählt einen Wert für eins gegen eins, allein gegen zwei und zu zweit. `awake` und `hands` sagen, wer gerade mitmacht: Nach vier Sekunden ohne Eingabe übernimmt die andere Person, damit ein Spiel mit geteilter Steuerung nie stillsteht.
+
+**`rod.ts` (rein).** Eine Stange mit zwei Enden: Enden ziehen, Länge halten, an Kästen und anderen Stangen anstoßen. Leiter und Bretter nutzen dieselbe Rechnung, ohne Havok und damit gleich auf jedem Gerät.
+
+**`babylon/pair.ts`.** `PairMinigame` gibt die Aufstellung an die Logik, meldet `outcome` und Plätze nach Seiten und zeigt beide Summen. `addFigures` und `pose` stellen die Figuren samt Zeichen ihrer Seite auf, `buildEmblem` legt Sonne oder Mond auf Tor, Stall oder Bahn.
+
+**`checks/pairFairness.ts`.** Misst nach Seiten, auch zu dritt und zu zweit, und zusätzlich mit einer Person, die nichts tut. Schwellen: `docs/minigames/pruefungen.md`.
+
+**Falle.** Handeln die Bots im Test in der Reihenfolge der Seiten statt der Plätze, gewinnt eine Seite öfter, ohne dass das Spiel schief ist.
+
+**Was kein Baustein wurde.** Wie sich zwei die Arbeit teilen: Das ist in jedem Spiel der Witz (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Pudding-Tauziehen | 416 |
+| Schubkarren-Paar | 497 |
+| Melonen-Volley | 473 |
+| Laken-Schleuder | 518 |
+| Fass ins Tor | 535 |
+| Bretter-Brücke | 554 |
+| Kissen-Fußball | 594 |
+| Karottenstaffel | 617 |
+| Leiter tragen | 521 |
+| Eimerkette | 572 |
+
+Ø 530, Ziel ≤ 500. Sieben liegen darüber, am weitesten Karottenstaffel, Kissen-Fußball und Eimerkette, weil jede Person dort mehrere Aufgaben hat und die Bots sich abstimmen müssen. Kein Spiel überschreitet sein Bündel-Budget.

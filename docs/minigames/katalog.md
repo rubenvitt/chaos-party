@@ -48,6 +48,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 17 „Einer gegen alle“** (CHAOS-110, 2026-12-25): MG-161 … MG-165, MG-167 … MG-170 und die Nachschub-Skizze MG-224 sind in der Rotation. MG-166 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 17 einen Endstatus. Es sind die ersten Rotationsspiele mit Aufstellung: Wer allein ist, entscheidet je Spiel der Zufall, der Stand auf dem Brett oder der letzte Platz. Gewertet wird die Summe jeder Seite. Gestrichen ist die Idee, dass gefangene Mäuse zu Mini-Katzen werden, weil die Seiten während der Runde feststehen. Geschärfte Regeln und Zahlen: EXP-068.
 
+**Welle 18 „Zwei gegen zwei“** (CHAOS-111, 2026-12-25): MG-171 … MG-173, MG-175 … MG-180 und die Nachschub-Skizze MG-225 sind in der Rotation. MG-174 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 18 einen Endstatus. Alle zehn haben einen Ersatz zu dritt (allein gegen zwei, dafür stärker) und zu zweit (eins gegen eins). Legt jemand das Handy weg, übernimmt nach vier Sekunden die andere Person. Geschärfte Regeln und Zahlen: EXP-069.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -339,17 +341,17 @@ Braucht die Spielform „Teams“. Bei 2 Personen 1 gegen 1, bei 3 Personen 1 ge
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-171 | Pudding-Tauziehen | Ph | AB | Tauziehen über dem Puddingsee. | Im Takt ziehen zählt doppelt. |
-| MG-172 | Schubkarren-Paar | Ph | S | Eine lenkt, einer schiebt. | Die Stick-Achsen sind zwischen beiden aufgeteilt. |
-| MG-173 | Melonen-Volley | Ph | SA | Volleyball mit einer Melone über die Hecke. | Die Melone wird mit jedem Schlag weicher. |
-| MG-174 | Doppelruder | Ar | AB | Zu zweit rudern. | Nur synchrone Schläge bringen volle Kraft. |
-| MG-175 | Fass ins Tor | Ph | S | Gemeinsam ein Fass ins gegnerische Tor rollen. | Das Fass hat eine Delle und rollt schief. |
-| MG-176 | Bretter-Brücke | Hy | SA | Bretter zu zweit tragen und eine Brücke bauen. | Nur wenn beide greifen, bewegt sich das Brett. |
-| MG-177 | Kissen-Fußball | Ph | SA | Fußball mit einem Riesenkissen. | Ein Torwart darf das Kissen festhalten, verliert dabei Federn. |
-| MG-178 | Karottenstaffel | Ar | SA | Staffellauf mit Karotte als Stab. | Ein Hase versucht, die Karotte unterwegs zu klauen. |
-| MG-179 | Leiter tragen | Ph | S | Eine lange Leiter zu zweit durch enge Gassen tragen. | Gegnerteams kreuzen den Weg. |
-| MG-180 | Eimerkette | Hy | SA | Eimerkette zum eigenen brennenden Baumhaus (Kerzen). | Die anderen dürfen Löcher in eure Eimer pieksen. |
-| MG-225 | Laken-Schleuder | Ph | A | Je zwei halten ein Bettlaken; A zieht straff und schleudert die Wasserbombe über die Hecke, das andere Team fängt mit seinem Laken. | Nur gleichzeitiges Ziehen schleudert gerade. Zu hart gefangen platzt sie. |
+| MG-171 | Pudding-Tauziehen | Ph | AB | Beide Seiten ziehen im Takt am Seil über dem Puddingsee. Ist es ganz drüben, landen die anderen im Pudding. | A zieht, B stemmt sich ein und hebt einen Zug auf. Goldene Schläge zählen viel mehr. · **Rotation** (`pudding-tauziehen`, CHAOS-111, EXP-069) |
+| MG-172 | Schubkarren-Paar | Ph | S | Zwei steuern eine Karre, laden Heu auf und fahren es in den Stall. | Eine Person steuert nur links und rechts, die andere nur vor und zurück. Nach jeder Fuhre wird getauscht. · **Rotation** (`schubkarren-paar`, CHAOS-111, EXP-069) |
+| MG-173 | Melonen-Volley | Ph | SA | Volleyball mit einer Melone über die Hecke. Der Schatten zeigt, wo sie landet. | Jeder Schlag macht sie weicher, harte Schläge doppelt. Matschig platzt sie bei der Person, die sie schlägt. · **Rotation** (`melonen-volley`, CHAOS-111, EXP-069) |
+| MG-174 ✗ | ~~Doppelruder~~ | Ar | AB | **Verworfen** (Dublette von Kanu-Paddel, in der Rotation). Zu zweit rudern. | Nur synchrone Schläge bringen volle Kraft. Diese Idee steckt jetzt in der Laken-Schleuder (MG-225). |
+| MG-175 | Fass ins Tor | Ph | S | Zu zweit ein liegendes Fass ins Tor der anderen schieben. Striche davor zählen auch. | Es rollt nur quer und dreht sich, wenn man am Ende drückt. Mit Anlauf schiebt man viel stärker, und die Delle wirft es aus der Bahn. · **Rotation** (`fass-ins-tor`, CHAOS-111, EXP-069) |
+| MG-176 | Bretter-Brücke | Hy | SA | Bretter von der Insel zum eigenen Steg tragen, dort wächst die Brücke. | Ein getragenes Brett folgt beiden. Laufen sie auseinander, bewegt es sich nicht. Allein schleift man nur. · **Rotation** (`bretter-bruecke`, CHAOS-111, EXP-069) |
+| MG-177 | Kissen-Fußball | Ph | SA | Fußball mit einem Riesenkissen. | Vor dem eigenen Tor darf man es festhalten. Dabei verliert es Federn, und ist es leer, bekommen die anderen Punkte. · **Rotation** (`kissen-fussball`, CHAOS-111, EXP-069) |
+| MG-178 | Karottenstaffel | Ar | SA | Staffellauf über Hürden mit einer Karotte als Stab. | Ein Hase beißt Stücke ab, wenn man nicht springt. Wer gerade wartet, lockt ihn mit Salat zu den anderen. · **Rotation** (`karottenstaffel`, CHAOS-111, EXP-069) |
+| MG-179 | Leiter tragen | Ph | S | Eine lange Leiter zu zweit durch enge Gassen unter kaputte Lampen tragen. | Sie ist starr und eckt überall an. Die Leiter der anderen versperrt den Weg. · **Rotation** (`leiter-tragen`, CHAOS-111, EXP-069) |
+| MG-180 | Eimerkette | Hy | SA | Am Brunnen Eimer füllen, weiterwerfen und über die Kerzen auf dem eigenen Baumhaus gießen. | Mit leeren Händen piekst man Löcher in fremde Eimer, dann laufen sie aus. Die Kerzen gehen von selbst wieder an. · **Rotation** (`eimerkette`, CHAOS-111, EXP-069) |
+| MG-225 | Laken-Schleuder | Ph | A | Je zwei halten ein Bettlaken und schleudern eine Wasserbombe über die Hecke. Wer A hält, zieht das Laken zu sich. | Nur gleichzeitig gezogen fliegt sie schnell und gerade. Ziehen beim Fangen beide, ist das Laken straff und sie platzt. · **Rotation** (`laken-schleuder`, CHAOS-111, EXP-069) |
 
 ## 19. Gemeinsam gegen das Chaos (`Koop`)
 

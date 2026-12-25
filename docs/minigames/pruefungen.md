@@ -9,6 +9,7 @@ Bei rund 200 Minispielen kann nicht jedes Spiel seine Rahmen-Tests selbst mitbri
 | Vertragstest | `packages/minigames/src/catalog.test.ts` | jedes Spiel in `MINIGAME_INFOS` | `pnpm test` (CI) |
 | Bot-Fairness | `packages/minigames/src/checks/` (`fairness.ts`, `harnesses.ts`) | jedes Spiel in `ROTATION` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Fairness „Einer gegen alle“ | `packages/minigames/src/checks/` (`soloFairness.ts`, `soloHarnesses.ts`, `solo.test.ts`, `CHAOS-110`) | Spiele der Rotation mit Spielform `1v3` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
+| Fairness „Zwei gegen zwei“ | `packages/minigames/src/checks/` (`pairFairness.ts`, `pairHarnesses.ts`, `pair.test.ts`, `CHAOS-111`) | Spiele der Rotation mit Spielform `2v2` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Vielfalt | `packages/minigames/src/checks/variety.ts` mit den Steckbriefen aus `packages/minigames/src/steckbriefe.ts` (Baukasten, ADR-021) | jedes Spiel in `ROTATION` | `pnpm test` (CI) |
 | Screenshots | `tests/e2e/m3-minispiele-bild.spec.ts` | jedes Spiel in `ROTATION` | `pnpm test:e2e` (CI) |
 | Darstellung im Apple-Host | `apps/apple-host/test/darstellung.test.ts` (Prüffunktion `darstellung.ts`, `CHAOS-154`) | jedes Spiel in `MINIGAME_MODULES` | `pnpm test` (CI) |
@@ -97,6 +98,24 @@ Spiele mit der Spielform `1v3` haben zwei verschiedene Rollen. Ein Tisch „jede
 **KI-Stärke:** `botStrength.test.ts` lässt eine starke gegen eine schwache Seite spielen, abwechselnd in beiden Rollen (64 Seeds). Schwer gewinnt mindestens 65 %, mittel mehr als die Hälfte.
 
 **Nur leichte KI-Spieler (CHAOS-265):** Bei Kegelriese und Schneefestung prüft `solo.test.ts` zusätzlich, dass die Einzelne auch dann 30 bis 65 % der Partien gewinnt (100 Seeds im echten Modul). `SOLO_SEEDS` druckt die Quote auf allen drei Stufen für jedes Spiel.
+
+### Zwei gegen zwei (CHAOS-111)
+
+Spiele mit der Spielform `2v2` messen mit `checks/pairFairness.ts` (Einträge in `pairHarnesses.ts`, Test `pair.test.ts`) nach Seiten, zu viert, zu dritt und zu zweit.
+
+| Kennzahl | Schwelle | Begründung |
+|---|---|---|
+| Erste Seite gewinnt 2 gegen 2 | 40–60 % | Beide Hälften des Felds sind gleich gut; Unentschieden zählen halb. |
+| … 1 gegen 1 | 38–62 % | Ersatzform zu zweit, ebenso. |
+| Allein gegen zwei | 30–65 % | Ersatzform zu dritt, wie bei „Einer gegen alle“. |
+| … unter Neulingen und unter Profis | 20–80 % | Der Ausgleich für die Einzelperson soll auf keiner Stufe kippen. |
+| Unentschieden, Abstand der Seiten, Führungswechsel | ≤ 25 %, ≤ 45 %, ≥ 1,0 | wie oben, nur je Seite |
+| Können | ≥ 10 Prozentpunkte | Siegquote mit zwei Profis minus Siegquote mit zwei Neulingen |
+| Eine Person tut nichts | ≤ 45 % Siege, ≥ 0,25 des Punkteanteils | Mitmachen lohnt sich, aber das Spiel steht nicht still, wenn jemand das Handy weglegt. |
+| Eindringling | ≤ 1,50 | Eine Person spielt stur, die andere normal. |
+| Langsame Leitung | > 0,60 | Eine Person ist 100 ms später dran, gemessen am Punkteanteil ihrer Seite wie oben. |
+
+Rauschen wird wie bei „Einer gegen alle“ abgezogen. Die Bots handeln in der Reihenfolge der Plätze wie im echten Spiel; nach Seiten sortiert hätte eine Seite einen kleinen Vorteil. In `botStrength.test.ts` spielt ein starkes Paar gegen ein schwaches, und wer mit wem spielt, wechselt je Seed.
 
 ### Prüfbericht
 

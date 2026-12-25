@@ -1392,3 +1392,21 @@ Automatisch geprüft (Linux): Vertragstest mit Aufstellung zu zweit, zu dritt un
 | EA6 | Vogelscheuche, Leuchtturmwärter und Kegelriese zu dritt und zu zweit | Auch dann hat jede Seite eine Chance | | Notiz |
 | EA7 | Eine iPad-Zone mit zwei Leuten auf verschiedenen Seiten | Beide wissen, wer allein ist; niemand kommt an fremde Knöpfe | | Foto |
 | EA8 | Mac-App mit `--autostart --minispiele=katz-und-maeuse,vogelscheuche,geist-im-schrank,kegelriese,leuchtturmwaerter,riesenhuhn,taktstock,schneefestung,busch-versteck,hahn-auf-dem-mist --bild=/tmp/ea`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/ea-mg-*-play.png` |
+
+## 75. Welle 18 „Zwei gegen zwei“: zehn neue Minispiele (für CHAOS-111)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-111 · **Experiment:** EXP-069
+
+Automatisch geprüft (Linux): Vertragstest mit Aufstellung zu zweit, zu dritt und zu viert, Vielfalt, Fairness nach Seiten (200 Seeds), KI-Stärke, eine untätige Person, langsame Leitung, Regel-Tests, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, ob man sich zu zweit abspricht, Lesbarkeit am echten Fernseher, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| ZZ1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Pudding-Tauziehen, Schubkarren-Paar, Melonen-Volley, Laken-Schleuder, Fass ins Tor, Bretter-Brücke, Kissen-Fußball, Karottenstaffel, Leiter tragen, Eimerkette) | Aufgabe und Partner in einem Blick verständlich | | Video |
+| ZZ2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Beide Seiten gewinnen mal; es wird geredet und gelacht | | Notiz je Spiel |
+| ZZ3 | Schubkarren-Paar zu viert am iPhone im WLAN | Jede Person merkt sofort, ob sie links und rechts oder vor und zurück steuert; der Tausch nach der Fuhre verwirrt nur kurz | | Video |
+| ZZ4 | Bretter-Brücke und Leiter tragen zu viert | Man findet ohne Erklärung heraus, dass beide in dieselbe Richtung müssen | | Notiz |
+| ZZ5 | Laken-Schleuder und Pudding-Tauziehen am iPhone im WLAN | Gemeinsames Ziehen im Takt zählt, wenn man es so gemeint hat | | Notiz |
+| ZZ6 | Alle zehn zu dritt und zu zweit | Allein gegen zwei hat eine Chance und fühlt sich stark an | | Notiz |
+| ZZ7 | Eine Person legt mitten im Spiel das Handy weg (Schubkarren-Paar, Karottenstaffel) | Nach wenigen Sekunden übernimmt die andere Person, danach geht es zu zweit weiter | | Notiz |
+| ZZ8 | Eine iPad-Zone mit zwei Leuten, einmal im selben Team und einmal gegeneinander | Beide wissen, zu wem sie gehören; niemand kommt an fremde Knöpfe | | Foto |
+| ZZ9 | Mac-App mit `--autostart --minispiele=pudding-tauziehen,schubkarren-paar,melonen-volley,laken-schleuder,fass-ins-tor,bretter-bruecke,kissen-fussball,karottenstaffel,leiter-tragen,eimerkette --bild=/tmp/zz`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zz-mg-*-play.png` |

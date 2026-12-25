@@ -41,6 +41,15 @@ const soloSpec = (id: string, assignment: TeamAssignment): MinigameSpec => ({
   teamPlay: { form: '1v3', assignment, withThree: true, withTwo: true },
 });
 
+/** Spiel „Zwei gegen zwei“ (CHAOS-111): alle laufen 45 s und haben Ersatz zu dritt und zu zweit. */
+const pairSpec = (id: string, assignment: TeamAssignment): MinigameSpec => ({
+  id,
+  playMs: 45_000,
+  scoring: 'higher',
+  minPlayers: 2,
+  teamPlay: { form: '2v2', assignment, withThree: true, withTwo: true },
+});
+
 /**
  * Die Minispiel-Rotation aus M3 als Regel-Steckbriefe (Spiegel von `catalogMinigames()` in
  * `apps/server/src/game.ts`; `experiments.test.ts` prüft Gleichheit mit dem Katalog).
@@ -233,6 +242,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   soloSpec('schneefestung', 'last-vs-all'),
   soloSpec('busch-versteck', 'random'),
   soloSpec('hahn-auf-dem-mist', 'board'),
+  // Welle 18 (CHAOS-111): zwei gegen zwei
+  pairSpec('pudding-tauziehen', 'board'),
+  pairSpec('schubkarren-paar', 'random'),
+  pairSpec('melonen-volley', 'board'),
+  pairSpec('laken-schleuder', 'random'),
+  pairSpec('fass-ins-tor', 'board'),
+  pairSpec('bretter-bruecke', 'random'),
+  pairSpec('kissen-fussball', 'last-vs-all'),
+  pairSpec('karottenstaffel', 'board'),
+  pairSpec('leiter-tragen', 'random'),
+  pairSpec('eimerkette', 'last-vs-all'),
 ];
 
 /**

@@ -55,7 +55,7 @@ export interface SoloHarnessOptions<G extends SoloRules> {
 }
 
 /** Verzögert die Aktionen eines Sitzes um feste Schritte (langsamere Leitung). */
-function delayed(steps: number): (action: BotAction | null) => BotAction | null {
+export function delayed(steps: number): (action: BotAction | null) => BotAction | null {
   const queue: { readonly at: number; readonly action: BotAction }[] = [];
   let step = 0;
   return (action) => {

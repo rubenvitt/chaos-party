@@ -63,6 +63,9 @@ export const TEAM_SPECS: readonly MinigameSpec[] = [
  */
 export const MIXED_SPECS: readonly MinigameSpec[] = [...ROTATION_SPECS.slice(0, 5), ...TEAM_SPECS];
 
+/** Bezug ohne Team-Spiele; seit CHAOS-110 stehen auch in der echten Rotation welche. */
+const FFA_SPECS: readonly MinigameSpec[] = ROTATION_SPECS.filter((spec) => !spec.teamPlay);
+
 export const TEAMS_SETUP: ExperimentSetup = {
   seeds: seedRange(300),
   players: [2, 3, 4],
@@ -77,7 +80,7 @@ function teamVariant(id: string, label: string, teamRewards: TeamRewards): Varia
 }
 
 export const TEAM_VARIANTS: readonly Variant[] = [
-  m4Variant('A', 'nur jeder gegen jeden (Bezug)'),
+  m4Variant('A', 'nur jeder gegen jeden (Bezug)', {}, { minigames: FFA_SPECS }),
   teamVariant(
     'B',
     'Startwert: Sieg 10, Niederlage 0, allein ×2, Koop 10/5/3/0',

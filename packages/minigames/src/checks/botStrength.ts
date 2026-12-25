@@ -9,7 +9,8 @@
  * beiden gleich klugen Bots spieltheoretisch an derselben Tür (EXP-043).
  *
  * Spiele „Einer gegen alle“ laufen mit Aufstellung (`lineup: 'seiten'`, CHAOS-110): Mal ist die
- * Einzelne stark und die anderen schwach, mal umgekehrt. Gewertet wird die Seite.
+ * Einzelne stark und die anderen schwach, mal umgekehrt. Gewertet wird die Seite. Bei „Zwei gegen
+ * zwei“ (CHAOS-111) spielt ein starkes Paar gegen ein schwaches, die Paare wechseln je Seed.
  *
  * Bot gegen Bot ist eine Näherung: Sie zeigt, dass die Stärke wirkt, nicht, wie sich die KI
  * gegen Menschen anfühlt (CHAOS-183, CHAOS-185).
@@ -24,7 +25,7 @@ import type { MinigameModule } from '@chaos-party/minigame-sdk/babylon';
 import { runMinigameHeadless } from '@chaos-party/minigame-sdk/testing';
 import { getMinigameModule } from '../index.ts';
 
-/** `duell`: zwei stärkere gegen zwei schwächere; `allein`: einer gegen drei; `seiten`: 1 gegen 3 als Teams. */
+/** `duell`: zwei stärkere gegen zwei schwächere; `allein`: einer gegen drei; `seiten`: Teams. */
 export type BotStrengthLineup = 'duell' | 'allein' | 'seiten';
 
 export interface BotStrengthDuel {
@@ -96,6 +97,14 @@ export function soloTeams(solo: Slot, slots: readonly Slot[] = [1, 2, 3, 4]): Mi
   return { form: '1v3', layout, teams: [[solo], rest], soloAdvantage: layout === '1v2' };
 }
 
+/** Aufstellung 2 gegen 2; `turn` wechselt, wer mit wem spielt. */
+export function pairTeams(turn: number): MinigameTeams {
+  const partner: Slot = turn % 3 === 0 ? 2 : turn % 3 === 1 ? 3 : 4;
+  const rest = ([2, 3, 4] as const).filter((slot) => slot !== partner);
+  const teams = [[1, partner] as const, rest] as const;
+  return { form: '2v2', layout: '2v2', teams, soloAdvantage: false };
+}
+
 /** Starke Seite gegen schwache; je Seed wechseln Seite und Platz der Einzelnen. */
 async function sideStrengthDuel(
   id: string,
@@ -105,11 +114,12 @@ async function sideStrengthDuel(
   seeds: number,
 ): Promise<BotStrengthDuel> {
   const slots: readonly Slot[] = [1, 2, 3, 4];
+  const paired = module.info.teamPlay?.form === '2v2';
   let wins = 0;
   let highTotal = 0;
   let lowTotal = 0;
   for (let seed = 1; seed <= seeds; seed++) {
-    const teams = soloTeams(slots[(seed >> 1) % 4] ?? 1);
+    const teams = paired ? pairTeams(seed >> 1) : soloTeams(slots[(seed >> 1) % 4] ?? 1);
     const strongSide = seed % 2;
     const run = await runMinigameHeadless(module, {
       players: 4,
