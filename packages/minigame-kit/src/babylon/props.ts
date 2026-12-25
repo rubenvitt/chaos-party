@@ -121,9 +121,17 @@ export async function mergedPool(
   parts: readonly PropPart[],
   warm: number,
 ): Promise<NodePool<TransformNode>> {
+  let first: Mesh | null = null;
   const pool = new NodePool(() => {
     const key = stage.count;
-    const node = buildProp(stage, role, parts, key);
+    // Das erste Stück wird gebaut, alle weiteren teilen sich dessen Geometrie: 96 Eicheln einzeln zu
+    // bauen kostet auf dem Apple TV spürbar Ladezeit.
+    const node = buildProp(stage, role, first ? [] : parts, key);
+    if (first) {
+      const copy = first.clone(stage.name(role, key), node);
+      stage.track(copy);
+      return node;
+    }
     const meshes = node.getChildMeshes<Mesh>(true);
     const material = meshes[0]?.material ?? null;
     if (meshes.some((mesh) => mesh.material !== material)) {
@@ -135,6 +143,7 @@ export async function mergedPool(
       merged.name = stage.name(role, key);
       merged.material = material;
       merged.parent = node;
+      first = merged;
     }
     return node;
   });

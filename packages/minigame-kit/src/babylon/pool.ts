@@ -12,6 +12,8 @@ export interface Toggleable {
 export class NodePool<T extends Toggleable, K = number> {
   private readonly free: T[] = [];
   private readonly used = new Map<K, T>();
+  /** Seit `recycle` noch nicht wieder geholt. */
+  private readonly stale = new Set<K>();
 
   constructor(private readonly create: () => T) {}
 
@@ -27,7 +29,9 @@ export class NodePool<T extends Toggleable, K = number> {
 
   /** Stück für `key` holen (aus dem Vorrat oder neu) und einblenden. */
   acquire(key: K): T {
-    const item = this.used.get(key) ?? this.free.pop() ?? this.create();
+    const held = this.used.get(key);
+    if (held && this.stale.delete(key)) return held;
+    const item = held ?? this.free.pop() ?? this.create();
     item.setEnabled(true);
     this.used.set(key, item);
     return item;
@@ -43,6 +47,7 @@ export class NodePool<T extends Toggleable, K = number> {
     if (!item) return;
     item.setEnabled(false);
     this.used.delete(key);
+    this.stale.delete(key);
     this.free.push(item);
   }
 
@@ -55,6 +60,18 @@ export class NodePool<T extends Toggleable, K = number> {
     for (const key of [...this.used.keys()]) this.release(key);
   }
 
+  /**
+   * Bild neu aufbauen, ohne zu flackern: `recycle` am Anfang, dann `acquire` für alles, was noch da
+   * ist, `sweep` am Ende. Was bleibt, wird dabei nicht aus- und wieder eingeblendet (CHAOS-105).
+   */
+  recycle(): void {
+    for (const key of this.used.keys()) this.stale.add(key);
+  }
+
+  sweep(): void {
+    for (const key of [...this.stale]) this.release(key);
+  }
+
   get active(): number {
     return this.used.size;
   }
@@ -63,5 +80,6 @@ export class NodePool<T extends Toggleable, K = number> {
   clear(): void {
     this.free.length = 0;
     this.used.clear();
+    this.stale.clear();
   }
 }
