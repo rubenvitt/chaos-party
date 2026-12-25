@@ -4140,3 +4140,54 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am nächsten kommt einer
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 246 bis 337 Zeichenaufrufe (Median) bei 96 bis 159 ms je Bild. Der Einkaufswagen lag zuerst bei 422; seit alle Regale je Farbe ein Mesh sind, bei 317. Podest und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (einmal 1,4 s, Median 0,19 s), wie schon in EXP-062 bis EXP-064. Im kurzen Nachmesslauf mit nur einem Spiel lag das unveränderte Brett wie in EXP-064 über seiner Grenze (299 statt 281 Zeichenaufrufe), im großen Lauf bei 264. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §71).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 150 Spiele). Rubens Spieltest entscheidet über Fahrgefühl und Tempo (Gerätecheckliste §71).
+
+## EXP-066: Familien-Welle 15 „Schätzen & Wahrnehmung“ – zehn Minispiele (2026-12-25, CHAOS-108)
+
+**Hypothese / gewünschtes Spielerlebnis:** Schätzen macht am Tisch Spaß, wenn alle dasselbe sehen, sich laut festlegen und danach sofort erfahren, wie weit sie danebenlagen. Fingerfertigkeit darf nicht entscheiden, und die Auflösung muss der beste Moment der Runde sein.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (100 Seeds, zwei gegen zwei; Schafe zählen einer gegen drei, weil die Zahl geheim ist), Partien zu zweit (100 Seeds, zwei mittlere Bots), Latenztest (150 Seeds), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), dieselben Messfunktionen wie `PRUEFBERICHT=1 …`. Die Messzeilen der 150 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-141 Schafe zählen | 3 % | 13 % | 1,2 | 12 % | 79 % | 0,00 (Dauerdrücken) | 0,93 / 0,56 | 486 |
+| MG-143 Absurde Waage | 6 % | 21 % | 1,3 | 12 % | 74 % | 0,92 (Dauerdrücken) | 0,92 / 0,70 | 594 |
+| MG-144 Fehlerbild | 3 % | 17 % | 2,3 | 5 % | 72 % | 0,01 (Dauerdrücken) | 1,00 / 0,86 | 665 |
+| MG-145 Größter Kürbis | 4 % | 15 % | 1,4 | 14 % | 46 % | 0,83 (Rennt immer zum hintersten Kürbis) | 0,85 / 0,76 | 493 |
+| MG-146 Wo knackt es? | 2 % | 17 % | 1,8 | 5 % | 88 % | 1,19 (Dauerdrücken) | 1,00 / 0,92 | 518 |
+| MG-147 Pfeilwirrwarr | 9 % | 12 % | 1,3 | 4 % | 89 % | 1,02 (Dauerdrücken) | 1,00 / 0,96 | 494 |
+| MG-148 Gerade Linie | 3 % | 8 % | 7,2 | 4 % | 45 % | 1,07 (Dauerdrücken) | 0,93 / 0,86 | 575 |
+| MG-149 Ein Liter | 6 % | 12 % | 2,0 | 9 % | 88 % | 0,00 (Dauerdrücken) | 1,00 / 0,81 | 552 |
+| MG-220 Kipppunkt | 5 % | 12 % | 1,8 | 7 % | 90 % | 0,08 (Stoppt immer genau in der Mitte) | 1,00 / 0,89 | 592 |
+| MG-221 Schnecke im Busch | 3 % | 16 % | 2,4 | 12 % | 53 % | 0,22 (Drückt sofort beim zweiten Glitzern) | 0,94 / 0,81 | 533 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Knapp ist es bei den Führungswechseln: Schafe zählen (1,2) und Absurde Waage (1,3) liegen nahe an der Grenze von 1,0. Wenige Runden heißt wenige Gelegenheiten, die Führung zu tauschen.
+
+**Zu zweit:** Alle zehn gehen auch mit zwei Personen (Gleichstand 0 bis 9 %). Am deutlichsten gehen Partien auf der Absurden Waage aus (mittlerer Abstand 44 %).
+
+**Latenz:** Mit einer langsamen Leitung bleibt der Siegfaktor bei 0,45 bis 1,20 (Grenze 0,40). Am empfindlichsten ist Gerade Linie, weil man dort ständig nachlenkt.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Schafe zählen, Absurde Waage, Fehlerbild, Größter Kürbis:** Wer die erste Runde gewann, blieb zu oft vorn. Spätere Runden zählen jetzt mehr, und das steht auch da. Auf der Waage gibt es außerdem etwas extra, wenn man allein richtig steht.
+- **Gerade Linie:** Mit vollem Stick zu fahren war die beste Strategie, Neulinge gewannen nie, und mit langsamer Leitung war nichts zu holen. Der Beutel ist jetzt langsamer, die Spur breiter und zieht ein wenig an, und ein Blech ohne Klecks bringt viel mehr.
+- **Größter Kürbis:** Zwei starke Bots liefen beide zum größten Kürbis und teilten sich den Preis, dadurch schlug schwer leicht kaum (0,56). Jetzt sehen sie, wer schon fast dort ist, und weichen aus (0,85).
+- **Absurde Waage:** Mittlere Bots schlugen leichte nur knapp (0,61). Schwache verschätzen sich jetzt deutlich weiter, die Stufen liegen weiter auseinander (0,70).
+- **Vier-Arm-Waage (Welle 8):** Auf einem langsamen CI-Mac war ihre Bühne bei 10 Hz nicht vor dem Spielstart fertig. Die 39 Gewichte hatten sehr feine Kugeln, der Aufbau brauchte ohne JIT 1,2 bis 1,6 s, mehr als 1,5 s sind bei 10 Hz nicht drin. Mit gröberen Knäufen und Punkten sind es 0,3 s (`pace-segments.ts`), das Referenzbild passt weiter. Am teuersten ist jetzt Jonglier-Robo mit bis zu 0,7 s.
+- **KI-Stärke in ganzen Partien (EXP-045):** Mit 160 Spielen verschiebt sich die Spielfolge, „leicht“ fiel in 2.400 Partien auf 4,9 % und damit knapp unter die Grenze von 5 %. Mit 16.000 Partien liegt die Quote bei 5,6 %. Es war also Streuung: Der Test misst „leicht“ jetzt mit 9.600 Partien (5,5 %), die Grenzen sind unverändert.
+- **Kipppunkt:** Die Hantel hatte zwei Köpfe aus Eisen, das Gewicht hob sich fast auf. Jetzt ist nur einer aus Eisen.
+- **Schnecke im Busch:** Der Weg wird auf die Spielzeit gestreckt, die Schnecke machte dabei zwischen den Reihen einen Sprung von einem Meter. Der neue Weg-Test hat das gefunden. Die Figuren standen außerdem vor der Schnecke, jetzt schaut die Kamera steiler und sie stehen weiter vorn.
+- **Wo knackt es? und Fehlerbild:** Die Punkteliste verdeckte die linke obere Ecke. Beide Szenen sind nach rechts gerückt.
+- **Ein Liter:** Das leere Glas war kaum zu sehen, jetzt ist die Wand kräftiger.
+
+**Verworfen:** Keine weitere Skizze. Verworfen ist die Annahme aus MG-146, man könne nach Stereo-Klang orten: Der Host spielt Klänge ohne Richtung ab, und auf dem Sofa sitzt jeder anders zu den Lautsprechern. Aus dem Hören ist eine sichtbare Welle durch die Farne geworden.
+
+**Subjektive Fragen an den Spieltest:** Lacht man beim Auflösen? Sind die Unterschiede im Fehlerbild vom Sofa aus zu sehen? Ist das Eindrehen der Zahl am Handy schnell genug? Wirken die Vergleiche auf der Waage lustig oder wie eine Rechenaufgabe?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 196 bis 351 Zeichenaufrufe (Median) bei 129 bis 191 ms je Bild. Am meisten braucht Gerade Linie. Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,25 s, einmal 2,1 s). Podest und Wechsel lagen schon in EXP-062 bis EXP-065 darüber. Das Brett lag mit 265 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §72).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 160 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §72).

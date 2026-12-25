@@ -664,3 +664,36 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Blasebalg-Boot | 444 |
 
 Ø 531, Ziel ≤ 500. Über dem Ziel liegen die Spiele mit vielen eigenen Dingen in der Szene (Laden mit Regalen, Becken, Karussell, Käfig mit Rampen). Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 19 (2026-12-25, CHAOS-108): Bausteine aus Welle 15
+
+**Anlass.** Beim Schätzen legt man sich auf eine Zahl oder eine Stelle fest. Eine Zahl vom Handy aus einzustellen, ohne dass die anderen sie sehen, gab es noch nicht.
+
+**`dial.ts` (rein).** `NumberDial` ist das Auswahl-Rad: Der Stick dreht die Zahl, je weiter ausgelenkt, desto schneller, und ein kurzer Ausschlag ändert sie um genau eins. `lock` legt fest, `secret` zeigt die Zahl nur auf dem eigenen Gerät, und `choose` nimmt dieselbe Wahl per Antippen an (ADR-012 Nachtrag 12). `steerDial` lenkt das Rad für Bots.
+
+**Neues Kernverb `suchen`.** Fehlerbild und „Wo knackt es?“ leben davon, eine Stelle zu finden. Das ist weder Merken noch Schätzen, und ohne eigenes Verb hätte die Vielfalts-Prüfung sie falsch verglichen.
+
+**Runden aus `recall.ts` reichen.** Sieben der zehn Spiele laufen in Zeigen, Fragen, Auflösen und nutzen dafür `RecallRounds` unverändert, auch wenn nichts gemerkt werden muss.
+
+**Inhalte sind Daten.** Gewichte, Gefäße, Kurven, krumme Dinge und Herden stehen als Tabellen in `logic.ts`. Beim Kipppunkt entstehen Bild und Schwerpunkt aus denselben Teilen, beim Liter Bild und Füllhöhe aus demselben Umriss. So kann das Bild der Regel nicht widersprechen.
+
+**Falle.** Sollen starke Bots dasselbe wollen und teilen müssen, schlagen sie schwache kaum. Sie brauchen einen Blick dafür, wer schon fast dort ist (Größter Kürbis).
+
+**Was kein Baustein wurde.** Wie Nähe in Punkte umgerechnet wird: Jedes Spiel misst etwas anderes, und jedes soll sich anders anfühlen (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Schafe zählen | 486 |
+| Absurde Waage | 594 |
+| Fehlerbild | 665 |
+| Größter Kürbis | 493 |
+| Wo knackt es? | 518 |
+| Pfeilwirrwarr | 494 |
+| Gerade Linie | 575 |
+| Ein Liter | 552 |
+| Kipppunkt | 592 |
+| Schnecke im Busch | 533 |
+
+Ø 550, Ziel ≤ 500. Über dem Ziel liegen vor allem Fehlerbild (zwölf Dinge mit je vier Unterschieden) und die Absurde Waage (dreizehn Dinge). Kein Spiel überschreitet sein Bündel-Budget.

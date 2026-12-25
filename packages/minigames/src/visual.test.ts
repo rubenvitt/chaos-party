@@ -682,6 +682,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   hamsterkugeln: ['hamsterkugel', 'podest', 'korn'],
   kettenkarussell: ['sitz', 'kette', 'ring', 'dach'],
   'blasebalg-boot': ['boot', 'boje', 'segel', 'bojenpfeil'],
+  'schafe-zaehlen': ['schaf', 'wolf', 'fell', 'zaun'],
+  'absurde-waage': ['wippe', 'gewicht', 'wippenfuss'],
+  fehlerbild: ['bild', 'bildding', 'lupe', 'fund'],
+  'groesster-kuerbis': ['kuerbis', 'krone', 'furche'],
+  'wo-knackt-es': ['farn', 'waldtier', 'lichtkegel', 'ursprung'],
+  pfeilwirrwarr: ['pfeil', 'kleiner-pfeil', 'welle', 'tafel'],
+  'gerade-linie': ['blech', 'spur', 'zuckerguss', 'spritzbeutel'],
+  'ein-liter': ['gefaess', 'wasser', 'marke', 'hahn'],
+  kipppunkt: ['brett', 'krummes-ding', 'keil', 'stuetze'],
+  'schnecke-im-busch': ['schnecke', 'busch', 'glitzern', 'schleimspur'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

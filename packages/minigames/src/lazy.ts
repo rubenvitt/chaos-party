@@ -279,6 +279,23 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ['hamsterkugeln', () => import('./hamsterkugeln/index.ts').then((m) => m.hamsterkugeln)],
   ['kettenkarussell', () => import('./kettenkarussell/index.ts').then((m) => m.kettenkarussell)],
   ['blasebalg-boot', () => import('./blasebalg-boot/index.ts').then((m) => m.blasebalgBoot)],
+  // Familien-Welle 15 (CHAOS-108).
+  ['schafe-zaehlen', () => import('./schafe-zaehlen/index.ts').then((m) => m.schafeZaehlen)],
+  ['absurde-waage', () => import('./absurde-waage/index.ts').then((m) => m.absurdeWaage)],
+  ['fehlerbild', () => import('./fehlerbild/index.ts').then((m) => m.fehlerbild)],
+  [
+    'groesster-kuerbis',
+    () => import('./groesster-kuerbis/index.ts').then((m) => m.groessterKuerbis),
+  ],
+  ['wo-knackt-es', () => import('./wo-knackt-es/index.ts').then((m) => m.woKnacktEs)],
+  ['pfeilwirrwarr', () => import('./pfeilwirrwarr/index.ts').then((m) => m.pfeilwirrwarr)],
+  ['gerade-linie', () => import('./gerade-linie/index.ts').then((m) => m.geradeLinie)],
+  ['ein-liter', () => import('./ein-liter/index.ts').then((m) => m.einLiter)],
+  ['kipppunkt', () => import('./kipppunkt/index.ts').then((m) => m.kipppunkt)],
+  [
+    'schnecke-im-busch',
+    () => import('./schnecke-im-busch/index.ts').then((m) => m.schneckeImBusch),
+  ],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],

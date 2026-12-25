@@ -259,6 +259,16 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   hamsterkugeln: ['kulisse-spielzimmer'], // MG-139
   kettenkarussell: ['kulisse-garten'], // MG-140
   'blasebalg-boot': ['kulisse-teich'], // MG-218
+  'schafe-zaehlen': ['kulisse-garten'], // MG-141
+  'absurde-waage': ['kulisse-spielzimmer'], // MG-143
+  fehlerbild: ['kulisse-wald'], // MG-144
+  'groesster-kuerbis': ['kulisse-garten'], // MG-145
+  'wo-knackt-es': ['kulisse-wald'], // MG-146
+  pfeilwirrwarr: ['kulisse-teich'], // MG-147
+  'gerade-linie': ['kulisse-kueche'], // MG-148
+  'ein-liter': ['kulisse-bad'], // MG-149
+  kipppunkt: ['kulisse-kueche'], // MG-220
+  'schnecke-im-busch': ['kulisse-garten'], // MG-221
 };
 
 /**

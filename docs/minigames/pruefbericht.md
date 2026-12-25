@@ -160,6 +160,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | hamsterkugeln | 200 | 5 % | 15 % | 5,1 | 8 % | 32 % | 1,06 (Will nur die goldene Nuss) | 76,0 |
 | kettenkarussell | 200 | 0 % | 17 % | 3,9 | 8 % | 40 % | 0,01 (Dauerdrücken) | 3,2 |
 | blasebalg-boot | 200 | 0 % | 9 % | 8,3 | 8 % | 46 % | 0,00 (Dauerdrücken) | 3,7 |
+| schafe-zaehlen | 200 | 3 % | 13 % | 1,2 | 12 % | 79 % | 0,00 (Dauerdrücken) | 2,4 |
+| absurde-waage | 200 | 6 % | 21 % | 1,3 | 12 % | 74 % | 0,92 (Dauerdrücken) | 1,6 |
+| fehlerbild | 200 | 3 % | 17 % | 2,3 | 5 % | 72 % | 0,01 (Dauerdrücken) | 2,0 |
+| groesster-kuerbis | 200 | 4 % | 15 % | 1,4 | 14 % | 46 % | 0,83 (Rennt immer zum hintersten Kürbis) | 4,9 |
+| wo-knackt-es | 200 | 2 % | 17 % | 1,8 | 5 % | 88 % | 1,19 (Dauerdrücken) | 3,9 |
+| pfeilwirrwarr | 200 | 9 % | 12 % | 1,3 | 4 % | 89 % | 1,02 (Dauerdrücken) | 1,8 |
+| gerade-linie | 200 | 3 % | 8 % | 7,2 | 4 % | 45 % | 1,07 (Dauerdrücken) | 5,6 |
+| ein-liter | 200 | 6 % | 12 % | 2,0 | 9 % | 88 % | 0,00 (Dauerdrücken) | 2,5 |
+| kipppunkt | 200 | 5 % | 12 % | 1,8 | 7 % | 90 % | 0,08 (Stoppt immer genau in der Mitte) | 1,4 |
+| schnecke-im-busch | 200 | 3 % | 16 % | 2,4 | 12 % | 53 % | 0,22 (Drückt sofort beim zweiten Glitzern) | 1,4 |
 
 ## Ergebnis je Spiel
 
@@ -313,6 +323,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **hamsterkugeln:** besteht
 - **kettenkarussell:** besteht
 - **blasebalg-boot:** besteht
+- **schafe-zaehlen:** besteht
+- **absurde-waage:** besteht
+- **fehlerbild:** besteht
+- **groesster-kuerbis:** besteht
+- **wo-knackt-es:** besteht
+- **pfeilwirrwarr:** besteht
+- **gerade-linie:** besteht
+- **ein-liter:** besteht
+- **kipppunkt:** besteht
+- **schnecke-im-busch:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -693,6 +713,31 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | kettenkarussell | Hängt immer ganz außen | 0,00 |
 | blasebalg-boot | Dauerdrücken | 0,00 |
 | blasebalg-boot | Pustet immer beide | 0,00 |
+| schafe-zaehlen | Dauerdrücken | 0,00 |
+| schafe-zaehlen | Zählt nie und nimmt eine mittlere Zahl | 0,00 |
+| absurde-waage | Dauerdrücken | 0,92 |
+| absurde-waage | Stellt sich zur Mehrheit der anderen | 0,84 |
+| absurde-waage | Setzt immer alles auf rechts | 0,31 |
+| fehlerbild | Dauerdrücken | 0,01 |
+| fehlerbild | Stempelt alles, was unter die Lupe kommt | 0,01 |
+| groesster-kuerbis | Dauerdrücken | 0,81 |
+| groesster-kuerbis | Nimmt immer den nächstbesten Kürbis | 0,01 |
+| groesster-kuerbis | Rennt immer zum hintersten Kürbis | 0,83 |
+| wo-knackt-es | Dauerdrücken | 1,19 |
+| wo-knackt-es | Schiebt seine Lampe der führenden nach | 0,69 |
+| wo-knackt-es | Lässt die Lampe in der Mitte stehen | 0,00 |
+| pfeilwirrwarr | Dauerdrücken | 1,02 |
+| pfeilwirrwarr | Folgt jedem Pfeil, auch dem roten | 0,12 |
+| pfeilwirrwarr | Springt immer dem Führenden hinterher | 0,28 |
+| gerade-linie | Dauerdrücken | 1,07 |
+| gerade-linie | Fährt immer mit vollem Stick | 0,66 |
+| ein-liter | Dauerdrücken | 0,00 |
+| ein-liter | Hält A, bis die Zeit um ist | 0,00 |
+| ein-liter | Hört auf, wo die Skala aufhört | 0,00 |
+| kipppunkt | Dauerdrücken | 0,00 |
+| kipppunkt | Stoppt immer genau in der Mitte | 0,08 |
+| schnecke-im-busch | Dauerdrücken | 0,00 |
+| schnecke-im-busch | Drückt sofort beim zweiten Glitzern | 0,22 |
 
 ## Vielfalts-Steckbriefe
 
@@ -848,3 +893,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | hamsterkugeln | sammeln | mehrheit | rund | fest | S | FFA | wechselnd | spielzimmer | rasensprenger-rodeo | 3 / 7 |
 | kettenkarussell | sammeln | zuerst | rund | seite | SA | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
 | blasebalg-boot | pumpen | zuerst | frei | verfolger | AB | FFA | wechselnd | teich | raupen-metronom | 3 / 7 |
+| schafe-zaehlen | schaetzen | genau | bahnen | schraeg | SA | FFA | hektisch | garten | sockenregen | 3 / 7 |
+| absurde-waage | schaetzen | meiste | insel | seite | S | FFA | ruhig | spielzimmer | kruemelkarussell | 3 / 7 |
+| fehlerbild | suchen | genau | eckig | fest | AB | FFA | wechselnd | wald | kirschbaum-ruetteln | 3 / 7 |
+| groesster-kuerbis | schaetzen | meiste | frei | verfolger | S | FFA | wechselnd | garten | nussregen-netz | 3 / 7 |
+| wo-knackt-es | suchen | genau | frei | draufsicht | S | FFA | ruhig | wald | pilzpfluecker | 3 / 7 |
+| pfeilwirrwarr | reagieren | ueberleben | rund | fest | S | FFA | hektisch | teich | rasensprenger-rodeo | 3 / 7 |
+| gerade-linie | malen | genau | eigenbereiche | draufsicht | S | FFA | hektisch | kueche | sternschnuppen | 3 / 7 |
+| ein-liter | dosieren | genau | eigenbereiche | schraeg | A | FFA | wechselnd | bad | toaster-timing | 3 / 7 |
+| kipppunkt | schaetzen | meiste | eigenbereiche | seite | A | FFA | wechselnd | kueche | kuckucks-klatsche | 3 / 7 |
+| schnecke-im-busch | schaetzen | genau | frei | verfolger | A | FFA | ruhig | garten | toaster-timing | 3 / 7 |
