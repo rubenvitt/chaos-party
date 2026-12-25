@@ -54,16 +54,22 @@ const pan = (color: string): readonly PropPart[] => [
 const SPOT: readonly PropPart[] = [
   ['ring', [R.reach * 1.7, 0.12], SLOT_COLOR, [0, 0.05, 0], { emissive: 0.4, detail: 32 }],
 ];
+/**
+ * Kugeln an den Gewichten: klein, aber 39 Gewichte mit bis zu vier davon. So fein wie die Säule
+ * kosteten sie ohne JIT den größten Teil des Aufbaus, und die Bühne kam zu spät (CHAOS-108).
+ */
+const KNOB = { ...LACK, detail: 10 } as const;
+const DOT = { emissive: 0.4, detail: 6 } as const;
 const weight = (kg: number): readonly PropPart[] => {
   const size = 0.34 + kg * 0.1;
   const color = ['#5ec8f2', '#ff9f43', '#e0457b'][kg - 1] ?? GOLD;
   return [
     ['cyl', [size, size * 1.25, size], color, [0, size / 2, 0], LACK],
-    ['ball', [size * 0.5], '#3a3345', [0, size * 1.12, 0], LACK],
+    ['ball', [size * 0.5], '#3a3345', [0, size * 1.12, 0], KNOB],
     // So viele Punkte wie kg.
     ...Array.from({ length: kg }, (_, n): PropPart => {
       const x = (n - (kg - 1) / 2) * 0.16;
-      return ['ball', [0.12], '#ffffff', [x, size * 0.5, -size * 0.6], { emissive: 0.4 }];
+      return ['ball', [0.12], '#ffffff', [x, size * 0.5, -size * 0.6], DOT];
     }),
   ];
 };
