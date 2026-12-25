@@ -229,7 +229,7 @@ In JavaScriptCore selbst (Swift-Harness und Selbsttest auf dem macOS-Runner der 
 
 - **Entscheidung:** Weiter **ein** Bündel, aber ohne Leerraum (`minifyWhitespace` in `build.mjs`). Das Gesamtbudget bleibt bei 5888 KiB.
 - **Namen bleiben ungekürzt**, und `lineLimit` hält die Zeilen kurz: `JS-FEHLER`-Stacks vom Gerät nennen weiter die echte Funktion. Namen zu kürzen brächte ein weiteres Viertel (≈ 2,7 MiB) und bleibt als Reserve.
-- **Budget aufgeteilt** (`pnpm check:bundle`): Kern höchstens 3584 KiB, je Minispiel höchstens 16 KiB (sechs Spiele von vor dem Baukasten bzw. Schnellfeuer: 40 KiB), gesamt 5888 KiB = Kern + 200 × 11,5 KiB. So fällt ein zu schweres Spiel in seinem eigenen PR auf, nicht erst nach der zehnten Welle. Das Skript gibt dazu eine Prognose für 200 Spiele aus.
+- **Budget aufgeteilt** (`pnpm check:bundle`): Kern höchstens 3584 KiB, je Minispiel höchstens 16 KiB (sechs Spiele von vor dem Baukasten bzw. Schnellfeuer: 40 KiB; Schnellfeuer seit CHAOS-113 als Sammlung von zehn Spielen: 56 KiB), gesamt 5888 KiB = Kern + 200 × 11,5 KiB. So fällt ein zu schweres Spiel in seinem eigenen PR auf, nicht erst nach der zehnten Welle. Das Skript gibt dazu eine Prognose für 200 Spiele aus.
 - **Verworfen, Spiele einzeln nachladen:** Das brauchte einen neuen Weg im Vertrag mit Swift, viele Dateien in der Nutzlast und einen Ladezustand vor jedem Spiel. Es sparte nur den kleinen Spiele-Anteil; der Kern bliebe ganz.
 - **Neu bewerten,** wenn die Prognose über das Gesamtbudget steigt oder die App auf der Apple TV merklich langsamer startet (`Bündel geladen: … ms` im App-Log). Auf der echten Apple TV ist die neue Größe nicht gemessen.
 

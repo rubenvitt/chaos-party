@@ -947,7 +947,7 @@ Automatisch geprüft (Mac): Mikro-Vertrag, Kette, Bots und Fairness-Vorlage (Uni
 | SF1 | Partie am PC mit 3–4 Personen, 10 Runden (Standard `SCHNELLFEUER=an`) | Spätestens in der letzten Runde kommt Schnellfeuer; mit Ereignisfeld vorher Popup „Schnellfeuer!“ und Tickerzeile „… löst Schnellfeuer aus“ | | Foto |
 | SF2 | Anleitung von Schnellfeuer | Titel „Schnellfeuer!“, drei Zeilen, Stick „Zielen“ und A „Los!“ am iPhone | | Foto |
 | SF3 | Bildwort vor jedem Mikro-Spiel (1,3 s) | „1/5 ⏰ HAUEN!“ o. Ä. ist vom Sofa aus lesbar, bevor das Spiel startet; Knöpfe im Bildwort wirken nicht | | Video |
-| SF4 | Mikro-Spiele durchspielen | Wecker: zu früh drücken = „zu früh!“; Spaghetti: Hämmern spritzt Soße; Kerze: nur bei kleiner Flamme pusten; Fliege: Hand führen und zuschnappen; Kuchen: ein Schnitt, Prozent im Status | | Video |
+| SF4 | Mikro-Spiele durchspielen | Wecker: zu früh drücken = „zu früh!“; Spaghetti: Hämmern spritzt Soße; Kerze: nur bei kleiner Flamme pusten; Fliege: Hand führen und zuschnappen; Kuchen: ein Schnitt, Prozent im Status (die fünf neuen: §77) | | Video |
 | SF5 | Auswertung nach jedem Mikro-Spiel | Banner „… holt’s!“, Gewinner jubeln, Punkte springen; letztes Mikro-Spiel mit „×2“ | | Video |
 | SF6 | Ergebnis | Münzen nach Platz über alle fünf wie nach jedem Minispiel | | Foto |
 | SF7 | Apple TV: dieselbe Partie | Gegenstände sichtbar, Bildwort im Banner, kein Ruckeln beim Wechsel der Mikro-Spiele | | Log |
@@ -1428,3 +1428,20 @@ Automatisch geprüft (Linux): Vertragstest zu zweit, zu dritt und zu viert, Viel
 | KO7 | Eine Person legt mitten im Spiel das Handy weg | Die anderen schaffen noch etwas, die untätige Person bekommt deutlich weniger | | Notiz |
 | KO8 | Eine iPad-Zone mit zwei Leuten (Hängebrücke, Raketenstart, Ameisen-Picknick) | Niemand kommt an fremde Knöpfe, A und B sind klar zu unterscheiden | | Foto |
 | KO9 | Mac-App mit `--autostart --minispiele=arche-zimmern,sandburg-flut,ameisen-picknick,waesche-gewitter,schafe-gatter,ballon-seile,weichensteller,haengebruecke,wurm-fuetterung,raketenstart --bild=/tmp/ko`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/ko-mg-*-play.png` |
+
+## 77. Welle 20 „Mikro-Spiele“: fünf neue in Schnellfeuer (für CHAOS-113)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-113 · **Experiment:** EXP-071
+
+Automatisch geprüft (Linux): Vertragstest zu zweit, zu dritt und zu viert, Regel-Tests je Mikro-Spiel, Bot-Fairness, langsame Leitung, Browser-Durchlauf mit iPhone-Emulation, Bilder mitten aus gespielten Ketten. **Nicht** geprüft: ob man die Bildwörter ohne Erklärung versteht, ob es Spaß macht, Gefühl am echten iPhone, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| MI1 | Lobby „Minispiele ›“: Schnellfeuer mehrmals „Üben“, bis alle zehn Mikro-Spiele dran waren | Bei jedem reicht das Wort, um loszulegen, auch bei SCHNÄUZEN!, ÖFFNEN!, WENDEN!, KURBELN! und LÄCHELN! | | Video |
+| MI2 | ÖFFNEN!, WENDEN! und KURBELN! am iPhone | Nur der Stick ist da; Kurbeln geht mit dem Daumen, ohne abzurutschen | | Notiz |
+| MI3 | KURBELN! | Man erkennt an den Pfeilen, in welche Richtung es geht, und merkt, wann man wechseln muss | | Notiz |
+| MI4 | SCHNÄUZEN! und LÄCHELN! zu viert | Niesen und verpatzte Fotos sorgen für Gelächter, nicht für Ärger | | Notiz |
+| MI5 | WENDEN! | Die Butterseite ist vom Sofa aus zu erkennen; die Katze wirkt gerecht | | Notiz |
+| MI6 | FANGEN! (Fliege) | Zuschnappen fühlt sich im WLAN fair an (seit dieser Welle verzeihender) | | Notiz |
+| MI7 | Eine iPad-Zone mit zwei Leuten | Wechsel zwischen Stick und A bringt niemanden durcheinander | | Foto |
+| MI8 | Mac-App mit `--schnellfeuer=halbzeit`, danach Apple TV | Alle Gegenstände sichtbar, kein Ruckeln beim Wechsel | | Bild |

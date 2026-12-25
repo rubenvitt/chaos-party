@@ -5,12 +5,7 @@
  * besseren Wert); die Summe über alle fünf ist das Ergebnis des Minispiels „Schnellfeuer“.
  * Münzen vergibt game-core daraus wie nach jedem Minispiel.
  */
-import {
-  rankByScore,
-  type MinigameCue,
-  type MinigameRng,
-  type Slot,
-} from '@chaos-party/minigame-sdk';
+import { type MinigameCue, type MinigameRng, type Slot } from '@chaos-party/minigame-sdk';
 import { Scoreboard } from '@chaos-party/minigame-kit';
 import { EPS, type MicroDefinition, type MicroGame } from './micro.ts';
 import { MICRO_POOL } from './micros.ts';
@@ -25,17 +20,19 @@ export const RECAP_S = 1;
 export const FINALE_FACTOR = 2;
 
 /**
- * Länge der Kette, wenn niemand vorzeitig fertig wird: die fünf längsten Mikro-Spiele des
- * Vorrats samt Bildwort und Auswertung. Mit genau fünf im Vorrat ist das jede Kette (Leerlauf
- * endet am Zeitlimit wie bei jedem Minispiel); wächst der Vorrat (CHAOS-113), ist es die
- * Obergrenze.
+ * Länge einer Kette, wenn niemand vorzeitig fertig wird: ihre Mikro-Spiele samt Bildwort und
+ * Auswertung. Je nach Ziehung verschieden lang (seit CHAOS-113 hat der Vorrat mehr als fünf).
  */
-export const CHAIN_MAX_MS =
-  CHAIN_LENGTH * (ANNOUNCE_S + RECAP_S) * 1000 +
-  MICRO_POOL.map((micro) => micro.info.durationMs)
-    .sort((a, b) => b - a)
-    .slice(0, CHAIN_LENGTH)
-    .reduce((sum, ms) => sum + ms, 0);
+export function chainMs(order: readonly MicroDefinition[]): number {
+  const extra = order.length * (ANNOUNCE_S + RECAP_S) * 1000;
+  return Math.round(order.reduce((sum, micro) => sum + micro.info.durationMs, extra));
+}
+
+const BY_LENGTH = [...MICRO_POOL].sort((a, b) => a.info.durationMs - b.info.durationMs);
+/** Längste mögliche Kette = Spielzeit im Steckbrief (Frist für Server und Host). */
+export const CHAIN_MAX_MS = chainMs(BY_LENGTH.slice(-CHAIN_LENGTH));
+/** Kürzeste mögliche Kette, in der niemand vorzeitig fertig wird. */
+export const CHAIN_MIN_MS = chainMs(BY_LENGTH.slice(0, CHAIN_LENGTH));
 
 export type ChainPhase = 'announce' | 'play' | 'recap';
 
@@ -62,11 +59,18 @@ export function drawChain(
   return order;
 }
 
-/** Punkte je Slot für ein Mikro-Ergebnis: Anzahl der strikt Schlechteren. */
+/** Punkte je Slot für ein Mikro-Ergebnis: Anzahl der klar Schlechteren (`photoFinish`). */
 export function microPoints(game: MicroGame): Map<Slot, number> {
   const scores = game.scores();
+  const margin = game.info.photoFinish ?? 0;
+  // Wer gar nichts geschafft hat, ist nie gleichauf mit jemandem, der etwas hat.
+  const behind = (other: number, score: number) =>
+    other < score && (other === 0 || score - other > margin);
   return new Map(
-    scores.map((entry) => [entry.slot, scores.filter((other) => other.score < entry.score).length]),
+    scores.map(({ slot, score }) => [
+      slot,
+      scores.filter((other) => behind(other.score, score)).length,
+    ]),
   );
 }
 
@@ -190,11 +194,12 @@ export class SchnellfeuerChain {
     const points = game ? microPoints(game) : new Map<Slot, number>();
     const factor = this.isFinale ? FINALE_FACTOR : 1;
     for (const [slot, value] of points) this.totals.add(slot, value * factor);
-    const ranked = game ? rankByScore(game.scores()) : [];
-    const anyScore = ranked.some((entry) => entry.score > 0);
-    this.lastWinners = anyScore
-      ? ranked.filter((entry) => entry.place === 1).map((entry) => entry.slot)
-      : [];
+    const scores = game?.scores() ?? [];
+    const best = Math.max(0, ...scores.map((entry) => entry.score));
+    const margin = micro.info.photoFinish ?? 0;
+    this.lastWinners = scores
+      .filter(({ score }) => score > 0 && score >= best - margin)
+      .map((entry) => entry.slot);
     for (const slot of this.lastWinners) this.wins.set(slot, (this.wins.get(slot) ?? 0) + 1);
     this.enter('recap');
     return { type: 'end', index: this.index, micro: micro.info.id, winners: this.lastWinners };

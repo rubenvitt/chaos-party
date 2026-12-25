@@ -48,3 +48,17 @@ Randbedingungen: PC-Host (Babylon) und nativer Apple-Host (TS-Kern in JavaScript
 **Warum ein Host-Hinweis statt Reihenfolge aus dem Seed?** Die Reihenfolge der Kette ließe sich aus dem Seed nachrechnen, der Zeitpunkt des Wechsels aber nicht: Ein Mikro-Spiel endet vorzeitig, sobald alle fertig sind (Wecker gehauen, Teller leer). Ein Controller, der nur die Uhr kennt, läge dann bis zu mehrere Sekunden daneben. Ein Hinweis kostet fünf kleine Host-Nachrichten je Kette und kommt im Bildwort an, also 1,3 s bevor die Knöpfe wirken.
 
 **Folgen.** Ältere Controller zeigen weiter die Vereinigung; ein älterer Server lehnt `minigame-cue` mit `bad-message` ab, das Spiel läuft trotzdem. Weitere Minispiele mit Abschnitten können `getCue` nutzen, ohne Protokoll oder Controller zu ändern. Ob das Bildwort am Handy beim Spielen hilft oder ablenkt, gehört zur Zwischenabnahme CHAOS-92 (Gerätecheckliste §48, SF9–SF10).
+
+## Nachtrag 2 (2026-12-25, CHAOS-113): Zehn Mikro-Spiele im Vorrat
+
+**Kontext.** Mit Welle 20 stehen zehn Mikro-Spiele im Vorrat, eine Kette spielt fünf davon. Die Länge einer Kette hängt jetzt davon ab, welche gezogen werden. Beim Nachstellen einer langsamen Leitung (`checks/latency.test.ts`, vorher ohne Schnellfeuer) fiel außerdem auf, dass schon die alten fünf darunter litten.
+
+**Entscheidung.**
+
+1. **Zwei Längen:** `CHAIN_MAX_MS` (die fünf längsten, 46,5 s) ist die Spielzeit im Steckbrief, `CHAIN_MIN_MS` (die fünf kürzesten, 42,5 s) die untere Grenze für einen Leerlauf. `chainMs(order)` rechnet die Länge einer gezogenen Kette. Der Vertragstest „Leerlauf endet am Zeitlimit“ nimmt nur für Schnellfeuer `CHAIN_MIN_MS` als untere Schranke; ein eigener Test prüft, dass ein Leerlauf genau `chainMs` dauert. Eine Kette endet also höchstens 4 s vor der Spielzeit.
+2. **Fotofinish:** `MicroInfo.photoFinish` nennt den Punkteabstand, bis zu dem zwei Personen als gleich gut gelten. Bei Wettläufen gegen die Uhr sind das 0,12 s (`PHOTO_FINISH`), beim Wecker 0,1 s. So entscheidet nicht die Leitung über den Platz.
+3. **Nur Stick:** Mikro-Spiele dürfen ohne A auskommen (Schlüsselloch, Butterseite, Schleife). Der Hinweis am Controller (Nachtrag 1) blendet A dann aus.
+4. **Aufteilung:** Je neues Mikro-Spiel eine Datei mit Regeln, Logik und Bot, gemeinsame Basis in `base.ts`, Ansichten in `views.ts` und `views2.ts`.
+5. **Bündel-Budget:** Der Ordner `schnellfeuer` enthält zehn Spiele und bekommt in `pnpm check:bundle` ein eigenes Budget von 56 KiB (vorher 40 KiB, jetzt rund 50 KiB). Kern- und Gesamtbudget aus ADR-019 bleiben gleich.
+
+**Folgen.** Ein weiteres Mikro-Spiel braucht weiterhin nur Eintrag in `MICRO_POOL` und `MICRO_VIEWS`. Ändert es die längsten fünf, müssen `durationMs` in `info.ts` und `RAPID_FIRE_SPEC` in game-core folgen; Tests vergleichen beide.

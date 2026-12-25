@@ -38,7 +38,15 @@ export interface MicroInfo {
   readonly durationMs: number;
   /** Was das Mikro-Spiel braucht; die Kette bietet die Vereinigung an. */
   readonly controls: MinigameControls;
+  /**
+   * Fotofinish: Wer höchstens so viele Punkte hinter jemandem liegt, gilt als gleichauf. Für
+   * Spiele, in denen allein das Tempo zählt: Darunter entschiede oft nur die Funkverbindung.
+   */
+  readonly photoFinish?: number;
 }
+
+/** 0,12 s Rückstand in Spielen, die nach `finishScore` werten (100 Punkte je Sekunde). */
+export const PHOTO_FINISH = 12;
 
 /** Laufendes Mikro-Spiel (rein, feste Schritte wie jedes Minispiel). */
 export interface MicroGame {

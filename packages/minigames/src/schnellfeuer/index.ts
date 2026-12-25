@@ -18,7 +18,8 @@ import type * as Sdk from '@chaos-party/minigame-sdk/babylon';
 import { SchnellfeuerBot } from './bot.ts';
 import { SchnellfeuerChain, type ChainEvent } from './chain.ts';
 import { SCHNELLFEUER_INFO as INFO } from './info.ts';
-import { MICRO_VIEWS, type LaneSpot, type MicroView } from './views.ts';
+import type { LaneSpot, MicroView } from './viewKit.ts';
+import { MICRO_VIEWS } from './views.ts';
 
 const LANE_WIDTH = 2.6;
 /**

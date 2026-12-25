@@ -52,6 +52,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 19 „Gemeinsam gegen das Chaos“** (CHAOS-112, 2026-12-25): MG-181 … MG-187, MG-189, MG-190 und die Nachschub-Skizze MG-226 sind in der Rotation. MG-188 ist als Dublette verworfen. Damit hat jede Skizze aus Abschnitt 19 einen Endstatus. Alle zehn haben ein gemeinsames Ziel mit drei Stufen, das die Münzen für alle bestimmt, und eine eigene Wertung für den Platz. Wer nichts tut, bekommt höchstens die Hälfte der Münzen. Geschärfte Regeln und Zahlen: EXP-070.
 
+**Welle 20 „Mikro-Spiele“** (CHAOS-113, 2026-12-25): MG-191, MG-195, MG-198, MG-199 und MG-200 sind im Vorrat von Schnellfeuer, MG-192, MG-193, MG-194, MG-196 und MG-197 waren es schon (CHAOS-90). Damit hat jede Skizze aus Abschnitt 20 einen Endstatus, keine ist verworfen. Aus zehn Mikro-Spielen zieht jede Kette fünf. Regeln und Zahlen: EXP-071.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -375,20 +377,20 @@ Alle spielen gemeinsam gegen das Spiel, gewertet wird trotzdem einzeln (Anteil a
 
 ## 20. Mikro-Spiele (`Mikro`, 5–8 s, Schnellfeuer-Kette)
 
-Eigene Mechanik (README §7): Fünf Mikro-Spiele am Stück ersetzen das Minispiel einer Runde. Eigener Vorrat, zählt nicht zu den ~200 vollen Minispielen. Schnellfeuer-Ablauf seit `CHAOS-90` (ADR-024). Umgesetzt: MG-192, MG-193, MG-194, MG-196, MG-197 (`packages/minigames/src/schnellfeuer/micros.ts`); offen für `CHAOS-113`: MG-191, MG-195, MG-198 … MG-200.
+Eigene Mechanik (README §7): Fünf Mikro-Spiele am Stück ersetzen das Minispiel einer Runde. Eigener Vorrat, zählt nicht zu den ~200 vollen Minispielen. Schnellfeuer-Ablauf seit `CHAOS-90` (ADR-024). Alle zehn sind umgesetzt (`packages/minigames/src/schnellfeuer`, CHAOS-90 und CHAOS-113), jede Kette zieht fünf davon.
 
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
-| MG-191 | Nicht niesen! | Ar | A | Eine Feder kitzelt; A erst beim Taschentuch. | Wer zu früh drückt, niest allen ins Gesicht. |
-| MG-192 | Kerze auspusten | Ar | A | Eine Kerze mit genau drei Pustern auspusten. | Der Docht flackert zurück. |
-| MG-193 | Kuchen teilen | Ar | SA | Mit einem geraden Schnitt den Kuchen halbieren. | Punkte nach Gleichheit der Hälften. |
-| MG-194 | Fliege fangen | Ar | SA | Eine Fliege mit der Hand fangen. | Die Fliege macht Haken. |
-| MG-195 | Schlüsselloch | Ar | S | Den Schlüssel ins wackelnde Schloss stecken. | Die Tür schwingt. |
-| MG-196 | Wecker aus | Ar | A | Den Wecker beim Klingeln ausschlagen. | Drei Wecker, nur einer klingelt. |
-| MG-197 | Spaghetti schlürfen | Ar | A | Eine Nudel in 5 s aufschlürfen. | Die Soße spritzt beim Hämmern. |
-| MG-198 | Butterseite | Ar | S | Das fallende Brot so drehen, dass die Butter oben landet. | Die Katze schnappt mit. |
-| MG-199 | Schleife binden | Ar | S | Mit Stick-Kreisen eine Schleife binden. | Die Schnürsenkel sind unterschiedlich lang. |
-| MG-200 | Cheese! | Ar | A | Beim Blitz lächeln (A). | Der Fotograf täuscht zweimal an. |
+| MG-191 | Nicht niesen! | Ar | A | Etwas nach dem anderen kitzelt unter der Nase. A nur beim Taschentuch. | Wer bei Feder, Pfeffer oder Blume drückt, niest und macht die anderen kurz nass. · **Schnellfeuer** (`niesen`, CHAOS-113, EXP-071) |
+| MG-192 | Kerze auspusten | Ar | A | Eine Kerze mit genau drei Pustern auspusten. | Der Docht flackert zurück. · **Schnellfeuer** (`kerze`, CHAOS-90, EXP-041) |
+| MG-193 | Kuchen teilen | Ar | SA | Mit einem geraden Schnitt den Kuchen halbieren. | Punkte nach Gleichheit der Hälften. · **Schnellfeuer** (`kuchen`, CHAOS-90, EXP-041) |
+| MG-194 | Fliege fangen | Ar | SA | Eine Fliege mit der Hand fangen. | Die Fliege macht Haken. · **Schnellfeuer** (`fliege`, CHAOS-90, EXP-041) |
+| MG-195 | Schlüsselloch | Ar | S | Den Schlüssel mit dem Stick ins Schloss der schwingenden Tür stecken, zwei Türen hintereinander. | Wer blind geradeaus stößt, prallt ab. Erst neben die Mitte zielen, dann im Schwung treffen. · **Schnellfeuer** (`schluessel`, CHAOS-113, EXP-071) |
+| MG-196 | Wecker aus | Ar | A | Den Wecker beim Klingeln ausschlagen. | Drei Wecker, nur einer klingelt. · **Schnellfeuer** (`wecker`, CHAOS-90, EXP-041) |
+| MG-197 | Spaghetti schlürfen | Ar | A | Eine Nudel in 5 s aufschlürfen. | Die Soße spritzt beim Hämmern. · **Schnellfeuer** (`spaghetti`, CHAOS-90, EXP-041) |
+| MG-198 | Butterseite | Ar | S | Drei fallende Brote so drehen, dass die Butter oben landet. | Das Brot kippt von selbst zur Butterseite. Die Katze schnappt nur nach Broten, die schon gut liegen. · **Schnellfeuer** (`butterseite`, CHAOS-113, EXP-071) |
+| MG-199 | Schleife binden | Ar | S | Rechtsherum kurbeln zieht den rechten Schnürsenkel, linksherum den linken. | Beide sind unterschiedlich lang. Wer zu weit kurbelt, macht einen Knoten. · **Schnellfeuer** (`schleife`, CHAOS-113, EXP-071) |
+| MG-200 | Cheese! | Ar | A | Beim Blitz lächeln. Das Blitzlicht lädt sichtbar auf. | Zweimal täuscht der Fotograf nur an, und ein Lächeln wird schnell zur Grimasse. · **Schnellfeuer** (`cheese`, CHAOS-113, EXP-071) |
 
 ---
 

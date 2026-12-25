@@ -15,7 +15,7 @@ const SPECS: readonly MinigameSpec[] = [
   { id: 'wackel-floss', playMs: 30_000, scoring: 'higher', family: 'balance' },
   { id: 'zeit-zocker', playMs: 25_000, scoring: 'higher', family: 'balance' },
 ];
-const RAPID: MinigameSpec = { id: 'schnellfeuer', playMs: 42_500, scoring: 'higher' };
+const RAPID: MinigameSpec = { id: 'schnellfeuer', playMs: 46_500, scoring: 'higher' };
 
 interface Options {
   readonly seed?: number;

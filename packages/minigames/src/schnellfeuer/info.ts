@@ -15,9 +15,10 @@ export const SCHNELLFEUER_INFO: MinigameInfo = {
     'Vor jedem steht groß ein Wort. Mach einfach, was da steht!',
     'Du musst nicht immer gewinnen, jeder gute Platz bringt Punkte.',
   ],
+  // Die Vereinigung aller Mikro-Spiele; je Abschnitt zeigt der Controller nur, was es braucht.
   controls: { joystick: 'Zielen', a: 'Los!', b: null },
   // = `CHAIN_MAX_MS` (`chain.ts`), als Zahl: Steckbriefe laden keinen Code (CHAOS-258).
-  durationMs: 42_500,
+  durationMs: 46_500,
   physics: false,
   scoring: 'higher',
   scoreUnit: 'Punkte',

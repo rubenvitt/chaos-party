@@ -14,9 +14,22 @@ import { getMinigameModule } from '../index.ts';
 import { checkFairness, measureFairness } from '../checks/fairness.ts';
 import { SCHNELLFEUER_BOT_ADAPTER, SCHNELLFEUER_FAIRNESS } from './bot.ts';
 import { SCHNELLFEUER_INFO } from './info.ts';
-import { ANNOUNCE_S, CHAIN_LENGTH, CHAIN_MAX_MS, drawChain, SchnellfeuerChain } from './chain.ts';
+import { BUTTERSEITE, BUTTERSEITE_RULES } from './butterseite.ts';
+import {
+  ANNOUNCE_S,
+  CHAIN_LENGTH,
+  CHAIN_MAX_MS,
+  CHAIN_MIN_MS,
+  chainMs,
+  drawChain,
+  SchnellfeuerChain,
+} from './chain.ts';
+import { CHEESE } from './cheese.ts';
 import { checkMicroInfo, type MicroGame } from './micro.ts';
 import { KUCHEN, MICRO_POOL, SPAGHETTI, WECKER, WeckerGame } from './micros.ts';
+import { NIESEN, NIESEN_RULES } from './niesen.ts';
+import { SCHLEIFE, SCHLEIFE_RULES } from './schleife.ts';
+import { SCHLUESSEL } from './schluessel.ts';
 import { MICRO_VIEWS } from './views.ts';
 
 const STEP = 1 / 60;
@@ -49,11 +62,26 @@ describe('Mikro-Vorrat – Vertrag', () => {
 
   it('jedes Mikro-Spiel endet ohne Eingaben nach seiner Zeit, ohne Punkte', () => {
     for (const micro of MICRO_POOL) {
-      const game = micro.create([1, 2, 3], createMinigameRng(4));
-      run(game);
-      expect(game.finished).toBe(true);
-      expect(game.time).toBeLessThanOrEqual(micro.info.durationMs / 1000 + STEP);
-      expect(game.scores().every((entry) => entry.score === 0)).toBe(true);
+      for (let seed = 1; seed <= 30; seed++) {
+        const game = micro.create([1, 2, 3], createMinigameRng(seed));
+        run(game);
+        expect(game.finished).toBe(true);
+        expect(game.time).toBeLessThanOrEqual(micro.info.durationMs / 1000 + STEP);
+        expect(game.scores().every((entry) => entry.score === 0)).toBe(true);
+      }
+    }
+  });
+
+  it('kurze Zustände passen in den HUD (≤ 16 Zeichen), auch im Gewusel', () => {
+    for (const micro of MICRO_POOL) {
+      const rng = createMinigameRng(9);
+      run(micro.create([1, 2], createMinigameRng(5)), (game) => {
+        if (rng.next() < 0.1) game.press(1, 'a');
+        if (rng.next() < 0.1) game.stick(2, rng.next() * 2 - 1, rng.next() * 2 - 1);
+        for (const slot of [1, 2] as const) {
+          expect(game.status(slot)?.length ?? 0).toBeLessThanOrEqual(16);
+        }
+      });
     }
   });
 });
@@ -102,6 +130,103 @@ describe('Mikro-Spiele – Regeln', () => {
     expect(game.accuracy(2)).not.toBeNull();
     expect(game.finished).toBe(true);
   });
+
+  it('Nicht niesen: nur das Taschentuch zählt, ein Nieser trifft alle anderen kurz', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const { things } = NIESEN.create([1], createMinigameRng(seed));
+      const spots = things.flatMap((thing, index) => (thing === 'taschentuch' ? [index] : []));
+      expect(spots).toHaveLength(NIESEN_RULES.tissues);
+      expect(spots[0]).toBeGreaterThan(0);
+      expect(spots.every((spot, n) => n === 0 || spot - (spots[n - 1] ?? 0) >= 2)).toBe(true);
+    }
+    const game = NIESEN.create([1, 2, 3], createMinigameRng(2));
+    let splashed = false;
+    run(game, () => {
+      const thing = game.things[game.shown()];
+      if (thing === 'taschentuch') game.press(1, 'a');
+      if (thing === undefined || splashed) return;
+      if (thing !== 'taschentuch') {
+        game.press(2, 'a');
+        splashed = true;
+        expect(game.sneezing(2)).toBe(true);
+        expect([game.wet(1), game.wet(3)]).toEqual([true, true]);
+      }
+    });
+    expect(game.noses.get(1)?.hits).toBe(NIESEN_RULES.tissues);
+    expect(game.scores().map(({ score }) => score > 0)).toEqual([true, false, false]);
+  });
+
+  it('Schlüsselloch: treffen öffnet, daneben klemmt, blind geradeaus öffnet nie', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const game = SCHLUESSEL.create([1, 2], createMinigameRng(seed));
+      run(game, () => {
+        const lane = game.lanes.get(1);
+        if (!lane) return;
+        const diff = game.lockAt(1, game.time) - lane.x;
+        game.stick(1, diff * 12, Math.abs(diff) < 0.08 || lane.y < 0.4 ? 1 : 0);
+        game.stick(2, 0, 1);
+      });
+      expect(game.status(1)).toBe('offen!');
+      expect(game.lanes.get(2)).toMatchObject({ opened: 0 });
+      expect(game.lanes.get(2)?.misses).toBeGreaterThan(2);
+    }
+  });
+
+  it('Butterseite: Gegenhalten landet oben, die Katze schlägt nur nach Butter', () => {
+    let hits = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      const game = BUTTERSEITE.create([1, 2], createMinigameRng(seed));
+      run(game, () => {
+        const bread = game.breads.get(1);
+        if (!bread) return;
+        game.stick(1, -(bread.angle * 2 + bread.spin * 0.5), 0);
+        if (bread.catHit) hits++;
+        expect(game.breads.get(2)?.catHit).toBe(false);
+      });
+      const [one, two] = game.scores();
+      expect(one?.score).toBeGreaterThan(BUTTERSEITE_RULES.slices * 85);
+      expect(two?.score).toBe(0);
+    }
+    expect(hits).toBeGreaterThan(0);
+  });
+
+  it('Schleife: Richtung wählt den Schnürsenkel, stures Weiterkurbeln macht Knoten', () => {
+    const game = SCHLEIFE.create([1, 2], createMinigameRng(6));
+    expect(game.need.left + game.need.right).toBeCloseTo(SCHLEIFE_RULES.turns);
+    let angle = 0;
+    run(game, () => {
+      angle += (game.progress(1, 'right') < 1 ? 1 : -1) * 0.2;
+      game.stick(1, Math.sin(angle), Math.cos(angle));
+      const same = game.time * 12;
+      game.stick(2, Math.sin(same), Math.cos(same));
+    });
+    expect(game.status(1)).toBe('gebunden!');
+    expect(game.shoes.get(1)?.knots).toBe(0);
+    expect(game.shoes.get(2)?.knots).toBeGreaterThan(0);
+    expect(game.progress(2, 'left')).toBe(0);
+  });
+
+  it('Cheese: zwei Finten, zum Schluss ein Blitz; frisches Lächeln schlägt müdes', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const { raises, info } = CHEESE.create([1], createMinigameRng(seed));
+      expect(raises.filter(({ flash }) => flash)).toHaveLength(2);
+      expect(raises).toHaveLength(4);
+      expect(raises.at(-1)?.flash).toBe(true);
+      expect((raises.at(-1)?.endAt ?? 99) + 0.3).toBeCloseTo(info.durationMs / 1000);
+    }
+    const game = CHEESE.create([1, 2, 3], createMinigameRng(3));
+    run(game, () => {
+      const left = game.raise?.flash ? game.raise.endAt - game.time : Infinity;
+      if (left < 0.1 && !game.smiling(1)) game.press(1, 'a');
+      if (left < 0.6 && !game.smiling(2)) game.press(2, 'a');
+      // Dauerdrücken ermüdet: nach dem ersten Lächeln kommt keins mehr.
+      game.press(3, 'a');
+    });
+    const [fresh, tired, masher] = game.scores();
+    expect(fresh?.score).toBeGreaterThan(tired?.score ?? 0);
+    expect(tired?.score).toBeGreaterThan(0);
+    expect(masher?.score).toBe(0);
+  });
 });
 
 describe('Schnellfeuer-Kette', () => {
@@ -137,6 +262,26 @@ describe('Schnellfeuer-Kette', () => {
     expect(chain.time * 1000).toBeLessThanOrEqual(CHAIN_MAX_MS);
     // Der Steckbrief nennt die Länge als Zahl (CHAOS-258).
     expect(SCHNELLFEUER_INFO.durationMs).toBe(CHAIN_MAX_MS);
+  });
+
+  it('Leerlauf dauert genau so lang wie die gezogene Kette, nie länger als der Steckbrief', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const chain = new SchnellfeuerChain([1, 2], createMinigameRng(seed), CHAIN_MAX_MS);
+      const planned = chainMs(chain.order);
+      while (!chain.finished) chain.step(STEP);
+      expect(chain.time * 1000).toBeLessThanOrEqual(planned + 100);
+      expect(chain.time * 1000).toBeGreaterThan(planned - 100);
+      expect(planned).toBeGreaterThanOrEqual(CHAIN_MIN_MS);
+      expect(planned).toBeLessThanOrEqual(CHAIN_MAX_MS);
+    }
+  });
+
+  it('jedes Mikro-Spiel des Vorrats kommt in der Ziehung vor', () => {
+    const drawn = new Set<string>();
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const micro of drawChain(createMinigameRng(seed))) drawn.add(micro.info.id);
+    }
+    expect(drawn.size).toBe(MICRO_POOL.length);
   });
 
   it('Controller-Hinweis wechselt mit dem Bildwort und bleibt bis zum nächsten (CHAOS-231)', () => {

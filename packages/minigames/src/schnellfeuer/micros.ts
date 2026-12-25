@@ -1,8 +1,8 @@
 /**
- * Der erste Mikro-Vorrat für Schnellfeuer (CHAOS-90): fünf Skizzen aus Familie 20 mit je
+ * Der Mikro-Vorrat für Schnellfeuer. Hier stehen die ersten fünf (CHAOS-90): fünf Skizzen aus Familie 20 mit je
  * anderem Kernverb (reagieren, pumpen, timen, fangen, schätzen). Jede Person hat ihre eigene
- * Bahn mit eigenem Gegenstand; alle bekommen dieselben Zufallswerte (fair). Die übrigen
- * Skizzen MG-191, -195, -198 … -200 baut die Familien-Welle CHAOS-113.
+ * Bahn mit eigenem Gegenstand; alle bekommen dieselben Zufallswerte (fair). Die
+ * übrigen fünf (CHAOS-113) haben je eine eigene Datei; `MICRO_POOL` am Ende sammelt alle zehn.
  *
  * Rein: Logik und Bot je Mikro-Spiel. Die Ansicht liegt in `views.ts`.
  */
@@ -14,56 +14,19 @@ import {
   type BotProfile,
 } from '@chaos-party/minigame-kit';
 import { createMinigameRng, type MinigameRng, type Slot } from '@chaos-party/minigame-sdk';
-import { EPS, perSlot, type MicroDefinition, type MicroGame, type MicroInfo } from './micro.ts';
-
-/** Gemeinsamer Rahmen: Uhr, Teilnehmer, Ende. */
-abstract class BaseMicro implements MicroGame {
-  time = 0;
-  protected readonly limitS: number;
-
-  constructor(
-    readonly info: MicroInfo,
-    readonly slots: readonly Slot[],
-  ) {
-    this.limitS = info.durationMs / 1000;
-  }
-
-  get finished(): boolean {
-    return this.time >= this.limitS - EPS || this.slots.every((slot) => this.done(slot));
-  }
-
-  get remainingS(): number {
-    return Math.max(0, this.limitS - this.time);
-  }
-
-  /** Letzter Stick je Slot (Mikro-Spiele ohne Stick lesen ihn nicht). */
-  protected readonly sticks = new Map<Slot, { x: number; y: number }>();
-
-  step(dt: number): void {
-    if (this.finished) return;
-    this.time += dt;
-    this.advance?.(dt);
-  }
-
-  stick(slot: Slot, x: number, y: number): void {
-    this.sticks.set(slot, { x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) });
-  }
-
-  /** Punkte für „fertig nach t s“: früher ist mehr (über allen Teilpunkten). */
-  protected finishScore(at: number): number {
-    return 1000 + Math.round((this.limitS - at) * 100);
-  }
-
-  /** Zeit lassen (Fliege, Messer); Mikro-Spiele ohne Bewegung brauchen es nicht. */
-  protected advance?(dt: number): void;
-  abstract press(slot: Slot, button: 'a' | 'b'): void;
-  abstract done(slot: Slot): boolean;
-  abstract scores(): { slot: Slot; score: number }[];
-  abstract status(slot: Slot): string | undefined;
-}
-
-/** Bot-Hilfe: einmal drücken. */
-const PRESS_A: BotAction = { press: ['a'] };
+import { BaseMicro, clamp1, PRESS_A } from './base.ts';
+import { BUTTERSEITE } from './butterseite.ts';
+import { CHEESE } from './cheese.ts';
+import {
+  perSlot,
+  PHOTO_FINISH,
+  type MicroDefinition,
+  type MicroGame,
+  type MicroInfo,
+} from './micro.ts';
+import { NIESEN } from './niesen.ts';
+import { SCHLEIFE } from './schleife.ts';
+import { SCHLUESSEL } from './schluessel.ts';
 
 // ---------------------------------------------------------------------------------------------
 // MG-196 Wecker aus: beim Klingeln draufhauen. Vorher zuckt der Wecker einmal (Finte).
@@ -73,6 +36,8 @@ export const WECKER_INFO: MicroInfo = {
   sketch: 'MG-196',
   title: 'Wecker aus',
   word: 'HAUEN!',
+  /** 0,1 s Reaktion (hier 1000 Punkte je Sekunde). */
+  photoFinish: 100,
   icon: '⏰',
   durationMs: 6_000,
   controls: { joystick: null, a: 'Hauen', b: null },
@@ -173,6 +138,7 @@ export const SPAGHETTI_INFO: MicroInfo = {
   sketch: 'MG-197',
   title: 'Spaghetti schlürfen',
   word: 'SCHLÜRFEN!',
+  photoFinish: PHOTO_FINISH,
   icon: '🍝',
   durationMs: 5_000,
   controls: { joystick: null, a: 'Schlürfen', b: null },
@@ -289,6 +255,7 @@ export const KERZE_INFO: MicroInfo = {
   sketch: 'MG-192',
   title: 'Kerze auspusten',
   word: 'PUSTEN!',
+  photoFinish: PHOTO_FINISH,
   icon: '🕯️',
   durationMs: 7_000,
   controls: { joystick: null, a: 'Pusten', b: null },
@@ -417,10 +384,12 @@ export const FLIEGE_INFO: MicroInfo = {
 
 export const FLIEGE_RULES = {
   /** Feld je Bahn: u, v in [-1, 1]. */
-  handSpeed: 2.4,
+  handSpeed: 3,
   flySpeed: 1.25,
   catchRadius: 0.3,
-  cooldownS: 0.45,
+  cooldownS: 0.7,
+  /** Schnappen gilt auch, wenn die Hand so viele Schritte vorher noch richtig lag (Funk, CHAOS-113). */
+  graceSteps: 7,
 } as const;
 
 export interface FlyLane {
@@ -436,6 +405,8 @@ export interface FlyLane {
   readyAt: number;
   caught: number;
   missed: number;
+  /** Abstand Hand–Fliege in den letzten Schritten. */
+  recent: number[];
   readonly rng: MinigameRng;
 }
 
@@ -460,6 +431,7 @@ export class FliegeGame extends BaseMicro {
         readyAt: 0,
         caught: 0,
         missed: 0,
+        recent: [],
         rng: laneRng,
       };
       respawnFly(lane, 0);
@@ -479,7 +451,8 @@ export class FliegeGame extends BaseMicro {
     const lane = this.lanes.get(slot);
     if (button !== 'a' || !lane || this.finished || this.time < lane.readyAt) return;
     lane.readyAt = this.time + FLIEGE_RULES.cooldownS;
-    if (Math.hypot(lane.fx - lane.hx, lane.fy - lane.hy) <= FLIEGE_RULES.catchRadius) {
+    const gap = Math.hypot(lane.fx - lane.hx, lane.fy - lane.hy);
+    if (Math.min(gap, ...lane.recent) <= FLIEGE_RULES.catchRadius) {
       lane.caught++;
       respawnFly(lane, this.time);
     } else {
@@ -500,6 +473,8 @@ export class FliegeGame extends BaseMicro {
       if (Math.abs(lane.fy) > 0.9) lane.vy = -Math.sign(lane.fy) * Math.abs(lane.vy);
       lane.fx = Math.max(-0.95, Math.min(0.95, lane.fx));
       lane.fy = Math.max(-0.95, Math.min(0.95, lane.fy));
+      lane.recent.push(Math.hypot(lane.fx - lane.hx, lane.fy - lane.hy));
+      if (lane.recent.length > FLIEGE_RULES.graceSteps) lane.recent.shift();
     }
   }
 
@@ -517,11 +492,8 @@ export class FliegeGame extends BaseMicro {
   }
 }
 
-function clamp1(value: number): number {
-  return Math.max(-1, Math.min(1, value));
-}
-
 function respawnFly(lane: FlyLane, now: number): void {
+  lane.recent = [];
   lane.fx = lane.rng.next() * 1.6 - 0.8;
   lane.fy = lane.rng.next() * 1.2 - 0.2;
   turnFly(lane, now);
@@ -558,11 +530,14 @@ class FliegeBot {
     const dx = this.aimX - lane.hx;
     const dy = this.aimY - lane.hy;
     const distance = Math.hypot(dx, dy);
-    const stick =
-      distance < 0.05 ? { x: 0, y: 0 } : noisyStick(Math.atan2(dy, dx), this.profile, this.rng);
+    // Nah dran lenkt er sanfter; mit vollem Ausschlag pendelte er über langsamem Funk hin und her.
+    const aim = noisyStick(Math.atan2(dy, dx), this.profile, this.rng);
+    const pull = distance < 0.05 ? 0 : Math.min(1, distance * 3);
+    const stick = { x: aim.x * pull, y: aim.y * pull };
     const real = Math.hypot(lane.fx - lane.hx, lane.fy - lane.hy);
     const eager = this.rng.next() < this.profile.falseStart * 0.2;
-    const snap = game.time >= lane.readyAt && (real < 0.22 || (eager && real < 0.5));
+    // Drückt schon kurz, bevor die Hand wieder bereit ist, wie Menschen auch (zu früh zählt nicht).
+    const snap = game.time >= lane.readyAt - 0.12 && (real < 0.22 || (eager && real < 0.5));
     if (snap && this.rng.next() < this.profile.lapse) return { stick };
     return snap ? { stick, press: ['a'] } : { stick };
   }
@@ -697,7 +672,18 @@ export const KUCHEN: MicroDefinition<KuchenGame> = {
 };
 
 /** Der Mikro-Vorrat (Reihenfolge egal; die Kette mischt per Seed). */
-export const MICRO_POOL: readonly MicroDefinition[] = [WECKER, SPAGHETTI, KERZE, FLIEGE, KUCHEN];
+export const MICRO_POOL: readonly MicroDefinition[] = [
+  WECKER,
+  SPAGHETTI,
+  KERZE,
+  FLIEGE,
+  KUCHEN,
+  NIESEN,
+  SCHLUESSEL,
+  BUTTERSEITE,
+  SCHLEIFE,
+  CHEESE,
+];
 
 export function getMicro(id: string): MicroDefinition | undefined {
   return MICRO_POOL.find((micro) => micro.info.id === id);

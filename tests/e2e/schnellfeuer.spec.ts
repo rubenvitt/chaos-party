@@ -6,8 +6,8 @@
  *   Standard-Auslöser „Ereignis, sonst Finale“ landet bei einer Runde ebenso dort).
  * - Host im Testmodus (`?test=1`): Die Bühne rechnet nur auf `__chaosMinigame.step(n)`.
  *
- * Abgedeckt: Anleitung von Schnellfeuer → Bildwort des ersten Mikro-Spiels → A vom iPhone kommt an
- * → alle fünf Mikro-Spiele durchgerechnet → Ergebnis vom Host gesendet und vom Server angenommen
+ * Abgedeckt: Anleitung von Schnellfeuer → Bildwort des ersten Mikro-Spiels → eine Eingabe vom iPhone
+ * kommt an → alle fünf Mikro-Spiele durchgerechnet → Ergebnis vom Host gesendet und vom Server angenommen
  * (Plätze für alle, Münzen verteilt) → Finale. CHAOS-231: Das iPhone zeigt dabei je Mikro-Spiel
  * dasselbe Bildwort wie der Host und nur dessen Bedienung (Stick nur, wo das Mikro-Spiel ihn braucht).
  *
@@ -21,6 +21,7 @@ import { MICRO_POOL } from '../../packages/minigames/src/schnellfeuer/micros.ts'
 import type {} from '../../apps/host/src/minigame/testHook.ts';
 import { LobbyBot } from './fixtures/lobbyBot.ts';
 import { collectProblems, expectNoProblems } from './fixtures/pages.ts';
+import { centerOf, TouchScreen } from './fixtures/touch.ts';
 import { startChaosServer, type RunningServer } from './fixtures/server.ts';
 import { expect, test as base } from './fixtures/test.ts';
 
@@ -102,7 +103,9 @@ async function expectPhoneCue(host: Page, phone: Page, index: number): Promise<v
     'data-stick',
     micro.info.controls.joystick ? 'true' : 'false',
   );
-  await expect(phone.getByTestId('button-a')).toContainText(micro.info.controls.a ?? '');
+  const buttonA = phone.getByTestId('button-a');
+  if (micro.info.controls.a === null) await expect(buttonA).toHaveCount(0);
+  else await expect(buttonA).toContainText(micro.info.controls.a);
 }
 
 /**
@@ -164,7 +167,7 @@ test.describe('Schnellfeuer: fünf Mikro-Spiele als eigene Rundenart', () => {
       await expect(button).toHaveAttribute('data-armed', 'true');
       await button.tap();
 
-      // Spiel: Bildwort des ersten Mikro-Spiels, dann A vom iPhone.
+      // Spiel: Bildwort des ersten Mikro-Spiels, dann eine Eingabe vom iPhone.
       await expect(host.getByTestId('minigame-screen')).toHaveAttribute('data-stage', 'play', {
         timeout: 20_000,
       });
@@ -179,8 +182,16 @@ test.describe('Schnellfeuer: fünf Mikro-Spiele als eigene Rundenart', () => {
       expect(await host.evaluate(() => window.__chaosMinigame?.hud()?.banner)).toMatch(
         /^\S+ [A-ZÄÖÜ]+!/,
       );
-      await expect(phone.getByTestId('button-a')).toBeVisible();
-      await phone.getByTestId('button-a').tap();
+      // Manche Mikro-Spiele haben nur den Stick (CHAOS-113), dann zählt dessen Bewegung.
+      if ((await phone.getByTestId('play-panel').getAttribute('data-stick')) === 'true') {
+        const touch = await TouchScreen.create(phone);
+        const stick = await centerOf(phone.getByTestId('joystick'));
+        await touch.down(1, stick);
+        await touch.move(1, { x: stick.x + 60, y: stick.y }, 6);
+        await touch.upAll();
+      } else {
+        await phone.getByTestId('button-a').tap();
+      }
       await host.waitForFunction(() => (window.__chaosMinigame?.networkInputs?.[1] ?? 0) >= 2);
 
       // Jedes weitere Bildwort erscheint auch am iPhone, mit nur seiner Bedienung (CHAOS-231).
