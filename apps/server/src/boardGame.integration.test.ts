@@ -211,7 +211,8 @@ function expectedWinners(
   scoring: 'higher' | 'lower',
   players: number,
 ): number[] {
-  if (!teams) return [scoring === 'higher' ? players : 1];
+  // Koop (CHAOS-112): ein Team, aber einzeln gewertet.
+  if (!teams || teams.length === 1) return [scoring === 'higher' ? players : 1];
   const means = teams.map((team) => team.reduce((sum, slot) => sum + slot, 0) / team.length);
   const best = scoring === 'higher' ? Math.max(...means) : Math.min(...means);
   return teams.flatMap((team, i) => (means[i] === best ? [...team] : [])).sort();

@@ -4343,3 +4343,64 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 198 bis 324 Zeichenaufrufe (Median) bei 119 bis 235 ms je Bild, alle unter dem Richtwert von etwa 380. Am meisten braucht die Eimerkette. Podest, der Weg aus der Lobby aufs Brett und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (Wechsel im Median 0,27 s, einmal 2,3 s), ähnlich wie schon in EXP-062 bis EXP-068. Das Brett lag mit 263 Zeichenaufrufen innerhalb seiner Grenze. Bildrate auf echter GPU: offen (Gerätecheckliste §75).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 190 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §75).
+
+## EXP-070: Familien-Welle 19 „Gemeinsam gegen das Chaos“ – zehn Minispiele (2026-12-25, CHAOS-112)
+
+**Hypothese / gewünschtes Spielerlebnis:** Alle ziehen am selben Strang, und trotzdem schielt jede Person auf die eigenen Punkte. In jedem Spiel soll es einen Moment geben, in dem man sich entscheidet: Hilft das uns, oder hilft es mir? Wer sich nur bedient, gewinnt vielleicht den ersten Platz, aber von einer kleineren Beute.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen. Alle zusammen erreichen eine Stufe von 0 bis 3 (Ziele je Personenzahl), sie bestimmt die Münzen für alle. Die eigenen Punkte bestimmen nur den Platz.
+
+| Spiel | Das hilft allen | Das hilft vor allem dir |
+| --- | --- | --- |
+| Arche zimmern | große Lecks stopfen | kleine Lecks, dort kommen die Punkte schneller |
+| Sandburg-Flut | die eigene Mauer hoch bauen, ohne Graben | der Graben schickt die Welle zur höchsten Mauer der anderen |
+| Ameisen-Picknick | Essen zurück auf die Decke tragen | Essen naschen |
+| Wäsche vorm Gewitter | rechts zuerst, bevor es nass wird | kurze Wege am Korb, nasse Wäsche |
+| Schafe ins Gatter | langsam gehen, Herde beisammen halten | Schafe auf dem letzten Stück übernehmen |
+| Ballon am Seil | den Ballon über dem Kreis ruhig halten | ihn zum eigenen Zeichen ziehen |
+| Weichensteller | fremde Züge und den goldenen Zug durchlassen | den goldenen Zug selbst einfahren lassen |
+| Hängebrücke | früh bremsen, damit es ruhig bleibt | warten, bis es wild wird, dann bringt Bremsen mehr |
+| Wurm-Fütterung | sofort füttern, wenn er hungrig ist | auf drei passende Früchte sparen |
+| Raketenstart | sicher früh ziehen | so knapp wie möglich ziehen |
+
+**Objektive Messgrößen:** Mittlere Stufe zu zweit, zu dritt und zu viert, mit Neulingen und mit Profis, Verteilung der Stufen, Münzen einer untätigen Person und sturer Strategien im Verhältnis zum normalen Mitspielen, langsame Leitung (`checks/coopFairness.ts`), dazu alle Werte der Einzelwertung (`checks/fairness.ts`), jeweils 200 Seeds je Tisch, KI-Stufen im echten Modul (120 Seeds mittel, 60 Seeds schwer), Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `KOOP_SEEDS=200 …` (siehe `checks/coop.test.ts`). Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung):
+
+| Spiel | Stufe zu zweit / dritt / viert | Stufe 0 / 1 / 2 / 3 zu viert | Neulinge / Profis | Eine Person untätig: Münzen / Stufe | Eindringling max. (Münzen) | Langsame Leitung | Gleichst. | Abstand 1–2 | Wechsel | Siege Neuling / Profi | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-181 Arche zimmern | 2,5 / 2,4 / 2,4 | 0 % / 6 % / 49 % / 45 % | 1,8 / 2,5 | 30 % / 2,0 | 1,40 (Nur kleine Lecks) | 0,69 | 5 % | 12 % | 5,8 | 1 % / 52 % | 0,98 / 0,93 | 452 |
+| MG-182 Sandburg-Flut | 2,5 / 2,5 / 2,6 | 0 % / 0 % / 45 % / 56 % | 1,6 / 3,0 | 22 % / 1,5 | 0,49 (Immer Graben) | 0,88 | 9 % | 10 % | 1,3 | 10 % / 34 % | 0,81 / 0,69 | 535 |
+| MG-183 Ameisen-Picknick | 2,0 / 2,4 / 2,7 | 0 % / 4 % / 19 % / 78 % | 1,2 / 3,0 | 19 % / 1,3 | 0,74 (Dauerdrücken) | 0,77 | 4 % | 13 % | 6,5 | 6 % / 67 % | 0,80 / 0,72 | 571 |
+| MG-184 Wäsche vorm Gewitter | 1,5 / 1,5 / 1,4 | 0 % / 55 % / 45 % / 0 % | 1,2 / 1,7 | 27 % / 1,0 | 1,31 (Nur neben dem Korb) | 0,96 | 15 % | 9 % | 7,6 | 11 % / 52 % | 0,85 / 0,63 | 566 |
+| MG-185 Schafe ins Gatter | 1,5 / 1,5 / 1,5 | 10 % / 39 % / 46 % / 5 % | 1,0 / 2,1 | 24 % / 0,9 | 1,24 (Lauert am Tor) | 0,85 | 6 % | 20 % | 3,5 | 14 % / 64 % | 0,83 / 0,70 | 533 |
+| MG-186 Ballon am Seil | 1,8 / 2,0 / 1,9 | 0 % / 13 % / 83 % / 4 % | 1,7 / 2,2 | 16 % / 0,7 | 0,58 (Zieht immer zu sich) | 0,91 | 7 % | 22 % | 3,1 | 17 % / 42 % | 0,91 / 0,72 | 543 |
+| MG-187 Weichensteller | 2,4 / 2,1 / 1,7 | 0 % / 35 % / 60 % / 5 % | 1,3 / 2,5 | 33 % / 1,5 | 1,02 (Nimmt jeden goldenen Zug) | 1,02 | 7 % | 19 % | 3,1 | 12 % / 38 % | 0,79 / 0,65 | 478 |
+| MG-226 Hängebrücke | 2,6 / 2,6 / 2,5 | 0 % / 5 % / 41 % / 55 % | 1,9 / 3,0 | 33 % / 2,1 | 0,02 (Schaukelt absichtlich) | 0,96 | 4 % | 6 % | 14,0 | 13 % / 85 % | 0,91 / 0,72 | 518 |
+| MG-189 Wurm-Fütterung | 2,2 / 2,1 / 2,0 | 0 % / 15 % / 69 % / 17 % | 1,4 / 2,3 | 24 % / 1,1 | 0,25 (Dauerdrücken) | 0,84 | 6 % | 13 % | 5,2 | 6 % / 48 % | 0,82 / 0,65 | 612 |
+| MG-190 Raketenstart | 2,2 / 2,0 / 1,9 | 0 % / 20 % / 69 % / 12 % | 1,5 / 3,0 | 21 % / 1,0 | 1,45 (Zieht genau auf null) | 0,98 | 7 % | 8 % | 10,2 | 5 % / 86 % | 1,00 / 0,84 | 492 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
+
+**Trittbrettfahrer-Test:** Wer gar nichts tut, bekommt in jedem Spiel höchstens etwa ein Drittel der Münzen, die Mitspielen bringt. Die anderen drei schaffen trotzdem noch etwas. Wer stur nur an sich denkt, verdient höchstens knapp das Anderthalbfache (Raketenstart, immer genau auf null ziehen), und oft viel weniger.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Sandburg-Flut:** Im echten Spiel gelang fast kein Eimer, und ein Graben riss gleich die nächste Mauer mit. Der Eimer verzeiht jetzt mehr, und im Graben versickert der größte Teil.
+- **Ameisen-Picknick:** Es kamen zu wenige Ameisen, Stufe 3 war geschenkt. Es sind jetzt mehr, und sie werden schneller.
+- **Wäsche vorm Gewitter:** Nach der Hälfte war die Leine leer. Jede Bö weht jetzt neue Wäsche aus dem Nachbargarten herüber.
+- **Schafe ins Gatter:** Rennen war besser als Gehen. Wer rennt, bekommt jetzt nichts mehr gutgeschrieben.
+- **Ballon am Seil:** Hektische Bots bekamen mehr Punkte fürs Zurückholen als ruhige. Punkte gibt es jetzt erst, wenn der Ballon wieder über dem Kreis ist, und wer durchrutscht, verliert drei.
+- **Weichensteller:** Schwache Bots verdienten am Verwechseln des goldenen Zugs. Den erkennt jetzt jeder, und nur wer mitdenkt, wägt ab, ob er ihn nimmt.
+- **Hängebrücke:** Legte jemand das Handy weg, war die Brücke kaum zu halten. Wer döst, zählt jetzt fast nicht mit.
+- **Wurm-Fütterung:** Weggeworfene Früchte sammelten sich an. Von jeder Sorte verdirbt jetzt das Älteste, wenn zu viel herumliegt.
+- **Raketenstart:** Ein verspäteter Hebel kostete zu wenig. Jetzt verpufft der Schub von allen.
+
+**Verworfen:** Gartenfest-Aufbau (MG-188) ist eine Dublette von Leiter tragen und Bretter-Brücke, beide schon in der Rotation. Dafür rückt die Hängebrücke (MG-226) aus dem Nachschub nach.
+
+**Subjektive Fragen an den Spieltest:** Versteht man, dass die Stufe für alle zählt? Wird jemand ausgeschimpft, weil er nascht oder den goldenen Zug nimmt, und macht das Spaß? Fühlt sich der erste Platz bei Stufe 1 noch gut an? Ist ein verpuffter Start komisch oder gemein?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): Bildabstand im Median 130–253 ms, am langsamsten Wurm-Fütterung (253 ms) und Raketenstart (239 ms), die beide am Ende des Laufs lagen. Ohne Vergleichsspiel im selben Lauf, der Wert sagt deshalb nur etwas über die Reihenfolge. Draw Calls 184–267, am meisten Wurm-Fütterung und Sandburg-Flut, weit unter der Grenze von etwa 380. Bildrate auf echter GPU: offen (Gerätecheckliste §76).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 200 Spiele). Rubens Spieltest entscheidet über Tempo und Schwierigkeit (Gerätecheckliste §76).

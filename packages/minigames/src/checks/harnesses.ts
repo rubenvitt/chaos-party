@@ -376,6 +376,7 @@ import {
   type FairnessSeat,
   type FairnessSkill,
 } from './fairness.ts';
+import { COOP_SINGLES } from './coopHarnesses.ts';
 import { havokHarness } from './havokHarness.ts';
 import { kitHarness } from './kitHarness.ts';
 
@@ -1429,4 +1430,6 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     adapter: HUHN_BOT_ADAPTER,
     intruders: [dauerDruecker([]), ...HUHN_INTRUDERS],
   }),
+  // Spielform Koop: Einzelwertung wie überall, das gemeinsame Ziel misst `coop.test.ts`.
+  ...COOP_SINGLES,
 };

@@ -157,6 +157,16 @@ import { KISSEN_FUSSBALL_INFO } from './kissen-fussball/info.ts';
 import { KAROTTENSTAFFEL_INFO } from './karottenstaffel/info.ts';
 import { LEITER_TRAGEN_INFO } from './leiter-tragen/info.ts';
 import { EIMERKETTE_INFO } from './eimerkette/info.ts';
+import { ARCHE_ZIMMERN_INFO } from './arche-zimmern/info.ts';
+import { SANDBURG_FLUT_INFO } from './sandburg-flut/info.ts';
+import { AMEISEN_PICKNICK_INFO } from './ameisen-picknick/info.ts';
+import { WAESCHE_GEWITTER_INFO } from './waesche-gewitter/info.ts';
+import { SCHAFE_GATTER_INFO } from './schafe-gatter/info.ts';
+import { BALLON_SEILE_INFO } from './ballon-seile/info.ts';
+import { WEICHENSTELLER_INFO } from './weichensteller/info.ts';
+import { HAENGEBRUECKE_INFO } from './haengebruecke/info.ts';
+import { WURM_FUETTERUNG_INFO } from './wurm-fuetterung/info.ts';
+import { RAKETENSTART_INFO } from './raketenstart/info.ts';
 import { PIZZATEIG_WIRBEL_INFO } from './pizzateig-wirbel/info.ts';
 import { SENF_ODER_KETCHUP_INFO } from './senf-oder-ketchup/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
@@ -410,6 +420,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   KAROTTENSTAFFEL_INFO,
   LEITER_TRAGEN_INFO,
   EIMERKETTE_INFO,
+  ARCHE_ZIMMERN_INFO,
+  SANDBURG_FLUT_INFO,
+  AMEISEN_PICKNICK_INFO,
+  WAESCHE_GEWITTER_INFO,
+  SCHAFE_GATTER_INFO,
+  BALLON_SEILE_INFO,
+  WEICHENSTELLER_INFO,
+  HAENGEBRUECKE_INFO,
+  WURM_FUETTERUNG_INFO,
+  RAKETENSTART_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -625,6 +645,17 @@ export const ROTATION: readonly string[] = [
   KAROTTENSTAFFEL_INFO.id,
   LEITER_TRAGEN_INFO.id,
   EIMERKETTE_INFO.id,
+  // Familien-Welle 19 (CHAOS-112)
+  ARCHE_ZIMMERN_INFO.id,
+  SANDBURG_FLUT_INFO.id,
+  AMEISEN_PICKNICK_INFO.id,
+  WAESCHE_GEWITTER_INFO.id,
+  SCHAFE_GATTER_INFO.id,
+  BALLON_SEILE_INFO.id,
+  WEICHENSTELLER_INFO.id,
+  HAENGEBRUECKE_INFO.id,
+  WURM_FUETTERUNG_INFO.id,
+  RAKETENSTART_INFO.id,
 ];
 
 /**

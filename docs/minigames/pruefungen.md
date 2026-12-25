@@ -10,6 +10,7 @@ Bei rund 200 Minispielen kann nicht jedes Spiel seine Rahmen-Tests selbst mitbri
 | Bot-Fairness | `packages/minigames/src/checks/` (`fairness.ts`, `harnesses.ts`) | jedes Spiel in `ROTATION` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Fairness „Einer gegen alle“ | `packages/minigames/src/checks/` (`soloFairness.ts`, `soloHarnesses.ts`, `solo.test.ts`, `CHAOS-110`) | Spiele der Rotation mit Spielform `1v3` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Fairness „Zwei gegen zwei“ | `packages/minigames/src/checks/` (`pairFairness.ts`, `pairHarnesses.ts`, `pair.test.ts`, `CHAOS-111`) | Spiele der Rotation mit Spielform `2v2` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
+| Gemeinsames Ziel „Koop“ | `packages/minigames/src/checks/` (`coopFairness.ts`, `coopHarnesses.ts`, `coop.test.ts`, `CHAOS-112`) | Spiele der Rotation mit Spielform `Koop`, zusätzlich zur Bot-Fairness aus Abschnitt 2 | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Vielfalt | `packages/minigames/src/checks/variety.ts` mit den Steckbriefen aus `packages/minigames/src/steckbriefe.ts` (Baukasten, ADR-021) | jedes Spiel in `ROTATION` | `pnpm test` (CI) |
 | Screenshots | `tests/e2e/m3-minispiele-bild.spec.ts` | jedes Spiel in `ROTATION` | `pnpm test:e2e` (CI) |
 | Darstellung im Apple-Host | `apps/apple-host/test/darstellung.test.ts` (Prüffunktion `darstellung.ts`, `CHAOS-154`) | jedes Spiel in `MINIGAME_MODULES` | `pnpm test` (CI) |
@@ -116,6 +117,23 @@ Spiele mit der Spielform `2v2` messen mit `checks/pairFairness.ts` (Einträge in
 | Langsame Leitung | > 0,60 | Eine Person ist 100 ms später dran, gemessen am Punkteanteil ihrer Seite wie oben. |
 
 Rauschen wird wie bei „Einer gegen alle“ abgezogen. Die Bots handeln in der Reihenfolge der Plätze wie im echten Spiel; nach Seiten sortiert hätte eine Seite einen kleinen Vorteil. In `botStrength.test.ts` spielt ein starkes Paar gegen ein schwaches, und wer mit wem spielt, wechselt je Seed.
+
+### Gemeinsam gegen das Chaos (CHAOS-112)
+
+Koop-Spiele werden einzeln gewertet. Sie halten deshalb alle Schwellen der Bot-Fairness wie jedes andere Spiel ein. Dazu misst `checks/coopFairness.ts` (Einträge in `coopHarnesses.ts`, Test `coop.test.ts`), ob das gemeinsame Ziel passt und ob sich Trittbrettfahren lohnt. Gerechnet wird in Münzen: Platzprämie 12/9/6/3 mal erreichte Stufe geteilt durch 3.
+
+| Kennzahl | Schwelle | Begründung |
+|---|---|---|
+| Mittlere Stufe zu zweit, zu dritt und zu viert | 1,2–2,7 | Erreichbar, aber nicht geschenkt; die Ziele hängen an der Personenzahl. |
+| Häufigste Stufe zu viert | ≤ 85 % | Sonst ist das Ergebnis vorher klar. |
+| Vier Neulinge | ≥ 0,6 | Auch wer zum ersten Mal spielt, bekommt meistens Münzen. |
+| Profis minus Neulinge | ≥ 0,25 Stufen | Können bringt die Gruppe weiter. |
+| Eine Person tut nichts: ihre Münzen | ≤ 50 % vom Mitspielen | **Trittbrettfahrer-Test:** Nichtstun darf sich nicht lohnen. |
+| … Stufe der Gruppe | ≥ 0,5 | Fehlt jemand, sind die anderen nicht verloren. |
+| Eindringling, in Münzen | ≤ 1,40 | Auch wer stur nur an sich denkt, verdient nicht viel mehr als normale Mitspielende. |
+| Langsame Leitung | ≥ 0,60 | Punkteanteil einer Person mit 100 ms Verzögerung im Verhältnis zum fairen Anteil. |
+
+Rauschen wird wie oben abgezogen. In `botStrength.test.ts` laufen Koop-Spiele als normales Duell, denn am Ende zählt, wer am meisten beigetragen hat. Weil je zwei gleich starke Bots dort auf den Plätzen 1 und 3 oder 2 und 4 sitzen, sollten sich in einem Spiel mit festen Plätzen nicht genau diese beiden gegenüberstehen (Ballon am Seil).
 
 ### Prüfbericht
 

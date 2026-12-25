@@ -796,3 +796,36 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Eimerkette | 572 |
 
 Ø 530, Ziel ≤ 500. Sieben liegen darüber, am weitesten Karottenstaffel, Kissen-Fußball und Eimerkette, weil jede Person dort mehrere Aufgaben hat und die Bots sich abstimmen müssen. Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 23 (2026-12-25, CHAOS-112): Bausteine aus Welle 19
+
+**Anlass.** Welle 19 bringt die Spielform „Koop mit Einzelwertung“ (CHAOS-89) in die Rotation. Alle zehn Spiele brauchen ein gemeinsames Ziel mit Stufen, eine Anzeige dafür und einen Test, dass sich Trittbrettfahren nicht lohnt.
+
+**`coop.ts` (rein).** `CoopRules` erweitert `MatchRules` um den gemeinsamen Stand (`shared`), die Ziele je Personenzahl (`goals`), die Stufe 0 bis 3 (`tier`) und den Text dazu (`sharedText`). Bei Spielen, deren Stand nur sinken kann (Boot, Picknick), heißt es „haltet Stufe 3!“ statt „alles geschafft!“ (`sinks`). `perCrew` wählt einen Wert für zwei, drei oder vier Personen, `awake` sagt, wer zuletzt noch mitgemacht hat.
+
+**`babylon/coop.ts`.** `CoopMinigame` meldet `outcome` mit der Stufe und Plätze nach den eigenen Punkten, zeigt den gemeinsamen Stand als Zeile oben im Bild und stellt die Figuren auf.
+
+**`checks/coopFairness.ts`.** Misst die Stufen zu zweit, zu dritt und zu viert und rechnet Eindringlinge und Untätige in Münzen um. Die Einzelwertung läuft weiter durch die normale Bot-Fairness. Schwellen: `docs/minigames/pruefungen.md`.
+
+**Kleines.** `bestOf` (bestes Ding nach Wert), `shuffled` (mischt eine Kopie) und `spanBetween` (spannt Seile und Schnüre zwischen zwei Punkte) standen in mehreren Spielen dieser Welle gleich.
+
+**Fallen.** Die KI-Stärken im echten Modul spielen etwas anders als die Profile der Fairness-Messung. Ein enges Zeitfenster (Eimer in der Sandburg-Flut) kann im Test gut aussehen und im Spiel fast nie gelingen, deshalb die Stufen früh auch headless messen. In Spielen mit festen Plätzen zählt außerdem, wer wem gegenüber sitzt: Beim Ballon am Seil sind es jetzt die Plätze 1 und 2 sowie 3 und 4, sonst ziehen gleich starke Bots gegeneinander.
+
+**Was kein Baustein wurde.** Womit man der Gruppe hilft und was man für sich behält: Das ist in jedem Spiel der Witz (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Arche zimmern | 452 |
+| Sandburg-Flut | 535 |
+| Ameisen-Picknick | 571 |
+| Wäsche vorm Gewitter | 566 |
+| Schafe ins Gatter | 533 |
+| Ballon am Seil | 543 |
+| Weichensteller | 478 |
+| Hängebrücke | 518 |
+| Wurm-Fütterung | 612 |
+| Raketenstart | 492 |
+
+Ø 530, Ziel ≤ 500. Sieben liegen darüber, am weitesten Wurm-Fütterung, Ameisen-Picknick und Wäsche vorm Gewitter, weil dort viele bewegliche Dinge zugleich unterwegs sind.

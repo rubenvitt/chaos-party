@@ -722,6 +722,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   karottenstaffel: ['karotte', 'hase', 'huerde', 'salatblatt', 'bahn'],
   'leiter-tragen': ['leiter', 'lampe', 'kiste', 'fortschritt'],
   eimerkette: ['eimer', 'brunnen', 'kerze', 'flamme', 'baumhaus'],
+  'arche-zimmern': ['rumpf', 'planken', 'bootswasser', 'leck', 'hammer'],
+  'sandburg-flut': ['sandturm', 'sandmauer', 'pegel', 'sandeimer', 'welle'],
+  'ameisen-picknick': ['picknickdecke', 'leckerei', 'ameise'],
+  'waesche-gewitter': ['waesche', 'waeschekorb', 'waescheleine', 'windsack', 'regenwand'],
+  'schafe-gatter': ['gatterzaun', 'schaf', 'schwarzes-schaf'],
+  'ballon-seile': ['heissluftballon', 'seil', 'ruhekreis', 'ballonstern', 'windfahne'],
+  weichensteller: ['lok', 'gleis', 'weiche-zu', 'tunnel', 'bahnhof', 'lokzeichen'],
+  haengebruecke: ['bruecke', 'brueckenseil', 'lehnpfeil', 'karren', 'melone'],
+  'wurm-fuetterung': ['insel', 'riesenwurm', 'wunschblase', 'frucht', 'satt'],
+  raketenstart: ['rakete', 'schaltpult', 'hebel', 'zuendschnur', 'funke', 'lampenpfosten'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

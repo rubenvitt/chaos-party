@@ -1410,3 +1410,21 @@ Automatisch geprüft (Linux): Vertragstest mit Aufstellung zu zweit, zu dritt un
 | ZZ7 | Eine Person legt mitten im Spiel das Handy weg (Schubkarren-Paar, Karottenstaffel) | Nach wenigen Sekunden übernimmt die andere Person, danach geht es zu zweit weiter | | Notiz |
 | ZZ8 | Eine iPad-Zone mit zwei Leuten, einmal im selben Team und einmal gegeneinander | Beide wissen, zu wem sie gehören; niemand kommt an fremde Knöpfe | | Foto |
 | ZZ9 | Mac-App mit `--autostart --minispiele=pudding-tauziehen,schubkarren-paar,melonen-volley,laken-schleuder,fass-ins-tor,bretter-bruecke,kissen-fussball,karottenstaffel,leiter-tragen,eimerkette --bild=/tmp/zz`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/zz-mg-*-play.png` |
+
+## 76. Welle 19 „Gemeinsam gegen das Chaos“: zehn neue Minispiele (für CHAOS-112)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-112 · **Experiment:** EXP-070
+
+Automatisch geprüft (Linux): Vertragstest zu zweit, zu dritt und zu viert, Vielfalt, Bot-Fairness und gemeinsames Ziel (200 Seeds), KI-Stärke, eine untätige Person, langsame Leitung, Regel-Tests, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, ob man die Stufen und die eigene Wertung versteht, Lesbarkeit am echten Fernseher, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| KO1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Arche zimmern, Sandburg-Flut, Ameisen-Picknick, Wäsche vorm Gewitter, Schafe ins Gatter, Ballon am Seil, Weichensteller, Hängebrücke, Wurm-Fütterung, Raketenstart) | Eigene Aufgabe und gemeinsames Ziel in einem Blick verständlich | | Video |
+| KO2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Meistens Stufe 1 bis 3; es wird geholfen, gestritten und gelacht | | Notiz je Spiel |
+| KO3 | Nach einer Runde fragen: „Wofür gab es eure Münzen?“ | Alle wissen, dass die Stufe für alle zählt und der Platz für jede einzelne Person | | Notiz |
+| KO4 | Raketenstart und Hängebrücke am iPhone im WLAN | Der Druck zählt, wenn man ihn gemeint hat; ein verpuffter Start fühlt sich verdient an | | Notiz |
+| KO5 | Schafe ins Gatter und Ballon am Seil zu viert | Man merkt ohne Erklärung, dass Rennen und langes Ziehen schaden | | Notiz |
+| KO6 | Alle zehn zu dritt und zu zweit | Das Ziel ist auch dann zu schaffen | | Notiz |
+| KO7 | Eine Person legt mitten im Spiel das Handy weg | Die anderen schaffen noch etwas, die untätige Person bekommt deutlich weniger | | Notiz |
+| KO8 | Eine iPad-Zone mit zwei Leuten (Hängebrücke, Raketenstart, Ameisen-Picknick) | Niemand kommt an fremde Knöpfe, A und B sind klar zu unterscheiden | | Foto |
+| KO9 | Mac-App mit `--autostart --minispiele=arche-zimmern,sandburg-flut,ameisen-picknick,waesche-gewitter,schafe-gatter,ballon-seile,weichensteller,haengebruecke,wurm-fuetterung,raketenstart --bild=/tmp/ko`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/ko-mg-*-play.png` |

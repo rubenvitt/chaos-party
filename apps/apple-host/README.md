@@ -195,7 +195,7 @@ Die App kommt als „Chaos Party“ mit der Bundle-ID `dev.rubeen.chaosparty.tv`
 ```sh
 pnpm --filter @chaos-party/apple-host build
 apps/apple-host/harness/run.sh        # bis zum ersten angenommenen Minispiel
-apps/apple-host/harness/run.sh full teil=1/13  # ganze Partie mit einem Dreizehntel der Rotation (190 Spiele); teil=2/13 bis teil=13/13 spielen den Rest
+apps/apple-host/harness/run.sh full teil=1/14  # ganze Partie mit einem Vierzehntel der Rotation (200 Spiele); teil=2/14 bis teil=14/14 spielen den Rest
 apps/apple-host/harness/run.sh uebung stimmen=/tmp/stimmen.json vorher=0   # Übungsrunde aus der Galerie (CHAOS-220)
 apps/apple-host/harness/run.sh uebung stimmen=/tmp/stimmen.json vorher=2   # zweiter Lauf: Stimmen des ersten geladen
 ```
