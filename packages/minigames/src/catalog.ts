@@ -109,6 +109,16 @@ import { DOMINO_LINIEN_INFO } from './domino-linien/info.ts';
 import { BEET_UND_GIESSKANNE_INFO } from './beet-und-giesskanne/info.ts';
 import { SCHNEEWALZE_INFO } from './schneewalze/info.ts';
 import { LICHTERKETTE_INFO } from './lichterkette/info.ts';
+import { AUTOSCOOTER_MARKT_INFO } from './autoscooter-markt/info.ts';
+import { EINKAUFSWAGEN_INFO } from './einkaufswagen/info.ts';
+import { SEIFENKISTEN_HANG_INFO } from './seifenkisten-hang/info.ts';
+import { SCHUBKARRE_INFO } from './schubkarre/info.ts';
+import { SKATEBOARD_HUND_INFO } from './skateboard-hund/info.ts';
+import { MINI_U_BOOT_INFO } from './mini-u-boot/info.ts';
+import { DRACHENSTEIGEN_INFO } from './drachensteigen/info.ts';
+import { HAMSTERKUGELN_INFO } from './hamsterkugeln/info.ts';
+import { KETTENKARUSSELL_INFO } from './kettenkarussell/info.ts';
+import { BLASEBALG_BOOT_INFO } from './blasebalg-boot/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -310,6 +320,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   BEET_UND_GIESSKANNE_INFO,
   SCHNEEWALZE_INFO,
   LICHTERKETTE_INFO,
+  AUTOSCOOTER_MARKT_INFO,
+  EINKAUFSWAGEN_INFO,
+  SEIFENKISTEN_HANG_INFO,
+  SCHUBKARRE_INFO,
+  SKATEBOARD_HUND_INFO,
+  MINI_U_BOOT_INFO,
+  DRACHENSTEIGEN_INFO,
+  HAMSTERKUGELN_INFO,
+  KETTENKARUSSELL_INFO,
+  BLASEBALG_BOOT_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -470,6 +490,17 @@ export const ROTATION: readonly string[] = [
   BEET_UND_GIESSKANNE_INFO.id,
   SCHNEEWALZE_INFO.id,
   LICHTERKETTE_INFO.id,
+  // Familien-Welle 14 (CHAOS-107).
+  AUTOSCOOTER_MARKT_INFO.id,
+  EINKAUFSWAGEN_INFO.id,
+  SEIFENKISTEN_HANG_INFO.id,
+  SCHUBKARRE_INFO.id,
+  SKATEBOARD_HUND_INFO.id,
+  MINI_U_BOOT_INFO.id,
+  DRACHENSTEIGEN_INFO.id,
+  HAMSTERKUGELN_INFO.id,
+  KETTENKARUSSELL_INFO.id,
+  BLASEBALG_BOOT_INFO.id,
 ];
 
 /**

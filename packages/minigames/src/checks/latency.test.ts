@@ -34,6 +34,24 @@ import { WALZE_BOT_ADAPTER } from '../schneewalze/bot.ts';
 import { SCHNEEWALZE_INFO } from '../schneewalze/info.ts';
 import { KETTE_BOT_ADAPTER } from '../lichterkette/bot.ts';
 import { LICHTERKETTE_INFO } from '../lichterkette/info.ts';
+import { SCOOTER_BOT_ADAPTER } from '../autoscooter-markt/bot.ts';
+import { AUTOSCOOTER_MARKT_INFO } from '../autoscooter-markt/info.ts';
+import { CART_BOT_ADAPTER } from '../einkaufswagen/bot.ts';
+import { EINKAUFSWAGEN_INFO } from '../einkaufswagen/info.ts';
+import { SOAPBOX_BOT_ADAPTER } from '../seifenkisten-hang/bot.ts';
+import { SEIFENKISTEN_HANG_INFO } from '../seifenkisten-hang/info.ts';
+import { BARROW_BOT_ADAPTER } from '../schubkarre/bot.ts';
+import { SCHUBKARRE_INFO } from '../schubkarre/info.ts';
+import { DOG_BOT_ADAPTER } from '../skateboard-hund/bot.ts';
+import { SKATEBOARD_HUND_INFO } from '../skateboard-hund/info.ts';
+import { SUB_BOT_ADAPTER } from '../mini-u-boot/bot.ts';
+import { MINI_U_BOOT_INFO } from '../mini-u-boot/info.ts';
+import { KITE_BOT_ADAPTER } from '../drachensteigen/bot.ts';
+import { DRACHENSTEIGEN_INFO } from '../drachensteigen/info.ts';
+import { RIDE_BOT_ADAPTER } from '../kettenkarussell/bot.ts';
+import { KETTENKARUSSELL_INFO } from '../kettenkarussell/info.ts';
+import { BOAT_BOT_ADAPTER } from '../blasebalg-boot/bot.ts';
+import { BLASEBALG_BOOT_INFO } from '../blasebalg-boot/info.ts';
 import { BEET_BOT_ADAPTER } from '../maulwurf-beet/bot.ts';
 import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
 import { DUELL_BOT_ADAPTER } from '../wasserpistolen-duell/bot.ts';
@@ -298,6 +316,16 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Beet und Gießkanne', () => slowSeatFactor(BEET_UND_GIESSKANNE_INFO, GIESS_BOT_ADAPTER)],
   ['Schneewalze', () => slowSeatFactor(SCHNEEWALZE_INFO, WALZE_BOT_ADAPTER)],
   ['Lichterkette', () => slowSeatFactor(LICHTERKETTE_INFO, KETTE_BOT_ADAPTER)],
+  // Welle 14: Schwung verzeiht wenig, darum alle Fahrzeuge ohne Havok.
+  ['Autoscooter-Markt', () => slowSeatFactor(AUTOSCOOTER_MARKT_INFO, SCOOTER_BOT_ADAPTER)],
+  ['Einkaufswagen', () => slowSeatFactor(EINKAUFSWAGEN_INFO, CART_BOT_ADAPTER)],
+  ['Seifenkisten-Hang', () => slowSeatFactor(SEIFENKISTEN_HANG_INFO, SOAPBOX_BOT_ADAPTER)],
+  ['Schubkarre', () => slowSeatFactor(SCHUBKARRE_INFO, BARROW_BOT_ADAPTER)],
+  ['Skateboard-Hund', () => slowSeatFactor(SKATEBOARD_HUND_INFO, DOG_BOT_ADAPTER)],
+  ['Mini-U-Boot', () => slowSeatFactor(MINI_U_BOOT_INFO, SUB_BOT_ADAPTER)],
+  ['Drachensteigen', () => slowSeatFactor(DRACHENSTEIGEN_INFO, KITE_BOT_ADAPTER)],
+  ['Kettenkarussell', () => slowSeatFactor(KETTENKARUSSELL_INFO, RIDE_BOT_ADAPTER)],
+  ['Blasebalg-Boot', () => slowSeatFactor(BLASEBALG_BOOT_INFO, BOAT_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {

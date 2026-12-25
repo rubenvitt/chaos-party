@@ -286,6 +286,27 @@ import { WALZE_BOT_ADAPTER, WALZE_INTRUDERS } from '../schneewalze/bot.ts';
 import { SCHNEEWALZE_INFO } from '../schneewalze/info.ts';
 import { KETTE_BOT_ADAPTER, KETTE_INTRUDERS } from '../lichterkette/bot.ts';
 import { LICHTERKETTE_INFO } from '../lichterkette/info.ts';
+import { SCOOTER_BOT_ADAPTER, SCOOTER_INTRUDERS } from '../autoscooter-markt/bot.ts';
+import { AUTOSCOOTER_MARKT_INFO } from '../autoscooter-markt/info.ts';
+import { CART_BOT_ADAPTER, CART_INTRUDERS } from '../einkaufswagen/bot.ts';
+import { EINKAUFSWAGEN_INFO } from '../einkaufswagen/info.ts';
+import { SOAPBOX_BOT_ADAPTER, SOAPBOX_INTRUDERS } from '../seifenkisten-hang/bot.ts';
+import { SEIFENKISTEN_HANG_INFO } from '../seifenkisten-hang/info.ts';
+import { BARROW_BOT_ADAPTER, BARROW_INTRUDERS } from '../schubkarre/bot.ts';
+import { SCHUBKARRE_INFO } from '../schubkarre/info.ts';
+import { DOG_BOT_ADAPTER, DOG_INTRUDERS } from '../skateboard-hund/bot.ts';
+import { SKATEBOARD_HUND_INFO } from '../skateboard-hund/info.ts';
+import { SUB_BOT_ADAPTER, SUB_INTRUDERS } from '../mini-u-boot/bot.ts';
+import { MINI_U_BOOT_INFO } from '../mini-u-boot/info.ts';
+import { KITE_BOT_ADAPTER, KITE_INTRUDERS } from '../drachensteigen/bot.ts';
+import { DRACHENSTEIGEN_INFO } from '../drachensteigen/info.ts';
+import { RIDE_BOT_ADAPTER, RIDE_INTRUDERS } from '../kettenkarussell/bot.ts';
+import { KETTENKARUSSELL_INFO } from '../kettenkarussell/info.ts';
+import { BOAT_BOT_ADAPTER, BOAT_INTRUDERS } from '../blasebalg-boot/bot.ts';
+import { BLASEBALG_BOOT_INFO } from '../blasebalg-boot/info.ts';
+import { HAMSTER_INTRUDERS, hamsterDecision, type HamsterStrategy } from '../hamsterkugeln/bot.ts';
+import { Hamsterkugeln } from '../hamsterkugeln/index.ts';
+import { HAMSTERKUGELN_INFO } from '../hamsterkugeln/info.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
@@ -444,6 +465,17 @@ const EISWUERFEL_HARNESS = havokHarness({
     { id: 'dauer', label: 'Dauerrempler' },
     { id: 'mitte', label: 'Mittelsteher (rempelt nie)' },
   ] satisfies { id: SumoStrategy; label: string }[],
+});
+
+const HAMSTER_HARNESS = havokHarness({
+  info: HAMSTERKUGELN_INFO,
+  create: () => new Hamsterkugeln(),
+  view: (game) => game.view(),
+  pawns: (view) => view.pawns,
+  decide: (me, view, skill, rng, strategy) =>
+    hamsterDecision(me, view, skill, rng, strategy as HamsterStrategy),
+  intruders: HAMSTER_INTRUDERS,
+  ciSeeds: 12,
 });
 
 // --- Krümel-Kehraus (EXP-023, echte Umsetzung mit Havok) -----------------------------------
@@ -1156,6 +1188,52 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     adapter: KETTE_BOT_ADAPTER,
     intruders: [dauerDruecker(['a', 'b']), ...KETTE_INTRUDERS],
   }),
+  [AUTOSCOOTER_MARKT_INFO.id]: kitHarness({
+    info: AUTOSCOOTER_MARKT_INFO,
+    adapter: SCOOTER_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...SCOOTER_INTRUDERS],
+  }),
+  [EINKAUFSWAGEN_INFO.id]: kitHarness({
+    info: EINKAUFSWAGEN_INFO,
+    adapter: CART_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...CART_INTRUDERS],
+  }),
+  [SEIFENKISTEN_HANG_INFO.id]: kitHarness({
+    info: SEIFENKISTEN_HANG_INFO,
+    adapter: SOAPBOX_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...SOAPBOX_INTRUDERS],
+  }),
+  [SCHUBKARRE_INFO.id]: kitHarness({
+    info: SCHUBKARRE_INFO,
+    adapter: BARROW_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...BARROW_INTRUDERS],
+  }),
+  [SKATEBOARD_HUND_INFO.id]: kitHarness({
+    info: SKATEBOARD_HUND_INFO,
+    adapter: DOG_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...DOG_INTRUDERS],
+  }),
+  [MINI_U_BOOT_INFO.id]: kitHarness({
+    info: MINI_U_BOOT_INFO,
+    adapter: SUB_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...SUB_INTRUDERS],
+  }),
+  [DRACHENSTEIGEN_INFO.id]: kitHarness({
+    info: DRACHENSTEIGEN_INFO,
+    adapter: KITE_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...KITE_INTRUDERS],
+  }),
+  [KETTENKARUSSELL_INFO.id]: kitHarness({
+    info: KETTENKARUSSELL_INFO,
+    adapter: RIDE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...RIDE_INTRUDERS],
+  }),
+  [BLASEBALG_BOOT_INFO.id]: kitHarness({
+    info: BLASEBALG_BOOT_INFO,
+    adapter: BOAT_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...BOAT_INTRUDERS],
+  }),
+  [HAMSTERKUGELN_INFO.id]: HAMSTER_HARNESS,
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,
     adapter: LISTE_BOT_ADAPTER,

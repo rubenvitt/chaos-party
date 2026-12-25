@@ -4093,3 +4093,50 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am nächsten kommt einer
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 191 bis 352 Zeichenaufrufe (Median) bei 81 bis 182 ms je Bild. Rasenmäher-Muster und Wendefliesen lagen zuerst bei 420 und 422. Seitdem teilen sich zwei Grasfelder ein Mesh, und die ruhenden Fliesen sind eines (352 und 197). Podest und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (einmal 1,4 s, Median 0,19 s), wie schon in EXP-062 und EXP-063. Im kurzen Nachmesslauf mit nur zwei Spielen lag das unveränderte Brett bei 290 statt erlaubter 281 Zeichenaufrufe, im großen Lauf bei 262. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §70).
 
 **Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 140 Spiele). Keine Skizze verworfen (MG-130 war es schon). Rubens Spieltest entscheidet über Tempo und Lesbarkeit (Gerätecheckliste §70).
+
+## EXP-065: Familien-Welle 14 „Fahrzeuge & Schwung“ – zehn Minispiele (2026-12-25, CHAOS-107)
+
+**Hypothese / gewünschtes Spielerlebnis:** Schwung macht Spaß, wenn er erst hilft und dann im Weg ist. Jedes Fahrzeug braucht deshalb einen eigenen Moment, in dem es zu schnell, zu voll oder zu schief ist, und man muss ihn kommen sehen.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (100 Seeds, zwei gegen zwei; Hamsterkugeln 60), Partien zu zweit (gleich viele Seeds, zwei mittlere Bots), Latenztest (150 Seeds, ohne Hamsterkugeln), Wiederholung mit gleichem Seed, Rechenzeit je Partie, Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel. Die Messzeilen der 140 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-134 Autoscooter-Markt | 4 % | 25 % | 4,7 | 5 % | 31 % | 1,20 (Fährt immer auf den Nächsten zu) | 0,78 / 0,80 | 489 |
+| MG-132 Einkaufswagen | 6 % | 25 % | 2,7 | 12 % | 31 % | 0,37 (Springt nie auf) | 0,70 / 0,68 | 564 |
+| MG-133 Seifenkisten-Hang | 0 % | 7 % | 5,1 | 9 % | 36 % | 0,93 (Dauerdrücken) | 0,85 / 0,67 | 543 |
+| MG-135 Schubkarre | 6 % | 17 % | 4,1 | 12 % | 37 % | 0,96 (Dauerdrücken) | 0,83 / 0,79 | 464 |
+| MG-136 Skateboard-Hund | 2 % | 16 % | 6,5 | 6 % | 74 % | 0,00 (Dauerdrücken) | 1,00 / 0,87 | 469 |
+| MG-137 Mini-U-Boot | 3 % | 22 % | 6,0 | 8 % | 53 % | 0,96 (Dauerdrücken) | 0,80 / 0,75 | 594 |
+| MG-138 Drachensteigen | 1 % | 14 % | 2,6 | 10 % | 32 % | 0,83 (Dauerdrücken) | 0,84 / 0,80 | 555 |
+| MG-139 Hamsterkugeln | 5 % | 15 % | 5,1 | 8 % | 32 % | 1,06 (Will nur die goldene Nuss) | 0,89 / 0,75 | 618 |
+| MG-140 Kettenkarussell | 0 % | 17 % | 3,9 | 8 % | 40 % | 0,01 (Dauerdrücken) | 0,98 / 0,84 | 571 |
+| MG-218 Blasebalg-Boot | 0 % | 9 % | 8,3 | 8 % | 46 % | 0,00 (Dauerdrücken) | 0,93 / 0,84 | 444 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am nächsten kommt einer sturen Strategie, im Autoscooter immer auf den Nächsten loszufahren (1,20, Grenze 1,50).
+
+**Seed und Physik** (Auflage aus CHAOS-107): Nur die Hamsterkugeln rechnen mit Havok, die anderen neun mit eigener Fahrphysik ohne Zufall. Je Spiel wurden zehn Partien mit vier Bots zweimal mit demselben Seed gespielt: alle hundert Ergebnisse waren gleich. Ein eigener Test vergleicht bei den Hamsterkugeln außerdem jede Kugelposition in jedem Schritt. Das gilt auf demselben Rechner; Gleichheit zwischen verschiedenen Geräten wird nicht verlangt (ADR-012). Eine ganze Partie Hamsterkugeln mit Havok rechnet im Container in etwa 90 ms, die übrigen in 17 bis 55 ms (vier Läufe nebeneinander, ohne Grafik). Gegenüber 40 bis 50 s Spielzeit fällt die Physik nicht ins Gewicht.
+
+**Zu zweit:** Alle zehn gehen auch mit zwei Personen (Gleichstand 0 bis 7 %). Am deutlichsten gehen Partien im Autoscooter-Markt aus (mittlerer Abstand 43 %).
+
+**Nachgestellt nach Messung oder Bild:**
+- **Schubkarre:** In der ersten Fassung kippte selbst eine volle Karre beim schärfsten Wenden nicht, das Risiko stand nur in der Anleitung. Jetzt kippt sie ab vier Kürbissen in einer Kehre, mit sechs schon beim Abbiegen. Danach mussten die Bots neu lernen, wie scharf sie lenken dürfen, vorher schlug die schwere KI die leichte zu selten.
+- **Kettenkarussell:** Der stärkste Bot wich nach vorn aus und verhedderte sich dadurch öfter als schwächere. Jetzt weicht er nur nach innen und außen aus.
+- **Blasebalg-Boot:** Neulinge kamen kaum voran, deshalb füllt sich der Balg schneller und die Bojen zählen aus größerer Nähe.
+- **Drachensteigen:** Umkippen und Zerren sind nach den ersten Partien abgemildert, dafür bringt nur der Aufwind einen Drachen ganz nach oben.
+- **Einkaufswagen:** Bots sprangen erst kurz vor dem Regal ab. Jetzt planen sie den Bremsweg ein und fahren um Regale herum.
+- **Bild:** Der Seifenkisten-Hang lief nach rechts hinunter, die Letzten verschwanden hinter der Punkteliste. Er läuft jetzt nach links. In Schubkarre, Einkaufswagen und Blasebalg-Boot ist die Kamera weiter weg.
+
+**Verworfen:** Rasenmäher-Derby (MG-131) wäre eine Mischung aus Rasenmäher-Muster und Autoscooter-Markt gewesen, Tretauto-Schanze (MG-219) eine zweite Eichhörnchen-Schanze mit der Bremsidee der Klippen-Bremse.
+
+**Subjektive Fragen an den Spieltest:** Fühlt sich der Schwung gut an oder nur träge? Merkt man rechtzeitig, dass die Karre gleich kippt? Reicht die Ansage vor dem Eis? Ist die Lenkung des Blasebalg-Boots lustig oder nervig?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 246 bis 337 Zeichenaufrufe (Median) bei 96 bis 159 ms je Bild. Der Einkaufswagen lag zuerst bei 422; seit alle Regale je Farbe ein Mesh sind, bei 317. Podest und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (einmal 1,4 s, Median 0,19 s), wie schon in EXP-062 bis EXP-064. Im kurzen Nachmesslauf mit nur einem Spiel lag das unveränderte Brett wie in EXP-064 über seiner Grenze (299 statt 281 Zeichenaufrufe), im großen Lauf bei 264. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §71).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 150 Spiele). Rubens Spieltest entscheidet über Fahrgefühl und Tempo (Gerätecheckliste §71).
