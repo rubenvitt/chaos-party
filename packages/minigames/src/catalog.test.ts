@@ -19,7 +19,9 @@ import {
   checkInfo,
   checkResult,
   CHARACTER_IDS,
+  planTeams,
   type MinigameInfo,
+  type MinigameTeams,
   type Slot,
 } from '@chaos-party/minigame-sdk';
 import { FIXED_STEP_SECONDS } from '@chaos-party/minigame-sdk/babylon';
@@ -79,18 +81,34 @@ function mashAll(slots: readonly Slot[]): InputScript {
 }
 
 /** Gemeinsame Ergebnisprüfung: Ende am Zeitlimit, gültiges Ergebnis, Szene aufgeräumt. */
-function expectCleanRun(run: HeadlessRun, info: MinigameInfo, slots: readonly Slot[]): void {
+function expectCleanRun(
+  run: HeadlessRun,
+  info: MinigameInfo,
+  slots: readonly Slot[],
+  teams: MinigameTeams | null = null,
+): void {
   const outcome = run.outcome;
   expect(outcome).not.toBeNull();
   expect(outcome?.forced).toBe(false);
   expect(outcome?.elapsedMs).toBeLessThanOrEqual(info.durationMs + 50);
   if (outcome) {
     expect(
-      checkResult(outcome.result, { minigameId: info.id, slots, scoring: info.scoring }),
+      checkResult(outcome.result, { minigameId: info.id, slots, scoring: info.scoring, teams }),
     ).toEqual({ ok: true });
   }
   expect(run.residue).toEqual(EMPTY_RESIDUE);
 }
+
+/** Aufstellung, wie der Server sie bei dieser Spielform schickt; `null` = jeder gegen jeden. */
+function teamsFor(info: MinigameInfo, slots: readonly Slot[], turn = 0): MinigameTeams | null {
+  const { teamPlay } = info;
+  if (!teamPlay) return null;
+  const standing = slots.map((_, index) => slots[(index + turn) % slots.length] ?? 1);
+  return planTeams(teamPlay, slots, standing, (n) => turn % n);
+}
+
+/** Option `teams` für `runMinigameHeadless`. */
+const withTeams = (teams: MinigameTeams | null) => (teams ? { teams } : {});
 
 describe('Minispiel-Katalog', () => {
   it('Katalog und Module passen zusammen, Steckbriefe sind gültig', () => {
@@ -137,6 +155,27 @@ describe.each(MINIGAME_MODULES.map((module) => [module.info.id, module] as const
       },
     );
 
+    it.runIf(module.info.teamPlay).each([
+      [2, 0],
+      [3, 1],
+      [4, 0],
+      [4, 3],
+    ])(
+      'läuft mit Aufstellung zu %i (Drehung %i) und liefert den Ausgang der Seiten',
+      async (players, turn) => {
+        const slots = ([1, 2, 3, 4] as const).slice(0, players);
+        const teams = teamsFor(module.info, slots, turn);
+        expect(teams).not.toBeNull();
+        const run = await runMinigameHeadless(module, {
+          players,
+          seed: 500 + turn,
+          ...withTeams(teams),
+          script: randomBots(players + turn, slots),
+        });
+        expectCleanRun(run, module.info, slots, teams);
+      },
+    );
+
     it('endet ohne jede Eingabe (Leerlauf) am Zeitlimit mit gültigem Ergebnis', async () => {
       const run = await runMinigameHeadless(module, { players: 4, seed: 3 });
       expectCleanRun(run, module.info, [1, 2, 3, 4]);
@@ -173,6 +212,9 @@ describe.each(ROTATION.map((id) => [id, getMinigameModule(id)] as const))(
   (_id, module) => {
     if (!module) throw new Error('Minispiel der Rotation ohne Modul');
     const slots = [1, 2, 3, 4] as const;
+    // Mit Aufstellung ist jemand anderes allein: So steckt der Mensch auf Platz 1 in der Gruppe.
+    const lineups = [1, 2, 3].map((turn) => teamsFor(module.info, slots, turn));
+    const teams = lineups.find((entry) => entry?.teams[0]?.[0] !== 1) ?? null;
 
     it('hat einen KI-Bot (Pflicht für die Rotation)', () => {
       const game = module.create();
@@ -187,10 +229,11 @@ describe.each(ROTATION.map((id) => [id, getMinigameModule(id)] as const))(
         const run = await runMinigameHeadless(module, {
           players: 4,
           seed: 4242,
+          ...withTeams(teams),
           bots: slots.map((slot) => ({ slot, strength: BOT_LEVEL_STRENGTH[level] })),
         });
         expect(run.runner.botSlots).toEqual([...slots]);
-        expectCleanRun(run, module.info, slots);
+        expectCleanRun(run, module.info, slots, teams);
         const total = run.outcome?.result.placements.reduce((sum, p) => sum + p.score, 0) ?? 0;
         expect(total).toBeGreaterThan(0);
         expect(errors).not.toHaveBeenCalled();
@@ -202,9 +245,10 @@ describe.each(ROTATION.map((id) => [id, getMinigameModule(id)] as const))(
       const run = await runMinigameHeadless(module, {
         players: 4,
         seed: 31,
+        ...withTeams(teams),
         bots: ([2, 3, 4] as const).map((slot) => ({ slot, strength: BOT_LEVEL_STRENGTH.mittel })),
       });
-      expectCleanRun(run, module.info, slots);
+      expectCleanRun(run, module.info, slots, teams);
       const score = (slot: Slot) =>
         run.outcome?.result.placements.find((p) => p.slot === slot)?.score ?? 0;
       for (const slot of [2, 3, 4] as const) expect(score(slot)).toBeGreaterThan(score(1));

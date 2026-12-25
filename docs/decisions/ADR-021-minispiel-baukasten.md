@@ -730,3 +730,36 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Senf oder Ketchup | 448 |
 
 Ø 527, Ziel ≤ 500. Über dem Ziel liegen die Spiele mit vielen gezeigten Dingen: fünf Tiere mit vier Sorten Futter, 24 Fundstücke, sechs Zutaten. Kein Spiel überschreitet sein Bündel-Budget.
+
+## Nachtrag 21 (2026-12-25, CHAOS-110): Bausteine aus Welle 17
+
+**Anlass.** Welle 17 bringt die ersten Rotationsspiele mit der Spielform „Einer gegen alle“ (CHAOS-89). Wer allein ist, wie nach Seiten gewertet wird und wie Werte an der Zahl der Gegner hängen, brauchen alle zehn gleich.
+
+**`solo.ts` (rein).** `SoloRules` erweitert `MatchRules` um `solo` und `rest`, zählt die Summe je Seite (`sides`) und nennt die Siegerseite (`winner`). `perRival` wählt einen Wert gegen einen, zwei oder drei Gegner. Ohne Aufstellung ist der erste Platz allein, dann bleibt jedes Spiel auch in der lokalen Vorschau spielbar. `strollRules` und `keepApart` sind Laufen und Ausweichen ohne Hechten.
+
+**`babylon/solo.ts`.** `SoloMinigame` gibt die Rolle aus `ctx.teams` an die Logik, meldet `outcome` und Plätze nach Seiten und zeigt beide Summen in der Kopfzeile. `KitMinigame` hat dafür den Haken `outcome`.
+
+**`checks/soloFairness.ts`.** Die Tische aus `fairness.ts` rechnen jeden gegen jeden und passen nicht. Die neue Vorlage misst nach Seiten und in beiden Rollen, zu viert, zu dritt und zu zweit. Schwellen: `docs/minigames/pruefungen.md`.
+
+**`KitBot.settle`.** Rückt das Können eines Bots zur Mitte. Gebraucht wird es nur, wo Können in einer Rolle viel stärker wirkt als in der anderen, sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite.
+
+**Falle.** Mit mittleren Bots ausgewogen heißt noch nichts für leicht und schwer. Beide Enden früh mitmessen.
+
+**Was kein Baustein wurde.** Was die Einzelne kann und wofür es Punkte gibt: Das ist in jedem Spiel der Witz (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Katz und Mäuse | 555 |
+| Vogelscheuche | 594 |
+| Geist im Schrank | 609 |
+| Kegelriese | 613 |
+| Leuchtturmwärter | 488 |
+| Riesenhuhn | 558 |
+| Taktstock-Kanon | 458 |
+| Schneefestung | 563 |
+| Busch-Versteck | 567 |
+| Hahn auf dem Mist | 547 |
+
+Ø 555, Ziel ≤ 500. Fast alle liegen darüber, weil jedes Spiel zwei Rollen hat und damit auch zwei Bots und zweierlei Kostüme braucht. Kein Spiel überschreitet sein Bündel-Budget.

@@ -248,6 +248,22 @@ export interface MinigameBot<G> {
   readonly decisions?: number;
 }
 
+function towardsNormal(profile: BotProfile, keep: number): BotProfile {
+  const { normal } = BOT_PROFILES;
+  const mix = (key: Exclude<keyof BotProfile, 'name' | 'mischief'>) =>
+    normal[key] + (profile[key] - normal[key]) * keep;
+  return {
+    ...profile,
+    reactionMs: mix('reactionMs'),
+    aimNoise: mix('aimNoise'),
+    timingSdMs: mix('timingSdMs'),
+    falseStart: mix('falseStart'),
+    awareness: mix('awareness'),
+    judgement: mix('judgement'),
+    lapse: mix('lapse'),
+  };
+}
+
 /** Schritte zwischen zwei Blicken eines Bots: halbe Reaktionszeit. */
 function lookSteps(profile: BotProfile): number {
   return Math.max(3, Math.round((profile.reactionMs / 1000) * 30));
@@ -258,16 +274,29 @@ function lookSteps(profile: BotProfile): number {
  * guter Zug ist, schreibt jedes Spiel in `act`.
  */
 export abstract class KitBot<G> implements MinigameBot<G> {
-  protected readonly senses: BotSenses;
+  protected senses: BotSenses;
   private calls = 0;
+  private settled = false;
   decisions = 0;
 
   constructor(
     readonly slot: Slot,
-    readonly profile: BotProfile,
+    public profile: BotProfile,
     protected readonly rng: MinigameRng,
   ) {
     this.senses = new BotSenses(profile, rng);
+  }
+
+  /**
+   * Rückt das Profil einmalig zur Mitte (`keep` = Anteil der Stärke, der bleibt; „Normal“ bleibt
+   * gleich). Für Rollen, bei denen Können viel stärker wirkt als in der Gegenrolle (CHAOS-110):
+   * Sonst gewinnt unter Anfängern und unter Profis immer dieselbe Seite.
+   */
+  protected settle(keep: number): void {
+    if (this.settled) return;
+    this.settled = true;
+    this.profile = towardsNormal(this.profile, keep);
+    this.senses = new BotSenses(this.profile, this.rng);
   }
 
   /**

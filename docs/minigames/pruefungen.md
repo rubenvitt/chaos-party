@@ -8,6 +8,7 @@ Bei rund 200 Minispielen kann nicht jedes Spiel seine Rahmen-Tests selbst mitbri
 |---|---|---|---|
 | Vertragstest | `packages/minigames/src/catalog.test.ts` | jedes Spiel in `MINIGAME_INFOS` | `pnpm test` (CI) |
 | Bot-Fairness | `packages/minigames/src/checks/` (`fairness.ts`, `harnesses.ts`) | jedes Spiel in `ROTATION` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
+| Fairness „Einer gegen alle“ | `packages/minigames/src/checks/` (`soloFairness.ts`, `soloHarnesses.ts`, `solo.test.ts`, `CHAOS-110`) | Spiele der Rotation mit Spielform `1v3` | `pnpm test` (Stichprobe), Bericht mit `PRUEFBERICHT=1` |
 | Vielfalt | `packages/minigames/src/checks/variety.ts` mit den Steckbriefen aus `packages/minigames/src/steckbriefe.ts` (Baukasten, ADR-021) | jedes Spiel in `ROTATION` | `pnpm test` (CI) |
 | Screenshots | `tests/e2e/m3-minispiele-bild.spec.ts` | jedes Spiel in `ROTATION` | `pnpm test:e2e` (CI) |
 | Darstellung im Apple-Host | `apps/apple-host/test/darstellung.test.ts` (Prüffunktion `darstellung.ts`, `CHAOS-154`) | jedes Spiel in `MINIGAME_MODULES` | `pnpm test` (CI) |
@@ -74,6 +75,26 @@ Die Schwellen sollen die **angenommenen** Spiele (Sockenregen A4, Pudding-Gerang
 | Eiswürfel-Sumo | `sumoDecision` auf dem echten Modul (Havok, headless, `havokHarness`) | `PAWN_BOT_SKILLS` | Dauerrempler, Mittelsteher |
 
 Neue Spiele auf dem Baukasten (`CHAOS-83`) binden ihre Bots über dessen Bot-Profile an; sie brauchen dann nur einen kurzen Harness-Eintrag: `kitHarness` aus dem `BotMatchAdapter` (reine Logik), `havokHarness` für Havok-Spiele (echtes Modul headless, Entscheid je Platz und Strategie, CHAOS-241).
+
+### Einer gegen alle (CHAOS-110)
+
+Spiele mit der Spielform `1v3` haben zwei verschiedene Rollen. Ein Tisch „jeder gegen jeden“ sagt darüber nichts, deshalb messen sie mit `checks/soloFairness.ts` (Einträge in `soloHarnesses.ts`, Test `solo.test.ts`) nach Seiten. Der Platz der Einzelnen wechselt mit jedem Seed.
+
+| Kennzahl | Schwelle | Begründung |
+|---|---|---|
+| Einzelne gewinnt gegen drei | 35–55 % | Akzeptanzkriterium aus CHAOS-110; Unentschieden zählen halb. |
+| … gegen zwei | 30–65 % | Ersatzform zu dritt: gleiche Mitte, etwas mehr Spiel, weil sie seltener vorkommt. |
+| … gegen eine Person | 30–70 % | Ersatzform zu zweit, ebenso. |
+| Unentschieden, Abstand der Seiten, Führungswechsel | ≤ 25 %, ≤ 45 %, ≥ 1,0 | wie oben, nur je Seite statt je Person |
+| Können allein und zu dritt | ≥ 10 Prozentpunkte | Siegquote mit Profi minus Siegquote mit Neuling. Beide Rollen sollen belohnen, wer besser spielt. |
+| Eindringling | ≤ 1,50 | wie oben, in beiden Rollen gemessen |
+| Langsame Leitung | > 0,60 | Eine Person ist 100 ms später dran. Ihre Seite behält mindestens 60 % ihres üblichen Punkteanteils. |
+
+**Rauschen:** Bei Quoten zählt wieder der ganze 95-%-Bereich. Bei Können und Eindringlingen, wo zwei Quoten verrechnet werden, wird ein Zuschlag von 1/√n abgezogen (beim Eindringling das Anderthalbfache). Ein Wert knapp unter der Schwelle kann deshalb noch bestehen.
+
+**Warum die langsame Leitung anders gemessen wird:** `latency.test.ts` vergleicht Siegquoten. Hier sammeln beide Seiten viele Punkte und liegen eng beieinander, darum kippt die Siegquote schon bei kleinen Unterschieden ganz. Der Punkteanteil zeigt, wie sehr die Leitung wirklich stört. Er ist milder und sagt nicht, wie viele Partien dadurch anders ausgehen.
+
+**KI-Stärke:** `botStrength.test.ts` lässt eine starke gegen eine schwache Seite spielen, abwechselnd in beiden Rollen (64 Seeds). Schwer gewinnt mindestens 65 %, mittel mehr als die Hälfte.
 
 ### Prüfbericht
 

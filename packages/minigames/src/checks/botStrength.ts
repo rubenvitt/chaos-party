@@ -8,15 +8,24 @@
  * drei schwächere Plätze (`lineup: 'allein'`, CHAOS-243): Im Duell 2 gegen 2 kollidieren die
  * beiden gleich klugen Bots spieltheoretisch an derselben Tür (EXP-043).
  *
+ * Spiele „Einer gegen alle“ laufen mit Aufstellung (`lineup: 'seiten'`, CHAOS-110): Mal ist die
+ * Einzelne stark und die anderen schwach, mal umgekehrt. Gewertet wird die Seite.
+ *
  * Bot gegen Bot ist eine Näherung: Sie zeigt, dass die Stärke wirkt, nicht, wie sich die KI
  * gegen Menschen anfühlt (CHAOS-183, CHAOS-185).
  */
-import type { MinigameBotStyle, Slot } from '@chaos-party/minigame-sdk';
+import {
+  teamOf,
+  type MinigameBotStyle,
+  type MinigameTeams,
+  type Slot,
+} from '@chaos-party/minigame-sdk';
+import type { MinigameModule } from '@chaos-party/minigame-sdk/babylon';
 import { runMinigameHeadless } from '@chaos-party/minigame-sdk/testing';
 import { getMinigameModule } from '../index.ts';
 
-/** `duell`: zwei stärkere gegen zwei schwächere; `allein`: einer gegen drei. */
-export type BotStrengthLineup = 'duell' | 'allein';
+/** `duell`: zwei stärkere gegen zwei schwächere; `allein`: einer gegen drei; `seiten`: 1 gegen 3 als Teams. */
+export type BotStrengthLineup = 'duell' | 'allein' | 'seiten';
 
 export interface BotStrengthDuel {
   readonly id: string;
@@ -26,10 +35,10 @@ export interface BotStrengthDuel {
   readonly seeds: number;
   /**
    * Siegquote der stärkeren Plätze (geteilte Siege anteilig). Kein Unterschied = fairer Anteil:
-   * 0,5 im Duell, 0,25 allein.
+   * 0,5 im Duell und nach Seiten, 0,25 allein.
    */
   readonly highWins: number;
-  /** Mittlere Punkte je Platz der stärkeren bzw. schwächeren Seite. */
+  /** Mittlere Punkte je Platz der stärkeren bzw. schwächeren Seite (`seiten`: Summe je Seite). */
   readonly highScore: number;
   readonly lowScore: number;
 }
@@ -43,6 +52,7 @@ export async function botStrengthDuel(
 ): Promise<BotStrengthDuel> {
   const module = getMinigameModule(id);
   if (!module) throw new Error(`Minispiel ${id} fehlt`);
+  if (lineup === 'seiten') return sideStrengthDuel(id, module, high, low, seeds);
   const slots: readonly Slot[] = [1, 2, 3, 4];
   let wins = 0;
   let highTotal = 0;
@@ -76,6 +86,59 @@ export async function botStrengthDuel(
     highWins: wins / seeds,
     highScore: highTotal / seeds / highSeats,
     lowScore: lowTotal / seeds / (slots.length - highSeats),
+  };
+}
+
+/** Aufstellung 1 gegen 3 mit `solo` allein. */
+export function soloTeams(solo: Slot, slots: readonly Slot[] = [1, 2, 3, 4]): MinigameTeams {
+  const rest = slots.filter((slot) => slot !== solo);
+  const layout = rest.length === 3 ? '1v3' : rest.length === 2 ? '1v2' : '1v1';
+  return { form: '1v3', layout, teams: [[solo], rest], soloAdvantage: layout === '1v2' };
+}
+
+/** Starke Seite gegen schwache; je Seed wechseln Seite und Platz der Einzelnen. */
+async function sideStrengthDuel(
+  id: string,
+  module: MinigameModule,
+  high: number,
+  low: number,
+  seeds: number,
+): Promise<BotStrengthDuel> {
+  const slots: readonly Slot[] = [1, 2, 3, 4];
+  let wins = 0;
+  let highTotal = 0;
+  let lowTotal = 0;
+  for (let seed = 1; seed <= seeds; seed++) {
+    const teams = soloTeams(slots[(seed >> 1) % 4] ?? 1);
+    const strongSide = seed % 2;
+    const run = await runMinigameHeadless(module, {
+      players: 4,
+      seed,
+      teams,
+      bots: slots.map((slot) => ({
+        slot,
+        strength: teamOf(teams, slot) === strongSide ? high : low,
+      })),
+    });
+    const result = run.outcome?.result;
+    if (result?.outcome?.kind !== 'teams') throw new Error(`${id}: kein Ausgang (Seed ${seed})`);
+    const { winner } = result.outcome;
+    if (winner === null) wins += 0.5;
+    else if (winner === strongSide) wins++;
+    for (const { score, slot } of result.placements) {
+      if (teamOf(teams, slot) === strongSide) highTotal += score;
+      else lowTotal += score;
+    }
+  }
+  return {
+    id,
+    lineup: 'seiten',
+    high,
+    low,
+    seeds,
+    highWins: wins / seeds,
+    highScore: highTotal / seeds,
+    lowScore: lowTotal / seeds,
   };
 }
 

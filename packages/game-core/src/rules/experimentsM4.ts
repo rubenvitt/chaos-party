@@ -12,6 +12,7 @@
  * Spaß-Beweis.
  */
 import { WACKELWALD_M2 } from '../board/wackelwaldM2.ts';
+import type { TeamAssignment } from '@chaos-party/minigame-sdk';
 import type { MinigameSpec, RuleSet } from '../types.ts';
 import { DEFAULT_RULES, withRules, type RuleOverrides } from './defaults.ts';
 import {
@@ -30,6 +31,15 @@ import {
   type Variant,
 } from './experiments.ts';
 import type { MsRange, SimulationResult } from './simulate.ts';
+
+/** Spiel „Einer gegen alle“ (CHAOS-110): alle laufen 45 s und haben Ersatz zu dritt und zu zweit. */
+const soloSpec = (id: string, assignment: TeamAssignment): MinigameSpec => ({
+  id,
+  playMs: 45_000,
+  scoring: 'higher',
+  minPlayers: 2,
+  teamPlay: { form: '1v3', assignment, withThree: true, withTwo: true },
+});
 
 /**
  * Die Minispiel-Rotation aus M3 als Regel-Steckbriefe (Spiegel von `catalogMinigames()` in
@@ -212,6 +222,17 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'zoofuetterung', playMs: 50_000, scoring: 'higher' },
   { id: 'pizzateig-wirbel', playMs: 45_000, scoring: 'higher' },
   { id: 'senf-oder-ketchup', playMs: 45_000, scoring: 'higher' },
+  // Welle 17 (CHAOS-110): einer gegen alle
+  soloSpec('katz-und-maeuse', 'board'),
+  soloSpec('vogelscheuche', 'board'),
+  soloSpec('geist-im-schrank', 'random'),
+  soloSpec('kegelriese', 'last-vs-all'),
+  soloSpec('leuchtturmwaerter', 'random'),
+  soloSpec('riesenhuhn', 'board'),
+  soloSpec('taktstock', 'random'),
+  soloSpec('schneefestung', 'last-vs-all'),
+  soloSpec('busch-versteck', 'random'),
+  soloSpec('hahn-auf-dem-mist', 'board'),
 ];
 
 /**

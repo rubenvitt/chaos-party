@@ -43,7 +43,8 @@ describe('Minispiel-Rotation in der Session (CHAOS-85)', () => {
       const steckbrief = getSteckbrief(info.id);
       expect(spec.family).toBeDefined();
       expect(spec.verb).toBe(steckbrief?.kernverb);
-      expect(spec.form).toBe('ffa');
+      expect(spec.form).toBe(steckbrief?.spielform.toLowerCase());
+      expect(spec.teamPlay?.form ?? 'ffa').toBe(spec.form);
       expect(spec.controls).toBe(steckbrief?.bedienung);
       expect(spec.category).toBe(info.category);
     }

@@ -702,6 +702,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   zoofuetterung: ['zootier', 'affe', 'futter', 'bestellkarte'],
   'pizzateig-wirbel': ['teig', 'innenring', 'aussenring', 'pizzatheke'],
   'senf-oder-ketchup': ['foerderband', 'wuerstchen', 'tube', 'druckmarke'],
+  'katz-und-maeuse': ['katze', 'maus', 'kaesestueck', 'mauseloch', 'knaeuel'],
+  vogelscheuche: ['scheuche', 'kraehe', 'maispflanze', 'maiskolben', 'blick'],
+  'geist-im-schrank': ['laken', 'lichtkegel', 'schrank', 'hauch'],
+  kegelriese: ['kugel', 'kostuem', 'krone', 'schwungpfeil'],
+  leuchtturmwaerter: ['leuchtturm', 'lichtstrahl', 'schwimmring'],
+  riesenhuhn: ['huhn', 'kueken', 'korn', 'eierbombe'],
+  taktstock: ['zeichen', 'taktring', 'pult', 'antwort'],
+  schneefestung: ['schneeziegel', 'schneemann', 'hut', 'schneeball'],
+  'busch-versteck': ['busch', 'beere', 'rascheln'],
+  'hahn-auf-dem-mist': ['hahn', 'fluegel', 'misthaufen', 'kraft'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

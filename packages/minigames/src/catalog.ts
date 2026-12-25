@@ -137,6 +137,16 @@ import { PIZZA_BAND_INFO } from './pizza-band/info.ts';
 import { FUNDBUERO_INFO } from './fundbuero/info.ts';
 import { SPIELZEUG_WASCHSTRASSE_INFO } from './spielzeug-waschstrasse/info.ts';
 import { ZOOFUETTERUNG_INFO } from './zoofuetterung/info.ts';
+import { KATZ_UND_MAEUSE_INFO } from './katz-und-maeuse/info.ts';
+import { VOGELSCHEUCHE_INFO } from './vogelscheuche/info.ts';
+import { GEIST_IM_SCHRANK_INFO } from './geist-im-schrank/info.ts';
+import { KEGELRIESE_INFO } from './kegelriese/info.ts';
+import { LEUCHTTURMWAERTER_INFO } from './leuchtturmwaerter/info.ts';
+import { RIESENHUHN_INFO } from './riesenhuhn/info.ts';
+import { TAKTSTOCK_INFO } from './taktstock/info.ts';
+import { SCHNEEFESTUNG_INFO } from './schneefestung/info.ts';
+import { BUSCH_VERSTECK_INFO } from './busch-versteck/info.ts';
+import { HAHN_AUF_DEM_MIST_INFO } from './hahn-auf-dem-mist/info.ts';
 import { PIZZATEIG_WIRBEL_INFO } from './pizzateig-wirbel/info.ts';
 import { SENF_ODER_KETCHUP_INFO } from './senf-oder-ketchup/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
@@ -370,6 +380,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   ZOOFUETTERUNG_INFO,
   PIZZATEIG_WIRBEL_INFO,
   SENF_ODER_KETCHUP_INFO,
+  KATZ_UND_MAEUSE_INFO,
+  VOGELSCHEUCHE_INFO,
+  GEIST_IM_SCHRANK_INFO,
+  KEGELRIESE_INFO,
+  LEUCHTTURMWAERTER_INFO,
+  RIESENHUHN_INFO,
+  TAKTSTOCK_INFO,
+  SCHNEEFESTUNG_INFO,
+  BUSCH_VERSTECK_INFO,
+  HAHN_AUF_DEM_MIST_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -563,6 +583,17 @@ export const ROTATION: readonly string[] = [
   ZOOFUETTERUNG_INFO.id,
   PIZZATEIG_WIRBEL_INFO.id,
   SENF_ODER_KETCHUP_INFO.id,
+  // Familien-Welle 17 (CHAOS-110)
+  KATZ_UND_MAEUSE_INFO.id,
+  VOGELSCHEUCHE_INFO.id,
+  GEIST_IM_SCHRANK_INFO.id,
+  KEGELRIESE_INFO.id,
+  LEUCHTTURMWAERTER_INFO.id,
+  RIESENHUHN_INFO.id,
+  TAKTSTOCK_INFO.id,
+  SCHNEEFESTUNG_INFO.id,
+  BUSCH_VERSTECK_INFO.id,
+  HAHN_AUF_DEM_MIST_INFO.id,
 ];
 
 /**

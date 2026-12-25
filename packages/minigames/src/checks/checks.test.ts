@@ -40,9 +40,14 @@ import { EiswuerfelSumo } from '../eiswuerfel-sumo/index.ts';
 import { EISWUERFEL_SUMO_INFO } from '../eiswuerfel-sumo/info.ts';
 import { HALLO_BOT_ADAPTER } from '../hallo-baukasten/bot.ts';
 import { HALLO_BAUKASTEN_INFO } from '../hallo-baukasten/info.ts';
+import { checkSolo, measureSolo, soloTable, type SoloReport } from './soloFairness.ts';
+import { SOLO_HARNESSES } from './soloHarnesses.ts';
 import { dauerDruecker, type Steckbrief } from '@chaos-party/minigame-kit';
 import { getSteckbrief } from '../steckbriefe.ts';
 import { checkVariety, nearestGame, varietyTable, VARIETY_EXCEPTIONS } from './variety.ts';
+
+/** Rotation ohne die Spiele „Einer gegen alle“. */
+const FREE_FOR_ALL = ROTATION.filter((id) => !SOLO_HARNESSES[id]);
 
 /** Steckbriefe der Rotation aus `steckbriefe.ts` (Baukasten, ADR-021). */
 function rotationProfiles(): Map<string, Steckbrief> {
@@ -227,7 +232,8 @@ describe('Bot-Fairness: Bausteine', () => {
 
 describe('Bot-Fairness der Rotation (README §5.2)', () => {
   it('jedes Spiel der Rotation hat einen Fairness-Harness und umgekehrt', () => {
-    expect(Object.keys(FAIRNESS_HARNESSES).sort()).toEqual([...ROTATION].sort());
+    // Spiele „Einer gegen alle“ messen nach Seiten (`solo.test.ts`, CHAOS-110).
+    expect(Object.keys(FAIRNESS_HARNESSES).sort()).toEqual([...FREE_FOR_ALL].sort());
     for (const [id, harness] of Object.entries(FAIRNESS_HARNESSES)) {
       expect(harness.id).toBe(id);
       expect(harness.scoring).toBe(getMinigameInfo(id)?.scoring);
@@ -238,7 +244,7 @@ describe('Bot-Fairness der Rotation (README §5.2)', () => {
     }
   });
 
-  it.each([...ROTATION])(
+  it.each([...FREE_FOR_ALL])(
     '%s hält die Schwellen in der CI-Stichprobe ein',
     { timeout: 120_000 },
     async (id) => {
@@ -264,10 +270,13 @@ describe.runIf(process.env.PRUEFBERICHT === '1')('Prüfbericht (PRUEFBERICHT=1)'
       const seeds = Number(process.env.FAIRNESS_SEEDS ?? 200);
       const only = process.env.PRUEFBERICHT_NUR;
       const reports: FairnessReport[] = [];
+      const solos: SoloReport[] = [];
       for (const id of ROTATION) {
         if (only && id !== only) continue;
         const harness = FAIRNESS_HARNESSES[id];
+        const solo = SOLO_HARNESSES[id];
         if (harness) reports.push(await measureFairness(harness, seeds));
+        if (solo) solos.push(measureSolo(solo, seeds));
       }
       const verdicts = reports.map((report) => {
         const harness = FAIRNESS_HARNESSES[report.id];
@@ -275,6 +284,10 @@ describe.runIf(process.env.PRUEFBERICHT === '1')('Prüfbericht (PRUEFBERICHT=1)'
         const excused = (harness?.exceptions ?? []).map((e) => `Ausnahme ${e.metric}: ${e.reason}`);
         const status = open.length === 0 ? 'besteht' : open.map((v) => v.text).join('; ');
         return `- **${report.id}:** ${status}${excused.length ? `\n  - ${excused.join('\n  - ')}` : ''}`;
+      });
+      const soloVerdicts = solos.map((report) => {
+        const open = checkSolo(report, SOLO_HARNESSES[report.id]?.exceptions);
+        return `- **${report.id}:** ${open.length === 0 ? 'besteht' : open.join('; ')}`;
       });
       const markdown = [
         '# Prüfbericht Minispiele',
@@ -289,9 +302,14 @@ describe.runIf(process.env.PRUEFBERICHT === '1')('Prüfbericht (PRUEFBERICHT=1)'
         '',
         fairnessTable(reports),
         '',
+        '## Einer gegen alle',
+        '',
+        soloTable(solos),
+        '',
         '## Ergebnis je Spiel',
         '',
         ...verdicts,
+        ...soloVerdicts,
         '',
         '## Eindringling-Test je Strategie',
         '',
@@ -310,7 +328,7 @@ describe.runIf(process.env.PRUEFBERICHT === '1')('Prüfbericht (PRUEFBERICHT=1)'
           new URL('../../../../docs/minigames/pruefbericht.md', import.meta.url),
           markdown,
         );
-      expect(reports.length).toBeGreaterThan(0);
+      expect(reports.length + solos.length).toBeGreaterThan(0);
     },
   );
 });

@@ -27,6 +27,7 @@ export * from './scoreboard.ts';
 export * from './secret.ts';
 export * from './shove.ts';
 export * from './signal.ts';
+export * from './solo.ts';
 export * from './spawner.ts';
 export * from './stack.ts';
 export * from './status.ts';

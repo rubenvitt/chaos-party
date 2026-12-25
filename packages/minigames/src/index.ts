@@ -178,6 +178,16 @@ import { pizzaBand } from './pizza-band/index.ts';
 import { fundbuero } from './fundbuero/index.ts';
 import { spielzeugWaschstrasse } from './spielzeug-waschstrasse/index.ts';
 import { zoofuetterung } from './zoofuetterung/index.ts';
+import { katzUndMaeuse } from './katz-und-maeuse/index.ts';
+import { vogelscheuche } from './vogelscheuche/index.ts';
+import { geistImSchrank } from './geist-im-schrank/index.ts';
+import { kegelriese } from './kegelriese/index.ts';
+import { leuchtturmwaerter } from './leuchtturmwaerter/index.ts';
+import { riesenhuhn } from './riesenhuhn/index.ts';
+import { taktstock } from './taktstock/index.ts';
+import { schneefestung } from './schneefestung/index.ts';
+import { buschVersteck } from './busch-versteck/index.ts';
+import { hahnAufDemMist } from './hahn-auf-dem-mist/index.ts';
 import { pizzateigWirbel } from './pizzateig-wirbel/index.ts';
 import { senfOderKetchup } from './senf-oder-ketchup/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
@@ -358,6 +368,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   zoofuetterung,
   pizzateigWirbel,
   senfOderKetchup,
+  katzUndMaeuse,
+  vogelscheuche,
+  geistImSchrank,
+  kegelriese,
+  leuchtturmwaerter,
+  riesenhuhn,
+  taktstock,
+  schneefestung,
+  buschVersteck,
+  hahnAufDemMist,
   pumpDuell,
   pumpSolo,
   pumpRiese,
