@@ -662,6 +662,16 @@ const EXPECTED: Record<string, readonly string[]> = {
   huehnerleiter: ['huehnerleiter', 'alte-henne', 'korn'],
   'kuchen-schnapper': ['torte', 'teller', 'sahne'],
   'floss-fracht': ['frachtfloss', 'stein', 'feder', 'welle'],
+  'rasenmaeher-muster': ['gemaeht', 'gras', 'maeher', 'stein'],
+  schneeengel: ['schneedecke', 'tritt', 'schneeengel', 'fallring'],
+  gartenzaun: ['garten', 'pfosten', 'latte', 'ziege'],
+  wendefliesen: ['fliese', 'wendefliese', 'fliesenrahmen'],
+  spinnennetz: ['knoten', 'faden', 'fliege', 'spinnenbeine'],
+  'laternen-lichter': ['laterne', 'lichtfleck', 'laternenlicht', 'motte'],
+  'domino-linien': ['dominostein', 'goldstein', 'startring'],
+  'beet-und-giesskanne': ['teich', 'beet', 'bluete', 'hase'],
+  schneewalze: ['hang', 'bahn', 'schneeball', 'schlitten'],
+  lichterkette: ['fassung', 'lampe-aus', 'lampe-an', 'lichtpunkt'],
 };
 
 /** Rollen aller Knoten der Szene nach ein paar Sekunden Spiel (mit laufenden Figuren). */

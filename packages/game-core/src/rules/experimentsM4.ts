@@ -172,6 +172,16 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'huehnerleiter', playMs: 47_800, scoring: 'higher' },
   { id: 'kuchen-schnapper', playMs: 47_400, scoring: 'higher' },
   { id: 'floss-fracht', playMs: 54_300, scoring: 'higher' },
+  { id: 'rasenmaeher-muster', playMs: 40_000, scoring: 'higher' },
+  { id: 'schneeengel', playMs: 40_000, scoring: 'higher' },
+  { id: 'gartenzaun', playMs: 45_000, scoring: 'higher' },
+  { id: 'wendefliesen', playMs: 44_000, scoring: 'higher' },
+  { id: 'spinnennetz', playMs: 45_000, scoring: 'higher' },
+  { id: 'laternen-lichter', playMs: 45_000, scoring: 'higher' },
+  { id: 'domino-linien', playMs: 44_000, scoring: 'higher' },
+  { id: 'beet-und-giesskanne', playMs: 45_000, scoring: 'higher' },
+  { id: 'schneewalze', playMs: 40_000, scoring: 'higher' },
+  { id: 'lichterkette', playMs: 40_000, scoring: 'higher' },
 ];
 
 /**

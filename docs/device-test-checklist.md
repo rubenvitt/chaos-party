@@ -1306,3 +1306,20 @@ Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-S
 | BW6 | Eine iPad-Zone mit zwei Leuten und zwei iPhones: zehn Runden am Brett | Spiele mit geheimer Wahl kommen deutlich seltener dran als andere, Gleiche Antwort ganz normal | | Notiz |
 | BW7 | Lügen-Kiste, Hühnerleiter und Eichel-Auktion zu zweit; Gleiche Antwort darf dann nicht drankommen | Bleibt auch zu zweit spannend | | Notiz |
 | BW8 | Mac-App mit `--autostart --minispiele=schere-stein-socke,eichel-auktion,fuchs-und-baue,kuchenmarkt,luegen-kiste,gleiche-antwort,huehnerleiter,kuchen-schnapper,floss-fracht --bild=/tmp/bw`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), kein Ruckeln | | `/tmp/bw-mg-*-play.png` |
+
+## 70. Welle 13 „Revier & Malen“: zehn neue Minispiele (für CHAOS-106)
+
+**Stand:** 2026-12-25 · **Aufgabe:** CHAOS-106 · **Experiment:** EXP-064
+
+Automatisch geprüft (Linux): Vertragstest, Vielfalt, Fairness (200 Seeds), KI-Stärke, Latenz, Regel-Tests, Farbabstand unter simulierten Sehschwächen, Linux-Bildbaselines (Szene und Anleitung), Bilder mitten aus gespielten Runden. **Nicht** geprüft: ob es mit Menschen Spaß macht, Lesbarkeit vom Sofa und mit echter Farbschwäche, Bildrate auf dem Ziel-PC, Bild in RealityKit (Mac, Apple TV).
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| RM1 | Lobby „Minispiele ›“: alle zehn Spiele nacheinander „Üben“ (Rasenmäher-Muster, Schneeengel, Gartenzaun, Wendefliesen, Spinnennetz, Laternen-Lichter, Domino-Linien, Beet und Gießkanne, Schneewalze, Lichterkette) | Jede Anleitung in einem Blick verständlich | | Video |
+| RM2 | Dieselben Spiele zu viert, mindestens eine Person unter 12 oder über 60 | Alle wissen nach der ersten halben Minute, was ihnen gehört | | Notiz je Spiel |
+| RM3 | Fernseher, vom Sofa (etwa 3 m): Wendefliesen, Schneewalze, Beet und Gießkanne, Lichterkette | Zeichen und Farben sind ohne Aufstehen zu erkennen | | Foto, Notiz |
+| RM4 | Person mit Farbschwäche, sonst Fernseher auf Graustufen: Rasenmäher-Muster, Laternen-Lichter, Domino-Linien | Eigenes und Fremdes ist am Zeichen zu unterscheiden | | Foto, Notiz |
+| RM5 | Lichterkette und Schneewalze am iPhone im WLAN | Es gilt die Lampe und der Moment, den man gemeint hat | | Notiz |
+| RM6 | Gartenzaun und Lichterkette zu zweit | Bleibt spannend, auch wenn eine Person vorne liegt | | Notiz |
+| RM7 | Eine iPad-Zone mit zwei Leuten: Domino-Linien (A halten und laufen), Beet und Gießkanne (A und B) | Beide Daumen haben Platz, niemand kommt an fremde Knöpfe | | Foto |
+| RM8 | Mac-App mit `--autostart --minispiele=rasenmaeher-muster,schneeengel,gartenzaun,wendefliesen,spinnennetz,laternen-lichter,domino-linien,beet-und-giesskanne,schneewalze,lichterkette --bild=/tmp/rm`, vier Bots; danach auf der Apple TV | Jedes Spiel sieht aus wie am PC (Baselines `minispiel-<id>`), alle Platten und Zeichen sind da, kein Ruckeln | | `/tmp/rm-mg-*-play.png` |

@@ -266,6 +266,26 @@ import { SCHNAPPER_BOT_ADAPTER, SCHNAPPER_INTRUDERS } from '../kuchen-schnapper/
 import { KUCHEN_SCHNAPPER_INFO } from '../kuchen-schnapper/info.ts';
 import { FRACHT_BOT_ADAPTER, FRACHT_INTRUDERS } from '../floss-fracht/bot.ts';
 import { FLOSS_FRACHT_INFO } from '../floss-fracht/info.ts';
+import { MOW_BOT_ADAPTER, MOW_INTRUDERS } from '../rasenmaeher-muster/bot.ts';
+import { RASENMAEHER_MUSTER_INFO } from '../rasenmaeher-muster/info.ts';
+import { ENGEL_BOT_ADAPTER, ENGEL_INTRUDERS } from '../schneeengel/bot.ts';
+import { SCHNEEENGEL_INFO } from '../schneeengel/info.ts';
+import { ZAUN_BOT_ADAPTER, ZAUN_INTRUDERS } from '../gartenzaun/bot.ts';
+import { GARTENZAUN_INFO } from '../gartenzaun/info.ts';
+import { FLIESEN_BOT_ADAPTER, FLIESEN_INTRUDERS } from '../wendefliesen/bot.ts';
+import { WENDEFLIESEN_INFO } from '../wendefliesen/info.ts';
+import { NETZ_BOT_ADAPTER, NETZ_INTRUDERS } from '../spinnennetz/bot.ts';
+import { SPINNENNETZ_INFO } from '../spinnennetz/info.ts';
+import { LATERNEN_BOT_ADAPTER, LATERNEN_INTRUDERS } from '../laternen-lichter/bot.ts';
+import { LATERNEN_LICHTER_INFO } from '../laternen-lichter/info.ts';
+import { DOMINO_BOT_ADAPTER, DOMINO_INTRUDERS } from '../domino-linien/bot.ts';
+import { DOMINO_LINIEN_INFO } from '../domino-linien/info.ts';
+import { GIESS_BOT_ADAPTER, GIESS_INTRUDERS } from '../beet-und-giesskanne/bot.ts';
+import { BEET_UND_GIESSKANNE_INFO } from '../beet-und-giesskanne/info.ts';
+import { WALZE_BOT_ADAPTER, WALZE_INTRUDERS } from '../schneewalze/bot.ts';
+import { SCHNEEWALZE_INFO } from '../schneewalze/info.ts';
+import { KETTE_BOT_ADAPTER, KETTE_INTRUDERS } from '../lichterkette/bot.ts';
+import { LICHTERKETTE_INFO } from '../lichterkette/info.ts';
 import { FASSLAEUFER_INFO } from '../fasslaeufer/info.ts';
 import { AUFZIEH_WETTLAUF_INFO } from '../aufzieh-wettlauf/info.ts';
 import { WUERSTCHENKANONE_INFO } from '../wuerstchenkanone/info.ts';
@@ -1085,6 +1105,56 @@ export const FAIRNESS_HARNESSES: Readonly<Record<string, FairnessHarness>> = {
     info: FLOSS_FRACHT_INFO,
     adapter: FRACHT_BOT_ADAPTER,
     intruders: [dauerDruecker(['a']), ...FRACHT_INTRUDERS],
+  }),
+  [RASENMAEHER_MUSTER_INFO.id]: kitHarness({
+    info: RASENMAEHER_MUSTER_INFO,
+    adapter: MOW_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...MOW_INTRUDERS],
+  }),
+  [SCHNEEENGEL_INFO.id]: kitHarness({
+    info: SCHNEEENGEL_INFO,
+    adapter: ENGEL_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...ENGEL_INTRUDERS],
+  }),
+  [GARTENZAUN_INFO.id]: kitHarness({
+    info: GARTENZAUN_INFO,
+    adapter: ZAUN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...ZAUN_INTRUDERS],
+  }),
+  [WENDEFLIESEN_INFO.id]: kitHarness({
+    info: WENDEFLIESEN_INFO,
+    adapter: FLIESEN_BOT_ADAPTER,
+    intruders: [dauerDruecker([]), ...FLIESEN_INTRUDERS],
+  }),
+  [SPINNENNETZ_INFO.id]: kitHarness({
+    info: SPINNENNETZ_INFO,
+    adapter: NETZ_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...NETZ_INTRUDERS],
+  }),
+  [LATERNEN_LICHTER_INFO.id]: kitHarness({
+    info: LATERNEN_LICHTER_INFO,
+    adapter: LATERNEN_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...LATERNEN_INTRUDERS],
+  }),
+  [DOMINO_LINIEN_INFO.id]: kitHarness({
+    info: DOMINO_LINIEN_INFO,
+    adapter: DOMINO_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...DOMINO_INTRUDERS],
+  }),
+  [BEET_UND_GIESSKANNE_INFO.id]: kitHarness({
+    info: BEET_UND_GIESSKANNE_INFO,
+    adapter: GIESS_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...GIESS_INTRUDERS],
+  }),
+  [SCHNEEWALZE_INFO.id]: kitHarness({
+    info: SCHNEEWALZE_INFO,
+    adapter: WALZE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a']), ...WALZE_INTRUDERS],
+  }),
+  [LICHTERKETTE_INFO.id]: kitHarness({
+    info: LICHTERKETTE_INFO,
+    adapter: KETTE_BOT_ADAPTER,
+    intruders: [dauerDruecker(['a', 'b']), ...KETTE_INTRUDERS],
   }),
   [EINKAUFSLISTE_INFO.id]: kitHarness({
     info: EINKAUFSLISTE_INFO,

@@ -140,6 +140,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | huehnerleiter | 200 | 4 % | 28 % | 1,3 | 20 % | 31 % | 0,79 (Setzt sich immer ganz nach unten) | 2,4 |
 | kuchen-schnapper | 200 | 8 % | 27 % | 1,2 | 17 % | 35 % | 0,46 (Dauerdrücken) | 1,5 |
 | floss-fracht | 200 | 8 % | 15 % | 1,2 | 21 % | 36 % | 0,54 (Dauerdrücken) | 3,3 |
+| rasenmaeher-muster | 200 | 3 % | 11 % | 5,0 | 8 % | 42 % | 0,84 (Dauerdrücken) | 4,8 |
+| schneeengel | 200 | 5 % | 14 % | 4,8 | 6 % | 62 % | 0,00 (Dauerdrücken) | 8,0 |
+| gartenzaun | 200 | 2 % | 25 % | 11,1 | 7 % | 74 % | 0,00 (Dauerdrücken) | 12,5 |
+| wendefliesen | 200 | 5 % | 4 % | 8,1 | 9 % | 51 % | 0,94 (Dauerdrücken) | 12,8 |
+| spinnennetz | 200 | 8 % | 23 % | 2,6 | 12 % | 52 % | 1,36 (Dauerdrücken) | 10,2 |
+| laternen-lichter | 200 | 2 % | 15 % | 2,0 | 11 % | 62 % | 0,00 (Dauerdrücken) | 7,3 |
+| domino-linien | 200 | 2 % | 15 % | 4,0 | 20 % | 50 % | 1,24 (Dauerdrücken) | 6,2 |
+| beet-und-giesskanne | 200 | 14 % | 6 % | 22,6 | 12 % | 31 % | 0,00 (Dauerdrücken) | 14,9 |
+| schneewalze | 200 | 4 % | 23 % | 19,7 | 18 % | 43 % | 1,24 (Immer volle Bälle) | 15,2 |
+| lichterkette | 200 | 1 % | 34 % | 4,9 | 3 % | 70 % | 0,88 (Blind im Takt) | 1,7 |
 
 ## Ergebnis je Spiel
 
@@ -273,6 +283,16 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 - **huehnerleiter:** besteht
 - **kuchen-schnapper:** besteht
 - **floss-fracht:** besteht
+- **rasenmaeher-muster:** besteht
+- **schneeengel:** besteht
+- **gartenzaun:** besteht
+- **wendefliesen:** besteht
+- **spinnennetz:** besteht
+- **laternen-lichter:** besteht
+- **domino-linien:** besteht
+- **beet-und-giesskanne:** besteht
+- **schneewalze:** besteht
+- **lichterkette:** besteht
 
 ## Eindringling-Test je Strategie
 
@@ -609,6 +629,26 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | kuchen-schnapper | Schnappt jedes Mal | 0,41 |
 | floss-fracht | Dauerdrücken | 0,54 |
 | floss-fracht | Lädt nur Federn | 0,00 |
+| rasenmaeher-muster | Dauerdrücken | 0,84 |
+| rasenmaeher-muster | Dauerkurve | 0,00 |
+| schneeengel | Dauerdrücken | 0,00 |
+| schneeengel | Fallen nach der Uhr | 0,00 |
+| gartenzaun | Dauerdrücken | 0,00 |
+| gartenzaun | Kleines Quadrat | 0,00 |
+| wendefliesen | Dauerdrücken | 0,94 |
+| wendefliesen | Zeile für Zeile | 0,00 |
+| spinnennetz | Dauerdrücken | 1,36 |
+| spinnennetz | Immer derselbe Faden | 0,28 |
+| laternen-lichter | Dauerdrücken | 0,00 |
+| laternen-lichter | Bewacht eine Laterne | 0,00 |
+| domino-linien | Dauerdrücken | 1,24 |
+| domino-linien | Legt nur Kreise | 0,10 |
+| beet-und-giesskanne | Dauerdrücken | 0,00 |
+| beet-und-giesskanne | Pflanzt nur | 0,00 |
+| schneewalze | Dauerdrücken | 0,95 |
+| schneewalze | Immer volle Bälle | 1,24 |
+| lichterkette | Dauerdrücken | 0,00 |
+| lichterkette | Blind im Takt | 0,88 |
 
 ## Vielfalts-Steckbriefe
 
@@ -744,3 +784,13 @@ PRUEFBERICHT=1 pnpm exec vitest run packages/minigames/src/checks --silent=false
 | huehnerleiter | waehlen | genau | strecke | seite | S | FFA | ruhig | garten | wippen-streit | 3 / 7 |
 | kuchen-schnapper | waehlen | meiste | rund | draufsicht | AB | FFA | hektisch | kueche | sockenregen | 3 / 7 |
 | floss-fracht | stapeln | ueberleben | insel | schraeg | AB | FFA | wechselnd | teich | pudding-gerangel | 3 / 7 |
+| rasenmaeher-muster | fahren | genau | eckig | draufsicht | S | FFA | wechselnd | garten | rasensprenger-rodeo | 3 / 7 |
+| schneeengel | malen | genau | insel | verfolger | SA | FFA | wechselnd | wald | pudding-gerangel | 3 / 7 |
+| gartenzaun | malen | mehrheit | insel | draufsicht | SA | FFA | ruhig | garten | matschmaler | 3 / 7 |
+| wendefliesen | malen | mehrheit | insel | schraeg | S | FFA | wechselnd | bad | pudding-gerangel | 3 / 7 |
+| spinnennetz | fangen | mehrheit | buehne | seite | SA | FFA | ruhig | wald | nussregen-netz | 3 / 7 |
+| laternen-lichter | sammeln | mehrheit | frei | verfolger | SA | FFA | wechselnd | teich | nussregen-netz | 3 / 7 |
+| domino-linien | stapeln | mehrheit | strecke | fest | SA | FFA | hektisch | spielzimmer | matschmaler | 3 / 7 |
+| beet-und-giesskanne | dosieren | ueberleben | eckig | schraeg | SAB | FFA | wechselnd | garten | beeren-rally | 3 / 7 |
+| schneewalze | dosieren | mehrheit | frei | schraeg | A | FFA | ruhig | wald | wackelturm | 3 / 7 |
+| lichterkette | timen | mehrheit | rund | schraeg | AB | FFA | hektisch | dachboden | sockenregen | 3 / 7 |

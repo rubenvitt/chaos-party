@@ -140,6 +140,16 @@ import { gleicheAntwort } from './gleiche-antwort/index.ts';
 import { huehnerleiter } from './huehnerleiter/index.ts';
 import { kuchenSchnapper } from './kuchen-schnapper/index.ts';
 import { flossFracht } from './floss-fracht/index.ts';
+import { rasenmaeherMuster } from './rasenmaeher-muster/index.ts';
+import { schneeengel } from './schneeengel/index.ts';
+import { gartenzaun } from './gartenzaun/index.ts';
+import { wendefliesen } from './wendefliesen/index.ts';
+import { spinnennetz } from './spinnennetz/index.ts';
+import { laternenLichter } from './laternen-lichter/index.ts';
+import { dominoLinien } from './domino-linien/index.ts';
+import { beetUndGiesskanne } from './beet-und-giesskanne/index.ts';
+import { schneewalze } from './schneewalze/index.ts';
+import { lichterkette } from './lichterkette/index.ts';
 import { fasslaeufer } from './fasslaeufer/index.ts';
 import { wackelturm } from './wackelturm/index.ts';
 
@@ -278,6 +288,16 @@ export const MINIGAME_MODULES: readonly MinigameModule[] = [
   huehnerleiter,
   kuchenSchnapper,
   flossFracht,
+  rasenmaeherMuster,
+  schneeengel,
+  gartenzaun,
+  wendefliesen,
+  spinnennetz,
+  laternenLichter,
+  dominoLinien,
+  beetUndGiesskanne,
+  schneewalze,
+  lichterkette,
   pumpDuell,
   pumpSolo,
   pumpRiese,

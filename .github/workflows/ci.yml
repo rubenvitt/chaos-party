@@ -416,7 +416,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        teile: ['1 2 3', '4 5 6', '7 8 9']
+        teile: ['1 2 3 4', '5 6 7', '8 9 10']
     steps:
       - uses: actions/checkout@v7
 
@@ -439,11 +439,11 @@ jobs:
         env:
           # Ohne JIT wie auf tvOS; JSC im Harness läuft auf macOS ohnehin faktisch ohne (EXP-024).
           JSC_useJIT: 'false'
-        # Die Rotation hat mehr Spiele als eine Partie Runden: neun Teile (je höchstens 15
+        # Die Rotation hat mehr Spiele als eine Partie Runden: zehn Teile (je höchstens 15
         # Spiele) bauen zusammen alle auf.
         run: |
           for teil in ${{ matrix.teile }}; do
-            apps/apple-host/harness/run.sh full "teil=$teil/9"
+            apps/apple-host/harness/run.sh full "teil=$teil/10"
           done
 
       # Gedrosselter Takt (CHAOS-205): mit 10 Ticks je Sekunde muss jede Minispiel-Bühne vor dem
@@ -453,7 +453,7 @@ jobs:
           JSC_useJIT: 'false'
         run: |
           for teil in ${{ matrix.teile }}; do
-            apps/apple-host/harness/run.sh full "teil=$teil/9" hz=10
+            apps/apple-host/harness/run.sh full "teil=$teil/10" hz=10
           done
 
       # Minispiel-Galerie (CHAOS-220): Übungsrunde starten, Ergebnis ohne Münzen, Daumen, zurück in

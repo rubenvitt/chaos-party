@@ -240,6 +240,15 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   huehnerleiter: ['kulisse-garten'], // MG-119
   'kuchen-schnapper': ['kulisse-kueche'], // MG-214
   'floss-fracht': ['kulisse-teich'], // MG-215
+  'rasenmaeher-muster': ['kulisse-garten'], // MG-122
+  schneeengel: ['kulisse-wald'], // MG-123
+  gartenzaun: ['kulisse-garten'], // MG-124
+  wendefliesen: ['kulisse-bad'], // MG-125
+  'laternen-lichter': ['kulisse-teich'], // MG-127
+  'domino-linien': ['kulisse-spielzimmer'], // MG-128
+  'beet-und-giesskanne': ['kulisse-garten'], // MG-129
+  schneewalze: ['kulisse-wald'], // MG-216
+  lichterkette: ['kulisse-dachboden'], // MG-217
 };
 
 /**

@@ -30,6 +30,27 @@ export class Raster {
     return row * cols + col;
   }
 
+  /** Feld `dx` Spalten und `dz` Zeilen weiter; `null` außerhalb. */
+  step(index: number, dx: number, dz: number): number | null {
+    const col = (index % this.cols) + dx;
+    const row = Math.floor(index / this.cols) + dz;
+    if (col < 0 || row < 0 || col >= this.cols || row >= this.rows) return null;
+    return row * this.cols + col;
+  }
+
+  /** Die bis zu vier Nachbarn mit gemeinsamer Kante (Pfeilfunktion: als Rückruf brauchbar). */
+  readonly neighbors = (index: number): number[] =>
+    (
+      [
+        [1, 0],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+      ] as const
+    )
+      .map(([dx, dz]) => this.step(index, dx, dz))
+      .filter((next) => next !== null);
+
   /** Felder, deren Mitte `accept` erfüllt (z. B. in einer Gefahrenzone liegt). */
   where(accept: (center: Point) => boolean): number[] {
     const out: number[] = [];
@@ -41,7 +62,18 @@ export class Raster {
 
   /** Felder, deren Mitte höchstens `radius` von (x, z) entfernt liegt. */
   within(x: number, z: number, radius: number): number[] {
-    return this.where((center) => Math.hypot(center.x - x, center.z - z) <= radius);
+    const { cols, rows } = this;
+    const out: number[] = [];
+    // Nur der Ausschnitt um den Kreis: Bots fragen das viele Male je Entscheidung.
+    const lastRow = Math.min(rows - 1, Math.floor(z + radius + rows / 2));
+    const lastCol = Math.min(cols - 1, Math.floor(x + radius + cols / 2));
+    for (let row = Math.max(0, Math.floor(z - radius + rows / 2)); row <= lastRow; row++) {
+      const dz = row - rows / 2 + 0.5 - z;
+      for (let col = Math.max(0, Math.floor(x - radius + cols / 2)); col <= lastCol; col++) {
+        if (Math.hypot(col - cols / 2 + 0.5 - x, dz) <= radius) out.push(row * cols + col);
+      }
+    }
+    return out;
   }
 }
 

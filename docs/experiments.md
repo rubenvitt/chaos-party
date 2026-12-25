@@ -4045,3 +4045,51 @@ Alle neun Spiele bestehen alle Schwellen ohne Ausnahme. Keine sture Strategie lo
 **Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 187 bis 355 Zeichenaufrufe (Median) bei 110 bis 183 ms je Bild. Die meisten Zeichenaufrufe hat die Eichel-Auktion mit ihren 96 Eicheln. Lobby und Podest liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung, und einer der neun Wechsel zurück zum Brett hielt 1,5 s an (Median 0,24 s), wie schon in EXP-062. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §69).
 
 **Entscheidung:** **Behalten**, alle neun in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 130 Spiele). Keine Skizze verworfen. Rubens Spieltest entscheidet über Bluff und Tempo (Gerätecheckliste §69).
+
+## EXP-064: Familien-Welle 13 „Revier & Malen“ – zehn Minispiele (2026-12-25, CHAOS-106)
+
+**Hypothese / gewünschtes Spielerlebnis:** Revierspiele machen Spaß, wenn man auf einen Blick sieht, wem was gehört, und wenn sich das bis zum Schluss ändern kann. Jedes Spiel braucht deshalb einen eigenen Grund, warum Besitz wackelt: nachwachsendes Gras, eine hungrige Ziege, Motten, Hasen, ein fremder Faden.
+
+**Varianten:** Je Spiel eine geschärfte Fassung der Skizze, dann Bot-Partien und Nachstellen.
+
+**Objektive Messgrößen:** Fairness-Vorlage (200 Seeds je Tisch), KI-Stärke (100 Seeds, zwei gegen zwei), Partien zu zweit (100 Seeds, zwei gleich gute Bots), Latenztest (150 Seeds), Farbabstand unter vier simulierten Sehschwächen, Zeilen Spielcode, Bilder mitten aus gespielten Runden.
+
+**Testumgebung:** Cloud-Container (Linux, Node 22), `PRUEFBERICHT=1 PRUEFBERICHT_NUR=<id> pnpm exec vitest run packages/minigames/src/checks/checks.test.ts -t Prüfbericht --silent=false` je Spiel. Die Messzeilen der 130 älteren Spiele sind unverändert übernommen. Alles Bot gegen Bot, kein Spieltest.
+
+**Ergebnisse** (Endfassung; Spalten wie im [Prüfbericht](minigames/pruefbericht.md)):
+
+| Spiel | Gleichst. | Abstand | Wechsel | Neuling | Profi | Eindringling max. | KI schwer / mittel gegen leicht | Zeilen |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MG-122 Rasenmäher-Muster | 3 % | 11 % | 5,0 | 8 % | 42 % | 0,84 (Dauerdrücken) | 0,91 / 0,71 | 579 |
+| MG-123 Schneeengel | 5 % | 14 % | 4,8 | 6 % | 62 % | 0,00 (Dauerdrücken) | 0,93 / 0,79 | 527 |
+| MG-124 Gartenzaun | 2 % | 25 % | 11,1 | 7 % | 74 % | 0,00 (Dauerdrücken) | 0,98 / 0,85 | 599 |
+| MG-125 Wendefliesen | 5 % | 4 % | 8,1 | 9 % | 51 % | 0,94 (Dauerdrücken) | 0,85 / 0,69 | 532 |
+| MG-126 Spinnennetz | 8 % | 23 % | 2,6 | 12 % | 52 % | 1,36 (Dauerdrücken) | 0,89 / 0,81 | 614 |
+| MG-127 Laternen-Lichter | 2 % | 15 % | 2,0 | 11 % | 62 % | 0,00 (Dauerdrücken) | 0,96 / 0,74 | 459 |
+| MG-128 Domino-Linien | 2 % | 15 % | 4,0 | 20 % | 50 % | 1,24 (Dauerdrücken) | 0,81 / 0,64 | 517 |
+| MG-129 Beet und Gießkanne | 14 % | 6 % | 22,6 | 12 % | 31 % | 0,00 (Dauerdrücken) | 0,95 / 0,72 | 682 |
+| MG-216 Schneewalze | 4 % | 23 % | 19,7 | 18 % | 43 % | 1,24 (Immer volle Bälle) | 0,80 / 0,72 | 506 |
+| MG-217 Lichterkette | 1 % | 34 % | 4,9 | 3 % | 70 % | 0,88 (Blind im Takt) | 0,99 / 0,94 | 473 |
+
+Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme. Am nächsten kommt einer sturen Strategie das Dauerdrücken im Spinnennetz (1,36, Grenze 1,50).
+
+**Zu zweit:** Alle zehn gehen auch mit zwei Personen (Gleichstand 0 bis 8 %). Deutlicher gehen Partien im Gartenzaun und in der Lichterkette aus: Dort liegt der Abstand zwischen zwei gleich guten Bots im Mittel bei 46 und 62 %.
+
+**Farbensehen** (Auflage aus CHAOS-106): Was jemandem gehört, trägt außer der Farbe auch das Zeichen seines Platzes (● ▲ ■ ★), als ausgeschnittene Form in der Bodenplatte oder als stehender Klotz. Vier Spiele wurden mit simulierter Rot-, Grün- und Blauschwäche und in Graustufen angesehen: Auch ganz ohne Farbe ist zu erkennen, wem was gehört. Das ist eine Simulation, kein Test mit Betroffenen.
+
+**Nachgestellt nach Messung oder Bild:**
+- **Domino-Linien:** In der ersten Fassung lief eine Welle über fremde Reihen weiter. Wer zufällig kreuzte, räumte die ganze Reihe ab, das war Glück. **Verworfen.** Jetzt stiehlt man nur die Kreuzung.
+- **Wendefliesen:** Eigene lose Fliesen klappen beim Drauftreten wieder weg. Vorher gewann der stärkste Bot zu selten (23 bis 29 %), jetzt 51 %. Die Anleitung sagt es ausdrücklich.
+- **Beet und Gießkanne:** Zuerst verscheuchte jeder den Hasen, der zufällig vorbeikam, und es wurde kaum etwas gefressen (0,2 Bissen je Bot und Partie). Jetzt kann es nur, wem das Beet gehört (1,5 Bissen).
+- **Schneewalze:** Wer immer volle Bälle rollte, gewann zu oft (Faktor 1,75). Große Bälle laden deshalb deutlich länger nach (3,1 statt 1,3 s). Schwache Bots lassen jetzt in irgendeinem Moment los, vorher war die mittlere KI kaum besser als die leichte.
+- **Spinnennetz:** Ein Faden genau am Ende eines Flugschritts wurde manchmal verfehlt, behoben. Schwache Bots spannen jetzt irgendeinen Faden statt immer kurze.
+- **Langsame Leitung:** 100 ms Verzögerung kosteten in der Lichterkette (Faktor 0,05), im Gartenzaun (0,13) und bei den Wendefliesen (0,20) fast jeden Sieg. In der Lichterkette gilt jetzt die Lampe, die beim Drücken gemeint war (`LagTrim`), die beiden anderen wurden so lange nachgebessert, bis sie es auch vertrugen. Alle zehn liegen nun über der Grenze von 0,4.
+- **Bild:** Der goldene Rahmen eingerasteter Fliesen sah aus wie die Farbe Orange, er ist jetzt dunkel. Schnee ist etwas blauer, damit helle Figuren auffallen.
+
+**Abweichung von der Skizze:** Die Schneewalze rechnet das Rollen selbst statt mit Physik (Kategorie Ar statt Ph).
+
+**Subjektive Fragen an den Spieltest:** Sieht man vom Sofa, wem was gehört? Hilft das Zeichen, oder stört es? Lacht jemand über Ziege und Hasen? Versteht man das Ausrollen der Dominoreihe ohne Erklärung?
+
+**Leistung** (`PERF_MINIGAMES=… pnpm perf -g Partie`, SwiftShader im Cloud-Container, nur relativ): je Spiel 191 bis 352 Zeichenaufrufe (Median) bei 81 bis 182 ms je Bild. Rasenmäher-Muster und Wendefliesen lagen zuerst bei 420 und 422. Seitdem teilen sich zwei Grasfelder ein Mesh, und die ruhenden Fliesen sind eines (352 und 197). Podest und der Wechsel zurück zum Brett liefen in diesem Container langsamer als die gespeicherte Vergleichsmessung (einmal 1,4 s, Median 0,19 s), wie schon in EXP-062 und EXP-063. Im kurzen Nachmesslauf mit nur zwei Spielen lag das unveränderte Brett bei 290 statt erlaubter 281 Zeichenaufrufe, im großen Lauf bei 262. Die Ursache ist nicht geklärt. Bildrate auf echter GPU: offen (Gerätecheckliste §70).
+
+**Entscheidung:** **Behalten**, alle zehn in die Rotation (`ROTATION_SPECS`, hinten angehängt; jetzt 140 Spiele). Keine Skizze verworfen (MG-130 war es schon). Rubens Spieltest entscheidet über Tempo und Lesbarkeit (Gerätecheckliste §70).

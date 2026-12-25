@@ -104,8 +104,9 @@ export async function propPool(
   role: string,
   parts: readonly PropPart[],
   warm: number,
+  options: PropOptions = {},
 ): Promise<NodePool<TransformNode>> {
-  const pool = new NodePool(() => buildProp(stage, role, parts, stage.count));
+  const pool = new NodePool(() => buildProp(stage, role, parts, stage.count, options));
   await pool.warm(stage, warm);
   return pool;
 }
@@ -113,20 +114,22 @@ export async function propPool(
 /**
  * Wie `propPool` für einfarbige Requisiten, die oft im Bild sind (Tatzen, Tritte): Jedes Stück ist
  * ein einziges Mesh statt eines je Teil, das spart Zeichenaufrufe. Alle Teile brauchen dasselbe
- * Material (`TypeError` sonst); einzeln bewegen oder färben lassen sie sich nicht mehr.
+ * Material (`TypeError` sonst); einzeln bewegen oder färben lassen sie sich nicht mehr. `options`
+ * gelten für jedes Stück (vor allem `slotColor`).
  */
 export async function mergedPool(
   stage: MinigameStage,
   role: string,
   parts: readonly PropPart[],
   warm: number,
+  options: PropOptions = {},
 ): Promise<NodePool<TransformNode>> {
   let first: Mesh | null = null;
   const pool = new NodePool(() => {
     const key = stage.count;
     // Das erste Stück wird gebaut, alle weiteren teilen sich dessen Geometrie: 96 Eicheln einzeln zu
     // bauen kostet auf dem Apple TV spürbar Ladezeit.
-    const node = buildProp(stage, role, first ? [] : parts, key);
+    const node = buildProp(stage, role, first ? [] : parts, key, options);
     if (first) {
       const copy = first.clone(stage.name(role, key), node);
       stage.track(copy);

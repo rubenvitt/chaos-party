@@ -14,6 +14,26 @@ import type { MinigameInfo } from '@chaos-party/minigame-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SCHANZE_BOT_ADAPTER } from '../eichhoernchen-schanze/bot.ts';
 import { EICHHOERNCHEN_SCHANZE_INFO } from '../eichhoernchen-schanze/info.ts';
+import { MOW_BOT_ADAPTER } from '../rasenmaeher-muster/bot.ts';
+import { RASENMAEHER_MUSTER_INFO } from '../rasenmaeher-muster/info.ts';
+import { ENGEL_BOT_ADAPTER } from '../schneeengel/bot.ts';
+import { SCHNEEENGEL_INFO } from '../schneeengel/info.ts';
+import { ZAUN_BOT_ADAPTER } from '../gartenzaun/bot.ts';
+import { GARTENZAUN_INFO } from '../gartenzaun/info.ts';
+import { FLIESEN_BOT_ADAPTER } from '../wendefliesen/bot.ts';
+import { WENDEFLIESEN_INFO } from '../wendefliesen/info.ts';
+import { NETZ_BOT_ADAPTER } from '../spinnennetz/bot.ts';
+import { SPINNENNETZ_INFO } from '../spinnennetz/info.ts';
+import { LATERNEN_BOT_ADAPTER } from '../laternen-lichter/bot.ts';
+import { LATERNEN_LICHTER_INFO } from '../laternen-lichter/info.ts';
+import { DOMINO_BOT_ADAPTER } from '../domino-linien/bot.ts';
+import { DOMINO_LINIEN_INFO } from '../domino-linien/info.ts';
+import { GIESS_BOT_ADAPTER } from '../beet-und-giesskanne/bot.ts';
+import { BEET_UND_GIESSKANNE_INFO } from '../beet-und-giesskanne/info.ts';
+import { WALZE_BOT_ADAPTER } from '../schneewalze/bot.ts';
+import { SCHNEEWALZE_INFO } from '../schneewalze/info.ts';
+import { KETTE_BOT_ADAPTER } from '../lichterkette/bot.ts';
+import { LICHTERKETTE_INFO } from '../lichterkette/info.ts';
 import { BEET_BOT_ADAPTER } from '../maulwurf-beet/bot.ts';
 import { MAULWURF_BEET_INFO } from '../maulwurf-beet/info.ts';
 import { DUELL_BOT_ADAPTER } from '../wasserpistolen-duell/bot.ts';
@@ -154,6 +174,8 @@ import { ZWOELF_UHR_STOPP_INFO } from '../zwoelf-uhr-stopp/info.ts';
 /** 100 ms bei 60 Schritten je Sekunde. */
 const DELAY_STEPS = 6;
 const SEEDS = 150;
+/** 150 ganze Partien brauchen auf langsamen CI-Rechnern mehr als die üblichen 5 s. */
+const TIMEOUT_MS = 20_000;
 /** Anteil am fairen Drittel, den der langsame Platz mindestens behält. */
 const MIN_FACTOR = 0.4;
 
@@ -265,14 +287,29 @@ const GAMES: readonly (readonly [string, () => number])[] = [
   ['Piñata-Poker', () => slowSeatFactor(PINATA_POKER_INFO, PINATA_BOT_ADAPTER)],
   ['Knopfkante', () => slowSeatFactor(KNOPFKANTE_INFO, KNOPF_BOT_ADAPTER)],
   ['Wackelsteg', () => slowSeatFactor(WACKELSTEG_INFO, STEG_BOT_ADAPTER)],
+  // Welle 13: Gebiet nimmt, wer zuerst da ist; Lichterkette braucht dazu den Ausgleich.
+  ['Rasenmäher-Muster', () => slowSeatFactor(RASENMAEHER_MUSTER_INFO, MOW_BOT_ADAPTER)],
+  ['Schneeengel', () => slowSeatFactor(SCHNEEENGEL_INFO, ENGEL_BOT_ADAPTER)],
+  ['Gartenzaun', () => slowSeatFactor(GARTENZAUN_INFO, ZAUN_BOT_ADAPTER)],
+  ['Wendefliesen', () => slowSeatFactor(WENDEFLIESEN_INFO, FLIESEN_BOT_ADAPTER)],
+  ['Spinnennetz', () => slowSeatFactor(SPINNENNETZ_INFO, NETZ_BOT_ADAPTER)],
+  ['Laternen-Lichter', () => slowSeatFactor(LATERNEN_LICHTER_INFO, LATERNEN_BOT_ADAPTER)],
+  ['Domino-Linien', () => slowSeatFactor(DOMINO_LINIEN_INFO, DOMINO_BOT_ADAPTER)],
+  ['Beet und Gießkanne', () => slowSeatFactor(BEET_UND_GIESSKANNE_INFO, GIESS_BOT_ADAPTER)],
+  ['Schneewalze', () => slowSeatFactor(SCHNEEWALZE_INFO, WALZE_BOT_ADAPTER)],
+  ['Lichterkette', () => slowSeatFactor(LICHTERKETTE_INFO, KETTE_BOT_ADAPTER)],
 ];
 
 describe('Eingabelatenz in Takt- und Reaktionsspielen', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it.each(GAMES)('%s: 100 ms langsamere Leitung bleibt im Rennen', (_name, factor) => {
-    expect(factor()).toBeGreaterThan(MIN_FACTOR);
-  });
+  it.each(GAMES)(
+    '%s: 100 ms langsamere Leitung bleibt im Rennen',
+    (_name, factor) => {
+      expect(factor()).toBeGreaterThan(MIN_FACTOR);
+    },
+    TIMEOUT_MS,
+  );
 
   it('ohne Ausgleich wäre dieselbe Leitung chancenlos (Gegenprobe)', () => {
     vi.spyOn(LagTrim.prototype, 'learn').mockImplementation(() => undefined);
