@@ -128,3 +128,31 @@ export function pushOutOf(
     point.z = obstacle.z + (dz / d) * gap;
   }
 }
+
+/** Liegt `point` im Vieleck `corners` (Ecken der Reihe nach, geschlossen gedacht)? */
+export function insidePolygon(point: Point, corners: readonly Point[]): boolean {
+  let inside = false;
+  for (let index = 0; index < corners.length; index++) {
+    const a = corners[index];
+    const b = corners[(index + 1) % corners.length];
+    if (!a || !b || a.z > point.z === b.z > point.z) continue;
+    if (point.x < a.x + ((point.z - a.z) / (b.z - a.z)) * (b.x - a.x)) inside = !inside;
+  }
+  return inside;
+}
+
+/** Schneiden sich die Strecken a–b und c–d? Gemeinsame Enden zählen nicht. */
+export function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+  const side = (p: Point, q: Point, r: Point) =>
+    (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
+  return side(a, b, c) * side(a, b, d) < -1e-9 && side(c, d, a) * side(c, d, b) < -1e-9;
+}
+
+/** Abstand eines Punkts von der Strecke a–b. */
+export function distanceToSegment(point: Point, a: Point, b: Point): number {
+  const [dx, dz] = [b.x - a.x, b.z - a.z];
+  const length = dx * dx + dz * dz;
+  const along = length > 0 ? ((point.x - a.x) * dx + (point.z - a.z) * dz) / length : 0;
+  const t = Math.max(0, Math.min(1, along));
+  return Math.hypot(point.x - a.x - dx * t, point.z - a.z - dz * t);
+}

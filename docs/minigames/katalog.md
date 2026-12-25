@@ -38,6 +38,8 @@ Schon vorhanden (nicht im Katalog gezählt): Sockenregen, Pudding-Gerangel, Wack
 
 **Welle 12 „Bluff & geheime Wahl“** (CHAOS-105, 2026-12-24): MG-113 … MG-119 und die Ersatzskizzen MG-214 und MG-215 sind in der Rotation (MG-111 seit CHAOS-91). MG-112 und MG-120 waren schon vorher als Dubletten verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 12 einen Endstatus. Außer Gleiche Antwort sind alle als geheime Wahl markiert und kommen mit iPad-Zonen seltener. Geschärfte Regeln und Zahlen: EXP-063.
 
+**Welle 13 „Revier & Malen“** (CHAOS-106, 2026-12-25): MG-122 … MG-129 und die Nachschub-Skizzen MG-216 und MG-217 sind in der Rotation (MG-121 seit CHAOS-91). MG-130 war schon vorher als Dublette verworfen, in dieser Welle ist keine Skizze durchgefallen. Damit hat jede Skizze aus Abschnitt 13 einen Endstatus. Was jemandem gehört, trägt außer der Farbe auch sein Zeichen (● ▲ ■ ★), damit es ohne Farbensehen lesbar bleibt. Geschärfte Regeln und Zahlen: EXP-064.
+
 ---
 
 ## 1. Fangen & Sammeln (FFA)
@@ -242,17 +244,17 @@ Nutzt die privaten Bildschirme der iPhones. Am geteilten iPad sieht die Nachbari
 | Nr | Name | Kat | Bed. | Idee | Kniff |
 |---|---|---|---|---|---|
 | MG-121 ★ | Matschmaler | Ar | SA | Über die Wiese laufen und sie mit Matsch in deiner Farbe färben. | A macht einen Bauchplatscher (großer Fleck). Ein Regenschauer wäscht einen Streifen weg. · **Rotation** (`matschmaler`, CHAOS-91, EXP-042) |
-| MG-122 | Rasenmäher-Muster | Ar | S | Rasen in deiner Farbe mähen. | Das Gras wächst nach; Steine stoppen den Mäher. |
-| MG-123 | Schneeengel | Ar | SA | A legt einen Schneeengel in deiner Farbe. | Neuschnee rieselt über alte Engel. |
-| MG-124 | Gartenzaun | Hy | SA | Zaunpfähle setzen; umzäunte Fläche gehört dir. | Ziegen fressen Zaunlatten. |
-| MG-125 | Wendefliesen | Ar | S | Fliesen drehen sich beim Drüberlaufen auf deine Farbe. | Drei in einer Reihe sind gesperrt. |
-| MG-126 | Spinnennetz | Hy | SA | Fäden zwischen Ästen spannen. | Fliegen, die im eigenen Netz landen, zählen; andere zerreißen Fäden. |
-| MG-127 | Laternen-Lichter | Ar | SA | Laternen in deiner Farbe anzünden. | Nachtfalter löschen Laternen, die zu lange brennen. |
-| MG-128 | Domino-Linien | Hy | SA | Dominosteine legen, am Ende stößt jede ihre Kette an. | Fallende Steine zählen; fremde Ketten können abzweigen. |
-| MG-129 | Beet und Gießkanne | Hy | SAB | A pflanzt, B gießt; nur Gegossenes wächst und zählt. | Kaninchen knabbern an großen Beeten. |
+| MG-122 | Rasenmäher-Muster | Ar | S | Dein Mäher fährt von allein von Feld zu Feld, der Stick sagt nur, wohin. | Je länger die Bahn gerade bleibt, desto mehr zählt jedes Feld. Das Gras wächst nach, Steine und Maulwurfshügel würgen den Mäher ab. · **Rotation** (`rasenmaeher-muster`, CHAOS-106, EXP-064) |
+| MG-123 | Schneeengel | Ar | SA | Durch den Schnee stapfen und mit A einen Engel hineinlegen. | Nur unberührter Schnee zählt voll, und jeder Schritt zertrampelt ihn, auch für dich. Neuschnee streicht ihn wieder glatt. · **Rotation** (`schneeengel`, CHAOS-106, EXP-064) |
+| MG-124 | Gartenzaun | Hy | SA | Mit A Pfosten stecken und den Zaun am ersten Pfosten schließen; was drin liegt, gehört dir. | Sechs Pfosten müssen reichen. Eine Ziege frisst offene Zäune, bis jemand hinläuft und sie verscheucht. · **Rotation** (`gartenzaun`, CHAOS-106, EXP-064) |
+| MG-125 | Wendefliesen | Ar | S | Von Fliese zu Fliese hüpfen, jede klappt beim Landen um. | Drei eigene in einer Reihe rasten ein und zählen doppelt. Eigene lose Fliesen klappen beim Drauftreten wieder weg. · **Rotation** (`wendefliesen`, CHAOS-106, EXP-064) |
+| MG-126 | Spinnennetz | Hy | SA | An der Astgabel A drücken, weiterkrabbeln, wieder A: Der Faden hängt. | Fliegen kündigen ihre Bahn an und kleben am ersten Faden. Ein neuer Faden zerreißt fremde, die er kreuzt. · **Rotation** (`spinnennetz`, CHAOS-106, EXP-064) |
+| MG-127 | Laternen-Lichter | Ar | SA | Laternen in deiner Farbe anzünden; jede bringt Punkte, solange sie brennt. | A pustet fremde aus und stellt eigene nach. Wer das vergisst, verliert die Laterne an die Motten. · **Rotation** (`laternen-lichter`, CHAOS-106, EXP-064) |
+| MG-128 | Domino-Linien | Hy | SA | A halten und laufen stellt Dominosteine auf, danach stößt jede ihre Reihe an. | Jeder Stein zählt für die Welle, die ihn zuerst umwirft, auch fremde. Goldene Steine lohnen den Umweg. · **Rotation** (`domino-linien`, CHAOS-106, EXP-064) |
+| MG-129 | Beet und Gießkanne | Hy | SAB | A pflanzt, B gießt alles ringsum; nur Gegossenes wächst. | Hasen laufen immer zum größten Beet. Nur wem es gehört, der kann sie verscheuchen. · **Rotation** (`beet-und-giesskanne`, CHAOS-106, EXP-064) |
 | MG-130 ✗ | ~~Sonnenflecken~~ | Ar | S | **Verworfen** (Dublette von MG-122/MG-125, ersetzt durch MG-217). Wo du in der Sonne stehst, färbt sich der Boden. | Wolkenschatten ziehen darüber und bleichen aus. |
-| MG-216 | Schneewalze | Ph | A | Ein Schlitten fährt oben am Hang hin und her; A lässt deinen Schneeball los. Er wächst beim Rollen und färbt seine Spur in deiner Farbe. | Große Kugeln rollen weiter, kippen aber in fremde Spuren ab und folgen ihnen. |
-| MG-217 | Lichterkette | Ar | AB | Ein Licht wandert über eine Lichterkette rund um den Garten; A färbt die Birne darunter in deiner Farbe, B dreht die Laufrichtung. | Wer dreht, zahlt: Deine Birnen in der neuen Laufrichtung blinken 1 s und lassen sich übermalen. |
+| MG-216 | Schneewalze | Ar | A | Dein Schlitten fährt oben am Hang hin und her; A halten lässt den Ball wachsen, loslassen schickt ihn hinunter. | Dicke Bälle malen breit, brauchen lange zum Nachladen und kippen in fremde Spuren ab. Am Baumstumpf platzen sie zu einem Klecks. · **Rotation** (`schneewalze`, CHAOS-106, EXP-064) |
+| MG-217 | Lichterkette | Ar | AB | Dein Licht springt im Takt um den Garten; A knipst die Lampe darunter an, B dreht dich um. | Lange eigene Reihen zählen mehr. Auf einer brennenden Lampe gibt es einen Kurzschluss, ausgebrannte werden wieder frei. · **Rotation** (`lichterkette`, CHAOS-106, EXP-064) |
 
 ## 14. Fahrzeuge & Schwung (FFA)
 

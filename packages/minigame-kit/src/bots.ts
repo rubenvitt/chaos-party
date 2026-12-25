@@ -168,6 +168,23 @@ export function stickTo(
 }
 
 /**
+ * Wie `stickTo`, aber vor dem Ziel langsamer: Wer nur alle halbe Reaktionszeit neu hinschaut
+ * (`KitBot.looks`), liefe sonst über kleine Ziele hinweg. `speed` = Lauftempo bei vollem Stick.
+ */
+export function stickOnto(
+  from: Point,
+  to: Point,
+  profile: BotProfile,
+  rng: MinigameRng,
+  speed: number,
+): { x: number; y: number } {
+  const { x, y } = stickTo(from, to, profile, rng, 0.08);
+  const reach = (speed * lookSteps(profile)) / 60;
+  const pull = Math.min(1, Math.max(0.25, Math.hypot(to.x - from.x, to.z - from.z) / reach));
+  return { x: x * pull, y: y * pull };
+}
+
+/**
  * Punkte, zu denen ein Bot ausweichen kann: der eigene Platz zuerst, dann `directions` Punkte im
  * Abstand `step` ringsum, soweit sie in `bounds` liegen. Wie sicher ein Punkt ist, weiß das Spiel.
  */
@@ -231,6 +248,11 @@ export interface MinigameBot<G> {
   readonly decisions?: number;
 }
 
+/** Schritte zwischen zwei Blicken eines Bots: halbe Reaktionszeit. */
+function lookSteps(profile: BotProfile): number {
+  return Math.max(3, Math.round((profile.reactionMs / 1000) * 30));
+}
+
 /**
  * Grundausstattung eines Bots (CHAOS-245): Platz, Profil, eigener Zufall und Wahrnehmung. Was ein
  * guter Zug ist, schreibt jedes Spiel in `act`.
@@ -253,8 +275,7 @@ export abstract class KitBot<G> implements MinigameBot<G> {
    * Reaktionszeit). Einmal je `act` aufrufen.
    */
   protected looks(): boolean {
-    const every = Math.max(3, Math.round((this.profile.reactionMs / 1000) * 30));
-    return this.calls++ % every === 0;
+    return this.calls++ % lookSteps(this.profile) === 0;
   }
 
   abstract act(game: G): BotAction | null;

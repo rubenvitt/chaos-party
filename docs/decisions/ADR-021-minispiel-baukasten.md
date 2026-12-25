@@ -602,3 +602,34 @@ Alle liegen über dem Ziel von 500 Zeilen. Der Überhang sind die gezeigten Ding
 | Floß-Fracht | 402 |
 
 Ø 423, Ziel ≤ 500. Über dem Ziel liegt nur Gleiche Antwort: Zehn Fragen mit je vier gebauten Antworten sind reine Tabelle.
+
+## Nachtrag 17 (2026-12-25, CHAOS-106): Bausteine aus Welle 13
+
+**Anlass.** In Revierspielen gehören Felder, Lampen oder Pfosten jemandem, und das muss auch ohne Farbensehen zu erkennen sein. Wie man etwas bekommt und verliert, ist jedes Mal anders.
+
+**`territory.ts` (rein).** `Territory` merkt sich je Feld den Besitzer (`claim`, `claimAll`, `count`, `largestPatch`). Was ein Feld wert ist, bestimmt das Spiel. Dazu kommen kleine Helfer in `raster.ts` (`step`, `neighbors`), `geometry.ts` (`insidePolygon`, `segmentsCross`, `distanceToSegment`) und `bots.ts` (`stickOnto`: genau auf einen Punkt laufen, ohne darüber hinauszuschießen).
+
+**`babylon/territory.ts`.** `TerritoryView` legt je Feld eine Platte in der Farbe des Platzes, aus der sein Zeichen (● ▲ ■ ★) ausgeschnitten ist, und fasst nur an, was sich geändert hat. `symbolPool` baut das Zeichen als stehenden oder liegenden Klotz, `SlotPools` hält einen Vorrat je Platz. Ein Test rechnet nach, dass die Platzfarben auch unter simulierten Sehschwächen Abstand halten und dass die Flächen nach außen zeigen.
+
+**`propPool` und `mergedPool`** nehmen jetzt `PropOptions` an, zum Beispiel `slotColor`.
+
+**Falle.** Babylon zeigt Dreiecke nur von einer Seite. Selbst gebaute Meshes mit falscher Laufrichtung sind unsichtbar oder von innen zu sehen, im Bild fällt das erst spät auf. Deshalb der Test `facesOutward`.
+
+**Was kein Baustein wurde.** Regeln fürs Erobern, Punkte und Szene (README §5.5).
+
+**Zeilen Spielcode** (`info.ts`, `logic.ts`, `bot.ts`, `index.ts`):
+
+| Spiel | Zeilen |
+| --- | --- |
+| Rasenmäher-Muster | 579 |
+| Schneeengel | 527 |
+| Gartenzaun | 599 |
+| Wendefliesen | 532 |
+| Spinnennetz | 614 |
+| Laternen-Lichter | 459 |
+| Domino-Linien | 517 |
+| Beet und Gießkanne | 682 |
+| Schneewalze | 506 |
+| Lichterkette | 473 |
+
+Ø 549, Ziel ≤ 500. Etwas darüber: Diese Spiele zeichnen mehr eigene Dinge (Zaun, Netz, Beet mit Hasen) als die Wahlspiele aus Welle 12. Kein Spiel überschreitet sein Bündel-Budget.

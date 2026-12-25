@@ -99,6 +99,16 @@ import { GLEICHE_ANTWORT_INFO } from './gleiche-antwort/info.ts';
 import { HUEHNERLEITER_INFO } from './huehnerleiter/info.ts';
 import { KUCHEN_SCHNAPPER_INFO } from './kuchen-schnapper/info.ts';
 import { FLOSS_FRACHT_INFO } from './floss-fracht/info.ts';
+import { RASENMAEHER_MUSTER_INFO } from './rasenmaeher-muster/info.ts';
+import { SCHNEEENGEL_INFO } from './schneeengel/info.ts';
+import { GARTENZAUN_INFO } from './gartenzaun/info.ts';
+import { WENDEFLIESEN_INFO } from './wendefliesen/info.ts';
+import { SPINNENNETZ_INFO } from './spinnennetz/info.ts';
+import { LATERNEN_LICHTER_INFO } from './laternen-lichter/info.ts';
+import { DOMINO_LINIEN_INFO } from './domino-linien/info.ts';
+import { BEET_UND_GIESSKANNE_INFO } from './beet-und-giesskanne/info.ts';
+import { SCHNEEWALZE_INFO } from './schneewalze/info.ts';
+import { LICHTERKETTE_INFO } from './lichterkette/info.ts';
 import { FARBKLATSCH_INFO } from './farbklatsch/info.ts';
 import { FLIEGENKLATSCHE_INFO } from './fliegenklatsche/info.ts';
 import { POPCORN_TOPF_INFO } from './popcorn-topf/info.ts';
@@ -290,6 +300,16 @@ export const MINIGAME_INFOS: readonly MinigameInfo[] = [
   HUEHNERLEITER_INFO,
   KUCHEN_SCHNAPPER_INFO,
   FLOSS_FRACHT_INFO,
+  RASENMAEHER_MUSTER_INFO,
+  SCHNEEENGEL_INFO,
+  GARTENZAUN_INFO,
+  WENDEFLIESEN_INFO,
+  SPINNENNETZ_INFO,
+  LATERNEN_LICHTER_INFO,
+  DOMINO_LINIEN_INFO,
+  BEET_UND_GIESSKANNE_INFO,
+  SCHNEEWALZE_INFO,
+  LICHTERKETTE_INFO,
   // Testspiele der Spielformen (CHAOS-89), nicht in der Rotation.
   PUMP_DUELL_INFO,
   PUMP_SOLO_INFO,
@@ -439,6 +459,17 @@ export const ROTATION: readonly string[] = [
   HUEHNERLEITER_INFO.id,
   KUCHEN_SCHNAPPER_INFO.id,
   FLOSS_FRACHT_INFO.id,
+  // Familien-Welle 13 (CHAOS-106).
+  RASENMAEHER_MUSTER_INFO.id,
+  SCHNEEENGEL_INFO.id,
+  GARTENZAUN_INFO.id,
+  WENDEFLIESEN_INFO.id,
+  SPINNENNETZ_INFO.id,
+  LATERNEN_LICHTER_INFO.id,
+  DOMINO_LINIEN_INFO.id,
+  BEET_UND_GIESSKANNE_INFO.id,
+  SCHNEEWALZE_INFO.id,
+  LICHTERKETTE_INFO.id,
 ];
 
 /**

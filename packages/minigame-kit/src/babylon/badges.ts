@@ -18,8 +18,8 @@ import type { MinigameStage } from './stage.ts';
 /** Gelb der Benommenheits-Sterne. */
 export const STAR_COLOR = '#ffe14d';
 
-/** Flaches Slot-Symbol (● ▲ ■ ★) als Mesh in der x/y-Ebene, Blick −z. */
-export function symbolMesh(scene: Scene, name: string, symbol: string, radius = 0.26): Mesh {
+/** Umriss eines Slot-Symbols (● ▲ ■ ★) um den Ursprung, gegen den Uhrzeigersinn. */
+export function symbolOutline(symbol: string, radius: number): [number, number][] {
   const outline: [number, number][] = [];
   if (symbol === '▲') {
     for (let index = 0; index < 3; index++) {
@@ -41,6 +41,12 @@ export function symbolMesh(scene: Scene, name: string, symbol: string, radius = 
       outline.push([Math.cos(a) * radius, Math.sin(a) * radius]);
     }
   }
+  return outline;
+}
+
+/** Flaches Slot-Symbol (● ▲ ■ ★) als Mesh in der x/y-Ebene, Blick −z. */
+export function symbolMesh(scene: Scene, name: string, symbol: string, radius = 0.26): Mesh {
+  const outline = symbolOutline(symbol, radius);
   // Fächer um die Mitte (alle Formen sind sternförmig um den Ursprung).
   const positions = [0, 0, 0];
   for (const [x, y] of outline) positions.push(x, y, 0);
@@ -48,12 +54,77 @@ export function symbolMesh(scene: Scene, name: string, symbol: string, radius = 
   for (let index = 0; index < outline.length; index++) {
     indices.push(0, 1 + ((index + 1) % outline.length), 1 + index);
   }
-  // Zum Betrachter (−Z der Tafel), sonst läge die Slot-Farbe immer im eigenen Schatten.
-  const normals = positions.map((_, index) => (index % 3 === 2 ? -1 : 0));
+  return flatMesh(scene, name, positions, indices);
+}
+
+/**
+ * Slot-Symbol als Klotz: steht in der x/y-Ebene, `depth` dick, Unterkante bei y = 0 (CHAOS-106).
+ * Für Dinge, die einem Slot gehören: Die Form sagt dasselbe wie die Farbe.
+ */
+export function symbolBlock(
+  scene: Scene,
+  name: string,
+  symbol: string,
+  radius: number,
+  depth: number,
+): Mesh {
+  const outline = symbolOutline(symbol, radius);
+  const low = Math.min(...outline.map(([, y]) => y));
+  const half = depth / 2;
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const indices: number[] = [];
+  const face = (corners: readonly (readonly number[])[], normal: readonly number[]) => {
+    const first = positions.length / 3;
+    for (const [x = 0, y = 0, z = 0] of corners) {
+      positions.push(x, y - low, z);
+      normals.push(...normal);
+    }
+    for (let n = 1; n < corners.length - 1; n++) indices.push(first, first + n + 1, first + n);
+  };
+  for (const [index, [ax, ay]] of outline.entries()) {
+    const [bx, by] = outline[(index + 1) % outline.length] ?? [ax, ay];
+    face(
+      [
+        [0, 0, -half],
+        [bx, by, -half],
+        [ax, ay, -half],
+      ],
+      [0, 0, -1],
+    );
+    face(
+      [
+        [0, 0, half],
+        [ax, ay, half],
+        [bx, by, half],
+      ],
+      [0, 0, 1],
+    );
+    const length = Math.hypot(bx - ax, by - ay) || 1;
+    const out = [(by - ay) / length, (ax - bx) / length, 0];
+    face(
+      [
+        [ax, ay, -half],
+        [bx, by, -half],
+        [bx, by, half],
+        [ax, ay, half],
+      ],
+      out,
+    );
+  }
+  const data = new VertexData();
+  Object.assign(data, { positions, normals, indices });
+  const mesh = new Mesh(name, scene);
+  data.applyToMesh(mesh);
+  return mesh;
+}
+
+/** Flaches Mesh in der x/y-Ebene, zum Betrachter (−Z der Tafel), sonst läge es im Schatten. */
+export function flatMesh(scene: Scene, name: string, positions: number[], indices: number[]): Mesh {
   const data = new VertexData();
   data.positions = positions;
   data.indices = indices;
-  data.normals = normals;
+  data.normals = positions.map((_, index) => (index % 3 === 2 ? -1 : 0));
   const mesh = new Mesh(name, scene);
   data.applyToMesh(mesh);
   return mesh;

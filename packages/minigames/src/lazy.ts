@@ -245,6 +245,23 @@ export const MINIGAME_LOADERS: ReadonlyMap<string, MinigameLoader> = new Map<
   ['huehnerleiter', () => import('./huehnerleiter/index.ts').then((m) => m.huehnerleiter)],
   ['kuchen-schnapper', () => import('./kuchen-schnapper/index.ts').then((m) => m.kuchenSchnapper)],
   ['floss-fracht', () => import('./floss-fracht/index.ts').then((m) => m.flossFracht)],
+  // Familien-Welle 13 (CHAOS-106).
+  [
+    'rasenmaeher-muster',
+    () => import('./rasenmaeher-muster/index.ts').then((m) => m.rasenmaeherMuster),
+  ],
+  ['schneeengel', () => import('./schneeengel/index.ts').then((m) => m.schneeengel)],
+  ['gartenzaun', () => import('./gartenzaun/index.ts').then((m) => m.gartenzaun)],
+  ['wendefliesen', () => import('./wendefliesen/index.ts').then((m) => m.wendefliesen)],
+  ['spinnennetz', () => import('./spinnennetz/index.ts').then((m) => m.spinnennetz)],
+  ['laternen-lichter', () => import('./laternen-lichter/index.ts').then((m) => m.laternenLichter)],
+  ['domino-linien', () => import('./domino-linien/index.ts').then((m) => m.dominoLinien)],
+  [
+    'beet-und-giesskanne',
+    () => import('./beet-und-giesskanne/index.ts').then((m) => m.beetUndGiesskanne),
+  ],
+  ['schneewalze', () => import('./schneewalze/index.ts').then((m) => m.schneewalze)],
+  ['lichterkette', () => import('./lichterkette/index.ts').then((m) => m.lichterkette)],
   // Testspiele der Spielformen (CHAOS-89).
   ['pump-duell', () => import('./pump-duell/index.ts').then((m) => m.pumpDuell)],
   ['pump-solo', () => import('./pump-solo/index.ts').then((m) => m.pumpSolo)],
