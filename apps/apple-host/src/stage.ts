@@ -52,6 +52,12 @@ import {
 } from '@chaos-party/minigame-sdk/babylon';
 import type { BoardView } from '@chaos-party/protocol';
 import type { PlayOptions } from '../../host/src/fx/sounds.ts';
+import {
+  CHEER_MS,
+  createWinnerCamera,
+  type WinnerCamera,
+} from '../../host/src/minigame/winnerCamera.ts';
+import { demoFraming } from './demoFraming.ts';
 import { minigameStageOf } from '../../host/src/minigame/plan.ts';
 import { waitsForReady } from '../../host/src/minigame/readiness.ts';
 import type {
@@ -227,6 +233,8 @@ export interface HeadlessStage {
   readonly geometryTotal: number;
   /** Figuren jubeln (Platz 1, mit Konfetti) bzw. schmollen; einmal je Bühne (wie im Browser-Host). */
   celebrate(placements: readonly MinigamePlacement[]): void;
+  /** Die ersten Sekunden nach `celebrate`, bevor die Tabelle kommt (CHAOS-266). */
+  readonly cheering: boolean;
   dispose(): void;
 }
 
@@ -319,10 +327,12 @@ export function createHeadlessStage(options: HeadlessStageOptions): HeadlessStag
     disposed: false,
     ready: false,
     celebrated: false,
+    celebratedAt: 0,
     /** `endPlay` vor dem Start: Das Spiel startet nicht mehr. */
     ended: false,
   };
   const figures = new Map<Slot, FigureEntry>();
+  let winnerCamera: WinnerCamera | null = null;
   let backdrop: MinigameBackdrop | null = null;
   const effects: MinigameEffect[] = [];
   let effectSeq = 0;
@@ -531,6 +541,7 @@ export function createHeadlessStage(options: HeadlessStageOptions): HeadlessStag
     },
     advance(seconds) {
       runner.advance(seconds);
+      if (!flags.paused) winnerCamera?.update(seconds);
       // Wie ein gerendertes Bild im Browser-Host: neue Render-ID nach den Schritten, sonst liefert
       // `computeWorldMatrix()` die Matrix aus dem ersten Aufruf (je Render-ID höchstens einmal).
       scene.incrementRenderId();
@@ -639,13 +650,17 @@ export function createHeadlessStage(options: HeadlessStageOptions): HeadlessStag
         typeof aim === 'function'
           ? aim.call(camera)
           : position.add(camera.getDirection(Vector3.Forward()));
-      return {
+      const pose: MinigameCamera = {
         pos: [r(position.x), r(position.y), r(position.z)],
         target: [r(target.x), r(target.y), r(target.z)],
         fov: r(camera.fov),
         // Babylon: FOVMODE_VERTICAL_FIXED = 0, FOVMODE_HORIZONTAL_FIXED = 1.
         fovAxis: camera.fovMode === 1 ? 'horizontal' : 'vertical',
       };
+      // CHAOS-266: Solange das Spiel sich selbst vorführt, steht links die Anleitung.
+      return options.module.info.warmupMs !== undefined && runner.state === 'ready'
+        ? demoFraming(pose)
+        : pose;
     },
     effects(sinceMs) {
       const out: MinigameEffect[] = [];
@@ -685,11 +700,21 @@ export function createHeadlessStage(options: HeadlessStageOptions): HeadlessStag
       }
       return out;
     },
+    get cheering() {
+      return flags.celebrated && now() - flags.celebratedAt < CHEER_MS;
+    },
     celebrate(placements) {
       if (flags.celebrated || flags.disposed || !flags.ready) return;
       flags.celebrated = true;
+      flags.celebratedAt = now();
       // Wie `stage.celebrate` im Browser-Host: Jubel-Klang, dann Figuren und Konfetti.
       fx.sound('cheer');
+      winnerCamera = createWinnerCamera(
+        scene.activeCamera,
+        placements
+          .filter((entry) => entry.place === 1)
+          .flatMap((entry) => figures.get(entry.slot)?.root ?? []),
+      );
       for (const entry of placements) {
         const figure = figures.get(entry.slot);
         if (!figure || figure.disposed) continue;

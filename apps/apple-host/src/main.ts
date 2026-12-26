@@ -690,6 +690,8 @@ function create(env: HostEnv): ChaosHostInstance {
       results = resultsView(current, info ?? { scoreUnit: 'Punkte' });
       // Figuren jubeln bzw. schmollen wie im Browser-Host (`stage.celebrate`).
       if (!results.aborted && minigame.placements) headless?.celebrate(minigame.placements);
+      // CHAOS-266: Erst jubeln (Kamera beim Sieger, Name groß), dann die Tabelle.
+      results = { ...results, cheering: headless?.cheering ?? false };
     }
     return {
       id: minigame.id,
@@ -709,6 +711,7 @@ function create(env: HostEnv): ChaosHostInstance {
           },
       round: minigame.round,
       repeat: minigame.repeat === true,
+      demo: stageName === 'intro' && info?.warmupMs !== undefined,
       countdown: introCountdown(current, receivedAt, now()),
       readiness: readinessView(current),
       teams: teamsView(current),

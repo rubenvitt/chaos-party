@@ -190,6 +190,7 @@ export class PuddingGerangel implements Minigame {
   private readonly pawns: Pawn[] = [];
   private disposables: ToyParts = toyParts(undefined);
   private readonly teleported: PhysicsAggregate[] = [];
+  private restarted = false;
   private platter: PhysicsAggregate | null = null;
   private pudding: Mesh | null = null;
   private spoon: PhysicsAggregate | null = null;
@@ -309,6 +310,7 @@ export class PuddingGerangel implements Minigame {
 
   /** Von vorn (CHAOS-266): alle am Startplatz, null Punkte, neuer Zufall; danach folgt `start`. */
   restart(run: MinigameRun): void {
+    this.restarted = true;
     this.run = run;
     this.running = false;
     this.finished = false;
@@ -322,7 +324,12 @@ export class PuddingGerangel implements Minigame {
     this.bonks = 0;
     this.shuffle(run.rng);
     this.applyPlatterRotation();
-    // Umsetzen statt hinfahren: Der Löffel fegte sonst in einem Schritt quer durch die Figuren.
+    // Umsetzen statt hinfahren: Pudding und Löffel behielten sonst ihren Schwung und flögen in der
+    // Aufstellung davon, der Löffel fegte dabei quer durch die Figuren.
+    if (this.platter) {
+      this.platter.transformNode.rotationQuaternion = this.platterRotation.clone();
+      this.teleport(this.platter, new Vector3(0, -TUNING.thickness / 2, 0));
+    }
     if (this.spoon) {
       const { position, rotation } = this.spoonTransform();
       this.spoon.transformNode.rotationQuaternion = rotation.clone();
@@ -434,12 +441,19 @@ export class PuddingGerangel implements Minigame {
   }
 
   update(dt: number): void {
-    for (const aggregate of this.teleported.splice(0)) aggregate.body.disablePreStep = true;
+    // Nach `restart` steht der Physikschritt, der das Umsetzen übernimmt, erst noch bevor.
+    if (this.restarted) this.restarted = false;
+    else for (const body of this.teleported.splice(0)) body.body.disablePreStep = true;
     const ctx = this.ctx;
     if (!ctx) return;
     if (!this.running) {
-      if (this.finished) this.afterglow(dt);
-      else this.syncVisuals(dt);
+      if (this.finished) {
+        this.afterglow(dt);
+      } else {
+        this.applyPlatterRotation();
+        this.driveSpoon();
+        this.syncVisuals(dt);
+      }
       return;
     }
     this.elapsedMs += dt * 1000;

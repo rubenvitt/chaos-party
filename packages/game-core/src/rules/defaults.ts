@@ -98,7 +98,7 @@ export const CALM_PACING: Partial<Pacing> = {
   spaceEventMs: 2000,
   continueTimeoutMs: 15_000,
   turnEndMs: 700,
-  minigameResultsMs: 9000,
+  minigameResultsMs: 12_000,
   roundEndMs: 2800,
 };
 

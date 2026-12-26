@@ -370,6 +370,39 @@ describe('Pudding-Gerangel: Spielmechanik', () => {
   });
 });
 
+describe('Pudding-Gerangel: Neubeginn nach dem Probelauf (CHAOS-266)', () => {
+  it('Pudding und Figuren bleiben in der Aufstellung liegen, wo sie hingehören', async () => {
+    const headless = createHeadlessScene();
+    const havok = await loadHavokForNode();
+    const observing = observed();
+    const { warmupMs = 0, durationMs } = PUDDING_GERANGEL_INFO;
+    const runner = createMinigameRunner(observing.module, {
+      scene: headless.scene,
+      players: testPlayers(4),
+      seed: 3,
+      timeLimitMs: durationMs + warmupMs,
+      fx: createRecordingFx(),
+      characters: createTestCharacters(),
+      havok,
+      testMode: true,
+    });
+    await runner.prepare();
+    runner.start();
+    // Mitten in der Aufstellung zwischen Probelauf und Wertung; Pudding und Löffel waren in Schwung.
+    runner.step(Math.round(((warmupMs - 200) / 1000) * 60));
+    for (const pawn of observing.snapshot()?.pawns ?? []) {
+      expect(pawn.localR).toBeCloseTo(3, 0);
+      expect(pawn.y).toBeCloseTo(PAWN.height / 2, 1);
+    }
+    const pudding = headless.scene.getMeshByName('pudding-hitbox');
+    expect(pudding).not.toBeNull();
+    expect(pudding?.position.length() ?? 99).toBeLessThan(TUNING.thickness / 2 + 0.05);
+    expect(Math.abs(pudding?.rotationQuaternion?.x ?? 1)).toBeLessThan(0.05);
+    runner.dispose();
+    headless.dispose();
+  });
+});
+
 describe('Pudding-Gerangel: Aufräumen', () => {
   it('räumt auch ohne Start und doppelt aufgerufen alles weg', async () => {
     const headless = createHeadlessScene();

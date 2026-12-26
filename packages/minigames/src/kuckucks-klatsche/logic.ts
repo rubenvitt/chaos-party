@@ -12,7 +12,7 @@
  * - **Finten** (Gummiente, Socke, Blume) aus der eigenen Tür: wer klatscht, verliert Punkte.
  * - **Leerklatscher:** Wer drückt, obwohl nichts zu klatschen ist, ist kurz benommen. Das
  *   macht Dauerdrücken teuer und Vorausdrücken (Tür rappelt schon) riskant.
- * - **Mitternacht:** in den letzten Sekunden öffnen die Türen doppelt so oft.
+ * - **Mitternacht:** in den letzten Sekunden bleiben die Türen viel kürzer zu.
  *
  * Bedienung: nur Knopf A. Ein Druck trifft zuerst die eigene Tür (Kuckuck oder Finte), sonst
  * den ältesten freigegebenen fremden Kuckuck, sonst ins Leere.
@@ -54,7 +54,7 @@ export const KUCKUCK_RULES = {
   dizzyS: 1.0,
   /** Letzte Sekunden: Mitternacht. */
   finaleS: 10,
-  finaleWaitFactor: 0.5,
+  finaleWaitFactor: 0.3,
   /** 1 = nach dem Gong dürfen andere klauen, 0 = nur die Besitzerin (spät). */
   steal: 1,
 } as const;
