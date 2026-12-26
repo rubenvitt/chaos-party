@@ -44,8 +44,9 @@ jobs:
   check:
     name: Typecheck, Lint, Format, Test, Build
     runs-on: ubuntu-latest
-    # Braucht 6 bis 9 min; die Browser-Tests laufen seit CHAOS-98 im Job `e2e`.
-    timeout-minutes: 20
+    # Braucht 14 bis 17 min, auf einem langsamen Runner über 20 (CHAOS-266); die Browser-Tests
+    # laufen seit CHAOS-98 im Job `e2e`.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
 

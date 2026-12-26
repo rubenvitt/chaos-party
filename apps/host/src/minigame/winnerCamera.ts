@@ -1,7 +1,8 @@
 /**
  * Kamerafahrt zu den Siegern (CHAOS-266): Nach dem Schluss rückt die Kamera in ihrer Blickrichtung
  * an die jubelnde Figur heran, bevor die Tabelle kommt. Stehen mehrere Sieger weit auseinander,
- * bleibt sie so weit weg, dass alle im Bild sind.
+ * bleibt sie so weit weg, dass alle im Bild sind. Die Sieger drehen sich dabei zur Kamera, sonst
+ * sähe man bei Laufspielen oft nur einen Rücken.
  */
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import type { Camera } from '@babylonjs/core/Cameras/camera.js';
@@ -43,6 +44,15 @@ export function createWinnerCamera(
     if (flat > 1e-3) back.set((back.x / flat) * level, 0.45, (back.z / flat) * level);
     else back.set(0, 0.45, -level);
   }
+  const facing = Math.atan2(back.x, back.z);
+  // Wer irgendwo drinsitzt (Fahrzeug, Boot), dreht sich nicht allein.
+  const turning = winners
+    .filter((root) => root.parent === null && root.rotationQuaternion === null)
+    .map((root) => {
+      const from = root.rotation.y;
+      const turn = facing - from;
+      return { root, from, turn: Math.atan2(Math.sin(turn), Math.cos(turn)) };
+    });
   let elapsed = 0;
   return {
     update(dt) {
@@ -59,6 +69,8 @@ export function createWinnerCamera(
       const reach = Math.min(distance, NEAR * size + spread * 2 * SPREAD);
       const share = Math.min(1, elapsed / TRAVEL_S);
       const ease = share * share * (3 - 2 * share);
+      // Jedes Bild neu: Das Minispiel setzt die Blickrichtung davor selbst.
+      for (const { root, from, turn } of turning) root.rotation.y = from + turn * ease;
       const target = Vector3.Lerp(fromTarget, middle, ease);
       const position = Vector3.Lerp(fromPosition, middle.add(back.scale(reach)), ease);
       if (camera instanceof ArcRotateCamera) {
