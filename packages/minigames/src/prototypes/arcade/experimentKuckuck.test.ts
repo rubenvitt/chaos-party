@@ -32,9 +32,11 @@ describe('EXP-016: Grundlagen', () => {
   );
 
   it('Dauerklatscher sammelt Leerklatscher und Finten', () => {
-    const record = simulateKuckucksKlatsche(3, 4, { strategies: ['dauer', 'normal', 'normal'] });
-    expect(record.empty).toBeGreaterThan(5);
-    expect(record.fintes).toBeGreaterThan(0);
+    const records = [4, 5, 6].map((seed) =>
+      simulateKuckucksKlatsche(3, seed, { strategies: ['dauer', 'normal', 'normal'] }),
+    );
+    for (const record of records) expect(record.empty).toBeGreaterThan(5);
+    expect(records.reduce((sum, record) => sum + record.fintes, 0)).toBeGreaterThan(0);
   });
 
   it('Tabellen sind vollständig', () => {

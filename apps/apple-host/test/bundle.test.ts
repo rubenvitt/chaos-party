@@ -93,7 +93,8 @@ describe('Bündel', () => {
       joinCode: 'WXYZ',
       players: [],
       // Galerie ohne Stimmen (CHAOS-220).
-      galleryRevision: 0,
+      // Die voreingestellte Auswahl (CHAOS-266) sperrt schon beim Start: einmal neu holen.
+      galleryRevision: 1,
       // Die Host-Rolle hat die erste `lobby` schon in `create` (Verbindung im Prozess).
       settings: {
         rounds: 10,

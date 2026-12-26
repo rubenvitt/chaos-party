@@ -4461,21 +4461,22 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
 | Auswahl in der Lobby | alle 200 | zwölf, der Rest ist nur gesperrt und lässt sich einzeln zurückholen |
 | Anleitung | Karte über einer unscharfen Szene | Karte links, rechts spielen die Figuren das Spiel vor |
 | Einstieg | sofort Wertung | zehn Sekunden Probelauf, zwei Sekunden Aufstellung, dann zählt es |
-| Punkte im Spiel | vier große Karten unten | eine flache Zeile, die Figuren stehen frei |
+| Punkte im Spiel | vier große Karten unten | eine flache Zeile, die Figuren stehen frei (gilt für alle Spiele) |
 | Schluss | sofort die Tabelle | drei Sekunden Jubel, die Kamera fährt zum Sieger, dann die Tabelle |
 | Stimmen | keine | jede Figur jubelt, jammert und schreit auf ihre Art |
 
 | Spiel | Ort | Tempo |
 | --- | --- | --- |
 | Pudding-Gerangel | riesiger Küchentisch | Kirsche wandert alle 6,5 s, fliegt sichtbar zum neuen Fleck, Löffel dreht langsamer, 39 s |
-| Piñata-Poker | Innenhof beim Straßenfest | 2,5 s Bedenkzeit je Zug, nach dem Platzen 3,2 s Pause, 58 s |
+| Piñata-Poker | Innenhof beim Straßenfest | rund 2 s Bedenkzeit je Zug (vorher rund 1 s), nach dem Platzen 2,6 s Pause, Bienen kosten weniger, 58 s |
 | Kuckucks-Klatsche | Werkbank eines Uhrmachers | Fenster 1,2 s, Türen bleiben 1,6 bis 3,4 s zu, 40 s |
 
 **Varianten beim Bauen:**
 - Kamera der Vorführung auf Mac und Apple TV: gedreht (Figur am Rand verzerrt und abgeschnitten) gegen seitlich verschoben mit etwas mehr Bild. Behalten: verschoben.
+- Piñata-Poker mit 2,5 s je Zug: zu wenige Züge, gute Bots gewannen kaum öfter als schlechte (mittel gegen leicht 0,41 bis 0,57), und wer einmal gestochen wurde, stand am Ende oft bei null. Mit 2,1 s, milderen Bienen und einer Piñata, die nach vier oder fünf Schlägen platzt, sind es 0,63.
 - Aufstellung nach dem Probelauf: Der Pudding behielt seinen Schwung und kippte weg, die Figuren flogen davon. Jetzt werden Pudding, Löffel und Figuren wirklich umgesetzt, ein Test hält das fest.
 
-**Messgrößen (Bots, kein Beleg für Spaß):** MESSWERTE
+**Messgrößen (Bots, kein Beleg für Spaß):** Piñata-Poker mit den Endwerten: mittel gegen leicht 0,63, schwer gegen leicht 0,80 (je 80 Seeds). Fairness über 150 Seeds: 2 % Gleichstände, Abstand 0,38, im Schnitt 2,75 Führungswechsel, Neulinge gewinnen 19 %, geübte Profile 39 %. Pudding-Gerangel und Kuckucks-Klatsche halten alle automatischen Grenzen für Fairness und Bot-Stärke ein.
 
 **Testumgebung:** Cloud-Container (Linux, Node 22, Software-Rendering), Bilder bei 960×540, 1280×720 und 1920×1080. Swift ließ sich hier nicht bauen. Die Stimmen sind aus Formeln erzeugt und nur gemessen (Pegel, Länge, Spektrum), niemand hat sie bisher angehört.
 

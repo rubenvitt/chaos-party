@@ -56,12 +56,12 @@ test.describe('Minispiel-Rotation in der Lobby (Node-Server, Production-Build)',
       `${String(chosen)} im Topf · ${String(total - chosen)} ⦸`,
     );
     await open.click();
+    await expect(page.getByTestId('gallery-close')).toBeFocused();
     await page.getByTestId('gallery-all').click();
     await expect.poll(() => session.snapshot().minigameBlocklist).toEqual([]);
     const dialog = page.getByRole('dialog', { name: 'Minispiele' });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('.gallery-pick--blocked')).toHaveCount(total);
-    await expect(page.getByTestId('gallery-close')).toBeFocused();
 
     await page.getByTestId(`gallery-favorite-${SECOND.id}`).click();
     await page.getByTestId(`gallery-blocked-${FIRST.id}`).click();

@@ -649,7 +649,7 @@ const EXPECTED: Record<string, readonly string[]> = {
   'henne-im-schlaf': ['henne', 'nest', 'ei'],
   'klippen-bremse': ['aufziehauto', 'tischkante', 'hund'],
   'brunnen-eimer': ['brunnen', 'eimer', 'fass'],
-  'pinata-poker': ['pinata', 'stock', 'baum'],
+  'pinata-poker': ['pinata', 'stock'],
   nussknacker: ['schale', 'nuss', 'etikett'],
   wackelsteg: ['wackelsteg', 'kuerbis', 'ente'],
   knopfkante: ['fingerhut', 'knopf', 'streifen'],

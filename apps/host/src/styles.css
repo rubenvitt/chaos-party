@@ -2210,7 +2210,7 @@ body,
 
 /* Vorführung (CHAOS-266): Die Szene läuft als kleines Bild rechts, die Anleitung steht links. Mit
    dem Start wächst das Bild auf die ganze Fläche. */
-.minigame-screen {
+.minigame-screen[data-demo='true'] {
   background: #1f1838;
 }
 

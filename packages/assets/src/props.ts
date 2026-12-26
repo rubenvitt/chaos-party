@@ -227,7 +227,6 @@ export const MINIGAME_PROP_SETS: Readonly<Record<string, readonly PropSetId[]>> 
   'henne-im-schlaf': ['kulisse-garten'], // MG-106
   'klippen-bremse': ['kulisse-kueche'], // MG-107
   'brunnen-eimer': ['kulisse-wald'], // MG-108
-  'pinata-poker': ['kulisse-garten'], // MG-109
   nussknacker: ['kulisse-dachboden'], // MG-110
   wackelsteg: ['kulisse-teich'], // MG-212
   knopfkante: ['kulisse-dachboden'], // MG-213

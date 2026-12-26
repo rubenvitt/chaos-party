@@ -73,6 +73,36 @@ const note = (
   wave: Wave = 'triangle',
 ): Voice => ({ wave, freq, delay, attack: 0.008, duration, gain });
 
+/**
+ * Ersatz für die Stimmen der Figuren (CHAOS-266): ein Ton, der steigt (Jubel), sinkt (Jammern)
+ * oder kurz abreißt (Aufschrei). Gerechnet statt ausgeschrieben, das Start-Bündel ist knapp.
+ */
+function voiceSounds() {
+  const throats = [
+    ['robot', 'square', 420, 0.1],
+    ['cactus', 'triangle', 150, 0.3],
+    ['raccoon', 'triangle', 620, 0.22],
+    ['sock', 'sine', 760, 0.24],
+  ] as const;
+  const moods = [
+    ['cheer', 1, 1.8, 0.35],
+    ['sad', 1.2, 0.6, 0.6],
+    ['ouch', 1.7, 1, 0.22],
+  ] as const;
+  const sounds: Partial<Record<string, SoundDescription>> = Object.fromEntries(
+    throats.flatMap(([who, wave, freq, gain]) =>
+      moods.map(([mood, from, to, duration]) => [
+        `voice-${who}-${mood}`,
+        {
+          description: `Stimme ${who}: ${mood}`,
+          recipe: [{ wave, freq: freq * from, freqEnd: freq * to, attack: 0.01, duration, gain }],
+        },
+      ]),
+    ),
+  );
+  return sounds as Record<Extract<SoundId, `voice-${string}`>, SoundDescription>;
+}
+
 export const SOUNDS: Readonly<Record<SoundName, SoundDescription>> = {
   // --- Minispiele (SOUND_IDS) ---------------------------------------------------------------
   tick: {
@@ -230,65 +260,7 @@ export const SOUNDS: Readonly<Record<SoundName, SoundDescription>> = {
     ],
   },
 
-  // --- Stimmen der Figuren (CHAOS-266) --------------------------------------------------------
-  'voice-robot-cheer': {
-    description: 'Schraubi jubelt (Ersatz für die Stimme)',
-    recipe: [{ wave: 'square', freq: 420, freqEnd: 756, attack: 0.01, duration: 0.35, gain: 0.1 }],
-  },
-  'voice-robot-sad': {
-    description: 'Schraubi jammert (Ersatz für die Stimme)',
-    recipe: [{ wave: 'square', freq: 504, freqEnd: 252, attack: 0.01, duration: 0.6, gain: 0.1 }],
-  },
-  'voice-robot-ouch': {
-    description: 'Schraubi schreit auf (Ersatz für die Stimme)',
-    recipe: [{ wave: 'square', freq: 714, freqEnd: 420, attack: 0.01, duration: 0.22, gain: 0.1 }],
-  },
-  'voice-cactus-cheer': {
-    description: 'Kalle Kaktus jubelt (Ersatz für die Stimme)',
-    recipe: [
-      { wave: 'triangle', freq: 150, freqEnd: 270, attack: 0.01, duration: 0.35, gain: 0.3 },
-    ],
-  },
-  'voice-cactus-sad': {
-    description: 'Kalle Kaktus jammert (Ersatz für die Stimme)',
-    recipe: [{ wave: 'triangle', freq: 180, freqEnd: 90, attack: 0.01, duration: 0.6, gain: 0.3 }],
-  },
-  'voice-cactus-ouch': {
-    description: 'Kalle Kaktus schreit auf (Ersatz für die Stimme)',
-    recipe: [
-      { wave: 'triangle', freq: 255, freqEnd: 150, attack: 0.01, duration: 0.22, gain: 0.3 },
-    ],
-  },
-  'voice-raccoon-cheer': {
-    description: 'Wusel jubelt (Ersatz für die Stimme)',
-    recipe: [
-      { wave: 'triangle', freq: 620, freqEnd: 1116, attack: 0.01, duration: 0.35, gain: 0.22 },
-    ],
-  },
-  'voice-raccoon-sad': {
-    description: 'Wusel jammert (Ersatz für die Stimme)',
-    recipe: [
-      { wave: 'triangle', freq: 744, freqEnd: 372, attack: 0.01, duration: 0.6, gain: 0.22 },
-    ],
-  },
-  'voice-raccoon-ouch': {
-    description: 'Wusel schreit auf (Ersatz für die Stimme)',
-    recipe: [
-      { wave: 'triangle', freq: 1054, freqEnd: 620, attack: 0.01, duration: 0.22, gain: 0.22 },
-    ],
-  },
-  'voice-sock-cheer': {
-    description: 'Socke Sigi jubelt (Ersatz für die Stimme)',
-    recipe: [{ wave: 'sine', freq: 760, freqEnd: 1368, attack: 0.01, duration: 0.35, gain: 0.24 }],
-  },
-  'voice-sock-sad': {
-    description: 'Socke Sigi jammert (Ersatz für die Stimme)',
-    recipe: [{ wave: 'sine', freq: 912, freqEnd: 456, attack: 0.01, duration: 0.6, gain: 0.24 }],
-  },
-  'voice-sock-ouch': {
-    description: 'Socke Sigi schreit auf (Ersatz für die Stimme)',
-    recipe: [{ wave: 'sine', freq: 1292, freqEnd: 760, attack: 0.01, duration: 0.22, gain: 0.24 }],
-  },
+  ...voiceSounds(),
   // --- Spielbrett ----------------------------------------------------------------------------
   dice: {
     description: 'Würfelklappern mit Aufschlag',
