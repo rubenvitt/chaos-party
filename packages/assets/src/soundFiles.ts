@@ -451,4 +451,196 @@ export const SOUND_FILES: Readonly<Record<string, SoundFileSet>> = {
       },
     ],
   },
+  'voice-robot-cheer': {
+    gain: 0.75,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-robot-cheer-1.mp3',
+        duration: 0.653,
+        peakDb: -4.3,
+      },
+      {
+        file: 'voice-robot-cheer-2.mp3',
+        duration: 0.601,
+        peakDb: -7.1,
+      },
+    ],
+  },
+  'voice-robot-sad': {
+    gain: 0.6,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-robot-sad-1.mp3',
+        duration: 0.836,
+        peakDb: -5.6,
+      },
+      {
+        file: 'voice-robot-sad-2.mp3',
+        duration: 0.784,
+        peakDb: -5.2,
+      },
+    ],
+  },
+  'voice-robot-ouch': {
+    gain: 0.7,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-robot-ouch-1.mp3',
+        duration: 0.313,
+        peakDb: -7.5,
+      },
+      {
+        file: 'voice-robot-ouch-2.mp3',
+        duration: 0.34,
+        peakDb: -9.3,
+      },
+    ],
+  },
+  'voice-cactus-cheer': {
+    gain: 0.75,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-cactus-cheer-1.mp3',
+        duration: 0.81,
+        peakDb: -5.5,
+      },
+      {
+        file: 'voice-cactus-cheer-2.mp3',
+        duration: 0.705,
+        peakDb: -6.6,
+      },
+    ],
+  },
+  'voice-cactus-sad': {
+    gain: 0.6,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-cactus-sad-1.mp3',
+        duration: 0.836,
+        peakDb: -7.2,
+      },
+      {
+        file: 'voice-cactus-sad-2.mp3',
+        duration: 0.862,
+        peakDb: -6,
+      },
+    ],
+  },
+  'voice-cactus-ouch': {
+    gain: 0.7,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-cactus-ouch-1.mp3',
+        duration: 0.366,
+        peakDb: -6.4,
+      },
+      {
+        file: 'voice-cactus-ouch-2.mp3',
+        duration: 0.313,
+        peakDb: -6.5,
+      },
+    ],
+  },
+  'voice-raccoon-cheer': {
+    gain: 0.75,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-raccoon-cheer-1.mp3',
+        duration: 0.653,
+        peakDb: -6.1,
+      },
+      {
+        file: 'voice-raccoon-cheer-2.mp3',
+        duration: 0.601,
+        peakDb: -3.9,
+      },
+    ],
+  },
+  'voice-raccoon-sad': {
+    gain: 0.6,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-raccoon-sad-1.mp3',
+        duration: 0.731,
+        peakDb: -6.5,
+      },
+      {
+        file: 'voice-raccoon-sad-2.mp3',
+        duration: 0.705,
+        peakDb: -11.1,
+      },
+    ],
+  },
+  'voice-raccoon-ouch': {
+    gain: 0.7,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-raccoon-ouch-1.mp3',
+        duration: 0.287,
+        peakDb: -8.8,
+      },
+      {
+        file: 'voice-raccoon-ouch-2.mp3',
+        duration: 0.313,
+        peakDb: -8.5,
+      },
+    ],
+  },
+  'voice-sock-cheer': {
+    gain: 0.75,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-sock-cheer-1.mp3',
+        duration: 0.627,
+        peakDb: -1.8,
+      },
+      {
+        file: 'voice-sock-cheer-2.mp3',
+        duration: 0.627,
+        peakDb: -4.7,
+      },
+    ],
+  },
+  'voice-sock-sad': {
+    gain: 0.6,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-sock-sad-1.mp3',
+        duration: 0.731,
+        peakDb: -8.1,
+      },
+      {
+        file: 'voice-sock-sad-2.mp3',
+        duration: 0.836,
+        peakDb: -9.7,
+      },
+    ],
+  },
+  'voice-sock-ouch': {
+    gain: 0.7,
+    jitter: 0.04,
+    files: [
+      {
+        file: 'voice-sock-ouch-1.mp3',
+        duration: 0.287,
+        peakDb: -6,
+      },
+      {
+        file: 'voice-sock-ouch-2.mp3',
+        duration: 0.313,
+        peakDb: -9.6,
+      },
+    ],
+  },
 };

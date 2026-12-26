@@ -1,3 +1,4 @@
+import { DEFAULT_SELECTION, defaultBlocklist } from '@chaos-party/minigames/selection';
 import type { LobbyMinigame, MinigameRating } from '@chaos-party/protocol';
 import { useEffect, useMemo, useRef } from 'react';
 import { galleryRows, votesText, type GalleryRow } from './gallery.ts';
@@ -11,6 +12,8 @@ interface MinigameGalleryProps {
   readonly rotation: readonly LobbyMinigame[];
   /** Ohne Rückruf (alter Server, keine Rotation) keine Favoriten- und Sperr-Knöpfe. */
   readonly onToggle?: ToggleMinigame | undefined;
+  /** Sperrliste auf einmal setzen: nur die Auswahl oder alle Spiele (CHAOS-266). */
+  readonly onBlocklist?: ((blocklist: readonly string[]) => void) | undefined;
   /** Übungsrunde möglich (verbunden, mindestens ein Controller da)? */
   readonly canPractice: boolean;
   readonly onPractice: (minigameId: string) => void;
@@ -32,6 +35,7 @@ export function MinigameGallery({
   ratings,
   rotation,
   onToggle,
+  onBlocklist,
   canPractice,
   onPractice,
   onClose,
@@ -54,6 +58,7 @@ export function MinigameGallery({
       window.removeEventListener('keydown', onKey);
     };
   }, [onClose]);
+  const selection = useMemo(() => defaultBlocklist(rotation.map((game) => game.id)), [rotation]);
   const allBlocked =
     onToggle !== undefined && rotation.length > 0 && rotation.every((game) => game.blocked);
 
@@ -71,6 +76,30 @@ export function MinigameGallery({
             </p>
           </div>
           <div className="gallery-actions">
+            {onBlocklist !== undefined && selection.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className="gallery-export"
+                  data-testid="gallery-selection"
+                  onClick={() => {
+                    onBlocklist(selection);
+                  }}
+                >
+                  Nur die besten {DEFAULT_SELECTION.length}
+                </button>
+                <button
+                  type="button"
+                  className="gallery-export"
+                  data-testid="gallery-all"
+                  onClick={() => {
+                    onBlocklist([]);
+                  }}
+                >
+                  Alle freigeben
+                </button>
+              </>
+            )}
             <a className="gallery-export" href={exportHref} download data-testid="gallery-export">
               Stimmen exportieren
             </a>

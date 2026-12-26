@@ -359,6 +359,8 @@ struct RenderState: Decodable, Equatable {
         var round: Int?
         /// Ran before in this match: short instructions (CHAOS-66).
         var `repeat`: Bool?
+        /// CHAOS-266: the game shows itself beside the instructions (card at the left edge).
+        var demo: Bool?
         /// Intro: whole seconds until the start; nil while the intro waits for „Bereit“ (`readiness`).
         var countdown: Int?
         /// CHAOS-214: the intro waits until every connected player pressed „Bereit“ on the phone; chips instead of
@@ -455,7 +457,7 @@ struct RenderState: Decodable, Equatable {
         var fovAxis: String?
     }
 
-    /// `LookArea`: free play area around the origin; surface wiese or decke.
+    /// `LookArea`: free play area around the origin; surface wiese, decke or raum (the game brings its own place, no backdrop).
     struct Backdrop: Decodable, Equatable {
         var halfX: Float
         var halfZ: Float
@@ -556,6 +558,8 @@ struct RenderState: Decodable, Equatable {
         /// Übungsrunde aus der Galerie (CHAOS-220): keine Münzen, `practiceNote` unter den Plätzen.
         var practice: Bool?
         var practiceNote: String?
+        /// CHAOS-266: the first seconds belong to the winners, only the headline is shown.
+        var cheering: Bool?
     }
 
     struct ResultRow: Decodable, Equatable {

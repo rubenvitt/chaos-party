@@ -7,6 +7,7 @@
  * ```
  */
 import { describe, expect, it } from 'vitest';
+import { minigamePlayMs } from '@chaos-party/minigame-sdk';
 import { rotationInfos } from '@chaos-party/minigames/catalog';
 import { seedRange, toMarkdown, type ExperimentSetup } from './experiments.ts';
 import {
@@ -36,7 +37,7 @@ describe('M4-Experimente: Grundlagen', () => {
     expect(
       rotationInfos().map((info) => ({
         id: info.id,
-        playMs: info.durationMs,
+        playMs: minigamePlayMs(info),
         scoring: info.scoring,
         ...(info.minPlayers === undefined ? {} : { minPlayers: info.minPlayers }),
         ...(info.teamPlay === undefined ? {} : { teamPlay: info.teamPlay }),

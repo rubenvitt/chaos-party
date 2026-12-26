@@ -35,9 +35,11 @@ interface PreviewProps {
   readonly players: number;
   readonly seed: number;
   readonly test: boolean;
+  /** Alle Plätze spielt die KI (`&ki=1`, CHAOS-266). */
+  readonly ki: boolean;
 }
 
-export function MinigamePreview({ id, players, seed, test }: PreviewProps) {
+export function MinigamePreview({ id, players, seed, test, ki }: PreviewProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [hud, setHud] = useState<MinigameHud | null>(null);
   const [status, setStatus] = useState<'loading' | 'running' | 'finished' | 'unknown'>('loading');
@@ -131,6 +133,9 @@ export function MinigamePreview({ id, players, seed, test }: PreviewProps) {
       runner = createMinigameRunner(module, {
         scene,
         players: previewPlayers(players),
+        ...(ki
+          ? { bots: previewPlayers(players).map(({ slot }) => ({ slot, strength: 0.5 })) }
+          : {}),
         seed,
         fx,
         characters: {
@@ -200,7 +205,7 @@ export function MinigamePreview({ id, players, seed, test }: PreviewProps) {
       canvas.remove();
       if (window.__chaosMinigame === hook) delete window.__chaosMinigame;
     };
-  }, [id, module, players, seed, test]);
+  }, [id, module, players, seed, test, ki]);
 
   if (!module) {
     return (

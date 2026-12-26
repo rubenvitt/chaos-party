@@ -148,9 +148,10 @@ export function createStageLook(
   const casters = new Set<AbstractMesh>();
   const own = new Set<AbstractMesh>();
   let world: {
-    terrain: Terrain;
-    grass: Grass;
+    /** Insel und Gras; fehlen bei `raum` (das Spiel baut seinen Ort selbst). */
+    nature: { terrain: Terrain; grass: Grass } | null;
     lanterns: { light: Vector3; glass: Mesh }[];
+    groundY: number;
   } | null = null;
   let lighting: NatureLook | null = null;
 
@@ -158,6 +159,10 @@ export function createStageLook(
     if (world) return;
     const rnd = seeded(options.seed ?? 7);
     const groundY = area.groundY ?? 0;
+    if (area.surface === 'raum') {
+      world = { nature: null, lanterns: [], groundY };
+      return;
+    }
     const shape = {
       centerX: 0,
       centerZ: 2,
@@ -269,7 +274,7 @@ export function createStageLook(
       clock,
     });
     for (const mesh of scene.meshes) if (!before.has(mesh)) own.add(mesh);
-    world = { terrain, grass, lanterns };
+    world = { nature: { terrain, grass }, lanterns, groundY };
   };
 
   return {
@@ -280,7 +285,7 @@ export function createStageLook(
     },
     backdrop,
     groundHeight(x, z) {
-      return world ? world.terrain.height(x, z) : 0;
+      return world?.nature?.terrain.height(x, z) ?? world?.groundY ?? 0;
     },
     addCaster(mesh) {
       casters.add(mesh);
@@ -305,9 +310,8 @@ export function createStageLook(
         focus: { distance, fStop: 10 },
         viewDistance: distance,
         lanterns: world.lanterns,
-        terrain: world.terrain,
+        ...(world.nature ?? { hazeY: world.groundY - 12 }),
         clock,
-        grass: world.grass,
         ...(options.extraLights ? { extraLights: options.extraLights } : {}),
       });
       lighting = lit;

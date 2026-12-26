@@ -7,21 +7,25 @@ import { MatchRules, type HighlightRule } from '@chaos-party/minigame-kit';
 import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 
 export const PINATA_RULES = {
-  /** Dauer eines Schwungs, wird im Lauf der Partie kürzer. */
-  beatS: [1.25, 0.95],
+  /**
+   * Dauer eines Schwungs, wird im Lauf der Partie kürzer. Lang genug, um Hinweise anzusehen und
+   * sich zu entscheiden (CHAOS-266, vorher 1,25 bis 0,95 s).
+   */
+  beatS: [2.1, 1.7],
   /** In diesem Teil des Schwungs ist die Piñata in Reichweite. */
   hitFrom: 0.22,
   hitTo: 0.94,
-  hang: [5, 7],
+  hang: [4, 5],
   hard: { damage: 2, points: 3 },
   soft: { damage: 1, points: 2 },
   /** Wie oft Bienen drin sind und wie oft ein Hinweis stimmt. */
   bees: 0.55,
   honest: 0.9,
   candy: 12,
-  sting: 16,
-  burstS: 1.7,
-  finaleS: 13,
+  sting: 11,
+  /** Pause nach dem Platzen: Alle sehen, was herauskam, und freuen sich oder leiden. */
+  burstS: 2.6,
+  finaleS: 17,
 } as const;
 const R = PINATA_RULES;
 
@@ -160,7 +164,7 @@ export class PinataLogic extends MatchRules<'stich' | 'regen' | 'duck'> {
     this.target = this.queue.shift() ?? null;
     this.beatAt = now;
     const [slow, fast] = R.beatS;
-    this.beatS = slow + (fast - slow) * Math.min(1, now / 40);
+    this.beatS = slow + (fast - slow) * Math.min(1, now / 50);
     this.acted = false;
   }
 

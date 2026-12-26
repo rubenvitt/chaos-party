@@ -73,6 +73,36 @@ const note = (
   wave: Wave = 'triangle',
 ): Voice => ({ wave, freq, delay, attack: 0.008, duration, gain });
 
+/**
+ * Ersatz für die Stimmen der Figuren (CHAOS-266): ein Ton, der steigt (Jubel), sinkt (Jammern)
+ * oder kurz abreißt (Aufschrei). Gerechnet statt ausgeschrieben, das Start-Bündel ist knapp.
+ */
+function voiceSounds() {
+  const throats = [
+    ['robot', 'square', 420, 0.1],
+    ['cactus', 'triangle', 150, 0.3],
+    ['raccoon', 'triangle', 620, 0.22],
+    ['sock', 'sine', 760, 0.24],
+  ] as const;
+  const moods = [
+    ['cheer', 1, 1.8, 0.35],
+    ['sad', 1.2, 0.6, 0.6],
+    ['ouch', 1.7, 1, 0.22],
+  ] as const;
+  const sounds: Partial<Record<string, SoundDescription>> = Object.fromEntries(
+    throats.flatMap(([who, wave, freq, gain]) =>
+      moods.map(([mood, from, to, duration]) => [
+        `voice-${who}-${mood}`,
+        {
+          description: `Stimme ${who}: ${mood}`,
+          recipe: [{ wave, freq: freq * from, freqEnd: freq * to, attack: 0.01, duration, gain }],
+        },
+      ]),
+    ),
+  );
+  return sounds as Record<Extract<SoundId, `voice-${string}`>, SoundDescription>;
+}
+
 export const SOUNDS: Readonly<Record<SoundName, SoundDescription>> = {
   // --- Minispiele (SOUND_IDS) ---------------------------------------------------------------
   tick: {
@@ -230,6 +260,7 @@ export const SOUNDS: Readonly<Record<SoundName, SoundDescription>> = {
     ],
   },
 
+  ...voiceSounds(),
   // --- Spielbrett ----------------------------------------------------------------------------
   dice: {
     description: 'Würfelklappern mit Aufschlag',

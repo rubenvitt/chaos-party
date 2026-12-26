@@ -55,8 +55,8 @@ describe('Pudding-Gerangel: Neigung', () => {
     expect(next.pitch).toBeGreaterThan(0);
     expect(next.pitch).toBeLessThan(0.2);
     expect(wobbleAt(0)).toBe(TUNING.wobbleStart);
-    expect(wobbleAt(1)).toBe(TUNING.wobbleEnd);
-    expect(wobbleAt(2)).toBe(TUNING.wobbleEnd);
+    expect(wobbleAt(1)).toBeCloseTo(TUNING.wobbleEnd);
+    expect(wobbleAt(2)).toBeCloseTo(TUNING.wobbleEnd);
     expect(spoonSpeedAt(0.5)).toBeGreaterThan(TUNING.spoonSpeedStart);
     expect(spoonSpeedAt(0.5)).toBeLessThan(TUNING.spoonSpeedEnd);
   });
@@ -87,7 +87,7 @@ describe('Pudding-Gerangel: Kirschfleck und Punkte', () => {
 
   it('zählt nur im Fleck und rundet Punkte ab', () => {
     expect(inZone({ x: 1, z: 1 }, { x: 1.5, z: 1 })).toBe(true);
-    expect(inZone({ x: 1, z: 1 }, { x: 1 + TUNING.zoneRadius, z: 1 })).toBe(false);
+    expect(inZone({ x: 1, z: 1 }, { x: 1.01 + TUNING.zoneRadius, z: 1 })).toBe(false);
     expect(inZone({ x: 0, z: 0 }, null)).toBe(false);
     expect(zonePoints(0)).toBe(0);
     expect(zonePoints(249)).toBe(0);

@@ -32,7 +32,12 @@ import {
   type RuleSet,
   type Slot,
 } from '@chaos-party/game-core';
-import { checkCue, checkSecret, type MinigameInfo } from '@chaos-party/minigame-sdk';
+import {
+  checkCue,
+  checkSecret,
+  minigamePlayMs,
+  type MinigameInfo,
+} from '@chaos-party/minigame-sdk';
 import {
   getMinigameInfo,
   getSteckbrief,
@@ -168,7 +173,7 @@ export function minigameSpecOf(info: MinigameInfo): MinigameSpec {
     }`;
   return {
     id: info.id,
-    playMs: info.durationMs,
+    playMs: minigamePlayMs(info),
     scoring: info.scoring,
     category: info.category,
     controls,

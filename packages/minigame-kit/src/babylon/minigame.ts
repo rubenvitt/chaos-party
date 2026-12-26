@@ -25,6 +25,7 @@ import type {
   MinigameContext,
   MinigameFx,
   MinigameHud,
+  MinigameRun,
 } from '@chaos-party/minigame-sdk/babylon';
 import { kitRuntimeBot, type KitBotClass, type KitLogicClass } from '../bots.ts';
 import { celebrateFigures, type SlotFigure } from './figures.ts';
@@ -81,7 +82,7 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
   }
 
   /** Reine Logik für diese Partie (Standard: `new Logic(slots, rng, timeLimitMs)`). */
-  protected createLogic(ctx: MinigameContext): L {
+  protected createLogic(ctx: Pick<MinigameContext, 'players' | 'rng' | 'timeLimitMs'>): L {
     return new this.Logic(
       ctx.players.map((player) => player.slot),
       ctx.rng,
@@ -121,6 +122,24 @@ export abstract class KitMinigame<L extends KitLogic<E>, E> implements Minigame 
     await this.build(stage, logic, ctx);
     this.sync(0, logic, stage);
   }
+
+  /**
+   * Von vorn (CHAOS-266, `Minigame.restart`): neue Logik, die Ansicht folgt über `sync`. Hält die
+   * Ansicht eigene Stände (Schwünge, gestartete Animationen), räumt das Spiel sie in `reset` auf.
+   */
+  restart(run: MinigameRun): void {
+    const { ctx, stage } = this;
+    if (!ctx || !stage) return;
+    this.running = false;
+    this.result = null;
+    const logic = (this.logic = this.createLogic({ ...ctx, ...run }));
+    for (const figure of this.figures.values()) figure.reset();
+    this.reset?.(logic, run);
+    this.sync(0, logic, stage);
+  }
+
+  /** Eigene Stände der Ansicht für einen neuen Durchgang zurücksetzen, optional. */
+  protected reset?(logic: L, run: MinigameRun): void;
 
   start(): void {
     this.running = true;

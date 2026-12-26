@@ -21,6 +21,7 @@
  * Die Komponente wird je Minispiel (ID + Runde + Seed) neu eingehängt (`key`); beim Aushängen
  * entsorgt sie die ganze Bühne (Engine, Szene, Figuren, Effekte, Listener).
  */
+import { minigamePlayMs } from '@chaos-party/minigame-sdk';
 import type { MinigameHud, MinigameModule } from '@chaos-party/minigame-sdk/babylon';
 import {
   PLAYER_SLOTS,
@@ -60,6 +61,7 @@ import {
 import { introReadiness, readyProgress, waitsForReady, type Readiness } from './readiness.ts';
 import { PRACTICE_NOTE, resultPayload, resultsDisplay } from './results.ts';
 import { createMinigameStage, type MinigameStage, type StageStatus } from './stage.ts';
+import { CHEER_MS } from './winnerCamera.ts';
 import { teamLineup, type TeamLineup } from './teams.ts';
 import type { ChaosMinigameTestHook } from './testHook.ts';
 
@@ -202,7 +204,7 @@ export function MinigameScreen(props: MinigameScreenProps) {
       bots: setup.bots,
       seed: setup.seed,
       teams: setup.teams,
-      timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : module.info.durationMs,
+      timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : minigamePlayMs(module.info),
       lightRound: setup.lightRound,
       testMode: test,
       sound: soundEngine(),
@@ -316,6 +318,19 @@ export function MinigameScreen(props: MinigameScreenProps) {
     if (stageName !== 'results' || status !== 'ready' || aborted || !placements) return;
     stageRef.current?.celebrate(placements);
   }, [stageName, status, aborted, placements]);
+
+  // CHAOS-266: Erst jubeln, dann rechnen. Im Testmodus steht die Uhr, dort kommt gleich die Tabelle.
+  const cheers = stageName === 'results' && status === 'ready' && !aborted && !!placements && !test;
+  const [cheered, setCheered] = useState(false);
+  useEffect(() => {
+    if (!cheers || paused) return;
+    const timer = setTimeout(() => {
+      setCheered(true);
+    }, CHEER_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [cheers, paused]);
 
   // --- Verbindungsstatus der Spieler → neutrale Eingaben bei Trennung -------------------------
   useEffect(() => {
@@ -443,6 +458,9 @@ export function MinigameScreen(props: MinigameScreenProps) {
     [stageName, view, info, props.rewards],
   );
 
+  // CHAOS-266: Das Spiel führt sich selbst vor, die Anleitung rückt daneben.
+  const demo = stageName === 'intro' && info.warmupMs !== undefined;
+
   return (
     <div
       className="minigame-screen"
@@ -450,8 +468,10 @@ export function MinigameScreen(props: MinigameScreenProps) {
       data-stage={stageName}
       data-minigame={info.id}
       data-status={status}
+      data-demo={demo}
     >
       <div className="stage" ref={containerRef} />
+      {demo && status === 'ready' && <p className="minigame-demo-label">So geht’s</p>}
       {stageName === 'intro' && (
         <IntroCard module={module} view={view} seconds={introSeconds} players={setup.players} />
       )}
@@ -471,7 +491,15 @@ export function MinigameScreen(props: MinigameScreenProps) {
           }
         />
       )}
-      {stageName === 'results' && results && <ResultsCard title={info.title} display={results} />}
+      {stageName === 'results' &&
+        results &&
+        (cheers && !cheered ? (
+          <p className="minigame-winner" role="status" data-testid="minigame-winner">
+            {results.headline}
+          </p>
+        ) : (
+          <ResultsCard title={info.title} display={results} />
+        ))}
       {rejected && (
         <p
           className="minigame-ack"

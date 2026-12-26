@@ -700,7 +700,7 @@ export const MinigameBackdropSchema = z.strictObject({
   halfX: z.number(),
   halfZ: z.number(),
   groundY: z.number(),
-  surface: z.enum(['wiese', 'decke']),
+  surface: z.enum(['wiese', 'decke', 'raum']),
 });
 
 /** Effekt aus `ctx.fx`: Partikel-Ausbruch (`VfxId`) oder Kamerawackeln (`shake`). */
@@ -828,6 +828,11 @@ export const MinigameResultsSchema = z.strictObject({
   practice: z.boolean(),
   /** Zeile unter dem Ergebnis einer Übungsrunde, sonst `null`. */
   practiceNote: z.string().nullable(),
+  /**
+   * CHAOS-266 (optional): Die ersten Sekunden gehören den Siegern. `true` = Swift zeigt nur
+   * `headline` groß am oberen Rand, die Kamera fährt zur jubelnden Figur; danach die Tabelle.
+   */
+  cheering: z.boolean().optional(),
 });
 
 export const MinigameStateSchema = z.strictObject({
@@ -844,6 +849,11 @@ export const MinigameStateSchema = z.strictObject({
   round: z.number().int().min(1),
   /** Lief in der Partie schon: kurze Anleitung (CHAOS-66). */
   repeat: z.boolean(),
+  /**
+   * CHAOS-266 (optional): Das Spiel führt sich während der Anleitung selbst vor. Swift rückt die
+   * Karte an den linken Rand, `camera` schiebt die Spielfläche in die rechte Bildhälfte.
+   */
+  demo: z.boolean().optional(),
   /**
    * Intro: ganze Sekunden bis zum Start, sonst `null`. Auch `null`, wenn die Anleitung auf
    * „Bereit“ wartet (`readiness`, CHAOS-214): Dann gibt es keinen festen Start.

@@ -1,11 +1,10 @@
 /**
- * Piñata-Poker (MG-109) – Ansicht: ein Pappesel schwingt am Ast von Spieler zu Spieler. Was bei den
- * Treffern herausfiel, bleibt gut sichtbar im Gras liegen.
+ * Piñata-Poker (MG-109) – Ansicht: beim Straßenfest schwingt ein Pappesel am Balken von Spieler zu
+ * Spieler. Was bei den Treffern herausfiel, bleibt gut sichtbar vorn auf dem Pflaster liegen.
  */
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { arenaLayout } from '@chaos-party/minigame-kit';
 import {
-  buildArena,
   buildProp,
   createCamera,
   KitMinigame,
@@ -19,22 +18,19 @@ import {
 import type { MinigameInput, Slot } from '@chaos-party/minigame-sdk';
 import type * as Sdk from '@chaos-party/minigame-sdk/babylon';
 import { PinataBot } from './bot.ts';
+import { BEAM, buildCourtyard } from './hof.ts';
 import { PINATA_POKER_INFO as INFO } from './info.ts';
 import { PinataLogic, type Kid, type PinataEvent } from './logic.ts';
 
 const LAWN = arenaLayout({ form: 'rund', radius: 6.2 });
-const LANE = 3;
-const BRANCH = 7;
+const LANE = 3.3;
+const BRANCH = BEAM;
+/** So groß stehen die Figuren da: Gesichter soll man vom Sofa aus erkennen. */
+const BIG = 1.5;
 const MATT = { finish: 'matt', detail: 14 } as const;
 const LACK = { finish: 'lack', detail: 14 } as const;
 const UP = Math.PI / 2;
 
-const TREE: readonly PropPart[] = [
-  ['cyl', [0.7, 1.1, 7.6], '#7a5230', [7.2, 3.8, 2.4], MATT],
-  ['cyl', [0.42, 0.42, 9], '#7a5230', [2.9, BRANCH + 0.2, 1.2], { ...MATT, rot: [0, 0.27, UP] }],
-  ['ball', [4.4, 3, 3.4], '#4f9a3a', [6.6, 7.8, 2.6], MATT],
-  ['ball', [2.8, 1.8, 2.4], '#5fb046', [4, 8, 2], MATT],
-];
 const ROPE: readonly PropPart[] = [['box', [0.08, 1, 0.08], '#e0c48a', [0, -0.5, 0], MATT]];
 /** Pappesel mit bunten Streifen, Ursprung ist die Aufhängung am Rücken. */
 const DONKEY: readonly PropPart[] = [
@@ -71,10 +67,6 @@ const STICK: readonly PropPart[] = [
 const ARROW: readonly PropPart[] = [
   ['cyl', [0.75, 0, 0.6], '#ffe14d', [0, 0, 0], { ...LACK, detail: 4, emissive: 0.5 }],
 ];
-const TARP: readonly PropPart[] = [
-  ['cyl', [5.4, 5.4, 0.05], '#fff6e0', [0, 0.05, -2.6], { ...MATT, detail: 40 }],
-];
-
 class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
   private readonly spots = new Map<Slot, { x: number; stick: TransformNode }>();
   private readonly set3d = new Map<string, TransformNode>();
@@ -87,10 +79,12 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
   }
 
   protected async build(stage: MinigameStage, _logic: PinataLogic, ctx: Sdk.MinigameContext) {
-    createCamera(stage, 'seite', LAWN, { zoom: 0.85, targetY: 3.5 });
-    await buildArena(stage, LAWN, { ort: 'garten', kulisse: true });
-    buildProp(stage, 'baum', TREE, 0);
-    buildProp(stage, 'tuch', TARP, 0);
+    createCamera(stage, 'fest', LAWN, {
+      position: { x: 0, y: 5, z: -13.6 },
+      target: { x: 0, y: 3.5, z: 0 },
+    });
+    stage.backdrop({ halfX: 9, halfZ: 5, groundY: 0, surface: 'raum' });
+    await buildCourtyard(stage);
     this.set3d.set('seil', buildProp(stage, 'seil', ROPE, 0, { y: BRANCH }));
     const donkey = buildProp(stage, 'pinata', DONKEY, 0);
     this.set3d.set('esel', donkey);
@@ -107,7 +101,10 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
       await stage.pace();
       const x = (index - (count - 1) / 2) * LANE;
       this.spots.set(slot, { x, stick: buildProp(stage, 'stock', STICK, slot, { slotColor }) });
-      this.figures.set(slot, await SlotFigure.create(stage, player, { ringRadius: 0.65 }));
+      this.figures.set(
+        slot,
+        await SlotFigure.create(stage, player, { ringRadius: 0.6, scale: BIG }),
+      );
     }
   }
 
@@ -130,7 +127,7 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
       return;
     }
     const { kid } = event;
-    const at = { x: this.spots.get(kid.slot)?.x ?? 0, y: 2.7, z: -0.6 };
+    const at = { x: this.spots.get(kid.slot)?.x ?? 0, y: 3.6, z: -0.6 };
     if (event.type === 'miss') {
       fx.sound('tick', { volume: 0.2 });
       return;
@@ -144,6 +141,11 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
     fx.sound(good ? 'cheer' : 'buzz', { volume: 0.8 });
     fx.burst(good ? 'confetti' : 'smoke', at, good ? '#ff3b8d' : '#ffcf33');
     fx.shake(0.2);
+    // Wer Glück hat, jubelt. Bei Bienen lachen die anderen, bei Bonbons gucken sie neidisch.
+    for (const [slot, figure] of this.figures) {
+      if (slot !== kid.slot) figure.react(good ? 'sad' : 'cheer', 2.2);
+      else if (good) figure.react('cheer', 2.6);
+    }
   }
 
   protected sync(dt: number, logic: PinataLogic): void {
@@ -153,7 +155,7 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
     const goal = target === null ? 0 : (this.spots.get(target)?.x ?? 0);
     const share = Math.sin(Math.min(1, Math.max(0, logic.swing)) * Math.PI);
     const reach = goal * share;
-    const drop = 3.35 - share * 0.55;
+    const drop = 3.1 - share * 0.5;
     const donkey = this.set3d.get('esel');
     const angle = Math.atan2(reach, drop);
     const kick = target !== null && !logic.inReach && share > 0.3 ? Math.sin(now * 30) * 0.12 : 0;
@@ -169,7 +171,7 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
     for (const [n, crack] of this.cracks.entries()) crack.setEnabled(pinata.damage >= (n + 1) * 2);
     const arrow = this.set3d.get('pfeil');
     arrow?.setEnabled(target !== null);
-    arrow?.position.set(goal, 3.25 + Math.sin(now * 8) * 0.1, -0.4);
+    arrow?.position.set(goal, 3.75 + Math.sin(now * 8) * 0.1, -0.4);
     this.syncHints(logic, now, broken);
     for (const kid of logic.kids) this.syncKid(kid, logic, now, dt);
   }
@@ -182,7 +184,7 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
       const row = Math.floor(n / 5);
       const node = pool(hint)?.acquire(n);
       const buzz = hint === 'bienen' ? Math.sin(now * 12 + n) * 0.08 + 0.1 : 0;
-      node?.position.set(((n % 5) - 2) * 0.95, 0.08 + buzz, -2.1 - row * 0.95);
+      node?.position.set(((n % 5) - 2) * 0.95, 0.08 + buzz, -3.3 - row * 0.95);
       node?.scaling.setAll(1.15);
     }
     if (!broken) return;
@@ -192,7 +194,7 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
     for (let n = 0; n < 7; n++) {
       const node = pool(pinata.content)?.acquire(50 + n);
       const turn = n * 0.9 + (pinata.content === 'bienen' ? now * 5 : 0);
-      const fall = pinata.content === 'bienen' ? 2.2 : Math.max(0.1, 3.4 - age * age * 5);
+      const fall = pinata.content === 'bienen' ? 2.8 : Math.max(0.1, 4.2 - age * age * 5);
       const wide = pinata.content === 'bienen' ? 0.9 : 0.5 + n * 0.12;
       node?.position.set(x + Math.cos(turn) * wide, fall, -0.7 + Math.sin(turn) * 0.5);
       node?.scaling.setAll(1);
@@ -213,7 +215,8 @@ class PinataPoker extends KitMinigame<PinataLogic, PinataEvent> {
       dt,
       this.over,
     );
-    spot.stick.position.set(spot.x + 0.62, 0.85, -0.35);
+    spot.stick.position.set(spot.x + 0.95, 1.2, -0.45);
+    spot.stick.scaling.setAll(BIG);
     spot.stick.rotation.z = -0.5 + swing + (turn ? Math.sin(now * 7) * 0.08 : 0);
   }
 }

@@ -126,6 +126,12 @@ export interface MinigameInfo {
   readonly controls: MinigameControls;
   /** Reine Spielzeit in ms (ohne Intro/Ergebnis). Das Minispiel endet spätestens dann. */
   readonly durationMs: number;
+  /**
+   * Probelauf vor der Wertung in ms (CHAOS-266), kommt zu `durationMs` dazu (`minigamePlayMs`).
+   * Nur für Spiele mit `Minigame.restart`: Alle probieren das Spiel aus, dann beginnt es mit
+   * null Punkten neu. Fehlt = ohne Probelauf.
+   */
+  readonly warmupMs?: number;
   /** Braucht Havok? Dann aktiviert die Laufzeit die Physik in der Szene vor `prepare`. */
   readonly physics: boolean;
   /** Bei gleicher Punktzahl gleicher Platz; `higher` = mehr Punkte sind besser. */
@@ -158,6 +164,11 @@ export interface MinigameInfo {
    * fertig über `MinigameContext.teams`.
    */
   readonly teamPlay?: MinigameTeamPlay;
+}
+
+/** Spielzeit, die der Server einplant: Wertung und Probelauf davor. */
+export function minigamePlayMs(info: Pick<MinigameInfo, 'durationMs' | 'warmupMs'>): number {
+  return info.durationMs + (info.warmupMs ?? 0);
 }
 
 /** Die 20 Mechanik-Familien aus README §4 (Kennung für Steckbrief und Rotation). */

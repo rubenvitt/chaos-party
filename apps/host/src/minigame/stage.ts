@@ -60,6 +60,7 @@ import { createPreparePacing } from './preparePacing.ts';
 import type { SoundEngine } from '../fx/audio.ts';
 import { createMinigameFx, type FxStats, type HostMinigameFx } from '../fx/minigameFx.ts';
 import { loadHavok } from '../scene/havok.ts';
+import { createWinnerCamera, type WinnerCamera } from './winnerCamera.ts';
 import { prepareSceneGradually } from '../scene/prepareGradually.ts';
 
 export type StageStatus = 'loading' | 'ready' | 'error' | 'disposed';
@@ -181,6 +182,7 @@ export function createMinigameStage(options: MinigameStageOptions): MinigameStag
   let library: CharacterLibrary | null = null;
   let props: PropLibrary | null = null;
   let handles = new Map<Slot, CharacterHandle>();
+  let winnerCamera: WinnerCamera | null = null;
   // Als Objekt, damit TypeScript die Werte nach `await` nicht fälschlich festnagelt.
   const flags = { startRequested: false, celebrated: false, paused: false, ended: false };
   const isDisposed = () => status === 'disposed';
@@ -267,6 +269,7 @@ export function createMinigameStage(options: MinigameStageOptions): MinigameStag
       }
       runner?.advance((now - last) / 1000);
       seconds += (now - last) / 1000;
+      winnerCamera?.update((now - last) / 1000);
       look.update(seconds);
       last = now;
       renderOnce();
@@ -327,6 +330,13 @@ export function createMinigameStage(options: MinigameStageOptions): MinigameStag
       if (flags.celebrated || isDisposed()) return;
       flags.celebrated = true;
       fx.sound('cheer');
+      // CHAOS-266: Die Kamera fährt zu den Siegern (nicht im Testmodus, dort stehen die Bilder).
+      if (!testMode) {
+        const winners = placements
+          .filter((entry) => entry.place === 1)
+          .flatMap((entry) => handles.get(entry.slot)?.root ?? []);
+        winnerCamera = createWinnerCamera(scene.activeCamera, winners);
+      }
       for (const entry of placements) {
         const handle = handles.get(entry.slot);
         if (!handle) continue;

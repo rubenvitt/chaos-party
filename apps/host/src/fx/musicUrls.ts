@@ -2,7 +2,9 @@
  * URLs der Musikstücke (CHAOS-260) für den Browser-Host, wie `sampleUrls.ts`. Nur im Browser
  * importieren – der Apple-Host bündelt `music.ts` ohne `import.meta`.
  */
-const files = import.meta.glob<string>('../../../../packages/assets/music/*.mp3', {
+const files = import.meta.glob<string>('./*.mp3', {
+  // Kurze Schlüssel: Sie stehen im Start-Bündel.
+  base: '../../../../packages/assets/music',
   query: '?url',
   import: 'default',
   eager: true,

@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ROTATION, getMinigameInfo } from '@chaos-party/minigames/catalog';
+import { DEFAULT_SELECTION } from '@chaos-party/minigames/selection';
 import { HAVOK_WASM_SOURCE, bundle } from '../build.mjs';
 import { RESULT_MARGIN_MS } from '../../host/src/minigame/plan.ts';
 import { RenderStateSchema, type RenderState } from '../src/contract.ts';
@@ -28,17 +29,21 @@ const BOARD_CHOICES = [
   { id: 'zufall', name: 'Zufall', detail: 'Überraschung!', selected: false, random: true },
 ];
 
-/** Minispiele der Rotation in der Lobby (CHAOS-216): Katalog-Reihenfolge, nichts gewählt. */
+/** Minispiele der Rotation in der Lobby (CHAOS-216): Katalog-Reihenfolge, voreingestellte Auswahl. */
 const MINIGAMES = ROTATION.map((id) => ({
   id,
   title: (getMinigameInfo(id)?.title ?? id).slice(0, 24),
-  blocked: false,
+  blocked: !DEFAULT_SELECTION.includes(id),
   favorite: false,
 }));
-const POOL = `${String(ROTATION.length)} im Topf`;
+const POOL = String(DEFAULT_SELECTION.length);
+const REST = String(ROTATION.length - DEFAULT_SELECTION.length);
 const ROTATION_SETTINGS = {
   minigames: MINIGAMES,
-  minigameSummary: { short: POOL, long: POOL },
+  minigameSummary: {
+    short: `${POOL} im Topf · ${REST} ⦸`,
+    long: `${POOL} im Topf, ${REST} gesperrt`,
+  },
 };
 
 /** `env.storage` wie `UserDefaults` in Swift (CHAOS-216): eine Map, die den „Neustart“ überdauert. */
@@ -88,7 +93,8 @@ describe('Bündel', () => {
       joinCode: 'WXYZ',
       players: [],
       // Galerie ohne Stimmen (CHAOS-220).
-      galleryRevision: 0,
+      // Die voreingestellte Auswahl (CHAOS-266) sperrt schon beim Start: einmal neu holen.
+      galleryRevision: 1,
       // Die Host-Rolle hat die erste `lobby` schon in `create` (Verbindung im Prozess).
       settings: {
         rounds: 10,
@@ -264,7 +270,10 @@ describe('Bündel', () => {
     if (first === undefined || second === undefined || third === undefined) {
       throw new Error('Rotation hat weniger als drei Minispiele');
     }
-    const storage = memoryStorage();
+    // Eigene Wahl „alles frei“: sonst käme die voreingestellte Auswahl dazu (CHAOS-266).
+    const storage = memoryStorage({
+      'chaos-party:minigame-rotation': '{"blocklist":[],"favorites":[],"selection":1}',
+    });
     const start = (seed: number, logs: string[]) =>
       loadBundle(code).api.create({
         send: () => undefined,
@@ -284,8 +293,7 @@ describe('Bündel', () => {
       settings()
         ?.minigames.filter((game) => game.blocked || game.favorite)
         .map((game) => `${game.id}:${game.blocked ? 'gesperrt' : 'favorit'}`);
-    expect(settings()?.minigames).toEqual(MINIGAMES);
-    expect(storage.items.size).toBe(0);
+    expect(marks()).toEqual([]);
 
     host.hostCommand(`minigame:blocked=${first}`);
     host.hostCommand(`minigame:favorite=${second}`);
@@ -304,6 +312,7 @@ describe('Bündel', () => {
     expect(JSON.parse(storage.items.get('chaos-party:minigame-rotation') ?? 'null')).toEqual({
       blocklist: [first, third],
       favorites: [],
+      selection: 1,
     });
 
     // Ganze Listen per configure (Startparameter, Harness) gehen ebenfalls in den Speicher.
@@ -331,7 +340,7 @@ describe('Bündel', () => {
         .filter((game) => game.blocked || game.favorite)
         .map((game) => `${game.id}:${game.blocked ? 'gesperrt' : 'favorit'}`),
     ).toEqual([`${first}:gesperrt`, `${second}:favorit`, `${third}:gesperrt`]);
-    expect(restartLogs).toContain('Minispiel-Rotation aus dem Speicher: gesperrt 2, Favoriten 1');
+    expect(restartLogs).toContain('Minispiel-Rotation gesetzt: gesperrt 2, Favoriten 1');
     expect(
       [...logs, ...restartLogs].filter((line) => PROBLEM_MARKERS.some((m) => line.includes(m))),
     ).toEqual([]);

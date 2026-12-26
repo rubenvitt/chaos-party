@@ -2,7 +2,7 @@
  * Pudding-Gerangel – Physik-Minispiel (M3, CHAOS-29/31, EXP-006).
  *
  * Alle stehen auf einem riesigen Wackelpudding. Wer auf dem Kirschfleck steht, sammelt
- * Punkte; der Fleck hüpft alle 4 s weiter (1 s Vorwarnung). Der Pudding kippt mit Havok-
+ * Punkte; der Fleck hüpft alle 6,5 s weiter (1,5 s Vorwarnung). Der Pudding kippt mit Havok-
  * Kinematik dorthin, wo die Figuren stehen, und schwabbelt immer stärker; ein Rührlöffel
  * fegt im Kreis. Rempler (A) schubsen, gegen die führende Person (Wackelkrone) kräftiger.
  * Wer in die Sahne fällt, plumpst nach 1,5 s von oben zurück.
@@ -42,10 +42,13 @@ import type {
   MinigameHud,
   MinigameModule,
   MinigamePlayer,
+  MinigameRun,
 } from '@chaos-party/minigame-sdk/babylon';
 import { markVisual } from '@chaos-party/minigame-sdk/babylon';
+import { MinigameStage } from '@chaos-party/minigame-kit/babylon';
 import { createPuddingBot } from './bot.ts';
 import { PUDDING_GERANGEL_INFO } from './info.ts';
+import { buildKitchen } from './kueche.ts';
 import {
   approachAngle,
   bannerFor,
@@ -72,7 +75,6 @@ import {
   buildPawnDecor,
   buildPudding,
   buildSpoon,
-  buildStump,
   buildZone,
   toyParts,
   type PawnDecor,
@@ -84,6 +86,10 @@ const TURN_SPEED = 12;
 /** Hitbox-Mitte über den Füßen. */
 const HALF_HEIGHT = PAWN.height / 2;
 const SPOON_TOUCH_MS = 3000;
+/** So lange freut sich, wer jemanden in die Sahne geschubst hat (ms). */
+const GLOAT_MS = 1100;
+/** Startplätze im Kreis um die Mitte. */
+const START_R = 3;
 
 interface Pawn {
   readonly player: MinigamePlayer;
@@ -106,7 +112,39 @@ interface Pawn {
   lastBonk: { by: Slot; atMs: number } | null;
   lastSpoonMs: number;
   hitUntilMs: number;
+  /** Schadenfreude nach einem gelungenen Schubser bis (ms Spielzeit). */
+  gloatUntilMs: number;
   animation: CharacterAnimation | null;
+}
+
+/** Startplatz im Kreis. */
+function startPosition(index: number, count: number): Vector3 {
+  const angle = Math.PI + (index * Math.PI * 2) / count;
+  return new Vector3(Math.cos(angle) * START_R, HALF_HEIGHT + 0.02, Math.sin(angle) * START_R);
+}
+
+/** Spielstand einer Figur am Anfang eines Durchgangs, Blick in Richtung `yaw`. */
+function freshPawn(
+  yaw: number,
+): Omit<Pawn, 'player' | 'hitbox' | 'aggregate' | 'character' | 'decor' | 'bonked'> {
+  return {
+    stick: { x: 0, y: 0 },
+    dashQueued: false,
+    lastDashMs: Number.NEGATIVE_INFINITY,
+    facing: { x: Math.sin(yaw), z: Math.cos(yaw) },
+    yaw,
+    out: false,
+    respawnAtMs: null,
+    falls: 0,
+    knockoffs: 0,
+    zoneMs: 0,
+    inZone: false,
+    lastBonk: null,
+    lastSpoonMs: Number.NEGATIVE_INFINITY,
+    hitUntilMs: 0,
+    gloatUntilMs: 0,
+    animation: 'idle',
+  };
 }
 
 /** Zustand für Tests und Bots (keine Spielregeln, nur Beobachtung). */
@@ -146,9 +184,13 @@ const UNIT_X = new Vector3(1, 0, 0);
 
 export class PuddingGerangel implements Minigame {
   private ctx: MinigameContext | null = null;
+  private room: MinigameStage | null = null;
+  /** Zufall und Zeit des laufenden Durchgangs (`restart`). */
+  private run: Pick<MinigameRun, 'rng' | 'timeLimitMs'> | null = null;
   private readonly pawns: Pawn[] = [];
   private disposables: ToyParts = toyParts(undefined);
   private readonly teleported: PhysicsAggregate[] = [];
+  private restarted = false;
   private platter: PhysicsAggregate | null = null;
   private pudding: Mesh | null = null;
   private spoon: PhysicsAggregate | null = null;
@@ -166,6 +208,8 @@ export class PuddingGerangel implements Minigame {
   private upcoming: Vec2 | null = null;
   private nextZoneAtMs: number = TUNING.zoneMoveMs;
   private lastZoneMoveMs = 0;
+  /** Von hier fliegt die Kirsche gerade zum neuen Fleck. */
+  private flyFrom: Vec2 | null = null;
   private spoonFalls = 0;
   private bonks = 0;
   private readonly platterRotation = Quaternion.Identity();
@@ -174,23 +218,25 @@ export class PuddingGerangel implements Minigame {
 
   async prepare(ctx: MinigameContext): Promise<void> {
     this.ctx = ctx;
+    this.run = ctx;
     const { scene } = ctx;
     this.disposables = toyParts(ctx.look);
-    const camera = new FreeCamera('pudding-kamera', new Vector3(0, 11.5, -13.5), scene);
-    camera.setTarget(new Vector3(0, -1.3, 0.8));
-    camera.fov = 0.8;
+    const camera = new FreeCamera('pudding-kamera', new Vector3(0, 7, -13.2), scene);
+    camera.setTarget(new Vector3(0, 0.35, 0));
+    camera.fov = 0.74;
     scene.activeCamera = camera;
     this.disposables.push(camera);
     if (ctx.look) {
-      // Natur-Look (CHAOS-62): Pudding auf einem Baumstumpf, darunter Picknickdecke und Wiese.
+      // Eigener Ort (CHAOS-266): Der Pudding steht auf dem Kaffeetisch einer riesigen Küche.
       const free = TUNING.radius + 1.2;
       ctx.look.backdrop({
         halfX: free,
         halfZ: free,
         groundY: TUNING.killY - 0.3,
-        surface: 'decke',
+        surface: 'raum',
       });
-      buildStump(scene, this.disposables);
+      this.room = new MinigameStage(ctx, 'pudding-kueche');
+      await buildKitchen(this.room);
     } else {
       scene.clearColor = new Color4(1, 0.86, 0.91, 1);
       const sky = new HemisphericLight('pudding-licht', new Vector3(0.2, 1, -0.3), scene);
@@ -222,7 +268,7 @@ export class PuddingGerangel implements Minigame {
     await ctx.pace();
 
     // Rührlöffel: unsichtbare Box-Hitbox, Startlage gesetzt (sonst springt er im 1. Schritt).
-    this.spoonAngle = ctx.rng.next() * Math.PI * 2;
+    this.shuffle(ctx.rng);
     const spoonBox = CreateBox(
       'pudding-loeffel-hitbox',
       {
@@ -243,21 +289,60 @@ export class PuddingGerangel implements Minigame {
 
     await ctx.pace();
     this.crown = buildCrown(scene, this.disposables);
-    this.wobblePhase = ctx.rng.next() * Math.PI * 2;
-    this.zone = nextZone(ctx.rng, null);
-    this.upcoming = nextZone(ctx.rng, this.zone);
-    this.placeZoneVisual();
 
     const count = ctx.players.length;
     for (const [index, player] of ctx.players.entries()) {
-      const angle = Math.PI + (index * Math.PI * 2) / count;
       await ctx.pace();
-      this.pawns.push(
-        this.createPawn(
-          player,
-          new Vector3(Math.cos(angle) * 3.4, HALF_HEIGHT + 0.02, Math.sin(angle) * 3.4),
-        ),
-      );
+      this.pawns.push(this.createPawn(player, startPosition(index, count)));
+    }
+    this.syncVisuals(0);
+  }
+
+  /** Zufall eines Durchgangs ziehen: Löffel, Schwabbeln, erster und zweiter Kirschfleck. */
+  private shuffle(rng: MinigameRun['rng']): void {
+    this.spoonAngle = rng.next() * Math.PI * 2;
+    this.wobblePhase = rng.next() * Math.PI * 2;
+    this.zone = nextZone(rng, null);
+    this.upcoming = nextZone(rng, this.zone);
+    this.flyFrom = null;
+    this.placeZoneVisual();
+  }
+
+  /** Von vorn (CHAOS-266): alle am Startplatz, null Punkte, neuer Zufall; danach folgt `start`. */
+  restart(run: MinigameRun): void {
+    this.restarted = true;
+    this.run = run;
+    this.running = false;
+    this.finished = false;
+    this.result = null;
+    this.elapsedMs = 0;
+    this.tilt = { pitch: 0, roll: 0 };
+    this.tiltSpeed = 0;
+    this.nextZoneAtMs = TUNING.zoneMoveMs;
+    this.lastZoneMoveMs = 0;
+    this.spoonFalls = 0;
+    this.bonks = 0;
+    this.shuffle(run.rng);
+    this.applyPlatterRotation();
+    // Umsetzen statt hinfahren: Pudding und Löffel behielten sonst ihren Schwung und flögen in der
+    // Aufstellung davon, der Löffel fegte dabei quer durch die Figuren.
+    if (this.platter) {
+      this.platter.transformNode.rotationQuaternion = this.platterRotation.clone();
+      this.teleport(this.platter, new Vector3(0, -TUNING.thickness / 2, 0));
+    }
+    if (this.spoon) {
+      const { position, rotation } = this.spoonTransform();
+      this.spoon.transformNode.rotationQuaternion = rotation.clone();
+      this.teleport(this.spoon, position);
+    }
+    for (const [index, pawn] of this.pawns.entries()) {
+      const position = startPosition(index, this.pawns.length);
+      const yaw = yawFor(-position.x, -position.z);
+      Object.assign(pawn, freshPawn(yaw));
+      pawn.bonked.clear();
+      pawn.character.play('idle');
+      pawn.aggregate.body.setGravityFactor(1);
+      this.teleport(pawn.aggregate, position);
     }
     this.syncVisuals(0);
   }
@@ -300,6 +385,7 @@ export class PuddingGerangel implements Minigame {
     const character = this.requireCtx().characters.create(scene, player);
     character.root.parent = hitbox;
     character.root.position.set(0, -HALF_HEIGHT, 0);
+    character.root.scaling.scaleInPlace(PAWN.scale);
     character.play('idle');
     const decor = buildPawnDecor(scene, player.slot, player.color, this.disposables);
     decor.ring.parent = hitbox;
@@ -314,23 +400,17 @@ export class PuddingGerangel implements Minigame {
       aggregate,
       character,
       decor,
-      stick: { x: 0, y: 0 },
-      dashQueued: false,
-      lastDashMs: Number.NEGATIVE_INFINITY,
       bonked: new Set(),
-      facing: { x: Math.sin(yaw), z: Math.cos(yaw) },
-      yaw,
-      out: false,
-      respawnAtMs: null,
-      falls: 0,
-      knockoffs: 0,
-      zoneMs: 0,
-      inZone: false,
-      lastBonk: null,
-      lastSpoonMs: Number.NEGATIVE_INFINITY,
-      hitUntilMs: 0,
-      animation: 'idle',
+      ...freshPawn(yaw),
     };
+  }
+
+  private get limitMs(): number {
+    return this.run?.timeLimitMs ?? PUDDING_GERANGEL_INFO.durationMs;
+  }
+
+  private get rng(): MinigameRun['rng'] {
+    return (this.run ?? this.requireCtx()).rng;
   }
 
   private requireCtx(): MinigameContext {
@@ -361,17 +441,25 @@ export class PuddingGerangel implements Minigame {
   }
 
   update(dt: number): void {
-    for (const aggregate of this.teleported.splice(0)) aggregate.body.disablePreStep = true;
+    // Nach `restart` steht der Physikschritt, der das Umsetzen übernimmt, erst noch bevor.
+    if (this.restarted) this.restarted = false;
+    else for (const body of this.teleported.splice(0)) body.body.disablePreStep = true;
     const ctx = this.ctx;
     if (!ctx) return;
     if (!this.running) {
-      if (this.finished) this.afterglow(dt);
+      if (this.finished) {
+        this.afterglow(dt);
+      } else {
+        this.applyPlatterRotation();
+        this.driveSpoon();
+        this.syncVisuals(dt);
+      }
       return;
     }
     this.elapsedMs += dt * 1000;
     const now = this.elapsedMs;
     const time = now / 1000;
-    const progress = Math.min(1, now / ctx.timeLimitMs);
+    const progress = Math.min(1, now / this.limitMs);
 
     if (now >= this.nextZoneAtMs) this.moveZone();
     this.movePlatter(dt, time, progress);
@@ -388,7 +476,7 @@ export class PuddingGerangel implements Minigame {
       const grounded = localR < TUNING.radius + 0.1 && local.y > -0.6 && local.y < 2.4;
       this.steer(pawn, grounded);
       const wasInZone = pawn.inZone;
-      pawn.inZone = grounded && inZone(local, this.zone);
+      pawn.inZone = grounded && !this.flying && inZone(local, this.zone);
       if (pawn.inZone) {
         const before = Math.floor(pawn.zoneMs / 1000);
         pawn.zoneMs += dt * 1000;
@@ -406,7 +494,7 @@ export class PuddingGerangel implements Minigame {
     for (const pawn of this.pawns) if (!pawn.out) clampSpeed(pawn.aggregate, PAWN.speedLimit);
     this.syncVisuals(dt);
 
-    if (now >= ctx.timeLimitMs) this.finish();
+    if (now >= this.limitMs) this.finish();
   }
 
   /** Lokale Puddingkoordinaten (Oberseite = Ebene y = 0). */
@@ -414,10 +502,16 @@ export class PuddingGerangel implements Minigame {
     return world.rotateByQuaternionToRef(this.inverseRotation, new Vector3());
   }
 
+  /** Kirsche ist gerade in der Luft: kurze Atempause ohne Punkte. */
+  private get flying(): boolean {
+    return this.flyFrom !== null && this.elapsedMs - this.lastZoneMoveMs < TUNING.zoneFlyMs;
+  }
+
   private moveZone(): void {
     const ctx = this.requireCtx();
-    this.zone = this.upcoming ?? nextZone(ctx.rng, this.zone);
-    this.upcoming = nextZone(ctx.rng, this.zone);
+    this.flyFrom = this.zone;
+    this.zone = this.upcoming ?? nextZone(this.rng, this.zone);
+    this.upcoming = nextZone(this.rng, this.zone);
     this.nextZoneAtMs += TUNING.zoneMoveMs;
     this.lastZoneMoveMs = this.elapsedMs;
     this.placeZoneVisual();
@@ -553,7 +647,7 @@ export class PuddingGerangel implements Minigame {
         victim.lastBonk = { by: attacker.player.slot, atMs: this.elapsedMs };
         victim.hitUntilMs = this.elapsedMs + 500;
         this.bonks++;
-        ctx.fx.sound('bump', { pitch: 0.9 + ctx.rng.next() * 0.3 });
+        ctx.fx.sound('bump', { pitch: 0.9 + this.rng.next() * 0.3 });
         ctx.fx.burst('impact', {
           x: (a.x + v.x) / 2,
           y: (a.y + v.y) / 2 + 0.3,
@@ -576,7 +670,10 @@ export class PuddingGerangel implements Minigame {
       pawn.lastBonk && now - pawn.lastBonk.atMs <= TUNING.creditMs ? pawn.lastBonk : null;
     if (credit) {
       const by = this.pawns.find((entry) => entry.player.slot === credit.by);
-      if (by) by.knockoffs++;
+      if (by) {
+        by.knockoffs++;
+        by.gloatUntilMs = now + GLOAT_MS;
+      }
     } else if (now - pawn.lastSpoonMs <= SPOON_TOUCH_MS) {
       this.spoonFalls++;
     }
@@ -594,8 +691,8 @@ export class PuddingGerangel implements Minigame {
 
   private respawn(pawn: Pawn, announce = true): void {
     const ctx = this.requireCtx();
-    const angle = ctx.rng.next() * Math.PI * 2;
-    const r = 0.5 + ctx.rng.next() * 2;
+    const angle = this.rng.next() * Math.PI * 2;
+    const r = 0.5 + this.rng.next() * 2;
     pawn.out = false;
     pawn.respawnAtMs = null;
     pawn.lastSpoonMs = Number.NEGATIVE_INFINITY;
@@ -648,6 +745,7 @@ export class PuddingGerangel implements Minigame {
       pawn.decor.pin.rotation.y = time * 2;
       if (this.finished || pawn.out) continue;
       if (this.elapsedMs < pawn.hitUntilMs) this.play(pawn, 'hit');
+      else if (this.elapsedMs < pawn.gloatUntilMs) this.play(pawn, 'cheer');
       else {
         pawn.aggregate.body.getLinearVelocityToRef(tmpVelocity);
         const speed = Math.hypot(tmpVelocity.x, tmpVelocity.z);
@@ -666,7 +764,15 @@ export class PuddingGerangel implements Minigame {
       }
     }
     if (this.zoneVisual) {
-      this.zoneVisual.cherry.position.y = 2.6 + Math.sin(time * 4) * 0.12;
+      const { cherry } = this.zoneVisual;
+      cherry.position.set(0, 2.6 + Math.sin(time * 4) * 0.12, 0);
+      if (this.flying && this.flyFrom && this.zone) {
+        // In hohem Bogen vom alten zum neuen Fleck.
+        const share = (this.elapsedMs - this.lastZoneMoveMs) / TUNING.zoneFlyMs;
+        cherry.position.x = (this.flyFrom.x - this.zone.x) * (1 - share);
+        cherry.position.z = (this.flyFrom.z - this.zone.z) * (1 - share);
+        cherry.position.y += Math.sin(share * Math.PI) * 1.6;
+      }
       this.zoneVisual.cherry.rotation.y = time * 1.8;
       const warn = !this.finished && this.nextZoneAtMs - this.elapsedMs <= TUNING.zoneWarnMs;
       this.zoneVisual.ghost.setEnabled(warn);
@@ -737,7 +843,7 @@ export class PuddingGerangel implements Minigame {
   }
 
   getHud(): MinigameHud {
-    const limit = this.ctx?.timeLimitMs ?? PUDDING_GERANGEL_INFO.durationMs;
+    const limit = this.limitMs;
     const leader = this.leader();
     const banner = this.finished
       ? undefined
@@ -802,6 +908,8 @@ export class PuddingGerangel implements Minigame {
     }
     this.pawns.length = 0;
     for (const item of this.disposables.splice(0).reverse()) item.dispose();
+    this.room?.dispose();
+    this.room = null;
     this.teleported.length = 0;
     this.platter = null;
     this.spoon = null;

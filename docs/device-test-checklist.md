@@ -793,7 +793,7 @@ Automatisch geprüft: Auswahl ohne Wiederholung, Familien und Kernverben nie dir
 | --- | ------- | --------- | -------- | -------- |
 | RO5 | Mac-App: in der Lobby S drücken (oder „Minispiele“ klicken), mit ↓/→ ein Spiel wählen, X; ein anderes wählen, F; Esc | Liste öffnet sich über der Lobby, Rand markiert das gewählte Spiel; Knopf zeigt danach „4 im Topf · 1 ★ · 1 ⦸“; Return/←/→/M/B wirken nicht, solange die Liste offen ist | | Foto |
 | RO6 | Mac-App: dasselbe per Maus, dann bei einem Favoriten „⦸ Sperren“ klicken | Klick schaltet um; Sperren nimmt den Favoriten weg (und umgekehrt); gesperrte Titel durchgestrichen | | |
-| RO7 | Mac-App beenden und neu starten (Log: `Minispiel-Rotation aus dem Speicher: gesperrt …, Favoriten …`) | Knopf und Liste zeigen denselben Stand; eine Partie mit 10 Runden enthält das gesperrte Spiel nicht | | Log |
+| RO7 | Mac-App beenden und neu starten (Log: `Minispiel-Rotation gesetzt: gesperrt …, Favoriten …`) | Knopf und Liste zeigen denselben Stand; eine Partie mit 10 Runden enthält das gesperrte Spiel nicht | | Log |
 | RO8 | Apple TV, Siri Remote: Fokus auf „Minispiele“ (rechts vom Startknopf), drücken; ein Spiel sperren, eines als Favorit markieren; Menü-Taste | Fokus springt in die Liste aufs erste Spiel und bleibt darin (die Lobby dahinter ist nicht erreichbar); Menü schließt nur die Liste, die App bleibt offen; Knopf zeigt den neuen Stand | | Foto |
 | RO9 | Apple TV: App ganz beenden (App-Umschalter) und neu öffnen | Sperre und Favorit sind wieder gesetzt | | |
 | RO10 | Apple TV mit 4K: Liste lesen | Schrift aus 3 m lesbar, alle Spiele per Fokus erreichbar (Liste scrollt mit) | | |
@@ -1445,3 +1445,18 @@ Automatisch geprüft (Linux): Vertragstest zu zweit, zu dritt und zu viert, Rege
 | MI6 | FANGEN! (Fliege) | Zuschnappen fühlt sich im WLAN fair an (seit dieser Welle verzeihender) | | Notiz |
 | MI7 | Eine iPad-Zone mit zwei Leuten | Wechsel zwischen Stick und A bringt niemanden durcheinander | | Foto |
 | MI8 | Mac-App mit `--schnellfeuer=halbzeit`, danach Apple TV | Alle Gegenstände sichtbar, kein Ruckeln beim Wechsel | | Bild |
+
+## 78. Drei überarbeitete Minispiele (für CHAOS-266)
+
+**Stand:** 2026-12-26 · **Aufgabe:** CHAOS-266 · **Experiment:** EXP-072
+
+Automatisch geprüft (Linux): Ablauf aus Vorführung, Probelauf und Wertung, Regeln und Bot-Fairness der drei Spiele, Bilder im Browser. **Nicht** geprüft: ob es Spaß macht, wie die Stimmen klingen, Bild und Ablauf auf Mac und Apple TV.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| DG1 | Lobby „Minispiele ›“, dann „Üben“ bei Pudding-Gerangel, Piñata-Poker und Kuckucks-Klatsche, zu dritt oder viert | Jeder versteht schon beim Zuschauen, was zu tun ist | | Notiz je Spiel |
+| DG2 | Danach fragen: „Nochmal?“ | Mindestens eine Person will | | Notiz |
+| DG3 | Auf die Stimmen achten | Jede Figur klingt anders, es nervt nicht | | Notiz je Figur |
+| DG4 | Dieselben drei Spiele in einer Partie, Anleitung bis alle „Bereit!“ gedrückt haben | Vorführung rechts ist vollständig zu sehen, nichts verdeckt eine Figur | | Foto |
+| DG5 | Schluss jedes Spiels | Kamera beim Sieger, Name groß, nach etwa drei Sekunden die Tabelle | | Video |
+| DG6 | Mac-App mit `--autostart --minispiele=pudding-gerangel,pinata-poker,kuckucks-klatsche --bild=/tmp/dg`, danach Apple TV | Orte vollständig, kein Ruckeln, Karte links und Spiel rechts | | `/tmp/dg-mg-*.png` |

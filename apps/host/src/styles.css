@@ -2077,11 +2077,11 @@ body,
 
 .minigame-hud-title {
   margin: 0;
-  padding: 8px 20px;
-  border: 4px solid #1b1530;
-  border-radius: 20px;
+  padding: 5px 14px;
+  border: 3px solid #1b1530;
+  border-radius: 16px;
   background: rgb(255 250 240 / 92%);
-  font-size: 30px;
+  font-size: 20px;
   font-weight: 900;
 }
 
@@ -2089,7 +2089,7 @@ body,
   display: flex;
   align-items: baseline;
   gap: 4px;
-  min-width: 96px;
+  min-width: 84px;
   justify-content: center;
   margin: 0;
   padding: 4px 22px;
@@ -2097,7 +2097,7 @@ body,
   border-radius: 26px;
   background: #fffaf0;
   box-shadow: 0 6px 0 #1b1530;
-  font-size: 58px;
+  font-size: 46px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
@@ -2111,42 +2111,49 @@ body,
   font-size: 26px;
 }
 
+/* Am oberen Rand zwischen Titel und Zeit: In der Mitte läge die Meldung über den Figuren. */
 .minigame-banner {
-  align-self: center;
+  position: absolute;
+  top: 16px;
+  left: 50%;
   margin: 0;
-  padding: 10px 28px;
+  padding: 6px 22px;
   border: 5px solid #1b1530;
   border-radius: 24px;
   background: #ffd23f;
-  font-size: 36px;
+  font-size: clamp(20px, 2.2vw, 30px);
+  white-space: nowrap;
+  translate: -50% 0;
   font-weight: 900;
   animation: board-pop 260ms ease-out;
 }
 
 .minigame-banner--wait {
+  top: 84px;
   background: #fffaf0;
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .minigame-scores {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Eine flache Zeile je Person am unteren Rand: Die Figuren stehen darüber frei (CHAOS-266). */
 .minigame-score {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 230px;
-  padding: 8px 18px 8px 10px;
-  border: 4px solid #1b1530;
-  border-bottom: 10px solid var(--player-color);
-  border-radius: 22px;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 14px 3px 5px;
+  border: 4px solid var(--player-color);
+  border-radius: 999px;
+  outline: 3px solid #1b1530;
   background: rgb(255 250 240 / 94%);
 }
 
@@ -2155,46 +2162,213 @@ body,
 }
 
 .minigame-score-who {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  line-height: 1.1;
+  min-width: 0;
 }
 
 .minigame-score-name {
-  font-size: 22px;
+  display: block;
+  overflow: hidden;
+  max-width: 15ch;
+  font-size: 19px;
   font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.minigame-score-character {
-  font-size: 16px;
-  font-weight: 700;
-  opacity: 0.7;
+/* Figur, KI-Abzeichen und Einheit stehen in Anleitung und Ergebnis; hier nur zum Vorlesen. */
+.minigame-score-character,
+.minigame-score-unit {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .minigame-score-value {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
-.minigame-score-unit {
-  font-size: 14px;
-  font-weight: 800;
-  opacity: 0.65;
-}
-
 .minigame-score-status {
-  padding: 2px 10px;
-  border-radius: 12px;
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  padding: 1px 10px;
+  border-radius: 10px;
   background: #1b1530;
   color: #fff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 900;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* Vorführung (CHAOS-266): Die Szene läuft als kleines Bild rechts, die Anleitung steht links. Mit
+   dem Start wächst das Bild auf die ganze Fläche. */
+.minigame-screen[data-demo='true'] {
+  background: #1f1838;
+}
+
+.minigame-screen > .stage {
+  transform-origin: 100% 50%;
+  transition: transform 700ms cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.minigame-screen[data-demo='true'] > .stage {
+  overflow: hidden;
+  border-radius: 40px;
+  outline: 10px solid #ffd23f;
+  transform: translateX(-2%) scale(0.56);
+}
+
+.minigame-demo-label {
+  position: absolute;
+  z-index: 6;
+  top: calc(22% - 62px);
+  right: calc(2% + 28% - 80px);
+  margin: 0;
+  width: 160px;
+  border: 5px solid #1b1530;
+  border-radius: 20px;
+  background: #ffd23f;
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  rotate: -2deg;
+}
+
+.minigame-screen[data-demo='true'] > .minigame-overlay {
+  place-items: center start;
+  padding: 16px 0 16px 1.5%;
+  background: none;
+}
+
+.minigame-screen[data-demo='true'] .minigame-card {
+  width: 39.5%;
+  padding: 18px 24px 20px;
+}
+
+.minigame-screen[data-demo='true'] .minigame-kicker {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.minigame-screen[data-demo='true'] .minigame-title {
+  font-size: clamp(32px, 3.6vw, 60px);
+}
+
+.minigame-screen[data-demo='true'] .minigame-tagline {
+  margin-bottom: 10px;
+  font-size: clamp(16px, 1.6vw, 28px);
+}
+
+.minigame-screen[data-demo='true'] .minigame-instructions li {
+  align-items: flex-start;
+  font-size: clamp(16px, 1.75vw, 32px);
+  line-height: 1.2;
+}
+
+.minigame-screen[data-demo='true'] .minigame-instructions li::before {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
+  font-size: 18px;
+}
+
+.minigame-screen[data-demo='true'] .minigame-control {
+  padding: 4px 14px 4px 6px;
+}
+
+.minigame-screen[data-demo='true'] .minigame-control span {
+  font-size: clamp(17px, 1.7vw, 30px);
+}
+
+.minigame-screen[data-demo='true'] .minigame-control b {
+  font-size: 13px;
+}
+
+.minigame-screen[data-demo='true'] .minigame-ready-list,
+.minigame-screen[data-demo='true'] .minigame-roster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Kleine Fenster: Tasten nebeneinander und alles eine Nummer kleiner, damit nichts überläuft. */
+@media (max-width: 1500px), (max-height: 820px) {
+  .minigame-screen[data-demo='true'] .minigame-controls {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .minigame-screen[data-demo='true'] .minigame-control {
+    padding: 2px 10px 2px 4px;
+    gap: 6px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .minigame-screen[data-demo='true'] .minigame-control svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .minigame-screen[data-demo='true'] .minigame-ready-headline {
+    font-size: 18px;
+  }
+
+  .minigame-screen[data-demo='true'] .minigame-ready-chip {
+    padding: 2px 6px;
+    border-width: 3px;
+  }
+
+  .minigame-screen[data-demo='true'] .minigame-ready-character {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px), (max-height: 620px) {
+  .minigame-screen[data-demo='true'] .minigame-card {
+    zoom: 0.76;
+  }
+}
+
+/* Fernseher: Punkte und Zeit wachsen mit, wie in der Lobby. */
+@media (min-width: 1700px) and (min-height: 940px) {
+  .minigame-hud {
+    zoom: 1.4;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1300px) {
+  .minigame-hud {
+    zoom: 1.9;
+  }
+}
+
+/* Sieger zuerst (CHAOS-266): Name groß am Rand, die Figur jubelt in der Mitte. */
+.minigame-winner {
+  position: absolute;
+  z-index: 5;
+  top: 5%;
+  left: 50%;
+  margin: 0;
+  padding: 8px 36px;
+  border: 6px solid #1b1530;
+  border-radius: 34px;
+  background: #ffd23f;
+  box-shadow: 0 8px 0 #1b1530;
+  font-size: clamp(34px, 5vw, 84px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  translate: -50% 0;
+  animation: board-pop 260ms ease-out;
 }
 
 /* Ergebnis */
@@ -2307,11 +2481,11 @@ body,
 .minigame-highlights {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 14px 0 0;
+  gap: 2px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 800;
 }
 
@@ -2333,8 +2507,13 @@ body,
 
 @media (prefers-reduced-motion: reduce) {
   .minigame-card,
+  .minigame-winner,
   .minigame-banner {
     animation: none;
+  }
+
+  .minigame-screen > .stage {
+    transition: none;
   }
 }
 

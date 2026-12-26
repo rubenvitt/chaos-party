@@ -12,7 +12,7 @@
  * - **Finten** (Gummiente, Socke, Blume) aus der eigenen Tür: wer klatscht, verliert Punkte.
  * - **Leerklatscher:** Wer drückt, obwohl nichts zu klatschen ist, ist kurz benommen. Das
  *   macht Dauerdrücken teuer und Vorausdrücken (Tür rappelt schon) riskant.
- * - **Mitternacht:** in den letzten Sekunden öffnen die Türen doppelt so oft.
+ * - **Mitternacht:** in den letzten Sekunden bleiben die Türen viel kürzer zu.
  *
  * Bedienung: nur Knopf A. Ein Druck trifft zuerst die eigene Tür (Kuckuck oder Finte), sonst
  * den ältesten freigegebenen fremden Kuckuck, sonst ins Leere.
@@ -21,21 +21,22 @@
  */
 import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 
+/** Seit CHAOS-266 rund die Hälfte ruhiger: Man soll sehen, was herausspringt, und darüber lachen. */
 export const KUCKUCK_RULES = {
   /** Erste Öffnung je Tür zufällig in diesem Bereich (versetzt). */
-  firstWaitMinS: 0.5,
-  firstWaitMaxS: 1.8,
+  firstWaitMinS: 0.8,
+  firstWaitMaxS: 2.6,
   /** Geschlossen zwischen zwei Öffnungen. */
-  waitMinS: 0.9,
-  waitMaxS: 2.3,
+  waitMinS: 1.6,
+  waitMaxS: 3.4,
   /** Die Tür rappelt so lange, bevor sie aufspringt (sichtbare Vorwarnung). */
-  rattleS: 0.35,
+  rattleS: 0.55,
   /** Nur die Besitzerin darf klatschen. */
-  ownS: 0.8,
+  ownS: 1.2,
   /** Nach dem Gong darf jeder klatschen. */
-  freeS: 0.9,
+  freeS: 1.3,
   /** So lange schaut eine Finte heraus. */
-  finteS: 1.1,
+  finteS: 1.5,
   finteChance: 0.28,
   /**
    * Beutel je Tür: in jedem Block von `finteBag` Öffnungen genau `round(finteBag · finteChance)`
@@ -52,8 +53,8 @@ export const KUCKUCK_RULES = {
   /** Benommen nach Leerklatscher oder Finte (EXP-016: 0,7 s ließ Dauerklatschen gewinnen). */
   dizzyS: 1.0,
   /** Letzte Sekunden: Mitternacht. */
-  finaleS: 8,
-  finaleWaitFactor: 0.5,
+  finaleS: 10,
+  finaleWaitFactor: 0.3,
   /** 1 = nach dem Gong dürfen andere klauen, 0 = nur die Besitzerin (spät). */
   steal: 1,
 } as const;

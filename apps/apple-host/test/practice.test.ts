@@ -154,12 +154,11 @@ describe('Minispiel-Galerie am Apple-Host (CHAOS-220)', () => {
   it('listet die Galerie, übt ein Minispiel ohne Münzen, speichert die Daumen und kehrt in die Lobby zurück', async () => {
     const h = await startHost(null);
     const before = h.gallery();
-    expect(before.revision).toBe(0);
     expect(before.votes).toBe(0);
     expect(before.rows.length).toBeGreaterThan(0);
     expect(before.rows.every((row) => row.up === 0 && row.down === 0)).toBe(true);
     expect(before.rows[0]?.votesText).toBe('Noch keine Stimmen');
-    expect(h.state().lobby.galleryRevision).toBe(0);
+    expect(h.state().lobby.galleryRevision).toBe(before.revision);
 
     // Kürzestes Spiel ohne Physik, damit der Test schnell bleibt; seit CHAOS-230 dürfen das auch
     // die Team-Testspiele sein (Team-Ausgang im Ergebnis).
@@ -198,10 +197,10 @@ describe('Minispiel-Galerie am Apple-Host (CHAOS-220)', () => {
     const lobby = await h.runUntil((s) => s.phase === 'lobby', 30_000);
     expect(h.serverErrors).toEqual([]);
     expect(lobby.board).toBeNull();
-    expect(lobby.lobby.galleryRevision).toBe(2);
+    expect(lobby.lobby.galleryRevision).toBe(before.revision + 2);
 
     const after = h.gallery();
-    expect(after.revision).toBe(2);
+    expect(after.revision).toBe(before.revision + 2);
     expect(after.votes).toBe(2);
     expect(after.rows.find((row) => row.id === target.id)).toMatchObject({
       up: 1,
@@ -242,7 +241,7 @@ describe('Minispiel-Galerie am Apple-Host (CHAOS-220)', () => {
   it('holt die Galerie neu, wenn sich die Sperrliste der Rotation ändert (CHAOS-216)', async () => {
     const h = await startHost(null);
     const before = h.state().lobby.galleryRevision;
-    const game = h.state().lobby.settings?.minigames[0]?.id;
+    const game = h.state().lobby.settings?.minigames.find((g) => !g.blocked)?.id;
     if (!game) throw new Error('keine Rotation in der Lobby');
     h.host.hostCommand(`minigame:blocked=${game}`);
     await settle();

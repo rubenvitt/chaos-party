@@ -67,6 +67,8 @@ export interface SlotFigureOptions {
   readonly ringRole?: string;
   /** Höhe des Abzeichens über den Füßen (Standard 2,25). */
   readonly badgeHeight?: number;
+  /** Größe der Figur (Standard 1); Abzeichen, Ring und Sterne wachsen mit (CHAOS-266). */
+  readonly scale?: number;
 }
 
 /**
@@ -75,6 +77,8 @@ export interface SlotFigureOptions {
  */
 export class SlotFigure {
   readonly anim: AnimationSync;
+  /** Laufende Regung (Jubel, Schreck) und ihre Restzeit in s. */
+  private mood: { readonly animation: CharacterAnimation; left: number } | null = null;
 
   private constructor(
     readonly player: MinigamePlayer,
@@ -83,6 +87,7 @@ export class SlotFigure {
     readonly stars: TransformNode,
     readonly ring: Mesh | null,
     private readonly badgeHeight: number,
+    private readonly scale: number,
   ) {
     this.anim = new AnimationSync(character);
   }
@@ -92,15 +97,19 @@ export class SlotFigure {
     player: MinigamePlayer,
     options: SlotFigureOptions = {},
   ): Promise<SlotFigure> {
+    const scale = options.scale ?? 1;
     const character = stage.ctx.characters.create(stage.scene, player);
+    if (scale !== 1) character.root.scaling.scaleInPlace(scale);
     const ring =
       options.ringRadius === undefined
         ? null
-        : await createSlotRing(stage, player, options.ringRadius, options.ringRole);
+        : await createSlotRing(stage, player, options.ringRadius * scale, options.ringRole);
     const badge = createSlotBadge(stage, player);
     await stage.pace();
     const stars = createStunStars(stage, player);
-    return new SlotFigure(player, character, badge, stars, ring, options.badgeHeight ?? 2.25);
+    if (scale !== 1) stars.scaling.scaleInPlace(scale);
+    const badgeHeight = options.badgeHeight ?? 0.65 + 1.6 * scale;
+    return new SlotFigure(player, character, badge, stars, ring, badgeHeight, scale);
   }
 
   get root(): TransformNode {
@@ -113,7 +122,7 @@ export class SlotFigure {
     this.root.rotation.y = heading;
     this.ring?.position.set(x, y + 0.05, z);
     this.badge.position.set(x, y + this.badgeHeight, z);
-    this.stars.position.set(x, y + 1.25, z);
+    this.stars.position.set(x, y + 1.25 * this.scale, z);
   }
 
   /** Sterne bei Benommenheit, Animation nach Zustand (nach dem Ende nicht mehr). */
@@ -121,7 +130,32 @@ export class SlotFigure {
     const stunned = state.stunned && !over;
     this.stars.setEnabled(stunned);
     if (stunned) this.stars.rotation.y += dt * 7;
-    if (!over) this.anim.play(pickAnimation({ ...state, stunned }));
+    if (over) return;
+    const { mood } = this;
+    // Eine Regung weicht nur echtem Geschehen: umfallen, ausholen, loslaufen.
+    if (mood && mood.left > 0 && !stunned && !state.dashing && !state.moving) {
+      mood.left -= dt;
+      this.anim.play(mood.animation);
+      return;
+    }
+    this.mood = null;
+    this.anim.play(pickAnimation({ ...state, stunned }));
+  }
+
+  /**
+   * Regung zeigen (CHAOS-266): jubeln, schadenfroh hüpfen, zusammenzucken oder schmollen, solange
+   * die Figur sonst nur dastünde.
+   */
+  react(animation: CharacterAnimation, seconds = 1): void {
+    this.mood = { animation, left: seconds };
+    this.anim.replay(animation);
+  }
+
+  /** Neuer Durchgang (CHAOS-266): wieder ruhig dastehen, der nächste Zustand spielt neu an. */
+  reset(): void {
+    this.stars.setEnabled(false);
+    this.mood = null;
+    this.anim.replay('idle');
   }
 
   /** Nur die Figur der Laufzeit; Meshes der Kennzeichen entsorgt die Bühne. */

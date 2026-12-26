@@ -10,7 +10,7 @@ import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 
 export const TUNING = {
   /** Radius der Puddingoberfläche (m). */
-  radius: 6,
+  radius: 5.2,
   /** Dicke des Puddings (Hitbox, m); die Oberseite liegt bei y = 0. */
   thickness: 1,
   /** Reibung des Puddings: glitschig, ab ≈ 7° Neigung rutscht man. */
@@ -21,21 +21,26 @@ export const TUNING = {
   /** Wie schnell die Neigung dem Ziel folgt (1/s). */
   tiltFollow: 1.5,
   /** Eigenes Schwabbeln, wächst über die Spielzeit (rad). */
-  wobbleStart: 0.05,
-  wobbleEnd: 0.15,
+  wobbleStart: 0.04,
+  wobbleEnd: 0.11,
   /** Rührlöffel: Arm von innen nach außen, Höhe, Drehtempo (rad/s) Anfang → Ende. */
   spoonInner: 1.6,
-  spoonOuter: 6.4,
+  spoonOuter: 5.5,
   spoonHeight: 0.7,
   spoonDepth: 0.35,
-  spoonSpeedStart: 0.8,
-  spoonSpeedEnd: 1.8,
-  /** Kirschfleck: Radius, Abstand zur Mitte, Wechsel und Vorwarnung (ms). */
-  zoneRadius: 1.7,
+  spoonSpeedStart: 0.6,
+  spoonSpeedEnd: 1.2,
+  /**
+   * Kirschfleck: Radius, Abstand zur Mitte, Wechsel und Vorwarnung (ms). Nach jedem Wechsel fliegt
+   * die Kirsche erst hinüber (`zoneFlyMs`): So lange gibt es keine Punkte, alle schauen hin
+   * (CHAOS-266).
+   */
+  zoneRadius: 1.8,
   zoneMinR: 1.2,
-  zoneMaxR: 3.8,
-  zoneMoveMs: 4000,
-  zoneWarnMs: 1000,
+  zoneMaxR: 3,
+  zoneMoveMs: 6500,
+  zoneWarnMs: 1500,
+  zoneFlyMs: 1000,
   /** Punkte je Sekunde auf dem Fleck. */
   zoneRate: 4,
   /** Darunter gilt eine Figur als in die Sahne gefallen (m). */
@@ -49,8 +54,10 @@ export const TUNING = {
 
 /** Bewegung der Spielfiguren (Kapsel-Hitbox, unabhängig vom Figuren-Mesh). */
 export const PAWN = {
-  radius: 0.45,
-  height: 1.5,
+  radius: 0.55,
+  height: 1.9,
+  /** Vergrößerung der Figur, damit man Gesichter am Fernseher erkennt (CHAOS-266). */
+  scale: 1.35,
   mass: 1,
   friction: 0.35,
   restitution: 0.4,

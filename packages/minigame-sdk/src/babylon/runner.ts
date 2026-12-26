@@ -27,7 +27,9 @@ import { teamPlacements, type MinigameTeams } from '../teams.ts';
 import { markVisual } from './visual.ts';
 import {
   FIXED_STEP_SECONDS,
+  type CharacterAnimation,
   type CharacterFactory,
+  type CharacterHandle,
   type PropFactory,
   type Minigame,
   type MinigameFx,
@@ -35,6 +37,7 @@ import {
   type MinigameLook,
   type MinigameModule,
   type MinigamePlayer,
+  type MinigameRunKind,
 } from './contract.ts';
 
 export type HavokInstance = Awaited<ReturnType<typeof HavokPhysics>>;
@@ -48,6 +51,25 @@ export const MAX_STEPS_PER_ADVANCE = 15;
 export const OVERTIME_GRACE_MS = 1_000;
 /** Schwerkraft für Physik-Minispiele. */
 export const GRAVITY = new Vector3(0, -9.81, 0);
+
+/** Welche Animation welchen Laut auslöst (CHAOS-266). */
+const VOICE_MOODS: Partial<Record<CharacterAnimation, 'cheer' | 'sad' | 'ouch'>> = {
+  cheer: 'cheer',
+  sad: 'sad',
+  hit: 'ouch',
+  fall: 'ouch',
+};
+/** Mindestabstand zwischen zwei Lauten derselben Figur. */
+const VOICE_GAP_S = 0.9;
+/** So lange stehen nach dem Probelauf alle wieder am Start, bevor es gilt (CHAOS-266). */
+export const WARMUP_PAUSE_MS = 2_000;
+/** Meldungen der Laufzeit rund um den Probelauf (≤ 32 Zeichen wie `MinigameHud.banner`). */
+export const WARMUP_BANNER = 'Probelauf, zählt noch nicht!';
+export const WARMUP_OVER_BANNER = 'Jetzt gilt es!';
+/** Eine Vorführung läuft so lange, dann beginnt sie von vorn. */
+export const DEMO_MS = 16_000;
+/** Die Vorführung spielt gut, aber nicht unschlagbar. */
+const DEMO_STRENGTH = 0.8;
 
 export type RunnerState = 'created' | 'preparing' | 'ready' | 'running' | 'finished' | 'disposed';
 
@@ -180,6 +202,12 @@ export function createMinigameRunner(
   const slots = players.map((player) => player.slot);
   const timeLimitMs = Math.max(1_000, Math.round(options.timeLimitMs ?? info.durationMs));
   const game: Minigame = module.create();
+  // Probelauf nur, wenn dafür Zeit eingeplant ist (nicht nach einem Host-Neuladen mit Restzeit).
+  const rehearses = game.restart !== undefined && info.warmupMs !== undefined;
+  const planned = rehearses ? (info.warmupMs ?? 0) : 0;
+  const warmupMs = planned > 0 && timeLimitMs - planned >= info.durationMs ? planned : 0;
+  /** Spielzeit, die zählt. */
+  const scoredMs = timeLimitMs - warmupMs;
   const held = new Map<Slot, Set<'a' | 'b'>>();
   const stickActive = new Set<Slot>();
   const disconnected = new Set<Slot>();
@@ -195,6 +223,15 @@ export function createMinigameRunner(
   const maxSteps = Math.max(1, Math.floor(options.maxStepsPerAdvance ?? MAX_STEPS_PER_ADVANCE));
   let steps = 0;
   let result: RunnerResult | null = null;
+  /**
+   * Durchgang (CHAOS-266): Vorführung (nur in `ready`), Probelauf, Pause am Start oder Wertung.
+   */
+  let phase: 'vorfuehrung' | 'probelauf' | 'pause' | 'wertung' = 'wertung';
+  /** Schritte im laufenden Durchgang. */
+  let phaseSteps = 0;
+  let demos = 0;
+  /** Letzter Stick je Slot: gilt nach einem Neustart weiter, wer ihn hält, läuft los. */
+  const sticks = new Map<Slot, { readonly x: number; readonly y: number }>();
   let physicsStep: ((seconds: number) => void) | null = null;
   const pacing = options.pacing;
   let sliceStartedAt = pacing ? pacing.now() : 0;
@@ -215,6 +252,57 @@ export function createMinigameRunner(
 
   /** Laufende Bots mit ihrer Eingabe-Warteschlange (Stick gedrosselt, Reihenfolge bleibt). */
   const bots: BotSeatState[] = [];
+
+  /** Durchgang neu aufsetzen; Knöpfe gelten danach als losgelassen. */
+  const restart = (kind: MinigameRunKind, seed: number, limitMs: number): void => {
+    for (const slot of slots) neutralize(slot);
+    phaseSteps = 0;
+    bots.length = 0;
+    game.restart?.({ kind, rng: createMinigameRng(seed), timeLimitMs: limitMs });
+  };
+
+  /** Spielzeit des Durchgangs beginnt: Start, Bots, gehaltene Sticks. */
+  const begin = (seats: readonly MinigameBotSeat[], seed: number): void => {
+    phaseSteps = 0;
+    game.start();
+    addBots(seats, seed);
+    for (const [slot, stick] of sticks) {
+      stickActive.add(slot);
+      game.handleInput(slot, { type: 'move', ...stick });
+    }
+  };
+
+  const startDemo = (): void => {
+    phase = 'vorfuehrung';
+    const seed = (options.seed ^ (0x5eed_0000 + ++demos)) >>> 0;
+    restart('vorfuehrung', seed, info.durationMs);
+    begin(
+      slots.map((slot) => ({ slot, strength: DEMO_STRENGTH })),
+      seed,
+    );
+  };
+
+  /** Ein Schritt der Vorführung hinter der Anleitung: alle Plätze spielt die KI, ohne Ton. */
+  const demoStep = (): void => {
+    const over = phaseSteps * FIXED_STEP_SECONDS * 1000 >= DEMO_MS || game.getResult() !== null;
+    if (phase !== 'vorfuehrung' || over) startDemo();
+    tickBots();
+    game.update(FIXED_STEP_SECONDS);
+    physicsStep?.(FIXED_STEP_SECONDS);
+    phaseSteps++;
+  };
+
+  /** Probelauf → Aufstellung → Wertung. */
+  const nextPhase = (): void => {
+    const ms = phaseSteps * FIXED_STEP_SECONDS * 1000;
+    if (phase === 'probelauf' && (ms >= warmupMs - WARMUP_PAUSE_MS || game.getResult())) {
+      phase = 'pause';
+      restart('wertung', options.seed, scoredMs);
+    } else if (phase === 'pause' && ms >= WARMUP_PAUSE_MS) {
+      phase = 'wertung';
+      begin(options.bots ?? [], options.seed);
+    }
+  };
 
   /** `cut`: von außen beendet (`finishNow`), dann wertet die Laufzeit auch ohne Überzeit. */
   const settle = (candidate: MinigameResult | null, cut = false): void => {
@@ -241,7 +329,8 @@ export function createMinigameRunner(
   const fallbackResult = (): MinigameResult => {
     let scores: readonly { slot: Slot; score: number }[] = [];
     try {
-      scores = game.getHud().scores;
+      // Vor der Wertung hat niemand Punkte.
+      if (phase === 'wertung') scores = game.getHud().scores;
     } catch (error) {
       console.error(error);
     }
@@ -333,23 +422,25 @@ export function createMinigameRunner(
       }
       for (let next = bot.queue[0]; next !== undefined; next = bot.queue[0]) {
         if (next.type === 'move') {
-          if (steps - bot.lastMoveStep < BOT_MOVE_STEPS) break;
-          bot.lastMoveStep = steps;
+          if (phaseSteps - bot.lastMoveStep < BOT_MOVE_STEPS) break;
+          bot.lastMoveStep = phaseSteps;
         }
         bot.queue.shift();
-        acceptInput(bot.driver.slot, next);
+        applyInput(bot.driver.slot, next);
       }
     }
   };
 
   const fixedStep = () => {
+    if (state === 'running' && phase !== 'wertung') nextPhase();
     if (state === 'running' && bots.length > 0) tickBots();
     game.update(FIXED_STEP_SECONDS);
     physicsStep?.(FIXED_STEP_SECONDS);
     steps++;
+    phaseSteps++;
     pollCue();
     pollSecrets();
-    if (state === 'running') settle(game.getResult());
+    if (state === 'running') settle(phase === 'wertung' ? game.getResult() : null);
   };
 
   /** Ist die geheime Wahl des Slots offen und kennt sie diese Option (CHAOS-244)? */
@@ -367,11 +458,23 @@ export function createMinigameRunner(
   /** Eingang für Controller und Bots: nur laufend, nur Teilnehmer, Achsen begrenzt. */
   const acceptInput = (slot: Slot, input: MinigameInput) => {
     if (state !== 'running' || paused || !slots.includes(slot) || disconnected.has(slot)) return;
+    applyInput(slot, input);
+  };
+
+  /** Geprüfte Eingabe ans Spiel (Controller nur im Lauf, Bots auch in der Vorführung). */
+  const applyInput = (slot: Slot, input: MinigameInput) => {
+    if (disconnected.has(slot) && state === 'running') return;
     if (input.type === 'move') {
       const x = clampAxis(input.x);
       const y = clampAxis(input.y);
-      if (x === 0 && y === 0) stickActive.delete(slot);
-      else stickActive.add(slot);
+      const human = !bots.some((bot) => bot.driver.slot === slot);
+      if (x === 0 && y === 0) {
+        stickActive.delete(slot);
+        sticks.delete(slot);
+      } else {
+        stickActive.add(slot);
+        if (human) sticks.set(slot, { x, y });
+      }
       game.handleInput(slot, { type: 'move', x, y });
       return;
     }
@@ -399,6 +502,68 @@ export function createMinigameRunner(
     for (const button of held.get(slot) ?? []) game.handleInput(slot, { type: 'release', button });
     held.delete(slot);
   };
+
+  const addBots = (seats: readonly MinigameBotSeat[], seed: number) => {
+    for (const seat of seats) {
+      if (!slots.includes(seat.slot) || bots.some((bot) => bot.driver.slot === seat.slot)) {
+        continue;
+      }
+      if (!game.createBot) {
+        console.error(`Minispiel ${info.id} hat keinen KI-Bot; Platz ${seat.slot} steht still`);
+        continue;
+      }
+      try {
+        const driver = game.createBot({
+          slot: seat.slot,
+          strength: clampStrength(seat.strength),
+          style: clampBotStyle(seat.style),
+          rng: createMinigameRng(botSeed(seed, seat.slot)),
+        });
+        bots.push({ driver, queue: [], lastMoveStep: Number.NEGATIVE_INFINITY, failed: false });
+      } catch (error) {
+        console.error(`Minispiel ${info.id}: KI-Bot für Platz ${seat.slot} fehlt`, error);
+      }
+    }
+  };
+
+  /** Effekte fürs Spiel: Die Vorführung bleibt stumm. */
+  const fx: MinigameFx = {
+    sound: (id, sound) => {
+      if (phase !== 'vorfuehrung') options.fx.sound(id, sound);
+    },
+    burst: (id, at, color) => {
+      options.fx.burst(id, at, color);
+    },
+    shake: (strength) => {
+      if (phase !== 'vorfuehrung') options.fx.shake(strength);
+    },
+  };
+
+  /** Letzte Stimme je Platz und insgesamt (Schritt): nicht plappern, nicht im Chor. */
+  const lastVoice = new Map<Slot, number>();
+  let lastAnyVoice = Number.NEGATIVE_INFINITY;
+  /**
+   * Figuren mit Stimme (CHAOS-266, vorerst nur Spiele mit Vorführung): Wer jubelt, schmollt oder
+   * getroffen wird, ist auch zu hören. Rein für die Ohren, das Spiel merkt davon nichts.
+   */
+  const voiced = (handle: CharacterHandle, slot: Slot): CharacterHandle => ({
+    root: handle.root,
+    id: handle.id,
+    dispose: () => {
+      handle.dispose();
+    },
+    play: (animation) => {
+      handle.play(animation);
+      const mood = VOICE_MOODS[animation];
+      if (!mood || phase === 'vorfuehrung') return;
+      const since = (step: number) => (steps - step) * FIXED_STEP_SECONDS;
+      if (since(lastVoice.get(slot) ?? Number.NEGATIVE_INFINITY) < VOICE_GAP_S) return;
+      if (mood === 'sad' && since(lastAnyVoice) < VOICE_GAP_S / 2) return;
+      lastVoice.set(slot, steps);
+      lastAnyVoice = steps;
+      fx.sound(`voice-${handle.id}-${mood}`);
+    },
+  });
 
   return {
     get state() {
@@ -441,14 +606,14 @@ export function createMinigameRunner(
         players,
         seed: options.seed,
         rng: createMinigameRng(options.seed),
-        timeLimitMs,
-        fx: options.fx,
+        timeLimitMs: scoredMs,
+        fx,
         characters: {
           // Figuren für native Hosts kennzeichnen (visual.ts), egal welche Fabrik sie baut.
           create: (figureScene, player) => {
             const handle = options.characters.create(figureScene, player);
             markVisual(handle.root, 'figur', player.slot);
-            return handle;
+            return rehearses ? voiced(handle, player.slot) : handle;
           },
         },
         ...(options.props ? { props: options.props } : {}),
@@ -463,28 +628,18 @@ export function createMinigameRunner(
     start() {
       if (state !== 'ready') throw new Error(`start in Zustand ${state}`);
       state = 'running';
-      game.start();
-      for (const slot of disconnected) neutralize(slot);
-      for (const seat of options.bots ?? []) {
-        if (!slots.includes(seat.slot) || bots.some((bot) => bot.driver.slot === seat.slot)) {
-          continue;
-        }
-        if (!game.createBot) {
-          console.error(`Minispiel ${info.id} hat keinen KI-Bot; Platz ${seat.slot} steht still`);
-          continue;
-        }
-        try {
-          const driver = game.createBot({
-            slot: seat.slot,
-            strength: clampStrength(seat.strength),
-            style: clampBotStyle(seat.style),
-            rng: createMinigameRng(botSeed(options.seed, seat.slot)),
-          });
-          bots.push({ driver, queue: [], lastMoveStep: Number.NEGATIVE_INFINITY, failed: false });
-        } catch (error) {
-          console.error(`Minispiel ${info.id}: KI-Bot für Platz ${seat.slot} fehlt`, error);
-        }
+      const rehearsed = phase === 'vorfuehrung';
+      if (warmupMs > 0) {
+        phase = 'probelauf';
+        const seed = (options.seed ^ 0x9e37_79b9) >>> 0;
+        restart('probelauf', seed, info.durationMs);
+        begin(options.bots ?? [], seed);
+      } else {
+        phase = 'wertung';
+        if (rehearsed) restart('wertung', options.seed, scoredMs);
+        begin(options.bots ?? [], options.seed);
       }
+      for (const slot of disconnected) neutralize(slot);
       pollCue();
       pollSecrets();
     },
@@ -502,15 +657,19 @@ export function createMinigameRunner(
         return;
       }
       disconnected.add(slot);
+      sticks.delete(slot);
       if (state === 'running') neutralize(slot);
     },
     advance(seconds) {
-      if ((state !== 'running' && state !== 'finished') || paused) return 0;
+      if (paused) return 0;
+      const demo = state === 'ready' && rehearses;
+      if (state !== 'running' && state !== 'finished' && !demo) return 0;
       accumulator += Math.max(0, seconds);
       let done = 0;
       while (accumulator >= FIXED_STEP_SECONDS && done < maxSteps) {
         accumulator -= FIXED_STEP_SECONDS;
-        fixedStep();
+        if (demo) demoStep();
+        else fixedStep();
         done++;
       }
       // Rückstand nach einem Hänger verwerfen statt nachzuholen.
@@ -529,6 +688,7 @@ export function createMinigameRunner(
       // nicht mehr an, der Server leitet dann keine Eingaben weiter).
       if (paused) return;
       paused = true;
+      sticks.clear();
       if (state === 'running') for (const slot of slots) neutralize(slot);
     },
     resume() {
@@ -537,7 +697,15 @@ export function createMinigameRunner(
       accumulator = 0;
     },
     hud() {
-      return game.getHud();
+      const hud = game.getHud();
+      if (state !== 'running' || phase === 'wertung' || phase === 'vorfuehrung') return hud;
+      const pause = phase === 'pause';
+      const left = pause ? 0 : warmupMs - WARMUP_PAUSE_MS - phaseSteps * FIXED_STEP_SECONDS * 1000;
+      return {
+        remainingMs: pause ? scoredMs : Math.max(0, Math.round(left)),
+        scores: hud.scores,
+        banner: pause ? WARMUP_OVER_BANNER : WARMUP_BANNER,
+      };
     },
     dispose() {
       if (state === 'disposed') return;

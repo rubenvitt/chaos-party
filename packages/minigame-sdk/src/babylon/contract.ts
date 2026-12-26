@@ -83,6 +83,19 @@ export const SOUND_IDS = [
   'cheer',
   'win',
   'lose',
+  // Stimmen der Figuren (CHAOS-266): `characterVoice`.
+  'voice-robot-cheer',
+  'voice-robot-sad',
+  'voice-robot-ouch',
+  'voice-cactus-cheer',
+  'voice-cactus-sad',
+  'voice-cactus-ouch',
+  'voice-raccoon-cheer',
+  'voice-raccoon-sad',
+  'voice-raccoon-ouch',
+  'voice-sock-cheer',
+  'voice-sock-sad',
+  'voice-sock-ouch',
 ] as const;
 export type SoundId = (typeof SOUND_IDS)[number];
 
@@ -186,8 +199,12 @@ export interface LookArea {
   readonly halfZ: number;
   /** Höhe der Wiese (Standard 0). Fallen Figuren hinunter, liegt die Wiese tiefer. */
   readonly groundY?: number;
-  /** Kulisse unter der Spielfläche: Wiese oder Picknickdecke (Standard `wiese`). */
-  readonly surface?: 'wiese' | 'decke';
+  /**
+   * Kulisse unter der Spielfläche: Wiese oder Picknickdecke (Standard `wiese`). `raum` (CHAOS-266):
+   * Das Spiel baut seinen Ort selbst (Boden, Wände, Einrichtung); der Host gibt nur Licht,
+   * Schatten und Himmel, keine Insel, keine Bäume, keine Laternen.
+   */
+  readonly surface?: 'wiese' | 'decke' | 'raum';
 }
 
 /**
@@ -254,6 +271,20 @@ export interface MinigameHud {
   readonly banner?: string;
 }
 
+/**
+ * Durchgang eines Minispiels (CHAOS-266): Vorführung hinter der Anleitung (alle Plätze spielt die
+ * KI), Probelauf ohne Wertung oder das echte Spiel.
+ */
+export type MinigameRunKind = 'vorfuehrung' | 'probelauf' | 'wertung';
+
+export interface MinigameRun {
+  readonly kind: MinigameRunKind;
+  /** Frischer Zufall dieses Durchgangs; `ctx.rng` ab hier nicht mehr benutzen. */
+  readonly rng: MinigameRng;
+  /** Spielzeit dieses Durchgangs in ms (ersetzt `ctx.timeLimitMs`). */
+  readonly timeLimitMs: number;
+}
+
 export interface Minigame {
   /** Szene aufbauen (Kamera, Licht, Figuren, Physik-Körper). Darf Assets laden. */
   prepare(context: MinigameContext): Promise<void>;
@@ -278,6 +309,14 @@ export interface Minigame {
    * Host-Bildschirm zeigen, was hier steht.
    */
   getSecret?(slot: Slot): MinigameSecret | null;
+  /**
+   * Optional (CHAOS-266): Spiel auf den Anfang zurücksetzen (Figuren am Start, null Punkte, kein
+   * Ergebnis), so wie nach `prepare`; danach folgt wieder `start`. Bis dahin ruft die Laufzeit
+   * `update` weiter auf (Anzeige lebt, Spielzeit steht). Geht jederzeit, auch nach dem Ergebnis.
+   * Zusammen mit `info.warmupMs` bekommt das Spiel die Vorführung hinter der Anleitung und den
+   * Probelauf.
+   */
+  restart?(run: MinigameRun): void;
   /** Alles entfernen, was das Minispiel angelegt hat (idempotent). */
   dispose(): void;
   /**

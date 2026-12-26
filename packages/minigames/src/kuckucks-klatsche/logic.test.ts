@@ -74,10 +74,12 @@ describe('Kuckucks-Klatsche: Logik', () => {
     const logic = game([1, 2], NO_FINTE);
     keepClosed(logic, 1);
     until(logic, 2, 'own');
+    // Kurz vor dem Gong, damit die Benommenheit in das freie Fenster reicht.
+    for (let t = 0; t < KUCKUCK_RULES.ownS - 0.4; t += STEP) logic.step(STEP);
+    expect(logic.door(2)?.phase).toBe('own');
     logic.press(1);
     expect(logic.clapper(1)).toMatchObject({ score: 0, empty: 1 });
     expect(logic.isDizzy(1)).toBe(true);
-    // Benommenheit (1,0 s) ist länger als das eigene Fenster von 2 (0,8 s): erst abwarten.
     until(logic, 2, 'free');
     logic.press(1);
     expect(logic.clapper(1)?.steals).toBe(0);
@@ -144,7 +146,7 @@ describe('Kuckucks-Klatsche: Logik', () => {
     expect(logic.clapper(1)?.presses).toBe(2);
   });
 
-  it('Mitternacht in den letzten 8 s, Ende genau am Zeitlimit, danach keine Wirkung', () => {
+  it('Mitternacht am Schluss, Ende genau am Zeitlimit, danach keine Wirkung', () => {
     const logic = game([1, 2, 3, 4], {}, 4, 12_000);
     let finaleAt = -1;
     while (!logic.ended) {
@@ -171,7 +173,7 @@ describe('Kuckucks-Klatsche: Logik', () => {
       }
       return total;
     };
-    expect(openings(0.5)).toBeGreaterThan(openings(1) * 1.08);
+    expect(openings(KUCKUCK_RULES.finaleWaitFactor)).toBeGreaterThan(openings(1) * 1.08);
   });
 
   it('ist deterministisch je Seed und unterschiedlich zwischen Seeds', () => {
@@ -190,7 +192,7 @@ describe('Kuckucks-Klatsche: Logik', () => {
     expect(run(11).trace).not.toEqual(run(12).trace);
   });
 
-  it('jede Tür öffnet in 30 s ohne Drücke etwa 8–16-mal (genug zu tun, egal wie viele spielen)', () => {
+  it('jede Tür öffnet in 30 s ohne Drücke etwa 6–12-mal (genug zu tun, egal wie viele spielen)', () => {
     for (const slots of [
       [1, 2],
       [1, 2, 3, 4],
@@ -198,8 +200,8 @@ describe('Kuckucks-Klatsche: Logik', () => {
       const logic = game(slots, {}, 21);
       while (!logic.ended) logic.step(STEP);
       for (const door of logic.doors) {
-        expect(door.openings).toBeGreaterThanOrEqual(8);
-        expect(door.openings).toBeLessThanOrEqual(16);
+        expect(door.openings).toBeGreaterThanOrEqual(6);
+        expect(door.openings).toBeLessThanOrEqual(12);
       }
     }
   });

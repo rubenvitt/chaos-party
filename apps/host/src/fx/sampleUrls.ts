@@ -3,7 +3,9 @@
  * `packages/assets/sounds/` in den Build (Glob zur Build-Zeit). Nur im Browser importieren –
  * der Apple-Host bündelt `samples.ts` ohne `import.meta`.
  */
-const files = import.meta.glob<string>('../../../../packages/assets/sounds/*.mp3', {
+const files = import.meta.glob<string>('./*.mp3', {
+  // Kurze Schlüssel: Sie stehen im Start-Bündel.
+  base: '../../../../packages/assets/sounds',
   query: '?url',
   import: 'default',
   eager: true,
