@@ -10,6 +10,7 @@ import {
   type GalleryEntry,
   type GalleryStatus,
 } from '@chaos-party/minigames/gallery';
+import { DEFAULT_SELECTION } from '@chaos-party/minigames/selection';
 import type { MinigameCategory } from '@chaos-party/minigame-sdk';
 import type { LobbyMinigame, MinigameRating } from '@chaos-party/protocol';
 
@@ -52,7 +53,10 @@ export function galleryRows(
 ): GalleryRow[] {
   const byId = new Map(ratings.map((rating) => [rating.id, rating]));
   const picks = new Map(rotation.map((game) => [game.id, game]));
-  return entries.map((entry) => {
+  // Die voreingestellte Auswahl steht oben (CHAOS-266), sonst geht sie in 200 Spielen unter.
+  const chosen = (entry: GalleryEntry) => DEFAULT_SELECTION.includes(entry.info.id);
+  const sorted = [...entries.filter(chosen), ...entries.filter((entry) => !chosen(entry))];
+  return sorted.map((entry) => {
     const rating = byId.get(entry.info.id) ?? { up: 0, down: 0 };
     const game = picks.get(entry.info.id);
     const pick = game === undefined ? null : { blocked: game.blocked, favorite: game.favorite };

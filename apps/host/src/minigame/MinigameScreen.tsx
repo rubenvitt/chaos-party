@@ -21,6 +21,7 @@
  * Die Komponente wird je Minispiel (ID + Runde + Seed) neu eingehängt (`key`); beim Aushängen
  * entsorgt sie die ganze Bühne (Engine, Szene, Figuren, Effekte, Listener).
  */
+import { minigamePlayMs } from '@chaos-party/minigame-sdk';
 import type { MinigameHud, MinigameModule } from '@chaos-party/minigame-sdk/babylon';
 import {
   PLAYER_SLOTS,
@@ -202,7 +203,7 @@ export function MinigameScreen(props: MinigameScreenProps) {
       bots: setup.bots,
       seed: setup.seed,
       teams: setup.teams,
-      timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : module.info.durationMs,
+      timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : minigamePlayMs(module.info),
       lightRound: setup.lightRound,
       testMode: test,
       sound: soundEngine(),

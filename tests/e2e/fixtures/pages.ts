@@ -154,3 +154,13 @@ export async function cutNetwork(page: Page) {
 export async function restoreNetwork(page: Page) {
   await page.context().setOffline(false);
 }
+
+/** Eigene Wahl „alle Spiele frei“ statt der voreingestellten Auswahl (CHAOS-266); vor dem Öffnen. */
+export async function allMinigamesOpen(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'chaos-party:minigame-rotation',
+      JSON.stringify({ blocklist: [], favorites: [], selection: 1 }),
+    );
+  });
+}

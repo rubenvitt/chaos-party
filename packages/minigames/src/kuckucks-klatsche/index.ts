@@ -25,7 +25,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import { symbolMesh } from '@chaos-party/minigame-kit/babylon';
+import { MinigameStage, symbolMesh } from '@chaos-party/minigame-kit/babylon';
 import {
   rankByScore,
   type MinigameBotDriver,
@@ -43,12 +43,14 @@ import type {
   MinigameHud,
   MinigameModule,
   MinigamePlayer,
+  MinigameRun,
 } from '@chaos-party/minigame-sdk/babylon';
 import { markVisual } from '@chaos-party/minigame-sdk/babylon';
 import { createKuckuckBot } from './bot.ts';
 import { kuckucksKlatscheHighlights } from './highlights.ts';
 import { KUCKUCKS_KLATSCHE_INFO } from './info.ts';
 import { FINTE_KINDS, KuckucksKlatscheLogic, type FinteKind, type KuckuckEvent } from './logic.ts';
+import { buildWorkshop } from './werkstatt.ts';
 
 const PALETTE = {
   wood: '#b0703c',
@@ -79,17 +81,19 @@ const PALETTE = {
 } as const;
 
 /** Abstand der Türen und Maße des Hauses (Einheiten ≈ Meter). */
-const DOOR_SPACING = 2.6;
-const DOOR_RADIUS = 0.58;
-const DOOR_Y = 2.0;
+const DOOR_SPACING = 3.3;
+const DOOR_RADIUS = 0.78;
+const DOOR_Y = 2.35;
 const HOUSE_Z = 2.4;
 const HOUSE_DEPTH = 1.8;
 const FRONT_Z = HOUSE_Z - HOUSE_DEPTH / 2;
 /** So weit springt der Bewohner aus der Tür (vor die Front). */
 const OUT_DISTANCE = 0.95;
 /** Figur steht rechts neben ihrer Tür, etwas vor dem Haus. */
-const CHARACTER_DX = 1.02;
-const CHARACTER_Z = 0.35;
+const CHARACTER_DX = 1.4;
+const CHARACTER_Z = 0.1;
+/** So groß stehen die Figuren da: Gesichter soll man vom Sofa aus erkennen (CHAOS-266). */
+const BIG = 1.45;
 
 type OccupantKind = 'kuckuck' | FinteKind;
 
@@ -126,10 +130,12 @@ interface ClapperView {
   throwTo: Vector3 | null;
   /** Kurzes Hüpfen nach Punkten (1 → 0). */
   hop: number;
+  /** Regung nach Glück oder Pech (Jubel, Schmollen) und ihre Restzeit in s. */
+  mood: { readonly animation: CharacterAnimation; left: number } | null;
 }
 
 /** Bewohner etwas größer als die Tür, damit man sie am Fernseher erkennt. */
-const OCCUPANT_SCALE = 1.2;
+const OCCUPANT_SCALE = 1.7;
 /** Dauer des Bumerang-Wurfs (Anzeige). */
 const THROW_S = 0.5;
 
@@ -137,6 +143,8 @@ export class KuckucksKlatsche implements Minigame {
   private ctx: MinigameContext | null = null;
   private logic: KuckucksKlatscheLogic | null = null;
   private running = false;
+  private room: MinigameStage | null = null;
+  private turnGears: ((dt: number) => void) | null = null;
   private result: MinigameResult | null = null;
   private visualTime = 0;
   private readonly disposables: { dispose(): void }[] = [];
@@ -164,17 +172,19 @@ export class KuckucksKlatsche implements Minigame {
     const camera = new ArcRotateCamera(
       'kuckuck-kamera',
       -Math.PI / 2,
-      1.2,
-      9.4 + width * 0.62,
-      new Vector3(0, 2.75, 1.2),
+      1.36,
+      3 + width * 0.66,
+      new Vector3(0, 3.05, 1.2),
       scene,
     );
     camera.fov = 0.72;
     scene.activeCamera = camera;
     this.track(camera);
     if (ctx.look) {
-      // Natur-Look (CHAOS-62): Wiese, Licht und Himmel vom Host; frei bleiben Haus und Bühne.
-      ctx.look.backdrop({ halfX: width / 2 + 1.8, halfZ: 4.2, groundY: -0.02 });
+      // Eigener Ort (CHAOS-266): Die Uhr steht auf der Werkbank eines Uhrmachers.
+      ctx.look.backdrop({ halfX: width / 2 + 1.8, halfZ: 4.2, groundY: -0.15, surface: 'raum' });
+      this.room = new MinigameStage(ctx, 'kuckuck-werkstatt');
+      this.turnGears = await buildWorkshop(this.room);
     } else {
       const hemi = new HemisphericLight('kuckuck-licht', new Vector3(0.2, 1, -0.4), scene);
       hemi.intensity = 0.65;
@@ -196,6 +206,30 @@ export class KuckucksKlatsche implements Minigame {
       const x = (index - (ctx.players.length - 1) / 2) * DOOR_SPACING;
       await this.buildDoor(scene, player, x);
       await this.buildClapper(scene, player, x);
+    }
+    this.animate(0);
+  }
+
+  /** Von vorn (CHAOS-266): Türen zu, null Punkte, neuer Zufall; danach folgt `start`. */
+  restart(run: MinigameRun): void {
+    const { ctx } = this;
+    if (!ctx) return;
+    this.running = false;
+    this.result = null;
+    this.logic = new KuckucksKlatscheLogic(
+      ctx.players.map((player) => player.slot),
+      run.rng,
+      run.timeLimitMs,
+    );
+    this.winners.clear();
+    this.clapCount = 0;
+    for (const door of this.doors.values()) {
+      Object.assign(door, { active: null, open: 0, out: 0, squash: 0, wobble: 0 });
+    }
+    for (const view of this.clappers.values()) {
+      Object.assign(view, { swing: 0, throwAt: null, throwTo: null, hop: 0, mood: null });
+      view.character.play('idle');
+      view.anim = 'idle';
     }
     this.animate(0);
   }
@@ -269,6 +303,9 @@ export class KuckucksKlatsche implements Minigame {
     for (const material of this.materials.values()) material.dispose();
     this.materials.clear();
     this.winners.clear();
+    this.room?.dispose();
+    this.room = null;
+    this.turnGears = null;
     this.running = false;
   }
 
@@ -300,6 +337,7 @@ export class KuckucksKlatsche implements Minigame {
         const view = this.clappers.get(event.by);
         if (door) door.squash = 1;
         if (view) view.hop = 1;
+        this.react(event.by, 'cheer', 0.9);
         ctx.fx.sound('hit', { volume: 0.7 });
         ctx.fx.sound('coin', { pitch: 0.95 + (this.clapCount++ % 5) * 0.05 });
         if (door) ctx.fx.burst('stars', this.outPoint(door), view?.player.color);
@@ -314,6 +352,9 @@ export class KuckucksKlatsche implements Minigame {
           view.throwTo = this.outPoint(door);
           view.hop = 1;
         }
+        // Schadenfreude hier, langes Gesicht dort.
+        this.react(event.by, 'cheer', 1.3);
+        this.react(event.door, 'sad', 1.4);
         ctx.fx.sound('whoosh', { volume: 0.7 });
         ctx.fx.sound('score', { volume: 0.8 });
         if (door) ctx.fx.burst('sparkle', this.outPoint(door), view?.player.color);
@@ -333,6 +374,7 @@ export class KuckucksKlatsche implements Minigame {
       }
       case 'escape': {
         const door = this.doors.get(event.door);
+        this.react(event.door, 'sad', 1.2);
         ctx.fx.sound('whoosh', { volume: 0.3, pitch: 0.7 });
         if (door) ctx.fx.burst('dust', this.outPoint(door));
         return;
@@ -344,6 +386,12 @@ export class KuckucksKlatsche implements Minigame {
         ctx.fx.shake(0.25);
         return;
     }
+  }
+
+  /** Regung zeigen, solange die Figur sonst nur dastünde. */
+  private react(slot: Slot, animation: CharacterAnimation, seconds: number): void {
+    const view = this.clappers.get(slot);
+    if (view) view.mood = { animation, left: seconds };
   }
 
   private finish(): void {
@@ -382,6 +430,7 @@ export class KuckucksKlatsche implements Minigame {
   private animate(dt: number): void {
     const logic = this.logic;
     if (!logic) return;
+    this.turnGears?.(dt * (logic.finale && !this.result ? 4 : 1));
     const t = this.visualTime;
     const ease = (current: number, target: number, rate: number) =>
       current + (target - current) * Math.min(1, dt * rate);
@@ -445,11 +494,11 @@ export class KuckucksKlatsche implements Minigame {
     const dizzy = logic.isDizzy(view.slot) && !this.result;
     view.stars.setEnabled(dizzy);
     if (dizzy) {
-      view.stars.position.set(view.home.x, 1.85 + hop, view.home.z);
+      view.stars.position.set(view.home.x, 2.65 + hop, view.home.z);
       view.stars.rotation.y += dt * 7;
     }
     // Klatsche: in Ruhe neben dem Kopf, beim Schlag nach vorn zur Tür; beim Klau fliegt sie.
-    const rest = new Vector3(view.home.x + 0.4, 1.25 + hop, view.home.z - 0.05);
+    const rest = new Vector3(view.home.x + 0.66, 0.8 + hop, view.home.z - 0.45);
     const swatter = view.swatter;
     if (view.throwAt !== null && view.throwTo) {
       const progress = (t - view.throwAt) / THROW_S;
@@ -472,7 +521,13 @@ export class KuckucksKlatsche implements Minigame {
       swatter.rotation.set(-strike * 0.6, 0, -0.35 + strike * 1.5);
     }
     if (this.result) return;
-    const desired: CharacterAnimation = dizzy ? 'hit' : view.swing > 0.4 ? 'jump' : 'idle';
+    if (view.mood && (view.mood.left -= dt) <= 0) view.mood = null;
+    const mood = view.mood?.animation;
+    const desired: CharacterAnimation = dizzy
+      ? 'hit'
+      : view.swing > 0.4
+        ? 'jump'
+        : (mood ?? 'idle');
     if (desired !== view.anim) {
       view.character.play(desired);
       view.anim = desired;
@@ -553,7 +608,7 @@ export class KuckucksKlatsche implements Minigame {
     const house = this.track(markVisual(new TransformNode('kuckuck-haus', scene), 'kuckucksuhr'));
     house.position.set(0, 0, HOUSE_Z);
     this.house = house;
-    const bodyH = 3.75;
+    const bodyH = 4.15;
     const body = this.mesh(
       CreateBox('kuckuck-haus-koerper', { width, height: bodyH, depth: HOUSE_DEPTH }, scene),
       PALETTE.wood,
@@ -585,7 +640,7 @@ export class KuckucksKlatsche implements Minigame {
     ledge.position.y = bodyH + 0.08;
     // Giebel mit Zifferblatt.
     const gableW = Math.min(width * 0.62, 5.2);
-    const gableH = 2.3;
+    const gableH = 1.95;
     const gable = this.mesh(
       CreateBox(
         'kuckuck-giebel',
@@ -598,7 +653,7 @@ export class KuckucksKlatsche implements Minigame {
     );
     gable.position.y = bodyH + 0.2 + gableH / 2;
     const roofY = bodyH + 0.2 + gableH;
-    const slope = 0.55;
+    const slope = 0.42;
     const half = gableW / 2 + 0.55;
     const roofLen = half / Math.cos(slope);
     [-1, 1].forEach((side) => {
@@ -829,14 +884,14 @@ export class KuckucksKlatsche implements Minigame {
     // Schild mit Slot-Symbol über der Tür (Farbe + Form).
     await this.pace();
     const plate = this.mesh(
-      CreateDisc(name('schild'), { radius: 0.3, tessellation: 32 }, scene),
+      CreateDisc(name('schild'), { radius: 0.36, tessellation: 32 }, scene),
       PALETTE.white,
       null,
       { emissive: 0.5 },
     );
     plate.position.set(x, DOOR_Y + DOOR_RADIUS + 0.48, z - 0.03);
     const symbol = this.mesh(
-      symbolMesh(scene, name('symbol'), player.symbol, 0.22),
+      symbolMesh(scene, name('symbol'), player.symbol, 0.27),
       player.color,
       null,
       {
@@ -1067,13 +1122,14 @@ export class KuckucksKlatsche implements Minigame {
     const character = ctx.characters.create(scene, player);
     const home = new Vector3(doorX + CHARACTER_DX, 0, CHARACTER_Z);
     character.root.position.copyFrom(home);
+    character.root.scaling.scaleInPlace(BIG);
     // Halb zur Tür, halb zum Fernseher gedreht (Gesicht bleibt sichtbar).
     character.root.rotation.y = -2.15;
     await ctx.pace();
     const ring = this.mesh(
       CreateTorus(
         `kuckuck-ring-${String(slot)}`,
-        { diameter: 1.0, thickness: 0.12, tessellation: 32 },
+        { diameter: 1.4, thickness: 0.14, tessellation: 32 },
         scene,
       ),
       player.color,
@@ -1108,6 +1164,7 @@ export class KuckucksKlatsche implements Minigame {
       { emissive: 0.2 },
     );
     blade.position.y = 0.66;
+    swatter.scaling.setAll(1.2);
     // Rolle für native Hosts (CHAOS-154): Die Sterne kreisen über der Figur.
     const stars = this.track(
       markVisual(new TransformNode(`kuckuck-sterne-${String(slot)}`, scene), 'sterne', slot),
@@ -1141,6 +1198,7 @@ export class KuckucksKlatsche implements Minigame {
       throwAt: null,
       throwTo: null,
       hop: 0,
+      mood: null,
     });
   }
 }

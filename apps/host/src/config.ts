@@ -53,6 +53,8 @@ export interface HostConfig {
    * Anleitung, nur Titel und Bedienung.
    */
   readonly repeat: boolean;
+  /** Mit `minigame`: Alle Plätze spielt die KI (`&ki=1`, CHAOS-266), zum Zuschauen und für Bilder. */
+  readonly ki: boolean;
   /**
    * Mit `flow`: Anleitung wartet auf Bereitschaft wie beim Server (CHAOS-214) – `&ready=1,3`
    * nennt die bereiten Slots (`&ready=` = noch niemand), `&offline=4` getrennte Spieler.
@@ -109,6 +111,7 @@ export const DEFAULT_CONFIG: HostConfig = {
   minigame: null,
   flow: false,
   repeat: false,
+  ki: false,
   ready: null,
   mute: false,
   music: true,
@@ -160,6 +163,7 @@ export function parseHostConfig(search: string): HostConfig {
       : null,
     flow: flag(params.get('flow')),
     repeat: flag(params.get('repeat')),
+    ki: flag(params.get('ki')),
     ready: params.has('ready')
       ? { ready: slotList(params.get('ready')), offline: slotList(params.get('offline')) }
       : null,

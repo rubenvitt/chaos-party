@@ -390,8 +390,8 @@ describe('Pudding-Gerangel: Aufräumen', () => {
     headless.dispose();
   });
 
-  it('Hitbox ist unabhängig von der Figur (Kapsel 1,5 × 0,45)', () => {
-    expect(PAWN.height).toBe(1.5);
-    expect(PAWN.radius).toBeLessThanOrEqual(0.5);
+  it('Hitbox ist unabhängig von der Figur (Kapsel 1,9 × 0,55)', () => {
+    expect(PAWN.height).toBe(1.9);
+    expect(PAWN.radius).toBeLessThanOrEqual(0.55);
   });
 });

@@ -793,7 +793,7 @@ Automatisch geprüft: Auswahl ohne Wiederholung, Familien und Kernverben nie dir
 | --- | ------- | --------- | -------- | -------- |
 | RO5 | Mac-App: in der Lobby S drücken (oder „Minispiele“ klicken), mit ↓/→ ein Spiel wählen, X; ein anderes wählen, F; Esc | Liste öffnet sich über der Lobby, Rand markiert das gewählte Spiel; Knopf zeigt danach „4 im Topf · 1 ★ · 1 ⦸“; Return/←/→/M/B wirken nicht, solange die Liste offen ist | | Foto |
 | RO6 | Mac-App: dasselbe per Maus, dann bei einem Favoriten „⦸ Sperren“ klicken | Klick schaltet um; Sperren nimmt den Favoriten weg (und umgekehrt); gesperrte Titel durchgestrichen | | |
-| RO7 | Mac-App beenden und neu starten (Log: `Minispiel-Rotation aus dem Speicher: gesperrt …, Favoriten …`) | Knopf und Liste zeigen denselben Stand; eine Partie mit 10 Runden enthält das gesperrte Spiel nicht | | Log |
+| RO7 | Mac-App beenden und neu starten (Log: `Minispiel-Rotation gesetzt: gesperrt …, Favoriten …`) | Knopf und Liste zeigen denselben Stand; eine Partie mit 10 Runden enthält das gesperrte Spiel nicht | | Log |
 | RO8 | Apple TV, Siri Remote: Fokus auf „Minispiele“ (rechts vom Startknopf), drücken; ein Spiel sperren, eines als Favorit markieren; Menü-Taste | Fokus springt in die Liste aufs erste Spiel und bleibt darin (die Lobby dahinter ist nicht erreichbar); Menü schließt nur die Liste, die App bleibt offen; Knopf zeigt den neuen Stand | | Foto |
 | RO9 | Apple TV: App ganz beenden (App-Umschalter) und neu öffnen | Sperre und Favorit sind wieder gesetzt | | |
 | RO10 | Apple TV mit 4K: Liste lesen | Schrift aus 3 m lesbar, alle Spiele per Fokus erreichbar (Liste scrollt mit) | | |

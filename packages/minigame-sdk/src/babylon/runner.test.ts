@@ -25,13 +25,15 @@ import {
   sceneResidue,
   testPlayers,
 } from '../testing/headless.ts';
-import type { Minigame, MinigameContext, MinigameModule } from './contract.ts';
+import type { Minigame, MinigameContext, MinigameModule, MinigameRun } from './contract.ts';
 import {
   createMinigameRunner,
   MAX_STEPS_PER_ADVANCE,
   PrepareAborted,
   type PrepareThrottle,
   type RunnerOptions,
+  WARMUP_BANNER,
+  WARMUP_OVER_BANNER,
 } from './runner.ts';
 
 const BASE_INFO: MinigameInfo = {
@@ -131,7 +133,7 @@ async function setup(
   extra: Partial<
     Pick<
       RunnerOptions,
-      'maxStepsPerAdvance' | 'look' | 'pacing' | 'onResult' | 'onCue' | 'onSecret'
+      'maxStepsPerAdvance' | 'timeLimitMs' | 'look' | 'pacing' | 'onResult' | 'onCue' | 'onSecret'
     >
   > = {},
 ) {
@@ -565,5 +567,119 @@ describe('Minispiel-Laufzeit', () => {
       expect(runner.state).toBe('disposed');
       headless.dispose();
     });
+  });
+});
+
+describe('Vorführung und Probelauf (CHAOS-266)', () => {
+  /** Spiel, das Schritte seit dem Start zählt und Neustarts mitschreibt. */
+  function rehearsal() {
+    const { module: base, calls, inputs } = probe({});
+    const log: string[] = [];
+    const runs: MinigameRun[] = [];
+    let ticks = 0;
+    let running = false;
+    const module: MinigameModule = {
+      info: { ...base.info, durationMs: 5_000, warmupMs: 6_000 },
+      create() {
+        const game = base.create();
+        return {
+          ...game,
+          start: () => {
+            running = true;
+            log.push('start');
+          },
+          restart: (run) => {
+            running = false;
+            ticks = 0;
+            runs.push(run);
+            log.push(run.kind);
+          },
+          update: () => {
+            if (running) ticks++;
+          },
+          getResult: () =>
+            ticks >= 300 ? { minigameId: base.info.id, placements: rankByScore(SCORES) } : null,
+          getHud: () => ({ remainingMs: 1, scores: SCORES.map((e) => ({ ...e, score: ticks })) }),
+          createBot: ({ slot }) => ({
+            slot,
+            tick: () => [
+              { type: 'press', button: 'a' },
+              { type: 'release', button: 'a' },
+            ],
+          }),
+        };
+      },
+    };
+    return { module, calls, inputs, log, runs };
+  }
+  const SCORES = [
+    { slot: 1 as const, score: 2 },
+    { slot: 2 as const, score: 1 },
+  ];
+
+  it('spielt hinter der Anleitung vor und beginnt danach von vorn', async () => {
+    const { module, inputs, log, runs } = rehearsal();
+    const { runner, headless } = await setup(module);
+    await runner.prepare();
+    expect(runner.advance(0.1)).toBeGreaterThan(0);
+    expect(log).toEqual(['vorfuehrung', 'start']);
+    // Alle Plätze spielt die KI, Controller-Eingaben zählen noch nicht.
+    expect(new Set(inputs.map(([slot]) => slot))).toEqual(new Set([1, 2]));
+    expect(runner.elapsedMs).toBe(0);
+    runner.start();
+    // Ohne eingeplante Zeit kein Probelauf, aber ein frischer Anfang.
+    expect(log.slice(2)).toEqual(['wertung', 'start']);
+    expect(runs.at(-1)?.timeLimitMs).toBe(5_000);
+    runner.dispose();
+    headless.dispose();
+  });
+
+  it('Probelauf, Aufstellung, dann zählt es; ein gehaltener Stick gilt weiter', async () => {
+    const { module, inputs, log, runs } = rehearsal();
+    const { runner, headless } = await setup(module, 2, { timeLimitMs: 11_000 });
+    await runner.prepare();
+    runner.start();
+    expect(log).toEqual(['probelauf', 'start']);
+    expect(runner.hud()).toMatchObject({ banner: WARMUP_BANNER, remainingMs: 4_000 });
+    runner.input(1, { type: 'move', x: 0.5, y: 0 });
+    runner.step(241);
+    expect(log.slice(2)).toEqual(['wertung']);
+    expect(runner.hud()).toMatchObject({ banner: WARMUP_OVER_BANNER, remainingMs: 5_000 });
+    expect(inputs.at(-1)).toEqual([1, { type: 'move', x: 0, y: 0 }]);
+    runner.step(121);
+    expect(log.slice(3)).toEqual(['start']);
+    expect(inputs.at(-1)).toEqual([1, { type: 'move', x: 0.5, y: 0 }]);
+    expect(runner.hud().banner).toBeUndefined();
+    expect(runs[0]?.rng.next()).not.toBe(runs[1]?.rng.next());
+    runner.step(300);
+    expect(runner.state).toBe('finished');
+    expect(runner.result?.forced).toBe(false);
+    runner.dispose();
+    headless.dispose();
+  });
+
+  it('wertet niemanden nach dem Probelauf, wenn der Host vorher abbricht', async () => {
+    const { module } = rehearsal();
+    const { runner, headless } = await setup(module, 2, { timeLimitMs: 11_000 });
+    await runner.prepare();
+    runner.start();
+    runner.step(60);
+    runner.finishNow();
+    expect(runner.result?.result.placements.map((p) => p.score)).toEqual([0, 0]);
+    runner.dispose();
+    headless.dispose();
+  });
+
+  it('ohne `warmupMs` bleibt alles beim Alten', async () => {
+    const { module, log } = rehearsal();
+    const { warmupMs, ...info } = module.info;
+    expect(warmupMs).toBe(6_000);
+    const { runner, headless } = await setup({ ...module, info });
+    await runner.prepare();
+    expect(runner.advance(0.1)).toBe(0);
+    runner.start();
+    expect(log).toEqual(['start']);
+    runner.dispose();
+    headless.dispose();
   });
 });

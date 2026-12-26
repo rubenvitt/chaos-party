@@ -43,6 +43,7 @@ const content =
       seed={config.seed}
       test={config.test}
       repeat={config.repeat}
+      ki={config.ki}
       ready={config.ready}
     />
   );

@@ -455,7 +455,7 @@ struct RenderState: Decodable, Equatable {
         var fovAxis: String?
     }
 
-    /// `LookArea`: free play area around the origin; surface wiese or decke.
+    /// `LookArea`: free play area around the origin; surface wiese, decke or raum (the game brings its own place, no backdrop).
     struct Backdrop: Decodable, Equatable {
         var halfX: Float
         var halfZ: Float

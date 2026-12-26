@@ -21,21 +21,22 @@
  */
 import type { MinigameRng, Slot } from '@chaos-party/minigame-sdk';
 
+/** Seit CHAOS-266 rund die Hälfte ruhiger: Man soll sehen, was herausspringt, und darüber lachen. */
 export const KUCKUCK_RULES = {
   /** Erste Öffnung je Tür zufällig in diesem Bereich (versetzt). */
-  firstWaitMinS: 0.5,
-  firstWaitMaxS: 1.8,
+  firstWaitMinS: 0.8,
+  firstWaitMaxS: 2.6,
   /** Geschlossen zwischen zwei Öffnungen. */
-  waitMinS: 0.9,
-  waitMaxS: 2.3,
+  waitMinS: 1.6,
+  waitMaxS: 3.4,
   /** Die Tür rappelt so lange, bevor sie aufspringt (sichtbare Vorwarnung). */
-  rattleS: 0.35,
+  rattleS: 0.55,
   /** Nur die Besitzerin darf klatschen. */
-  ownS: 0.8,
+  ownS: 1.2,
   /** Nach dem Gong darf jeder klatschen. */
-  freeS: 0.9,
+  freeS: 1.3,
   /** So lange schaut eine Finte heraus. */
-  finteS: 1.1,
+  finteS: 1.5,
   finteChance: 0.28,
   /**
    * Beutel je Tür: in jedem Block von `finteBag` Öffnungen genau `round(finteBag · finteChance)`
@@ -52,7 +53,7 @@ export const KUCKUCK_RULES = {
   /** Benommen nach Leerklatscher oder Finte (EXP-016: 0,7 s ließ Dauerklatschen gewinnen). */
   dizzyS: 1.0,
   /** Letzte Sekunden: Mitternacht. */
-  finaleS: 8,
+  finaleS: 10,
   finaleWaitFactor: 0.5,
   /** 1 = nach dem Gong dürfen andere klauen, 0 = nur die Besitzerin (spät). */
   steal: 1,

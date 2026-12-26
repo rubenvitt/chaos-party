@@ -26,6 +26,7 @@ import {
 import { getMinigameModule } from '@chaos-party/minigames';
 import { galleryEntries } from '@chaos-party/minigames/gallery';
 import { getMinigameInfo, ROTATION } from '@chaos-party/minigames/catalog';
+import { minigamePlayMs } from '@chaos-party/minigame-sdk';
 import type { HavokInstance, MinigameHud } from '@chaos-party/minigame-sdk/babylon';
 import {
   encode,
@@ -66,7 +67,7 @@ import {
   toggleMinigame,
   type MinigamePrefs,
 } from '../../host/src/lobby/lobbyState.ts';
-import { loadMinigamePrefs, saveMinigamePrefs } from '../../host/src/lobby/minigamePrefs.ts';
+import { initialMinigamePrefs, saveMinigamePrefs } from '../../host/src/lobby/minigamePrefs.ts';
 import { createResultSender } from '../../host/src/net/resultSender.ts';
 import {
   botSeatsFromView,
@@ -461,7 +462,7 @@ function create(env: HostEnv): ChaosHostInstance {
           bots: botSeatsFromView(view),
           seed: view.minigame.seed,
           teams: view.minigame.teams ?? null,
-          timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : module.info.durationMs,
+          timeLimitMs: plan.kind === 'play' ? plan.timeLimitMs : minigamePlayMs(module.info),
           havok,
           log,
           pacing: PACING,
@@ -548,13 +549,16 @@ function create(env: HostEnv): ChaosHostInstance {
         lobby = message;
         if (!rotationSent && message.phase === 'lobby' && message.settings.minigames) {
           // CHAOS-216: gemerkten Stand der Minispiel-Rotation wieder setzen (wie `App.tsx` am PC).
-          const stored = loadMinigamePrefs(storage);
-          if (stored === null || (stored.blocklist.length === 0 && stored.favorites.length === 0)) {
+          const initial = initialMinigamePrefs(
+            message.settings.minigames.map((game) => game.id),
+            storage,
+          );
+          if (initial === null) {
             rotationSent = true;
-          } else if (sendMinigamePrefs(stored)) {
+          } else if (sendMinigamePrefs(initial)) {
             rotationSent = true;
             log(
-              `Minispiel-Rotation aus dem Speicher: gesperrt ${String(stored.blocklist.length)}, Favoriten ${String(stored.favorites.length)}`,
+              `Minispiel-Rotation gesetzt: gesperrt ${String(initial.blocklist.length)}, Favoriten ${String(initial.favorites.length)}`,
             );
           }
         }

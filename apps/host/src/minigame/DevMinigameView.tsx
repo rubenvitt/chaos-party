@@ -21,6 +21,8 @@ export interface DevMinigameViewProps {
   readonly test: boolean;
   /** Kurze Anleitung wie bei Wiederholung in der Partie (`&repeat=1`, CHAOS-66). */
   readonly repeat: boolean;
+  /** Alle Plätze spielt die KI (`&ki=1`, CHAOS-266). */
+  readonly ki?: boolean;
   /** Anleitung wartet auf Bereitschaft (`&ready=`, CHAOS-214); `null` = feste Zeit. */
   readonly ready?: LocalReadiness | null;
 }
@@ -32,6 +34,7 @@ export function DevMinigameView({
   seed,
   test,
   repeat,
+  ki = false,
   ready = null,
 }: DevMinigameViewProps) {
   return flow ? (
@@ -41,9 +44,10 @@ export function DevMinigameView({
       seed={seed}
       test={test}
       repeat={repeat}
+      ki={ki}
       readiness={ready}
     />
   ) : (
-    <MinigamePreview id={id} players={players} seed={seed} test={test} />
+    <MinigamePreview id={id} players={players} seed={seed} test={test} ki={ki} />
   );
 }

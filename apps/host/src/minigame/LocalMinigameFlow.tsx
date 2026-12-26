@@ -28,6 +28,8 @@ interface LocalMinigameFlowProps {
   readonly test: boolean;
   /** Als Wiederholung in der Partie zeigen: kurze Anleitung (`&repeat=1`, CHAOS-66). */
   readonly repeat?: boolean;
+  /** Alle Plätze spielt die KI (`&ki=1`, CHAOS-266). */
+  readonly ki?: boolean;
   /**
    * Anleitung zeigt Bereitschaft wie beim Server (`&ready=1,3&offline=4`, CHAOS-214); lokal
    * drückt niemand „Bereit“, weiter geht es wie sonst nach der Anleitungszeit bzw. `next()`.
@@ -41,6 +43,7 @@ export function LocalMinigameFlow({
   seed,
   test,
   repeat = false,
+  ki = false,
   readiness = null,
 }: LocalMinigameFlowProps) {
   const module = useMinigameModule(id);
@@ -49,6 +52,7 @@ export function LocalMinigameFlow({
       players,
       seed,
       repeat,
+      ki,
       readiness,
     }),
     rewards: null,
@@ -62,24 +66,24 @@ export function LocalMinigameFlow({
     setState((current) =>
       minigameStageOf(current.view) === 'intro'
         ? {
-            view: localView(module.info, 'play', { players, seed, repeat }),
+            view: localView(module.info, 'play', { players, seed, repeat, ki }),
             rewards: null,
             receivedAt: performance.now(),
           }
         : current,
     );
-  }, [module, players, seed, repeat]);
+  }, [module, players, seed, repeat, ki]);
 
   const onResult = useCallback(
     (result: MinigameResultPayload) => {
       if (!module) return;
       setState({
-        view: localView(module.info, 'results', { players, seed, result, repeat }),
+        view: localView(module.info, 'results', { players, seed, result, repeat, ki }),
         rewards: localRewards(result),
         receivedAt: performance.now(),
       });
     },
-    [module, players, seed, repeat],
+    [module, players, seed, repeat, ki],
   );
 
   useEffect(() => {

@@ -8,7 +8,8 @@ import type { Page } from '@playwright/test';
 import { createMemoryRatingStore } from '../../apps/server/src/ratings.ts';
 import { REMOVAL_MIN_VOTES } from '../../packages/minigames/src/gallery.ts';
 import { rotationInfos } from '../../packages/minigames/src/catalog.ts';
-import { collectProblems, expectNoProblems, openHost } from './fixtures/pages.ts';
+import { DEFAULT_SELECTION } from '../../packages/minigames/src/selection.ts';
+import { allMinigamesOpen, collectProblems, expectNoProblems, openHost } from './fixtures/pages.ts';
 import { startChaosServer } from './fixtures/server.ts';
 import { expect, test } from './fixtures/test.ts';
 
@@ -49,8 +50,14 @@ test.describe('Minispiel-Rotation in der Lobby (Node-Server, Production-Build)',
     await expect(page.getByTestId('gallery-button')).toHaveCount(0);
     const open = page.getByTestId('minigames-open');
     const total = rotationInfos().length;
-    await expect(page.getByTestId('minigames-summary')).toHaveText(`${String(total)} im Topf`);
+    // Ohne eigene Wahl gilt die voreingestellte Auswahl (CHAOS-266), ein Klick gibt alles frei.
+    const chosen = DEFAULT_SELECTION.length;
+    await expect(page.getByTestId('minigames-summary')).toHaveText(
+      `${String(chosen)} im Topf · ${String(total - chosen)} ⦸`,
+    );
     await open.click();
+    await page.getByTestId('gallery-all').click();
+    await expect.poll(() => session.snapshot().minigameBlocklist).toEqual([]);
     const dialog = page.getByRole('dialog', { name: 'Minispiele' });
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('.gallery-pick--blocked')).toHaveCount(total);
@@ -90,7 +97,7 @@ test.describe('Minispiel-Rotation in der Lobby (Node-Server, Production-Build)',
     );
     expect(
       JSON.parse((await page.evaluate((key) => localStorage.getItem(key), PREFS_KEY)) ?? 'null'),
-    ).toEqual({ blocklist: [FIRST.id], favorites: [SECOND.id] });
+    ).toEqual({ blocklist: [FIRST.id], favorites: [SECOND.id], selection: 1 });
     expectNoProblems(problems, 'Host');
   });
 
@@ -105,7 +112,11 @@ test.describe('Minispiel-Rotation in der Lobby (Node-Server, Production-Build)',
       },
       {
         key: PREFS_KEY,
-        value: JSON.stringify({ blocklist: [SECOND.id, 'gibt-es-nicht'], favorites: [FIRST.id] }),
+        value: JSON.stringify({
+          blocklist: [SECOND.id, 'gibt-es-nicht'],
+          favorites: [FIRST.id],
+          selection: 1,
+        }),
       },
     );
     await openHost(page, '/host/?test=1&seed=2026');
@@ -136,6 +147,7 @@ test.describe('Minispiel-Rotation in der Lobby (Node-Server, Production-Build)',
     const running = await startChaosServer({ joinCode: chaosJoinCode, ratings });
     try {
       const session = running.server.session;
+      await allMinigamesOpen(page);
       await page.goto(`${running.base}/host/?test=1&seed=2026`);
       await expect(page.getByTestId('connection')).toHaveAttribute('data-status', 'connected');
       await page.getByTestId('minigames-open').click();

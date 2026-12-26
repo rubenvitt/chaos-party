@@ -550,7 +550,10 @@ final class MinigameScene {
         if let old = backdrop {
             old.root.removeFromParent()
             retired.append((CACurrentMediaTime(), [old.root, old]))
+            backdrop = nil
         }
+        // `raum` (CHAOS-266): Boden, Wände und Einrichtung kommen als Körper des Spiels.
+        if b.surface == "raum" { return }
         let made = MinigameBackdrop(area: b, grass: grass)
         root.addChild(made.root)
         backdrop = made

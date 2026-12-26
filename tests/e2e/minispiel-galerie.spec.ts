@@ -22,7 +22,7 @@
 import { withRules } from '../../packages/game-core/src/index.ts';
 import { getMinigameInfo } from '../../packages/minigames/src/catalog.ts';
 import type {} from '../../apps/host/src/minigame/testHook.ts';
-import { collectProblems, expectNoProblems } from './fixtures/pages.ts';
+import { allMinigamesOpen, collectProblems, expectNoProblems } from './fixtures/pages.ts';
 import { startChaosServer, type RunningServer } from './fixtures/server.ts';
 import { expect, test as base } from './fixtures/test.ts';
 import { centerOf, TouchScreen } from './fixtures/touch.ts';
@@ -73,6 +73,7 @@ test.describe('Minispiel-Galerie (CHAOS-87, CHAOS-228)', () => {
     chaosServer,
   }) => {
     const hostProblems = collectProblems(host);
+    await allMinigamesOpen(host);
     await host.goto('/host/?test=1');
     await expect(host.getByTestId('connection')).toHaveAttribute('data-status', 'connected');
 

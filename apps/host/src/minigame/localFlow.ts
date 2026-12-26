@@ -8,7 +8,7 @@
  * `DEFAULT_RULES.items.minigameLastItems` Items, hier fest `LOCAL_PRIZE` statt gezogen.
  */
 import { DEFAULT_BOARD, DEFAULT_RULES } from '@chaos-party/game-core';
-import type { MinigameInfo } from '@chaos-party/minigame-sdk';
+import { minigamePlayMs, type MinigameInfo } from '@chaos-party/minigame-sdk';
 import {
   defaultCharacterFor,
   PLAYER_SLOTS,
@@ -42,7 +42,7 @@ export function localSlots(count: number): SlotNumber[] {
 
 /** Brett-Stand eines lokalen Minispiel-Abschnitts. */
 export function localView(
-  info: Pick<MinigameInfo, 'id' | 'durationMs'>,
+  info: Pick<MinigameInfo, 'id' | 'durationMs' | 'warmupMs'>,
   stage: MinigameStageName,
   options: {
     readonly players: number;
@@ -50,6 +50,8 @@ export function localView(
     readonly result?: MinigameResultPayload | null;
     /** Minispiel lief in der Partie schon (CHAOS-66). */
     readonly repeat?: boolean;
+    /** Alle Plätze spielt die KI (`&ki=1`). */
+    readonly ki?: boolean;
     /** Anleitung wartet auf Bereitschaft (CHAOS-214): bereite und getrennte Slots. */
     readonly readiness?: LocalReadiness | null;
   },
@@ -73,6 +75,7 @@ export function localView(
     players: slots.map((slot) => ({
       slot,
       name: PLAYER_SLOTS[slot].label,
+      ...(options.ki ? { kind: 'ai' as const, strength: 'mittel' as const } : {}),
       spaceId: START_SPACE,
       coins: DEFAULT_RULES.economy.startCoins,
       trophies: 0,
@@ -92,7 +95,7 @@ export function localView(
           ? LOCAL_REPEAT_INTRO_MS
           : LOCAL_INTRO_MS
         : stage === 'play'
-          ? info.durationMs
+          ? minigamePlayMs(info)
           : null,
     stepMs: DEFAULT_RULES.pacing.stepMs,
     ranking: null,
@@ -100,7 +103,7 @@ export function localView(
       id: info.id,
       round: LOCAL_ROUND,
       seed: options.seed >>> 0,
-      playMs: info.durationMs,
+      playMs: minigamePlayMs(info),
       repeat,
       // Wie der Server: nur Slots der Partie, aufsteigend.
       ...(readiness

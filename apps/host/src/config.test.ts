@@ -56,6 +56,7 @@ describe('parseHostConfig', () => {
       minigame: null,
       flow: false,
       repeat: false,
+      ki: false,
       ready: null,
       mute: false,
       music: true,

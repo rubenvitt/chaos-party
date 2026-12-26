@@ -700,7 +700,7 @@ export const MinigameBackdropSchema = z.strictObject({
   halfX: z.number(),
   halfZ: z.number(),
   groundY: z.number(),
-  surface: z.enum(['wiese', 'decke']),
+  surface: z.enum(['wiese', 'decke', 'raum']),
 });
 
 /** Effekt aus `ctx.fx`: Partikel-Ausbruch (`VfxId`) oder Kamerawackeln (`shake`). */

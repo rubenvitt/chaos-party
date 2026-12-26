@@ -430,6 +430,17 @@ export function LobbyPanel({
           ratings={ratings}
           rotation={rotation}
           onToggle={onMinigames === undefined || rotation.length === 0 ? undefined : toggleRotation}
+          onBlocklist={
+            onMinigames === undefined
+              ? undefined
+              : (blocklist) => {
+                  const { favorites } = minigamePrefs(lobby.settings);
+                  onMinigames({
+                    blocklist,
+                    favorites: favorites.filter((id) => !blocklist.includes(id)),
+                  });
+                }
+          }
           // Wie der Start: ab einem verbundenen Controller (bereit muss niemand sein).
           canPractice={start.enabled}
           onPractice={(id) => {
