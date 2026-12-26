@@ -150,7 +150,10 @@ let randomBytes: @convention(block) (Int) -> [NSNumber] = { n in
   return bytes.map { NSNumber(value: $0) }
 }
 // `env.storage` wie in der App (`hostStorage` in `HostRuntime.swift`, CHAOS-216), nur mit einem Dictionary.
-var storedItems: [String: String] = [:]
+/// Ohne eigene Wahl gälte die voreingestellte Auswahl (CHAOS-266); die ganze Partie soll aber jedes Minispiel aufbauen.
+var storedItems: [String: String] = partArg == nil
+  ? ["chaos-party:minigame-rotation": #"{"blocklist":[],"favorites":[],"selection":1}"#]
+  : [:]
 let getItem: @convention(block) (String) -> String? = { key in storedItems[key] }
 let setItem: @convention(block) (String, String) -> Void = { key, value in storedItems[key] = value }
 let storage = JSValue(newObjectIn: ctx)!
@@ -236,9 +239,9 @@ for (cmd, blocked, favorite) in [("minigame:blocked=\(rotation[0])", true, false
   _ = host.invokeMethod("hostCommand", withArguments: [cmd])
   let game = lobbyMinigames().first { $0.id == rotation[0] }
   if game?.blocked != blocked || game?.favorite != favorite { fail("\(cmd): Stand \(String(describing: game))") }
-  guard let saved = storedItems[storageKey].flatMap({ try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: [String]] })
+  guard let saved = storedItems[storageKey].flatMap({ try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] })
   else { fail("\(cmd): nichts in env.storage[\(storageKey)]") }
-  if saved["blocklist"] != (blocked ? [rotation[0]] : []) || saved["favorites"] != (favorite ? [rotation[0]] : []) {
+  if saved["blocklist"] as? [String] != (blocked ? [rotation[0]] : []) || saved["favorites"] as? [String] != (favorite ? [rotation[0]] : []) {
     fail("\(cmd): env.storage \(saved)")
   }
 }
