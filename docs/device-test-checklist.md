@@ -1445,3 +1445,18 @@ Automatisch geprüft (Linux): Vertragstest zu zweit, zu dritt und zu viert, Rege
 | MI6 | FANGEN! (Fliege) | Zuschnappen fühlt sich im WLAN fair an (seit dieser Welle verzeihender) | | Notiz |
 | MI7 | Eine iPad-Zone mit zwei Leuten | Wechsel zwischen Stick und A bringt niemanden durcheinander | | Foto |
 | MI8 | Mac-App mit `--schnellfeuer=halbzeit`, danach Apple TV | Alle Gegenstände sichtbar, kein Ruckeln beim Wechsel | | Bild |
+
+## 78. Drei überarbeitete Minispiele (für CHAOS-266)
+
+**Stand:** 2026-12-26 · **Aufgabe:** CHAOS-266 · **Experiment:** EXP-072
+
+Automatisch geprüft (Linux): Ablauf aus Vorführung, Probelauf und Wertung, Regeln und Bot-Fairness der drei Spiele, Bilder im Browser. **Nicht** geprüft: ob es Spaß macht, wie die Stimmen klingen, Bild und Ablauf auf Mac und Apple TV.
+
+| ID  | Schritt | Erwartung | Ergebnis | Nachweis |
+| --- | ------- | --------- | -------- | -------- |
+| DG1 | Lobby „Minispiele ›“, dann „Üben“ bei Pudding-Gerangel, Piñata-Poker und Kuckucks-Klatsche, zu dritt oder viert | Jeder versteht schon beim Zuschauen, was zu tun ist | | Notiz je Spiel |
+| DG2 | Danach fragen: „Nochmal?“ | Mindestens eine Person will | | Notiz |
+| DG3 | Auf die Stimmen achten | Jede Figur klingt anders, es nervt nicht | | Notiz je Figur |
+| DG4 | Dieselben drei Spiele in einer Partie, Anleitung bis alle „Bereit!“ gedrückt haben | Vorführung rechts ist vollständig zu sehen, nichts verdeckt eine Figur | | Foto |
+| DG5 | Schluss jedes Spiels | Kamera beim Sieger, Name groß, nach etwa drei Sekunden die Tabelle | | Video |
+| DG6 | Mac-App mit `--autostart --minispiele=pudding-gerangel,pinata-poker,kuckucks-klatsche --bild=/tmp/dg`, danach Apple TV | Orte vollständig, kein Ruckeln, Karte links und Spiel rechts | | `/tmp/dg-mg-*.png` |

@@ -25,7 +25,14 @@ import {
   sceneResidue,
   testPlayers,
 } from '../testing/headless.ts';
-import type { Minigame, MinigameContext, MinigameModule, MinigameRun } from './contract.ts';
+import type {
+  CharacterAnimation,
+  CharacterHandle,
+  Minigame,
+  MinigameContext,
+  MinigameModule,
+  MinigameRun,
+} from './contract.ts';
 import {
   createMinigameRunner,
   MAX_STEPS_PER_ADVANCE,
@@ -133,7 +140,14 @@ async function setup(
   extra: Partial<
     Pick<
       RunnerOptions,
-      'maxStepsPerAdvance' | 'timeLimitMs' | 'look' | 'pacing' | 'onResult' | 'onCue' | 'onSecret'
+      | 'fx'
+      | 'maxStepsPerAdvance'
+      | 'timeLimitMs'
+      | 'look'
+      | 'pacing'
+      | 'onResult'
+      | 'onCue'
+      | 'onSecret'
     >
   > = {},
 ) {
@@ -630,6 +644,43 @@ describe('Vorführung und Probelauf (CHAOS-266)', () => {
     // Ohne eingeplante Zeit kein Probelauf, aber ein frischer Anfang.
     expect(log.slice(2)).toEqual(['wertung', 'start']);
     expect(runs.at(-1)?.timeLimitMs).toBe(5_000);
+    runner.dispose();
+    headless.dispose();
+  });
+
+  it('Figuren jubeln, jammern und schreien hörbar, aber nicht in der Vorführung', async () => {
+    const { module } = rehearsal();
+    const figures: CharacterHandle[] = [];
+    const talking: MinigameModule = {
+      info: module.info,
+      create() {
+        const game = module.create();
+        return {
+          ...game,
+          prepare: (ctx) => {
+            const [player] = ctx.players;
+            if (player) figures.push(ctx.characters.create(ctx.scene, player));
+            return game.prepare(ctx);
+          },
+        };
+      },
+    };
+    const fx = createRecordingFx();
+    const { runner, headless } = await setup(talking, 2, { fx });
+    const play = (animation: CharacterAnimation) => figures[0]?.play(animation);
+    const voices = () => fx.record.sounds.filter((id) => id.startsWith('voice-'));
+    await runner.prepare();
+    runner.advance(0.1);
+    play('cheer');
+    expect(voices()).toHaveLength(0);
+    runner.start();
+    play('cheer');
+    play('fall'); // Zu dicht: eine Figur redet nicht durcheinander.
+    expect(voices()).toEqual(['voice-robot-cheer']);
+    runner.step(120);
+    play('run');
+    play('hit');
+    expect(voices()).toEqual(['voice-robot-cheer', 'voice-robot-ouch']);
     runner.dispose();
     headless.dispose();
   });

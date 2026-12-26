@@ -87,6 +87,8 @@ Seit M2 öffnen die M1-Specs den Host mit `&arena=1` (Start der M1-Arena statt d
 | `host-ki-partie.spec.ts` (1, CHAOS-184) | echter Server mit Test-Pacing, echte Host-Seite, ein synthetischer Controller | 1 Mensch + 3 KI (Lobby-Knöpfe), Neuladen des PCs im KI-Zug, 2 Runden mit Minispiel-Ergebnissen der Laufzeit, Endstand mit KI-Abzeichen samt Stil (Screenshot), „Nochmal spielen“ und eine **zweite ganze Partie** mit Minispielen auf der Bühne. ≈ 2 min. |
 | `ipad-zonen.spec.ts` (8 × 2 Lagen) | nachgebauter Session-Server | Zwei Zonen über eine Verbindung, gedrehte Zone im Hochformat, gleichzeitige Finger in verschiedenen Zonen mit richtigem Slot, `touchcancel`, Finger über die Zonengrenze, Drehen mitten im Spiel, vier Zonen mit vier Fingern, iPad-Modus in der Code-Eingabe; Screenshot mit zwei Zonen. |
 
+Zum Zuschauen und für Bilder ohne Mitspieler: `?local=1&minigame=<id>&players=4&ki=1` lässt die KI alle Plätze spielen (CHAOS-266), mit `&flow=1` samt Anleitung, Probelauf und Ergebnis.
+
 ### M4-Gesamtablauf (CHAOS-41)
 
 `tests/e2e/m4-gesamtablauf.spec.ts` (Projekt `chromium`, je Test ein eigener Server) beweist den ganzen Lebenszyklus einer Partie mit echten Seiten. **Alle Spieler-Eingaben laufen über die echte Controller-UI**: Figur antippen, „Bereit!“, Prompt-Knöpfe, im Minispiel Joystick ziehen und Knopf A (CDP-Touch, in iPad-Zonen mehrere Finger gleichzeitig). Keine synthetischen Protokollnachrichten für Spieler. Der Host wird über seine UI bedient (Gerätewahl iPhone/iPad, Rundenwahl, Start, Pause-Knopf, „Weiter“, „Nochmal spielen“).

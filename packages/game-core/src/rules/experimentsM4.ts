@@ -64,9 +64,9 @@ const coopSpec = (id: string): MinigameSpec => ({
  */
 export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'sockenregen', playMs: 30_000, scoring: 'higher' },
-  { id: 'pudding-gerangel', playMs: 30_000, scoring: 'higher' },
+  { id: 'pudding-gerangel', playMs: 51_000, scoring: 'higher' },
   { id: 'wackelturm', playMs: 35_000, scoring: 'higher' },
-  { id: 'kuckucks-klatsche', playMs: 30_000, scoring: 'higher' },
+  { id: 'kuckucks-klatsche', playMs: 52_000, scoring: 'higher' },
   { id: 'kruemel-kehraus', playMs: 30_000, scoring: 'higher' },
   // Pilotwelle (CHAOS-91)
   { id: 'toaster-timing', playMs: 25_000, scoring: 'higher' },
@@ -186,7 +186,7 @@ export const ROTATION_SPECS: readonly MinigameSpec[] = [
   { id: 'henne-im-schlaf', playMs: 50_000, scoring: 'higher' },
   { id: 'klippen-bremse', playMs: 42_000, scoring: 'higher' },
   { id: 'brunnen-eimer', playMs: 50_000, scoring: 'higher' },
-  { id: 'pinata-poker', playMs: 48_000, scoring: 'higher' },
+  { id: 'pinata-poker', playMs: 70_000, scoring: 'higher' },
   { id: 'nussknacker', playMs: 45_000, scoring: 'higher' },
   { id: 'wackelsteg', playMs: 50_000, scoring: 'higher' },
   { id: 'knopfkante', playMs: 48_000, scoring: 'higher' },

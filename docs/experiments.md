@@ -4447,3 +4447,38 @@ Alle zehn Spiele bestehen alle Schwellen ohne Ausnahme.
 **Subjektive Fragen an den Spieltest:** Reicht das Wort? Welches Mikro-Spiel will man nochmal, welches nervt? Ist das Kurbeln in beide Richtungen verständlich? Sind die 46 Sekunden kurz genug?
 
 **Entscheidung:** **Behalten**, alle fünf im Vorrat. Keine Skizze der Familie ist verworfen. Rubens Spieltest entscheidet über Tempo und Verständlichkeit (Gerätecheckliste §77).
+
+## EXP-072: Drei Minispiele richtig gut machen (2026-12-26, CHAOS-266)
+
+**Anlass:** Ruben am 26.12.2026: „Das Spiel macht einfach keinen Spaß.“ und „Schnell wenig Charakter die Spiele machen keinen Spaß und sehen hässlich aus keine Ahnung was man da macht und so vieles mehr“. Er hat sich für „Erst drei richtig gut machen“ entschieden: keine neuen Spiele, eine kleine Auswahl, drei Spiele gründlich überarbeiten und dann mit Menschen spielen.
+
+**Hypothese:** Spaß fehlt nicht wegen zu weniger Spiele, sondern weil man nicht versteht, was man tun soll, weil alles zu schnell geht, weil jedes Spiel auf derselben Wiese steht und weil die Figuren klein sind und nichts fühlen. Wenn ein Spiel sich vorführt, einen Probelauf hat, an einem eigenen Ort spielt und die Figuren hörbar jubeln und jammern, wird gelacht.
+
+**Was sich geändert hat:**
+
+| | vorher | jetzt |
+| --- | --- | --- |
+| Auswahl in der Lobby | alle 200 | zwölf, der Rest ist nur gesperrt und lässt sich einzeln zurückholen |
+| Anleitung | Karte über einer unscharfen Szene | Karte links, rechts spielen die Figuren das Spiel vor |
+| Einstieg | sofort Wertung | zehn Sekunden Probelauf, zwei Sekunden Aufstellung, dann zählt es |
+| Punkte im Spiel | vier große Karten unten | eine flache Zeile, die Figuren stehen frei |
+| Schluss | sofort die Tabelle | drei Sekunden Jubel, die Kamera fährt zum Sieger, dann die Tabelle |
+| Stimmen | keine | jede Figur jubelt, jammert und schreit auf ihre Art |
+
+| Spiel | Ort | Tempo |
+| --- | --- | --- |
+| Pudding-Gerangel | riesiger Küchentisch | Kirsche wandert alle 6,5 s, fliegt sichtbar zum neuen Fleck, Löffel dreht langsamer, 39 s |
+| Piñata-Poker | Innenhof beim Straßenfest | 2,5 s Bedenkzeit je Zug, nach dem Platzen 3,2 s Pause, 58 s |
+| Kuckucks-Klatsche | Werkbank eines Uhrmachers | Fenster 1,2 s, Türen bleiben 1,6 bis 3,4 s zu, 40 s |
+
+**Varianten beim Bauen:**
+- Kamera der Vorführung auf Mac und Apple TV: gedreht (Figur am Rand verzerrt und abgeschnitten) gegen seitlich verschoben mit etwas mehr Bild. Behalten: verschoben.
+- Aufstellung nach dem Probelauf: Der Pudding behielt seinen Schwung und kippte weg, die Figuren flogen davon. Jetzt werden Pudding, Löffel und Figuren wirklich umgesetzt, ein Test hält das fest.
+
+**Messgrößen (Bots, kein Beleg für Spaß):** MESSWERTE
+
+**Testumgebung:** Cloud-Container (Linux, Node 22, Software-Rendering), Bilder bei 960×540, 1280×720 und 1920×1080. Swift ließ sich hier nicht bauen. Die Stimmen sind aus Formeln erzeugt und nur gemessen (Pegel, Länge, Spektrum), niemand hat sie bisher angehört.
+
+**Fragen an den Spieltest:** Wusste jeder ohne Erklärung, was zu tun ist? Wo wurde gelacht, wo gegähnt? Hat jemand „nochmal“ gesagt? Sind die Stimmen lustig oder nervig? Ist der Probelauf hilfreich oder lästig, wenn man das Spiel schon kennt?
+
+**Entscheidung:** offen, bis Ruben mit anderen gespielt hat. Erst danach kommen die übrigen neun Spiele und die Wartezeiten auf dem Brett.

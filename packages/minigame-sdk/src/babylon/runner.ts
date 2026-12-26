@@ -27,7 +27,9 @@ import { teamPlacements, type MinigameTeams } from '../teams.ts';
 import { markVisual } from './visual.ts';
 import {
   FIXED_STEP_SECONDS,
+  type CharacterAnimation,
   type CharacterFactory,
+  type CharacterHandle,
   type PropFactory,
   type Minigame,
   type MinigameFx,
@@ -50,6 +52,15 @@ export const OVERTIME_GRACE_MS = 1_000;
 /** Schwerkraft für Physik-Minispiele. */
 export const GRAVITY = new Vector3(0, -9.81, 0);
 
+/** Welche Animation welchen Laut auslöst (CHAOS-266). */
+const VOICE_MOODS: Partial<Record<CharacterAnimation, 'cheer' | 'sad' | 'ouch'>> = {
+  cheer: 'cheer',
+  sad: 'sad',
+  hit: 'ouch',
+  fall: 'ouch',
+};
+/** Mindestabstand zwischen zwei Lauten derselben Figur. */
+const VOICE_GAP_S = 0.9;
 /** So lange stehen nach dem Probelauf alle wieder am Start, bevor es gilt (CHAOS-266). */
 export const WARMUP_PAUSE_MS = 2_000;
 /** Meldungen der Laufzeit rund um den Probelauf (≤ 32 Zeichen wie `MinigameHud.banner`). */
@@ -528,6 +539,32 @@ export function createMinigameRunner(
     },
   };
 
+  /** Letzte Stimme je Platz und insgesamt (Schritt): nicht plappern, nicht im Chor. */
+  const lastVoice = new Map<Slot, number>();
+  let lastAnyVoice = Number.NEGATIVE_INFINITY;
+  /**
+   * Figuren mit Stimme (CHAOS-266, vorerst nur Spiele mit Vorführung): Wer jubelt, schmollt oder
+   * getroffen wird, ist auch zu hören. Rein für die Ohren, das Spiel merkt davon nichts.
+   */
+  const voiced = (handle: CharacterHandle, slot: Slot): CharacterHandle => ({
+    root: handle.root,
+    id: handle.id,
+    dispose: () => {
+      handle.dispose();
+    },
+    play: (animation) => {
+      handle.play(animation);
+      const mood = VOICE_MOODS[animation];
+      if (!mood || phase === 'vorfuehrung') return;
+      const since = (step: number) => (steps - step) * FIXED_STEP_SECONDS;
+      if (since(lastVoice.get(slot) ?? Number.NEGATIVE_INFINITY) < VOICE_GAP_S) return;
+      if (mood === 'sad' && since(lastAnyVoice) < VOICE_GAP_S / 2) return;
+      lastVoice.set(slot, steps);
+      lastAnyVoice = steps;
+      fx.sound(`voice-${handle.id}-${mood}`);
+    },
+  });
+
   return {
     get state() {
       return state;
@@ -576,7 +613,7 @@ export function createMinigameRunner(
           create: (figureScene, player) => {
             const handle = options.characters.create(figureScene, player);
             markVisual(handle.root, 'figur', player.slot);
-            return handle;
+            return rehearses ? voiced(handle, player.slot) : handle;
           },
         },
         ...(options.props ? { props: options.props } : {}),

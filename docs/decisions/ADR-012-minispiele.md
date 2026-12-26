@@ -187,3 +187,14 @@ Löst die Zurückstellung aus Nachtrag 10 ein: Eine Option der Leiste lässt sic
 - **SDK:** `MinigameInput` um `{ type: 'pick', option }` erweitert. Die Laufzeit reicht sie nur durch, wenn `getSecret(slot)` offen ist und die Option kennt. Jedes Spiel mit `getSecret` muss sie annehmen; im Baukasten genügt `SecretPicks.pick(slot, option)`.
 - **Controller:** gewählt wird beim Aufsetzen des Fingers wie bei Knopf A (kurze Wahlzeit, funktioniert auch neben gehaltenem Stick). iPad-Zone: Optionen sind Bedienelemente der Zonen-Geometrie (`secret:<option>`, 56 px hoch) mit eigener Zeile über Stick und Knöpfen. Native App: gleiche Regel (`PlayLayout.secretTappable`).
 - **Verträglichkeit:** Controller senden `pick` nur, wenn der Server es anbietet; ältere Controller wählen weiter mit Stick und A.
+
+## Nachtrag 13 (2026-12-26, CHAOS-266): Vorführung, Probelauf und Jubel
+
+- **Neuer Durchgang:** `Minigame.restart(run)` setzt ein aufgebautes Spiel auf Anfang, ohne die Szene neu zu bauen (`MinigameRun`: Art, Zufall, Zeitlimit). Der Baukasten bringt es mit, eigene Spiele müssen ihre Physik wirklich umsetzen (Schwung löschen, Umsetzen erst nach dem nächsten Physikschritt beenden).
+- **Ablauf:** Steht `info.warmupMs`, spielt die Laufzeit während der Anleitung stumm vor (alle Plätze KI), danach folgen Probelauf, zwei Sekunden Aufstellung und die Wertung. `minigamePlayMs(info)` ist Spielzeit plus Probelauf und gilt für den Server. Nach einem Neuladen mit Restzeit entfällt der Probelauf.
+- **Eigener Ort:** `look.surface: 'raum'` heißt, dass das Spiel seinen Ort selbst baut. Der Host stellt dann keine Wiese darunter, nur Licht, Schatten und Himmel.
+- **Stimmen:** Die Laufzeit löst `voice-<figur>-<laut>` aus, wenn eine Figur jubelt, schmollt, getroffen wird oder fällt, höchstens alle 0,9 s je Figur und nie in der Vorführung. Vorerst nur in Spielen mit Vorführung.
+- **Jubel vor der Tabelle:** Beide Hosts zeigen drei Sekunden lang nur die Überschrift und fahren die Kamera zu den Siegern (`winnerCamera.ts`). Im ruhigen Tempo dauert das Ergebnis dafür 12 statt 9 Sekunden.
+- **Kleine Auswahl:** `packages/minigames/src/selection.ts` nennt die zwölf Spiele, die ohne eigene Einstellung offen sind. Alle anderen sind nur gesperrt.
+
+Verworfen: Anleitung als Video (müsste für jede Figur und jede Änderung neu entstehen) und Probelauf als eigene Phase am Server (mehr Protokoll für dieselbe Wirkung).

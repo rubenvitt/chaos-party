@@ -26,6 +26,12 @@ async function sandbox(): Promise<string> {
   await cp(join(packageDir, 'textures'), join(dir, 'packages/assets/textures'), {
     recursive: true,
   });
+  // Generator der Stimmen (CHAOS-266).
+  await mkdir(join(dir, 'packages/assets/src/import'), { recursive: true });
+  await cp(
+    join(packageDir, 'src/import/voices.ts'),
+    join(dir, 'packages/assets/src/import/voices.ts'),
+  );
   // Klang-Dateien (CHAOS-223), CC0 aus `import:sounds`.
   await cp(join(packageDir, 'sounds'), join(dir, 'packages/assets/sounds'), { recursive: true });
   // Musik (CHAOS-260), Icons8-Lizenz, aus `import:music`.

@@ -43,6 +43,10 @@ Die Beschreibung nennt das Rezept (Rückfall); welche Aufnahme spielt, steht in 
 | `win`    | Kleine Siegesfanfare (C-E-G-C)                       |
 | `lose`   | Trauriges „Wah-wah-wah“ abwärts                      |
 
+Dazu je Figur drei Stimmen (CHAOS-266): `voice-<figur>-cheer`, `-sad` und `-ouch`. Die Laufzeit
+löst sie aus, wenn eine Figur jubelt, schmollt oder getroffen wird, vorerst nur in Spielen mit
+Probelauf. Sie sind aus Formeln erzeugt (`packages/assets/src/import/voices.ts`), nicht aufgenommen.
+
 ## Klänge – Spielbrett und Bühne (`BOARD_SOUND_IDS`, nur Host)
 
 | ID               | Beschreibung                                    | Auslöser                                          |

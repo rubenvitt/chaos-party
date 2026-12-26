@@ -1,5 +1,5 @@
 {
-  "$comment": "CHAOS-223: Auswahl der Klänge (nur CC0). Quellen: Kenney-Audio-Pakete (https://kenney.nl, alle CC0) und einzelne freesound.org-Klänge, deren CC0-Lizenz das Importskript auf der Seite jedes Klangs prüft. Import mit `pnpm --filter @chaos-party/assets import:sounds` (braucht ffmpeg mit libmp3lame): lädt nach .cache/sounds/, schneidet Stille ab, normalisiert, schreibt sounds/<name>-<n>.mp3, src/soundFiles.ts und die Manifest-Einträge (klang-…). Einen Klang tauschen = hier die Quelle ändern und neu importieren. `gain` ist die Lautstärke im Mix (1 = Standard), `jitter` die zufällige Tonhöhen-Streuung je Abspielen (0,05 = ±5 %), `pitch` verschiebt die Tonhöhe beim Import. `mix` legt mehrere Quellen zu einer Datei übereinander (`delay` in s ab hörbarem Beginn, `pitch` je Lage, `seconds` blendet die Lage nach so vielen Sekunden aus).",
+  "$comment": "CHAOS-223: Auswahl der Klänge (nur CC0 und Eigenes). Quellen: Kenney-Audio-Pakete (https://kenney.nl, alle CC0) und einzelne freesound.org-Klänge, deren CC0-Lizenz das Importskript auf der Seite jedes Klangs prüft. Dazu die Stimmen der Figuren (`synth:…`, CHAOS-266), von src/import/voices.ts erzeugt. Import mit `pnpm --filter @chaos-party/assets import:sounds` (mit Namen dahinter nur diese; braucht ffmpeg mit libmp3lame): lädt nach .cache/sounds/, schneidet Stille ab, normalisiert, schreibt sounds/<name>-<n>.mp3, src/soundFiles.ts und die Manifest-Einträge (klang-…). Einen Klang tauschen = hier die Quelle ändern und neu importieren. `gain` ist die Lautstärke im Mix (1 = Standard), `jitter` die zufällige Tonhöhen-Streuung je Abspielen (0,05 = ±5 %), `pitch` verschiebt die Tonhöhe beim Import. `mix` legt mehrere Quellen zu einer Datei übereinander (`delay` in s ab hörbarem Beginn, `pitch` je Lage, `seconds` blendet die Lage nach so vielen Sekunden aus).",
   "license": "CC0-1.0",
   "kenneyPacks": {
     "casino-audio": "Casino Audio",
@@ -47,7 +47,14 @@
             }
           ]
         },
-        { "mix": [{ "src": "freesound:108737", "seconds": 0.34 }] }
+        {
+          "mix": [
+            {
+              "src": "freesound:108737",
+              "seconds": 0.34
+            }
+          ]
+        }
       ]
     },
     "coin": {
@@ -380,6 +387,78 @@
           ]
         }
       ]
+    },
+    "voice-robot-cheer": {
+      "use": "Schraubi jubelt",
+      "gain": 0.75,
+      "jitter": 0.04,
+      "files": ["synth:robot/cheer/1", "synth:robot/cheer/2"]
+    },
+    "voice-robot-sad": {
+      "use": "Schraubi jammert",
+      "gain": 0.6,
+      "jitter": 0.04,
+      "files": ["synth:robot/sad/1", "synth:robot/sad/2"]
+    },
+    "voice-robot-ouch": {
+      "use": "Schraubi schreit auf",
+      "gain": 0.7,
+      "jitter": 0.04,
+      "files": ["synth:robot/ouch/1", "synth:robot/ouch/2"]
+    },
+    "voice-cactus-cheer": {
+      "use": "Kalle Kaktus jubelt",
+      "gain": 0.75,
+      "jitter": 0.04,
+      "files": ["synth:cactus/cheer/1", "synth:cactus/cheer/2"]
+    },
+    "voice-cactus-sad": {
+      "use": "Kalle Kaktus jammert",
+      "gain": 0.6,
+      "jitter": 0.04,
+      "files": ["synth:cactus/sad/1", "synth:cactus/sad/2"]
+    },
+    "voice-cactus-ouch": {
+      "use": "Kalle Kaktus schreit auf",
+      "gain": 0.7,
+      "jitter": 0.04,
+      "files": ["synth:cactus/ouch/1", "synth:cactus/ouch/2"]
+    },
+    "voice-raccoon-cheer": {
+      "use": "Wusel jubelt",
+      "gain": 0.75,
+      "jitter": 0.04,
+      "files": ["synth:raccoon/cheer/1", "synth:raccoon/cheer/2"]
+    },
+    "voice-raccoon-sad": {
+      "use": "Wusel jammert",
+      "gain": 0.6,
+      "jitter": 0.04,
+      "files": ["synth:raccoon/sad/1", "synth:raccoon/sad/2"]
+    },
+    "voice-raccoon-ouch": {
+      "use": "Wusel schreit auf",
+      "gain": 0.7,
+      "jitter": 0.04,
+      "files": ["synth:raccoon/ouch/1", "synth:raccoon/ouch/2"]
+    },
+    "voice-sock-cheer": {
+      "use": "Socke Sigi jubelt",
+      "gain": 0.75,
+      "jitter": 0.04,
+      "files": ["synth:sock/cheer/1", "synth:sock/cheer/2"]
+    },
+    "voice-sock-sad": {
+      "use": "Socke Sigi jammert",
+      "gain": 0.6,
+      "jitter": 0.04,
+      "files": ["synth:sock/sad/1", "synth:sock/sad/2"]
+    },
+    "voice-sock-ouch": {
+      "use": "Socke Sigi schreit auf",
+      "gain": 0.7,
+      "jitter": 0.04,
+      "files": ["synth:sock/ouch/1", "synth:sock/ouch/2"]
     }
   }
 }

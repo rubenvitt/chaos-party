@@ -83,6 +83,19 @@ export const SOUND_IDS = [
   'cheer',
   'win',
   'lose',
+  // Stimmen der Figuren (CHAOS-266): `characterVoice`.
+  'voice-robot-cheer',
+  'voice-robot-sad',
+  'voice-robot-ouch',
+  'voice-cactus-cheer',
+  'voice-cactus-sad',
+  'voice-cactus-ouch',
+  'voice-raccoon-cheer',
+  'voice-raccoon-sad',
+  'voice-raccoon-ouch',
+  'voice-sock-cheer',
+  'voice-sock-sad',
+  'voice-sock-ouch',
 ] as const;
 export type SoundId = (typeof SOUND_IDS)[number];
 

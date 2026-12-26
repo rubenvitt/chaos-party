@@ -1,7 +1,7 @@
 /**
  * Import der Klänge (CHAOS-223): echte CC0-Aufnahmen statt der prozeduralen Rezepte.
  *
- *   pnpm --filter @chaos-party/assets import:sounds
+ *   pnpm --filter @chaos-party/assets import:sounds [name …]
  *
  * Liest `packages/assets/sounds.json` und lädt die Quellen in einen Zwischenspeicher
  * (`packages/assets/.cache/sounds/`, nicht eingecheckt):
@@ -9,6 +9,10 @@
  * - `kenney:<paket>/<datei>`: Audio-Paket von kenney.nl (CC0, Lizenzdatei im Paket wird geprüft);
  * - `freesound:<id>`: HQ-Vorschau (MP3) eines Klangs von freesound.org; die Seite des Klangs muss
  *   die CC0-Lizenz nennen, sonst bricht der Import ab.
+ *
+ * - `synth:<figur>/<laut>/<nr>`: Stimme einer Figur, von `voices.ts` erzeugt (CHAOS-266).
+ *
+ * Mit Namen (auch Anfängen wie `voice-`) werden nur diese Klänge neu erzeugt, alle anderen bleiben.
  *
  * Jede Datei wird mit ffmpeg auf mono 44,1 kHz gebracht, Stille vorn und hinten abgeschnitten
  * (vorn knapp, damit der Klang sofort kommt), kurz ein- und ausgeblendet und auf einen gemeinsamen
@@ -26,7 +30,9 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AssetEntry, AssetManifest } from '../manifest.ts';
+import { SOUND_FILES } from '../soundFiles.ts';
 import { budget, duration, ffmpeg, ffmpegStderr, round } from './audio.ts';
+import { voiceWav } from './voices.ts';
 
 interface Layer {
   readonly src: string;
@@ -55,7 +61,8 @@ interface Selection {
 /** Herkunft einer Quelle: Datei im Zwischenspeicher, Nachweis-URL und Namensnennung. */
 interface Source {
   readonly path: string;
-  readonly origin: string;
+  /** Fehlt bei selbst erzeugten Stimmen. */
+  readonly origin?: string;
   readonly credit: string;
 }
 
@@ -193,11 +200,19 @@ async function freesoundSource(id: string): Promise<Source> {
   return source;
 }
 
+async function voiceSource(spec: string): Promise<Source> {
+  const path = join(cacheDir, 'synth', `${spec.replaceAll('/', '-')}.wav`);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, voiceWav(spec));
+  return { path, credit: 'Chaos Party – eigene Stimme, aus Skript erzeugt (CHAOS-266)' };
+}
+
 async function source(spec: string): Promise<Source> {
   const [kind, rest] = [spec.slice(0, spec.indexOf(':')), spec.slice(spec.indexOf(':') + 1)];
   if (kind === 'kenney') return kenneySource(rest);
   if (kind === 'freesound') return freesoundSource(rest);
-  throw new Error(`${spec}: unbekannte Quelle (kenney:… oder freesound:…)`);
+  if (kind === 'synth') return voiceSource(rest);
+  throw new Error(`${spec}: unbekannte Quelle (kenney:…, freesound:… oder synth:…)`);
 }
 
 /** Mono, 44,1 kHz, Stille weg, kurz ein- und ausblenden; optional Tonhöhe verschieben. */
@@ -335,17 +350,31 @@ async function render(file: FileSpec, name: string, index: number, pitch: number
 
 const manifestPath = join(packageDir, 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as AssetManifest;
-await rm(outDir, { recursive: true, force: true });
+const only = process.argv.slice(2).filter((arg) => arg !== '--');
+const selected = (name: string) => only.length === 0 || only.some((part) => name.startsWith(part));
+if (only.length === 0) await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
 
 const entries: AssetEntry[] = [];
 const index: Record<
   string,
-  { gain: number; jitter: number; files: { file: string; duration: number; peakDb: number }[] }
+  {
+    gain: number;
+    jitter: number;
+    files: readonly { file: string; duration: number; peakDb: number }[];
+  }
 > = {};
 let total = 0;
 
 for (const [name, spec] of Object.entries(selection.sounds)) {
+  const kept = selected(name) ? undefined : SOUND_FILES[name];
+  if (kept) {
+    index[name] = { gain: spec.gain, jitter: spec.jitter, files: kept.files };
+    entries.push(
+      ...manifest.assets.filter((asset) => new RegExp(`^klang-${name}-\\d+$`).test(asset.id)),
+    );
+    continue;
+  }
   const files: { file: string; duration: number; peakDb: number }[] = [];
   for (const [i, file] of spec.files.entries()) {
     const out = await render(file, name, i, spec.pitch ?? 1);
@@ -361,12 +390,20 @@ for (const [name, spec] of Object.entries(selection.sounds)) {
     entries.push({
       id: `klang-${name}-${String(i + 1)}`,
       kind: 'sound',
-      source: 'imported',
+      source: first.origin === undefined ? 'generated' : 'imported',
       path: `packages/assets/${out.rel}`,
       description: `${spec.use}: ${out.seconds.toFixed(2)} s, mono MP3, Variante ${String(i + 1)}/${String(spec.files.length)}${rest.length > 0 ? `, gemischt mit ${rest.map((s) => s.credit).join(' und ')}` : ''}.`,
-      license: 'CC0-1.0',
-      attribution: [first, ...rest].map((s) => s.credit).join('; ') + ' (CC0)',
-      origin: first.origin,
+      ...(first.origin === undefined
+        ? {
+            generator: 'packages/assets/src/import/voices.ts',
+            license: 'GPL-3.0-only',
+            attribution: first.credit,
+          }
+        : {
+            license: 'CC0-1.0',
+            attribution: [first, ...rest].map((s) => s.credit).join('; ') + ' (CC0)',
+            origin: first.origin,
+          }),
       budgetBytes: budget(bytes, manifest.budgets.sound.maxBytes),
     });
     console.log(
@@ -376,7 +413,12 @@ for (const [name, spec] of Object.entries(selection.sounds)) {
   index[name] = { gain: spec.gain, jitter: spec.jitter, files };
 }
 
-manifest.assets = [...manifest.assets.filter((a) => !a.id.startsWith('klang-')), ...entries];
+// An derselben Stelle ersetzen, damit andere Einträge nicht wandern.
+const isSound = (asset: AssetEntry) => asset.id.startsWith('klang-');
+const at = manifest.assets.findIndex(isSound);
+const others = manifest.assets.filter((asset) => !isSound(asset));
+const before = at < 0 ? others.length : at;
+manifest.assets = [...others.slice(0, before), ...entries, ...others.slice(before)];
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
 const ts = `/**
